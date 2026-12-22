@@ -271,6 +271,11 @@ task list and a table. What appears:
   cellspacing="0" cellpadding="4">`, with `<tr>` / `<td>`.
   - The first row's cells carry `width="NN"`.
   - Merged cells use `colspan` / `rowspan`.
+  - A cell with a colour has `bgcolor="#rrggbb"`.
+  - Black or white in `border-color` is only what a table starts with.
+    BoardCraft draws those lines in whichever of the two is seen better.
+  - A table whose lines are hidden has `border="0"` and
+    `border-style:none`.
   - Each cell holds `<p>` paragraphs.
 - **Margins:** a `<p>` or `<li>` can carry `margin-top:12px` and
   similar. Qt uses these for spacing between paragraphs and around lists,

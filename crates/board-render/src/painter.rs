@@ -616,7 +616,10 @@ impl Canvas<'_> {
                 self.polygon(rect.corners(), color32(*color), to_screen);
             }
         }
-        let border = color32(laid.border_color.unwrap_or(Color::WHITE)).gamma_multiply(0.55);
+        let border = laid.border_color.unwrap_or(Color::WHITE);
+        let is_chosen = ![Color::BLACK, Color::WHITE].contains(&border);
+        // Lines nobody gave a colour stay behind the words.
+        let border = color32(border).gamma_multiply(if is_chosen { 1.0 } else { 0.55 });
         for rect in &laid.borders {
             self.thin(rect, border, to_screen);
         }

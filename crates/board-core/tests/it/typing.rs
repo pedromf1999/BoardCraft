@@ -1,6 +1,7 @@
+use board_core::board::Color;
 use board_core::layout::{Laid, Options, Place, lay_out};
 use board_core::text::{Block, ListKind, Look, Table, Text};
-use board_core::typing::{Move, TableChange, Typing, grow};
+use board_core::typing::{Cells, Move, TableChange, Typing, grow};
 
 use crate::EvenLetters;
 
@@ -213,13 +214,109 @@ fn rows_and_columns_are_added_and_removed() {
 #[test]
 fn cells_are_joined_and_taken_apart() {
     let mut note = with_table();
-    note.select(place(1, 0), place(3, 1));
+    note.select(place(1, 0), place(4, 1));
     assert!(note.can_change_table(TableChange::Join));
     note.change_table(TableChange::Join);
     assert_eq!(cells(&note), ["a/b/c/d"]);
     assert_eq!(words(&note), note.text().to_readable());
     note.change_table(TableChange::Split);
     assert_eq!(cells(&note), ["a/b/c/d", "", "", ""]);
+}
+
+const GREY: Color = Color([90, 90, 90, 255]);
+
+#[test]
+fn a_column_is_chosen_as_in_a_spreadsheet() {
+    // From "b" to "d": the words of "c", which lie between, are not.
+    let mut note = with_table();
+    note.select(place(2, 0), place(4, 1));
+    note.color_cells(Some(GREY));
+    note.restyle(|look| look.set_bold(true));
+    let looks = |note: &Typing| -> Vec<(bool, bool)> {
+        let cells = table(note).cells.iter();
+        cells
+            .map(|cell| {
+                let is_bold = cell.lines[0].runs[0].look.is_bold();
+                (cell.background == Some(GREY), is_bold)
+            })
+            .collect()
+    };
+    let column = [(false, false), (true, true), (false, false), (true, true)];
+    assert_eq!(looks(&note), column);
+    assert!(note.all_have(Look::is_bold));
+    assert_eq!(note.cell_color(), Some(GREY));
+
+    // Copied, it is a table with one column.
+    let copy = note.selected_text();
+    let Block::Table(part) = &copy.blocks[0] else {
+        panic!("{copy:?}");
+    };
+    assert_eq!((part.rows, part.columns), (2, 1));
+    assert_eq!(copy.to_plain().trim(), "b\nd");
+
+    note.erase_after(false);
+    assert_eq!(cells(&note), ["a", "", "c", ""]);
+    assert!(note.undo());
+    assert_eq!(cells(&note), ["a", "b", "c", "d"]);
+
+    note.put_cursor(place(1, 0), false);
+    note.select_cells(Cells::Column);
+    assert_eq!(note.box_of_cells().unwrap().1, [0, 2]);
+    note.select_cells(Cells::All);
+    assert_eq!(note.box_of_cells().unwrap().1, [0, 1, 2, 3]);
+    note.put_cursor(place(3, 0), false);
+    note.select_cells(Cells::Row);
+    assert_eq!(note.box_of_cells().unwrap().1, [2, 3]);
+}
+
+#[test]
+fn rows_and_columns_change_places() {
+    let mut note = with_table();
+    assert!(!note.can_change_table(TableChange::MoveRowUp));
+    note.change_table(TableChange::MoveRowDown);
+    assert_eq!(cells(&note), ["c", "d", "a", "b"]);
+    note.change_table(TableChange::MoveColumnRight);
+    assert_eq!(cells(&note), ["d", "c", "b", "a"]);
+    // The cursor stays in the cell it was in.
+    note.write("x");
+    assert_eq!(cells(&note), ["d", "c", "b", "xa"]);
+    // Nothing goes over a head, or through joined cells.
+    note.change_table(TableChange::Head);
+    assert!(!note.can_change_table(TableChange::MoveRowUp));
+    note.change_table(TableChange::Head);
+    note.select_cells(Cells::Row);
+    note.change_table(TableChange::Join);
+    assert!(!note.can_change_table(TableChange::MoveColumnLeft));
+    assert!(note.can_change_table(TableChange::MoveRowUp));
+}
+
+#[test]
+fn a_table_gets_stripes_and_lines_of_a_colour() {
+    let mut note = with_table();
+    let filled = |note: &Typing| -> Vec<bool> {
+        let cells = table(note).cells.iter();
+        cells.map(|cell| cell.background.is_some()).collect()
+    };
+    note.change_table(TableChange::Stripes(GREY));
+    assert_eq!(filled(&note), [false, false, true, true]);
+    note.change_table(TableChange::Stripes(GREY));
+    assert_eq!(filled(&note), [false; 4]);
+
+    // The white a table starts with follows what is behind it.
+    let of = |note: &Typing| {
+        let again = Text::from_html(&note.text().to_html());
+        let table = table(&Typing::new(again)).clone();
+        (table.has_lines(), table.border_color())
+    };
+    assert_eq!(of(&note), (true, None));
+    note.color_lines(Some(Color([200, 0, 0, 255])));
+    // Still choosing: one step.
+    note.color_lines(Some(GREY));
+    assert_eq!(of(&note), (true, Some(GREY)));
+    note.undo();
+    assert_eq!(of(&note), (true, None));
+    note.color_lines(None);
+    assert!(!of(&note).0);
 }
 
 #[test]
@@ -316,8 +413,11 @@ fn any_order_of_changes_can_be_undone() {
         let before = Text::plain("above", &Look::default());
         for _ in 0..60 {
             let lines = note.text().lines().count();
-            match next(20) {
+            match next(23) {
                 0..=3 => note.write("a"),
+                20 => note.select_cells([Cells::Row, Cells::Column, Cells::All][next(3)]),
+                21 => note.color_cells([None, Some(GREY)][next(2)]),
+                22 => note.color_lines([None, Some(GREY)][next(2)]),
                 4 => note.enter(),
                 5 => note.write_line_break(),
                 6 => note.erase_before(next(2) == 0),
@@ -336,7 +436,13 @@ fn any_order_of_changes_can_be_undone() {
                         TableChange::Join,
                         TableChange::Split,
                         TableChange::Head,
-                    ][next(7)],
+                        TableChange::MoveRowUp,
+                        TableChange::MoveRowDown,
+                        TableChange::MoveColumnLeft,
+                        TableChange::MoveColumnRight,
+                        TableChange::EvenColumns,
+                        TableChange::Stripes(GREY),
+                    ][next(13)],
                 ),
                 14 => note.move_line(next(lines), next(lines)),
                 15 => {

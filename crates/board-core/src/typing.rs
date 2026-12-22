@@ -4,7 +4,7 @@
 mod paste;
 mod table;
 
-pub use table::TableChange;
+pub use table::{Cells, TableChange};
 
 use crate::layout::{Laid, Place};
 use crate::text::{
@@ -43,6 +43,9 @@ struct Moment {
 enum Kind {
     Letters,
     Erasing,
+    /// A colour that is still being chosen, of cells or of lines.
+    CellColor,
+    LineColor,
     Other,
     /// The cursor moved since.
     Nothing,
@@ -600,7 +603,7 @@ impl Typing {
     /// Erases what is selected, without a step of its own.
     fn erase_selection(&mut self) {
         let (from, to) = self.selection();
-        if from == to {
+        if from == to || self.erase_cells() {
             return;
         }
         let spots = self.spots();
@@ -746,10 +749,19 @@ impl Typing {
         }
         self.step(Kind::Other);
         let (from, to) = self.selection();
-        for at in from.line..=to.line {
+        let has_cells = self.box_of_cells().is_some();
+        for at in self.touched_lines() {
             if let Some(line) = self.line_mut(at) {
-                let start = if at == from.line { from.at } else { 0 };
-                let end = if at == to.line { to.at } else { line.len() };
+                let start = if at == from.line && !has_cells {
+                    from.at
+                } else {
+                    0
+                };
+                let end = if at == to.line && !has_cells {
+                    to.at
+                } else {
+                    line.len()
+                };
                 line.restyle(start, end, &mut change);
                 // Empty lines keep the size of what is around them, and a
                 // list's marker that of its words.
@@ -775,13 +787,23 @@ impl Typing {
             return has(&self.look());
         }
         let (from, to) = self.selection();
+        let has_cells = self.box_of_cells().is_some();
+        let touched = self.touched_lines();
         let mut found = false;
         for (at, line) in self.text.lines().enumerate() {
-            if at < from.line || at > to.line {
+            if !touched.contains(&at) {
                 continue;
             }
-            let first = if at == from.line { from.at } else { 0 };
-            let last = if at == to.line { to.at } else { usize::MAX };
+            let first = if at == from.line && !has_cells {
+                from.at
+            } else {
+                0
+            };
+            let last = if at == to.line && !has_cells {
+                to.at
+            } else {
+                usize::MAX
+            };
             let mut start = 0;
             for run in &line.runs {
                 let end = start + run.text.chars().count();
@@ -797,8 +819,27 @@ impl Typing {
         found
     }
 
+    /// The lines with something selected in them.
+    fn touched_lines(&self) -> Vec<usize> {
+        if let Some((block, cells)) = self.box_of_cells() {
+            let is_in = |spot: &Spot| {
+                spot.block == block && spot.cell.is_some_and(|(cell, _)| cells.contains(&cell))
+            };
+            let spots = self.spots().into_iter().enumerate();
+            return spots
+                .filter(|(_, spot)| is_in(spot))
+                .map(|(at, _)| at)
+                .collect();
+        }
+        let (from, to) = self.selection();
+        (from.line..=to.line).collect()
+    }
+
     /// The lines the selection touches, or that of the cursor.
-    fn chosen_lines(&self) -> std::ops::RangeInclusive<usize> {
+    fn chosen_lines(&self) -> Vec<usize> {
+        if self.box_of_cells().is_some() {
+            return self.touched_lines();
+        }
         let (from, to) = self.selection();
         // One that ends at the start of a line does not touch it.
         let last = if to.at == 0 && to.line > from.line {
@@ -806,7 +847,7 @@ impl Typing {
         } else {
             to.line
         };
-        from.line..=last
+        (from.line..=last).collect()
     }
 
     /// Makes the lines a list, or plain lines when they all are such a list
@@ -818,7 +859,7 @@ impl Typing {
             })
         };
         let lines = self.chosen_lines();
-        let all = lines.clone().all(|at| self.line(at).is_some_and(same));
+        let all = lines.iter().all(|at| self.line(*at).is_some_and(same));
         self.step(Kind::Other);
         for at in lines {
             if let Some(line) = self.line_mut(at) {
@@ -838,7 +879,7 @@ impl Typing {
     }
 
     pub fn is_list(&self, kind: ListKind) -> bool {
-        self.chosen_lines().all(|at| {
+        self.chosen_lines().into_iter().all(|at| {
             self.line(at)
                 .and_then(|line| line.list)
                 .is_some_and(|list| {
@@ -888,6 +929,7 @@ impl Typing {
 
     pub fn is_spaced_out(&self) -> bool {
         self.chosen_lines()
+            .into_iter()
             .all(|at| self.line(at).is_some_and(|line| line.is_spaced))
     }
 
@@ -986,6 +1028,9 @@ impl Typing {
 
     /// The words between the ends of the selection.
     pub fn selected_text(&self) -> Text {
+        if let Some(cells) = self.selected_cells() {
+            return cells;
+        }
         let (from, to) = self.selection();
         self.part(from, to)
     }

@@ -182,10 +182,52 @@ impl Cell {
 }
 
 impl Table {
+    /// The colour that was chosen for its lines. Black and white are only
+    /// what tables start with: they follow what is behind them.
     pub fn border_color(&self) -> Option<Color> {
+        Color::from_hex(self.style("border-color")?)
+            .filter(|color| ![Color::BLACK, Color::WHITE].contains(color))
+    }
+
+    pub fn has_lines(&self) -> bool {
+        self.style("border-style") != Some("none")
+    }
+
+    fn style(&self, name: &str) -> Option<&str> {
         let (_, style) = self.attributes.iter().find(|(key, _)| key == "style")?;
-        let (_, rest) = style.split_once("border-color:")?;
-        Color::from_hex(rest.split(';').next()?)
+        let of = |part: &'_ str| part.split_once(':').map(|(key, _)| key.trim() == name);
+        let part = style.split(';').find(|part| of(part) == Some(true))?;
+        Some(part.split_once(':')?.1.trim())
+    }
+
+    /// Colours its lines. `None` hides them.
+    pub fn set_lines(&mut self, color: Option<Color>) {
+        let kind = if color.is_some() { "solid" } else { "none" };
+        self.set_style("border-style", kind);
+        if let Some(color) = color {
+            self.set_style("border-color", &color.to_hex());
+        }
+        let width = if color.is_some() { "1" } else { "0" };
+        self.set_attribute("border", width.to_owned());
+    }
+
+    fn set_style(&mut self, name: &str, value: &str) {
+        let style = self.attributes.iter().find(|(key, _)| key == "style");
+        let style = style.map_or("", |(_, style)| style.as_str());
+        let others = style.split(';').map(str::trim).filter(|part| {
+            let key = part.split(':').next().unwrap_or("");
+            !part.is_empty() && key.trim() != name
+        });
+        let mut parts: Vec<String> = others.map(str::to_owned).collect();
+        parts.insert(0, format!("{name}:{value}"));
+        self.set_attribute("style", format!(" {};", parts.join("; ")));
+    }
+
+    fn set_attribute(&mut self, name: &str, value: String) {
+        match self.attributes.iter_mut().find(|(key, _)| key == name) {
+            Some((_, old)) => *old = value,
+            None => self.attributes.push((name.to_owned(), value)),
+        }
     }
 }
 

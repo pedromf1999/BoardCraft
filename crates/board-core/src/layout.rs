@@ -643,11 +643,15 @@ impl Layouter<'_> {
                 cell: at,
                 rect,
             });
-            self.laid.borders.extend(frame(rect));
+            if table.has_lines() {
+                self.laid.borders.extend(frame(rect));
+            }
         }
         let (right, bottom) = (lefts[table.columns] + BORDER, tops[table.rows] + BORDER);
         let whole = Rect::new(0.0, top, right, bottom);
-        self.laid.borders.extend(frame(whole));
+        if table.has_lines() {
+            self.laid.borders.extend(frame(whole));
+        }
         self.laid.border_color = table.border_color().or(Some(self.behind.ink()));
         self.laid.width = self.laid.width.max(right);
         self.y = bottom;
