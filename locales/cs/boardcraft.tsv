@@ -1,0 +1,436 @@
+# Čeština (cs) words of BoardCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+# The rules are those of craft-i18n. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary, or comes from the shared catalogs of craft-i18n (MIT OR Apache-2.0).
+# No other product's localisation was consulted or copied; add entries the same way.
+@id	language.name	Čeština
+	New Board	Nová nástěnka
+	Open…	Otevřít…
+	Save	Uložit
+	Save As…	Uložit jako…
+	Compact File…	Zmenšit soubor…
+	Export Board as Picture…	Exportovat nástěnku jako obrázek…
+	Export Pictures to a Folder…	Exportovat obrázky do složky…
+	Settings…	Nastavení…
+	Quit	Ukončit
+	Undo	Zpět
+	Redo	Znovu
+	Cut	Vyjmout
+	Copy	Kopírovat
+	Paste	Vložit
+	Delete	Odstranit
+	Select All	Vybrat vše
+	Select Nothing	Nevybrat nic
+	Find…	Najít…
+	Find Next	Najít další
+	Find Previous	Najít předchozí
+	See Everything	Zobrazit vše
+	See the Selection	Zobrazit výběr
+	Zoom In	Přiblížit
+	Zoom Out	Oddálit
+	Show Grid	Zobrazit mřížku
+	Snap to Grid	Přichytávat k mřížce
+	Fast Reading	Rychlé čtení
+	Layers	Vrstvy
+	Legend	Legenda
+	Music Player	Přehrávač hudby
+	Fold the Pins Away	Sbalit připnuté
+	Full Screen	Celá obrazovka
+	Always on Top	Vždy navrchu
+	Hide the Menu	Skrýt nabídku
+	Move the Window	Přesunout okno
+	Pictures or PDF…	Obrázky nebo PDF…
+	Note	Poznámka
+	Task List	Seznam úkolů
+	Table	Tabulka
+	Sketch	Skica
+	Line	Čára
+	Curve	Křivka
+	Arrow	Šipka
+	Curved Arrow	Zahnutá šipka
+	Circle	Kruh
+	Square	Čtverec
+	Triangle	Trojúhelník
+	Pentagon	Pětiúhelník
+	Hexagon	Šestiúhelník
+	Page	Stránka
+	Crop	Oříznout
+	Grey	Šedá
+	Caption	Popisek
+	Thicker Outline	Silnější obrys
+	Thinner Outline	Tenčí obrys
+	More Opaque	Méně průhledné
+	More Transparent	Průhlednější
+	Show Link as Card	Zobrazit odkaz jako kartu
+	Show Link as Text	Zobrazit odkaz jako text
+	Next Page of the PDF	Další stránka PDF
+	Previous Page of the PDF	Předchozí stránka PDF
+	Bold	Tučné
+	Italic	Kurzíva
+	Underline	Podtržené
+	Strikethrough	Přeškrtnuté
+	Larger	Větší
+	Smaller	Menší
+	Align Left	Zarovnat vlevo
+	Align to the Middle	Zarovnat na střed
+	Align Right	Zarovnat vpravo
+	List	Seznam
+	Numbered List	Číslovaný seznam
+	Tasks	Úkoly
+	Number the Tasks	Číslovat úkoly
+	Space Out Lines	Rozestoupit řádky
+	Title	Název
+	Show Link Preview	Zobrazit náhled odkazu
+	Pin to the Window	Připnout k oknu
+	Group	Seskupit
+	Ungroup	Oddělit
+	Lock Group	Zamknout skupinu
+	Bring to the Top	Přenést navrch
+	Send to the Bottom	Přenést dospod
+	Flip Left to Right	Převrátit vodorovně
+	Flip Upside Down	Převrátit svisle
+	Turn Right	Otočit doprava
+	Turn Left	Otočit doleva
+	Reset Size and Turn	Obnovit velikost a otočení
+	Arrange Close Together	Uspořádat těsně k sobě
+	Arrange in a Row	Uspořádat do řady
+	Arrange in a Column	Uspořádat do sloupce
+	Arrange in a Square	Uspořádat do čtverce
+	Same Height	Stejná výška
+	Same Width	Stejná šířka
+	Same Size	Stejná velikost
+	Pick a Colour from the Board	Nabrat barvu z nástěnky
+	Connect to Claude…	Připojit ke Claude…
+	Shortcuts	Zkratky
+	About BoardCraft	O aplikaci BoardCraft
+	File	Soubor
+	Edit	Upravit
+	View	Zobrazení
+	Insert	Vložení
+	Images	Obrázky
+	Text	Text
+	Arrange	Uspořádat
+	Help	Nápověda
+	General	Obecné
+	Board	Nástěnka
+	Elements	Prvky
+	Spelling	Pravopis
+	Mouse	Myš
+	Pen and Touch	Pero a dotyk
+	3D Mouse	3D myš
+	Undone	Vráceno
+	Done again	Provedeno znovu
+	Snapping to the grid.	Přichytává se k mřížce.
+	No longer snapping to the grid.	Už se nepřichytává k mřížce.
+	The menu is hidden. Right-click the board to bring it back.	Nabídka je skrytá. Vrátíte ji kliknutím pravým tlačítkem na nástěnku.
+	Drag anywhere to move the window. Ctrl+M or Esc when done.	Okno přesunete tažením kdekoli. Skončíte pomocí Ctrl+M nebo Esc.
+	The settings could not be saved: {error}	Nastavení se nepodařilo uložit: {error}
+	Flip	Převrátit
+	Turn	Otočit
+	Reset	Obnovit
+	Make Equal	Sjednotit
+	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Chybí část BoardCraftu, se kterou Claude mluví. Nainstalujte BoardCraft znovu.
+	my last board	moje poslední nástěnka
+	Give me an overview of {board}	Dej mi přehled o nástěnce {board}
+	What changed on {board} this month?	Co se tento měsíc změnilo na nástěnce {board}?
+	What is still to do on {board}?	Co ještě zbývá udělat na nástěnce {board}?
+	Describe the pictures in "{group}" on {board}	Popiš obrázky v "{group}" na nástěnce {board}
+	Describe the pictures on {board}	Popiš obrázky na nástěnce {board}
+	Connect to Claude	Připojit ke Claude
+	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Ptejte se Claude na své nástěnky: co je na nich napsáno a kde, co se kdy dělalo a co je na obrázcích.
+	Claude is not on this computer yet.	Claude v tomto počítači ještě není.
+	Get the Claude app	Získat aplikaci Claude
+	Boards that Claude may read	Nástěnky, které smí Claude číst
+	Choose…	Vybrat…
+	No folder chosen	Není vybrána složka
+	All boards in this folder, and in the folders inside it.	Všechny nástěnky v této složce a ve složkách v ní.
+	The board that is open is not in this folder.	Otevřená nástěnka není v této složce.
+	Claude app	Aplikace Claude
+	Not installed	Není nainstalováno
+	Not connected	Není připojeno
+	✔ Connected	✔ Připojeno
+	Use This Folder	Použít tuto složku
+	Connect	Připojit
+	Disconnect	Odpojit
+	Close Claude completely and open it again, so that it sees the boards.	Claude úplně zavřete a znovu otevřete, aby nástěnky viděl.
+	Then ask Claude, for example	Potom se Claude zeptejte například
+	Copied. Paste it in Claude.	Zkopírováno. Vložte to do Claude.
+	Page {count}	Stránka {count}
+	Unlock Group	Odemknout skupinu
+	Open Recent	Otevřít nedávné
+	Rename	Přejmenovat
+	Tab Colour	Barva karty
+	No Colour	Bez barvy
+	New Page	Nová stránka
+	Delete Page…	Odstranit stránku…
+	New page	Nová stránka
+	Select (Esc)	Vybrat (Esc)
+	Draw lines and shapes	Kreslit čáry a tvary
+	Stamps	Razítka
+	Line colour	Barva čáry
+	Question	Otázka
+	Seen	Viděno
+	No	Ne
+	Done	Hotovo
+	Attention	Pozor
+	Waiting	Čeká
+	Words	Slova
+	New Word Stamp…	Nové slovní razítko…
+	Remove Saved Stamp	Odebrat uložené razítko
+	Drag the corners.	Táhněte za rohy.
+	Cancel	Zrušit
+	Caption colour	Barva popisku
+	Outline colour	Barva obrysu
+	Group colour	Barva skupiny
+	Text colour	Barva textu
+	No Highlight	Bez zvýraznění
+	Highlight	Zvýraznění
+	Note colour	Barva poznámky
+	Row Above	Řádek nad
+	Row Below	Řádek pod
+	Column to the Left	Sloupec vlevo
+	Column to the Right	Sloupec vpravo
+	Delete Row	Odstranit řádek
+	Delete Column	Odstranit sloupec
+	Join Cells	Sloučit buňky
+	Split Cell	Rozdělit buňku
+	Heading Row	Řádek záhlaví
+	Delete Table	Odstranit tabulku
+	Cell colour	Barva buňky
+	Like the Rest	Jako zbytek
+	Title colour	Barva názvu
+	Title to the left or in the middle	Název vlevo nebo uprostřed
+	No Outline	Bez obrysu
+	Line width	Tloušťka čáry
+	Line Width	Tloušťka čáry
+	Title Colour	Barva názvu
+	Title Side	Strana názvu
+	Colour	Barva
+	Move	Přesunout
+	Resize	Změnit velikost
+	Column Width	Šířka sloupce
+	Move Task	Přesunout úkol
+	Task	Úloha
+	Finished Tasks	Dokončené úkoly
+	Stamps go on an element: click a picture, a note or a group.	Razítka patří na prvek: klikněte na obrázek, poznámku nebo skupinu.
+	Picked {color}. It is copied too.	Vybrána barva {color}. Je také zkopírovaná.
+	Draw	Kreslení
+	Move Line End	Přesunout
+	Stamp	Razítko
+	The board could not be read.	Nástěnku se nepodařilo přečíst.
+	Boards	Nástěnky
+	All files	Všechny soubory
+	Saved {name}.	{name} uloženo.
+	This board was saved somewhere else.	Tato nástěnka byla uložena jinde.
+	Save Mine as a Copy…	Uložit moji jako kopii…
+	Reload, Losing Mine	Načíst znovu a přijít o moji
+	Reload	Načíst znovu
+	Not Now	Teď ne
+	Pictures and PDFs	Obrázky a PDF
+	{name} could not be read.	{name} se nepodařilo přečíst.
+	{count} files could not be read.	Nepodařilo se přečíst soubory: {count}.
+	This picture cannot be read.	Tento obrázek nelze přečíst.
+	Some pictures could not be written: {error}	Některé obrázky se nepodařilo zapsat: {error}
+	{count} pictures are in {name}.	Obrázky ve složce {name}: {count}.
+	Paste Picture	Vložit obrázek
+	Only links to the web and to mail addresses can be opened.	Otevřít lze jen odkazy na web a na e-mailové adresy.
+	This link is not a proper address.	Tento odkaz není platná adresa.
+	It could not be opened: {error}	Nepodařilo se otevřít: {error}
+	The email could not be opened: {error}	E-mail se nepodařilo otevřít: {error}
+	This email cannot be read.	Tento e-mail nelze přečíst.
+	The site refused with number {code}.	Web odmítl s číslem {code}.
+	The site could not be reached.	K webu se nepodařilo připojit.
+	The site stopped answering.	Web přestal odpovídat.
+	The PDF could not be read.	PDF se nepodařilo přečíst.
+	This page has no picture to show.	Tato stránka nemá obrázek k zobrazení.
+	Link Preview	Náhled odkazu
+	Not available on this computer.	V tomto počítači není k dispozici.
+	Looking for music…	Hledá se hudba…
+	Open Spotify	Otevřít Spotify
+	Hide Music Player	Skrýt přehrávač hudby
+	Nothing is playing.	Nic nehraje.
+	Pause	Pozastavit
+	Play	Přehrát
+	Next song	Další skladba
+	Previous song	Předchozí skladba
+	Place in the song	Místo ve skladbě
+	Say what the colours of this board mean.	Napište, co znamenají barvy této nástěnky.
+	Meaning	Význam
+	Remove	Odebrat
+	Add a Colour	Přidat barvu
+	This page is empty.	Tato stránka je prázdná.
+	See It	Ukázat
+	unknown	neznámé
+	Made: {date}	Vytvořeno: {date}
+	Words changed: {date}	Text změněn: {date}
+	Opening {name}…	Otevírá se {name}…
+	Drop pictures here, paste, or press T to write.	Přetáhněte sem obrázky, vložte je nebo stiskněte T a pište.
+	Opened last	Naposledy otevřené
+	Wheel	Kolečko
+	Click	Kliknutí
+	Drag	Tažení
+	Zoom	Přiblížení
+	Move around	Pohyb po nástěnce
+	Middle button	Prostřední tlačítko
+	Move sideways	Pohyb do stran
+	Choose more	Vybrat více
+	Choose less	Vybrat méně
+	Snap to others	Přichytit k ostatním
+	Out of a group	Vyjmout ze skupiny
+	Open a link	Otevřít odkaz
+	About	O aplikaci
+	Version {number}	Verze {number}
+	An infinite board for pictures and notes.	Nekonečná nástěnka na obrázky a poznámky.
+	Close	Zavřít
+	Move Layer	Přesunout vrstvu
+	There is nothing to paste.	Není co vložit.
+	Paste Email	Vložit e-mail
+	Paste Text	Vložit text
+	Show as Card	Zobrazit jako kartu
+	Show as Picture	Zobrazit jako obrázek
+	Opacity	Krytí
+	Outline	Obrys
+	Turn the Page	Otočit stránku
+	Choose a note or a picture to pin.	Vyberte poznámku nebo obrázek k připnutí.
+	Pins	Připnuté
+	Fold Pin	Sbalit připnuté
+	Unpin	Odepnout
+	Move Pin	Přesunout připnuté
+	Open Pin	Rozbalit připnuté
+	Pin	Připnout
+	Resize Pin	Změnit velikost připnutého
+	Use it	Používat
+	Not plugged in	Není připojena
+	Not on this system yet	V tomto systému zatím není
+	Found, but another program keeps it	Nalezena, ale používá ji jiný program
+	Zoom by	Přibližovat
+	Pushing and pulling	Tlačením a tažením
+	Lifting and pressing	Zvedáním a stlačováním
+	Speed of moving	Rychlost pohybu
+	Speed of zooming	Rychlost přibližování
+	The other way round	Obráceně
+	Left and right	Vlevo a vpravo
+	Up and down	Nahoru a dolů
+	Save the changes?	Uložit změny?
+	"{name}" has changes that are not in its file yet.	"{name}" má změny, které ještě nejsou v souboru.
+	Don't Save	Neukládat
+	Saved somewhere else	Uloženo jinde
+	"{name}" was saved by another computer or program since it was opened here. Replacing it loses what was done there.	"{name}" uložil jiný počítač nebo program poté, co byl soubor otevřen zde. Nahrazením přijdete o to, co tam bylo uděláno.
+	Save as a Copy…	Uložit jako kopii…
+	Replace It	Nahradit
+	Compact the file?	Zmenšit soubor?
+	Large pictures become JPEG files, a little less exact and much smaller. PDFs and transparent pictures stay as they are. The board is not saved until you save it, and this can be undone until then.	Z velkých obrázků budou soubory JPEG, o něco méně přesné a mnohem menší. PDF a průhledné obrázky zůstanou, jak jsou. Nástěnka se uloží, až ji uložíte, a do té doby to lze vrátit zpět.
+	Compact	Zmenšit
+	Delete the page?	Odstranit stránku?
+	"{page}" goes with everything on it. This cannot be undone.	"{page}" zmizí se vším, co na ní je. Nelze to vrátit zpět.
+	Word Stamp	Slovní razítko
+	Up to 10 letters.	Nejvýše 10 písmen.
+	Use It	Používat
+	Keep it in this board	Ponechat na této nástěnce
+	The pictures are {size} MB smaller.	Obrázky jsou o {size} MB menší.
+	Nothing found.	Nic nebylo nalezeno.
+	Nothing found	Nothing found
+	{number} of {count}	{number} z {count}
+	{count} found	Nalezeno: {count}
+	Previous (Shift+F3)	Předchozí (Shift+F3)
+	Next (F3)	Další (F3)
+	Go Back	Přejít zpět
+	Back to where you were before searching	Zpět tam, kde jste byli před hledáním
+	Close (Esc)	Zavřít (Esc)
+	Picture	Obrázek
+	Drawing	Kresba
+	Element	Prvek
+kind	Group	Skupina
+	Settings	Nastavení
+	Language	Jazyk
+	Window	Okno
+	Always on top	Vždy navrchu
+	Hide the menu	Skrýt nabídku
+	Reading	Čtení
+	Bold beginnings of words	Tučné začátky slov
+	Pasted links	Vložené odkazy
+	Get the picture of the page	Načíst obrázek stránky
+	Show it	Zobrazit
+	Background	Pozadí
+	Grid	Mřížka
+	Snap to it	Přichytávat k ní
+	Made of	Tvořena z
+	Dots	Tečky
+	Lines	Čáry
+	Distance	Vzdálenost
+	Grid colour	Barva mřížky
+	New notes	Nové poznámky
+	New lines	Nové čáry
+	Gap when arranging	Mezera při uspořádání
+	Text in the Pins panel	Text v panelu připnutých
+	Wheel towards you	Kolečko k sobě
+	Comes closer	Přiblíží
+	Goes away	Oddálí
+	Zoom speed	Rychlost přibližování
+	Click the keys of a command, then press the new ones. Del for none.	Klikněte na klávesy příkazu a pak stiskněte nové. Del znamená žádné.
+	Press the keys…	Stiskněte klávesy…
+	Usual	Výchozí
+	{keys} was for "{name}", which has no keys now.	{keys} patřilo k "{name}", který teď nemá klávesy.
+	Same as the computer	Podle počítače
+	PNG picture	Obrázek PNG
+	SVG drawing	Kresba SVG
+	There is nothing to export on this page.	Na této stránce není co exportovat.
+	Exported {name}.	{name} exportováno.
+	It could not be written: {error}	Nepodařilo se zapsat: {error}
+	Exporting…	Exportuje se…
+	the graphics card could not draw it	grafická karta to nedokázala vykreslit
+	It could not be exported: {error}.	Nepodařilo se exportovat: {error}.
+	there is no folder for it	pro slovník není složka
+	There is no folder for the dictionary.	Pro slovník není složka.
+	The dictionary could not be saved: {error}	Slovník se nepodařilo uložit: {error}
+	What came is not the dictionary, so it was not kept.	To, co přišlo, není slovník, a proto se to neuložilo.
+	The dictionaries could not be read.	Slovníky se nepodařilo přečíst.
+	It could not be fetched.	Nepodařilo se ho stáhnout.
+	{name} is ready.	{name} je připraven.
+	Getting {name}…	Stahuje se {name}…
+	Spelling in {name} is not installed.	Pravopis pro jazyk {name} není nainstalován.
+	Install ({size})	Nainstalovat ({size})
+	No suggestions	Žádné návrhy
+	Add to Dictionary	Přidat do slovníku
+	The word could not be saved: {error}	Slovo se nepodařilo uložit: {error}
+	While writing a note	Při psaní poznámky
+	Underline words that are not known	Podtrhávat neznámá slova
+	Correct common slips	Opravovat běžné překlepy
+	First language	První jazyk
+	Second language	Druhý jazyk
+	None	Žádný
+	✔ Found on this computer	✔ Nalezeno v tomto počítači
+	Not found on this computer	V tomto počítači nenalezeno
+	Touch screen	Dotyková obrazovka
+	One finger	Jeden prst
+	Moves the board	Posouvá nástěnku
+	Works like the mouse	Funguje jako myš
+	Two fingers	Dva prsty
+	Zoom as well as move	Přibližují i posouvají
+	With fingers too, not only the pen	I prsty, nejen perem
+	Buttons	Tlačítka
+	Larger, easier to touch	Větší, snáze se na ně klepe
+	Pen	Pero
+	Pressing harder	Silnější přítlak
+	Draws thicker lines	Kreslí silnější čáry
+	Button on the pen	Tlačítko na peru
+	Opens the menu	Otevře nabídku
+	Nothing special	Nic zvláštního
+	Eraser of the pen	Guma pera
+	Takes drawings away	Odstraňuje kresby
+	Erase	Vymazat
+	Used before	Dříve použité
+	New Note	Poznámka
+	Write	Psát
+	Text Colour	Barva textu
+	Everywhere	Všude
+	Only Pinned	Jen připnuté
+	Not Pinned	Nepřipnuté
+	No Filter	Bez filtru
+	Emails	E-maily
+	Any Stamp	Jakékoli razítko
+	Larger Text	Větší
+	Smaller Text	Menší
+	Align	Zarovnat

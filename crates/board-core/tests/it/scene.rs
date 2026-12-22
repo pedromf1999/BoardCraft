@@ -1,0 +1,216 @@
+use board_core::board::Item;
+use board_core::geom::{Point, Rect};
+use board_core::scene::{Look, Node, Scene};
+use serde_json::{Value, json};
+
+use crate::{EvenLetters, board_of, sample};
+
+fn item(id: i64, kind: &str, x: f64, y: f64, data: Value) -> Item {
+    let Value::Object(data) = data else {
+        panic!("data is an object")
+    };
+    Item {
+        id,
+        position: Point::new(x, y),
+        data,
+        page: 1,
+        ..Item::new(kind)
+    }
+}
+
+fn scene_of(items: Vec<Item>) -> Scene {
+    Scene::new(&board_of(items), 1, &mut EvenLetters)
+}
+
+fn node(scene: &Scene, id: i64) -> &Node {
+    scene.nodes.iter().find(|node| node.id == id).unwrap()
+}
+
+fn on_board(node: &Node) -> Rect {
+    node.to_board.bounds_of(&node.bounds)
+}
+
+fn contains(outer: Rect, inner: Rect) -> bool {
+    outer.union(inner) == outer
+}
+
+#[test]
+fn a_page_shows_its_own_elements_and_no_pinned_ones() {
+    let board = sample();
+    let ids = |page: usize| {
+        let scene = Scene::new(&board, board.pages[page].id, &mut EvenLetters);
+        let mut ids: Vec<i64> = scene.nodes.iter().map(|node| node.id).collect();
+        ids.sort_unstable();
+        ids
+    };
+    let first: Vec<i64> = (1..=16).filter(|id| *id != 12).collect();
+    assert_eq!(ids(0), first);
+    assert_eq!(ids(1), [17]);
+}
+
+#[test]
+fn a_group_goes_around_what_it_holds_and_under_it() {
+    let board = sample();
+    let scene = Scene::new(&board, board.pages[0].id, &mut EvenLetters);
+    for (outer, inner) in [(1, 13), (1, 14), (13, 15), (13, 16)] {
+        let (outer, inner) = (node(&scene, outer), node(&scene, inner));
+        assert!(contains(on_board(outer), on_board(inner)));
+        let place = |id| scene.nodes.iter().position(|node| node.id == id);
+        assert!(place(outer.id) < place(inner.id));
+    }
+}
+
+#[test]
+fn a_fastened_line_stops_at_the_edges_of_what_it_joins() {
+    let board = sample();
+    let scene = Scene::new(&board, board.pages[0].id, &mut EvenLetters);
+    let line = node(&scene, 7);
+    let Look::Stroke { points, .. } = &*line.look else {
+        panic!("a line")
+    };
+    let [start, end] = [points[0], points[1]].map(|p| line.to_board.apply(p));
+    // From the right side of the photograph to the left side of the note.
+    assert!((start.x - 800.0).abs() < 1e-6 && (0.0..500.0).contains(&start.y));
+    assert!((end.x - 1200.0).abs() < 1e-6);
+}
+
+/// The owner's board had stamps thrown to 10^296 by an old mistake. They
+/// must not make "see everything" show nothing.
+#[test]
+fn elements_thrown_absurdly_far_do_not_stretch_the_board() {
+    let mut lost = item(3, "stamp", 1e296, -1e295, json!({"parent_group": 2}));
+    lost.scale = 1e20;
+    let scene = scene_of(vec![
+        item(1, "group", 0.0, 0.0, json!({"title": "Parts"})),
+        item(
+            2,
+            "text",
+            50.0,
+            50.0,
+            json!({"text": "gear", "parent_group": 1}),
+        ),
+        lost,
+        item(4, "text", f64::INFINITY, 0.0, json!({"text": "nowhere"})),
+        item(5, "stamp", 9e9, 9e9, json!({})),
+    ]);
+    let bounds = scene.bounds.unwrap();
+    assert!(bounds.width() < 1000.0 && bounds.height() < 1000.0);
+    assert!(matches!(*node(&scene, 5).look, Look::Stamp { .. }));
+}
+
+#[test]
+fn elements_that_hold_each_other_in_a_circle_still_show() {
+    let scene = scene_of(vec![
+        item(1, "text", 0.0, 0.0, json!({"text": "a", "parent_group": 2})),
+        item(2, "text", 0.0, 0.0, json!({"text": "b", "parent_group": 1})),
+        item(
+            3,
+            "text",
+            0.0,
+            0.0,
+            json!({"text": "c", "parent_group": 404}),
+        ),
+    ]);
+    assert_eq!(scene.nodes.len(), 3);
+}
+
+#[test]
+fn a_note_with_a_set_width_wraps_and_grows_down() {
+    let text = "a line that is much too long for the width it was given";
+    let scene = scene_of(vec![
+        item(1, "text", 0.0, 0.0, json!({"text": text})),
+        item(
+            2,
+            "text",
+            0.0,
+            0.0,
+            json!({"text": text, "text_width": 100.0}),
+        ),
+    ]);
+    let (free, set) = (node(&scene, 1).bounds, node(&scene, 2).bounds);
+    assert!((set.width() - 100.0).abs() < 1e-9);
+    assert!(set.height() > free.height() && set.width() < free.width());
+}
+
+/// Only a type nobody knows gets the box that says so.
+#[test]
+fn an_unknown_type_shows_a_box() {
+    let scene = scene_of(vec![item(1, "hologram", 0.0, 0.0, json!({}))]);
+    assert!(matches!(*node(&scene, 1).look, Look::Unknown { .. }));
+}
+
+#[test]
+fn looks_are_made_again_only_for_what_changed() {
+    use board_core::edit::Editor;
+    use board_core::scene::Looks;
+    use std::sync::Arc;
+
+    let mut editor = Editor::new(sample());
+    let mut looks = Looks::default();
+    let page = editor.page_id();
+    let before = Scene::build(editor.board(), page, &mut EvenLetters, &mut looks);
+    editor.change("Move", |edit| {
+        edit.update(5, |item| item.position.x += 10.0);
+        edit.update(2, |item| item.set("grayscale", Some(true.into())));
+    });
+    let after = Scene::build(editor.board(), page, &mut EvenLetters, &mut looks);
+    let same = |id| Arc::ptr_eq(&node(&before, id).look, &node(&after, id).look);
+    assert!(same(5), "a moved note keeps its look");
+    assert!(!same(2), "a picture turned grey does not");
+}
+
+#[test]
+fn a_title_being_written_has_a_band_before_its_first_letter() {
+    use board_core::edit::Editor;
+    use board_core::scene::Looks;
+
+    let mut editor = Editor::new(board_of(vec![
+        item(1, "group", 0.0, 0.0, json!({})),
+        item(
+            2,
+            "text",
+            0.0,
+            0.0,
+            json!({"text": "inside", "parent_group": 1}),
+        ),
+        item(3, "text", 900.0, 0.0, json!({"text": "a note"})),
+    ]));
+    let mut looks = Looks::default();
+    let mut bands = |editor: &Editor, open: Option<i64>| {
+        looks.open_band = open;
+        let scene = Scene::build(editor.board(), 1, &mut EvenLetters, &mut looks);
+        [1, 3].map(|id| node(&scene, id).look.band().map(|band| band.words.height))
+    };
+    assert_eq!(bands(&editor, None), [None, None]);
+    // Room for a line, where the cursor stands, and only in that element.
+    assert!(matches!(bands(&editor, Some(1)), [Some(height), None] if height > 0.0));
+    assert!(matches!(bands(&editor, Some(3)), [None, Some(height)] if height > 0.0));
+    // Written or given up, it is as any other.
+    assert_eq!(bands(&editor, None), [None, None]);
+    editor.change("Title", |edit| {
+        edit.update(1, |item| item.set("title", Some("Lamp".into())));
+    });
+    assert!(matches!(bands(&editor, None), [Some(_), None]));
+}
+
+#[test]
+fn a_place_in_a_long_title_is_the_same_letter_in_its_rows() {
+    let title = "words enough to need more than one row in this band";
+    let scene = scene_of(vec![item(
+        1,
+        "text",
+        0.0,
+        0.0,
+        json!({"text": "body", "title": title, "text_width": 200.0}),
+    )]);
+    let look = &node(&scene, 1).look;
+    let band = look.band().unwrap();
+    assert!(band.words.rows.len() > 1);
+    for at in 0..=title.chars().count() {
+        let place = board_core::layout::Place::new(0, at);
+        let caret = band.words.caret(place);
+        assert!(contains(band.shape.rect, caret), "letter {at} is outside");
+        let middle = Point::new(caret.left, caret.center().y);
+        assert_eq!(band.words.place_at(middle), place);
+    }
+}

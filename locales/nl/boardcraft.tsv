@@ -1,0 +1,436 @@
+# Nederlands (nl) words of BoardCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+# The rules are those of craft-i18n. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary, or comes from the shared catalogs of craft-i18n (MIT OR Apache-2.0).
+# No other product's localisation was consulted or copied; add entries the same way.
+@id	language.name	Nederlands
+	New Board	Nieuw bord
+	Open…	Openen…
+	Save	Opslaan
+	Save As…	Opslaan als…
+	Compact File…	Bestand verkleinen…
+	Export Board as Picture…	Bord als afbeelding exporteren…
+	Export Pictures to a Folder…	Afbeeldingen naar een map exporteren…
+	Settings…	Instellingen…
+	Quit	Afsluiten
+	Undo	Ongedaan maken
+	Redo	Opnieuw uitvoeren
+	Cut	Knippen
+	Copy	Kopiëren
+	Paste	Plakken
+	Delete	Verwijderen
+	Select All	Alles selecteren
+	Select Nothing	Niets selecteren
+	Find…	Zoeken…
+	Find Next	Volgende zoeken
+	Find Previous	Vorige zoeken
+	See Everything	Alles tonen
+	See the Selection	Selectie tonen
+	Zoom In	Inzoomen
+	Zoom Out	Uitzoomen
+	Show Grid	Raster tonen
+	Snap to Grid	Uitlijnen op raster
+	Fast Reading	Snel lezen
+	Layers	Lagen
+	Legend	Legenda
+	Music Player	Muziekspeler
+	Fold the Pins Away	Pins inklappen
+	Full Screen	Volledig scherm
+	Always on Top	Altijd bovenop
+	Hide the Menu	Menu verbergen
+	Move the Window	Venster verplaatsen
+	Pictures or PDF…	Afbeeldingen of PDF…
+	Note	Notitie
+	Task List	Takenlijst
+	Table	Tabel
+	Sketch	Schets
+	Line	Lijn
+	Curve	Kromme
+	Arrow	Pijl
+	Curved Arrow	Gebogen pijl
+	Circle	Cirkel
+	Square	Vierkant
+	Triangle	Driehoek
+	Pentagon	Vijfhoek
+	Hexagon	Zeshoek
+	Page	Pagina
+	Crop	Bijsnijden
+	Grey	Grijs
+	Caption	Bijschrift
+	Thicker Outline	Dikkere omtrek
+	Thinner Outline	Dunnere omtrek
+	More Opaque	Dekkender
+	More Transparent	Doorzichtiger
+	Show Link as Card	Link als kaart tonen
+	Show Link as Text	Link als tekst tonen
+	Next Page of the PDF	Volgende pagina van de PDF
+	Previous Page of the PDF	Vorige pagina van de PDF
+	Bold	Vet
+	Italic	Cursief
+	Underline	Onderstrepen
+	Strikethrough	Doorhalen
+	Larger	Groter
+	Smaller	Kleiner
+	Align Left	Links uitlijnen
+	Align to the Middle	Midden uitlijnen
+	Align Right	Rechts uitlijnen
+	List	Lijst
+	Numbered List	Genummerde lijst
+	Tasks	Taken
+	Number the Tasks	Taken nummeren
+	Space Out Lines	Regels uit elkaar zetten
+	Title	Titel
+	Show Link Preview	Linkvoorbeeld tonen
+	Pin to the Window	Aan het venster vastmaken
+	Group	Groeperen
+	Ungroup	Groepering opheffen
+	Lock Group	Groep vergrendelen
+	Bring to the Top	Helemaal naar voren
+	Send to the Bottom	Helemaal naar achteren
+	Flip Left to Right	Horizontaal spiegelen
+	Flip Upside Down	Verticaal spiegelen
+	Turn Right	Rechtsom draaien
+	Turn Left	Linksom draaien
+	Reset Size and Turn	Grootte en draaiing herstellen
+	Arrange Close Together	Dicht bij elkaar schikken
+	Arrange in a Row	In een rij schikken
+	Arrange in a Column	In een kolom schikken
+	Arrange in a Square	In een vierkant schikken
+	Same Height	Zelfde hoogte
+	Same Width	Zelfde breedte
+	Same Size	Zelfde grootte
+	Pick a Colour from the Board	Kleur van het bord kiezen
+	Connect to Claude…	Verbinden met Claude…
+	Shortcuts	Sneltoetsen
+	About BoardCraft	Over BoardCraft
+	File	Bestand
+	Edit	Bewerken
+	View	Beeld
+	Insert	Invoegen
+	Images	Afbeeldingen
+	Text	Tekst
+	Arrange	Schikken
+	Help	Help
+	General	Algemeen
+	Board	Bord
+	Elements	Elementen
+	Spelling	Spelling
+	Mouse	Muis
+	Pen and Touch	Pen en aanraking
+	3D Mouse	3D-muis
+	Undone	Ongedaan gemaakt
+	Done again	Opnieuw gedaan
+	Snapping to the grid.	Wordt uitgelijnd op het raster.
+	No longer snapping to the grid.	Wordt niet meer uitgelijnd op het raster.
+	The menu is hidden. Right-click the board to bring it back.	Het menu is verborgen. Klik met rechts op het bord om het terug te halen.
+	Drag anywhere to move the window. Ctrl+M or Esc when done.	Sleep waar je wilt om het venster te verplaatsen. Ctrl+M of Esc als je klaar bent.
+	The settings could not be saved: {error}	De instellingen konden niet worden opgeslagen: {error}
+	Flip	Spiegelen
+	Turn	Draaien
+	Reset	Opnieuw instellen
+	Make Equal	Gelijk maken
+	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Het deel van BoardCraft waarmee Claude praat, ontbreekt. Installeer BoardCraft opnieuw.
+	my last board	mijn laatste bord
+	Give me an overview of {board}	Geef me een overzicht van {board}
+	What changed on {board} this month?	Wat is er deze maand veranderd op {board}?
+	What is still to do on {board}?	Wat moet er nog gebeuren op {board}?
+	Describe the pictures in "{group}" on {board}	Beschrijf de afbeeldingen in "{group}" op {board}
+	Describe the pictures on {board}	Beschrijf de afbeeldingen op {board}
+	Connect to Claude	Verbinden met Claude
+	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Vraag Claude naar je borden: wat erop staat en waar, wat wanneer is gedaan en wat de afbeeldingen laten zien.
+	Claude is not on this computer yet.	Claude staat nog niet op deze computer.
+	Get the Claude app	De Claude-app downloaden
+	Boards that Claude may read	Borden die Claude mag lezen
+	Choose…	Kiezen…
+	No folder chosen	Geen map gekozen
+	All boards in this folder, and in the folders inside it.	Alle borden in deze map en in de mappen daarin.
+	The board that is open is not in this folder.	Het geopende bord staat niet in deze map.
+	Claude app	Claude-app
+	Not installed	Niet geïnstalleerd
+	Not connected	Niet verbonden
+	✔ Connected	✔ Verbonden
+	Use This Folder	Deze map gebruiken
+	Connect	Verbinden
+	Disconnect	Verbinding verbreken
+	Close Claude completely and open it again, so that it sees the boards.	Sluit Claude helemaal af en open het opnieuw, zodat het de borden ziet.
+	Then ask Claude, for example	Vraag Claude dan bijvoorbeeld
+	Copied. Paste it in Claude.	Gekopieerd. Plak het in Claude.
+	Page {count}	Pagina {count}
+	Unlock Group	Groep ontgrendelen
+	Open Recent	Recente openen
+	Rename	Hernoemen
+	Tab Colour	Tabkleur
+	No Colour	Geen kleur
+	New Page	Nieuwe pagina
+	Delete Page…	Pagina verwijderen…
+	New page	Nieuwe pagina
+	Select (Esc)	Selecteren (Esc)
+	Draw lines and shapes	Lijnen en vormen tekenen
+	Stamps	Stempels
+	Line colour	Lijnkleur
+	Question	Vraag
+	Seen	Gezien
+	No	Nee
+	Done	Klaar
+	Attention	Let op
+	Waiting	Wacht
+	Words	Woorden
+	New Word Stamp…	Nieuw woordstempel…
+	Remove Saved Stamp	Bewaard stempel verwijderen
+	Drag the corners.	Sleep de hoeken.
+	Cancel	Annuleren
+	Caption colour	Kleur van het bijschrift
+	Outline colour	Omtrekkleur
+	Group colour	Groepskleur
+	Text colour	Tekstkleur
+	No Highlight	Geen markering
+	Highlight	Markering
+	Note colour	Notitiekleur
+	Row Above	Rij erboven
+	Row Below	Rij eronder
+	Column to the Left	Kolom links
+	Column to the Right	Kolom rechts
+	Delete Row	Rij verwijderen
+	Delete Column	Kolom verwijderen
+	Join Cells	Cellen samenvoegen
+	Split Cell	Cel splitsen
+	Heading Row	Koprij
+	Delete Table	Tabel verwijderen
+	Cell colour	Celkleur
+	Like the Rest	Zoals de rest
+	Title colour	Titelkleur
+	Title to the left or in the middle	Titel links of in het midden
+	No Outline	Geen omtrek
+	Line width	Lijndikte
+	Line Width	Lijndikte
+	Title Colour	Titelkleur
+	Title Side	Kant van de titel
+	Colour	Kleur
+	Move	Verplaatsen
+	Resize	Grootte wijzigen
+	Column Width	Kolombreedte
+	Move Task	Taak verplaatsen
+	Task	Takenlijst
+	Finished Tasks	Voltooide taken
+	Stamps go on an element: click a picture, a note or a group.	Stempels horen op een element: klik op een afbeelding, een notitie of een groep.
+	Picked {color}. It is copied too.	{color} gekozen. De kleur is ook gekopieerd.
+	Draw	Tekenen
+	Move Line End	Verplaatsen
+	Stamp	Stempel
+	The board could not be read.	Het bord kon niet worden gelezen.
+	Boards	Borden
+	All files	Alle bestanden
+	Saved {name}.	{name} opgeslagen.
+	This board was saved somewhere else.	Dit bord is ergens anders opgeslagen.
+	Save Mine as a Copy…	Mijn versie als kopie opslaan…
+	Reload, Losing Mine	Opnieuw laden, mijn versie gaat verloren
+	Reload	Opnieuw laden
+	Not Now	Niet nu
+	Pictures and PDFs	Afbeeldingen en PDF’s
+	{name} could not be read.	{name} kon niet worden gelezen.
+	{count} files could not be read.	{count} bestanden konden niet worden gelezen.
+	This picture cannot be read.	Deze afbeelding kan niet worden gelezen.
+	Some pictures could not be written: {error}	Sommige afbeeldingen konden niet worden geschreven: {error}
+	{count} pictures are in {name}.	{count} afbeeldingen staan in {name}.
+	Paste Picture	Afbeelding plakken
+	Only links to the web and to mail addresses can be opened.	Alleen links naar het web en naar e-mailadressen kunnen worden geopend.
+	This link is not a proper address.	Deze link is geen geldig adres.
+	It could not be opened: {error}	Openen is niet gelukt: {error}
+	The email could not be opened: {error}	De e-mail kon niet worden geopend: {error}
+	This email cannot be read.	Deze e-mail kan niet worden gelezen.
+	The site refused with number {code}.	De site weigerde met nummer {code}.
+	The site could not be reached.	De site was niet bereikbaar.
+	The site stopped answering.	De site reageert niet meer.
+	The PDF could not be read.	De PDF kon niet worden gelezen.
+	This page has no picture to show.	Deze pagina heeft geen afbeelding om te tonen.
+	Link Preview	Linkvoorbeeld
+	Not available on this computer.	Niet beschikbaar op deze computer.
+	Looking for music…	Muziek zoeken…
+	Open Spotify	Spotify openen
+	Hide Music Player	Muziekspeler verbergen
+	Nothing is playing.	Er speelt niets.
+	Pause	Pauze
+	Play	Afspelen
+	Next song	Volgend nummer
+	Previous song	Vorig nummer
+	Place in the song	Plek in het nummer
+	Say what the colours of this board mean.	Zeg wat de kleuren van dit bord betekenen.
+	Meaning	Betekenis
+	Remove	Verwijderen
+	Add a Colour	Kleur toevoegen
+	This page is empty.	Deze pagina is leeg.
+	See It	Tonen
+	unknown	onbekend
+	Made: {date}	Gemaakt: {date}
+	Words changed: {date}	Tekst gewijzigd: {date}
+	Opening {name}…	{name} openen…
+	Drop pictures here, paste, or press T to write.	Zet hier afbeeldingen neer, plak, of druk op T om te schrijven.
+	Opened last	Laatst geopend
+	Wheel	Wiel
+	Click	Klik
+	Drag	Slepen
+	Zoom	Zoom
+	Move around	Rondkijken
+	Middle button	Middelste knop
+	Move sideways	Zijwaarts bewegen
+	Choose more	Meer selecteren
+	Choose less	Minder selecteren
+	Snap to others	Uitlijnen op andere
+	Out of a group	Uit een groep halen
+	Open a link	Link openen
+	About	Over
+	Version {number}	Versie {number}
+	An infinite board for pictures and notes.	Een oneindig bord voor afbeeldingen en notities.
+	Close	Sluiten
+	Move Layer	Laag verplaatsen
+	There is nothing to paste.	Er is niets om te plakken.
+	Paste Email	E-mail plakken
+	Paste Text	Tekst plakken
+	Show as Card	Als kaart tonen
+	Show as Picture	Als afbeelding tonen
+	Opacity	Dekking
+	Outline	Omtrek
+	Turn the Page	Pagina omslaan
+	Choose a note or a picture to pin.	Kies een notitie of een afbeelding om vast te maken.
+	Pins	Pins
+	Fold Pin	Pin inklappen
+	Unpin	Losmaken
+	Move Pin	Pin verplaatsen
+	Open Pin	Pin uitklappen
+	Pin	Vastmaken
+	Resize Pin	Pingrootte wijzigen
+	Use it	Gebruiken
+	Not plugged in	Niet aangesloten
+	Not on this system yet	Nog niet beschikbaar op dit systeem
+	Found, but another program keeps it	Gevonden, maar een ander programma houdt hem bezet
+	Zoom by	Zoomen door
+	Pushing and pulling	Duwen en trekken
+	Lifting and pressing	Optillen en indrukken
+	Speed of moving	Snelheid van bewegen
+	Speed of zooming	Snelheid van zoomen
+	The other way round	Andersom
+	Left and right	Links en rechts
+	Up and down	Omhoog en omlaag
+	Save the changes?	Wijzigingen opslaan?
+	"{name}" has changes that are not in its file yet.	"{name}" heeft wijzigingen die nog niet in het bestand staan.
+	Don't Save	Niet opslaan
+	Saved somewhere else	Ergens anders opgeslagen
+	"{name}" was saved by another computer or program since it was opened here. Replacing it loses what was done there.	"{name}" is door een andere computer of een ander programma opgeslagen sinds het hier werd geopend. Als je het vervangt, gaat verloren wat daar is gedaan.
+	Save as a Copy…	Als kopie opslaan…
+	Replace It	Vervangen
+	Compact the file?	Bestand verkleinen?
+	Large pictures become JPEG files, a little less exact and much smaller. PDFs and transparent pictures stay as they are. The board is not saved until you save it, and this can be undone until then.	Grote afbeeldingen worden JPEG-bestanden, iets minder precies en veel kleiner. PDF’s en doorzichtige afbeeldingen blijven zoals ze zijn. Het bord wordt pas opgeslagen als jij het opslaat, en tot dan kan dit ongedaan worden gemaakt.
+	Compact	Verkleinen
+	Delete the page?	Pagina verwijderen?
+	"{page}" goes with everything on it. This cannot be undone.	"{page}" verdwijnt met alles wat erop staat. Dit kan niet ongedaan worden gemaakt.
+	Word Stamp	Woordstempel
+	Up to 10 letters.	Maximaal 10 letters.
+	Use It	Gebruiken
+	Keep it in this board	In dit bord bewaren
+	The pictures are {size} MB smaller.	De afbeeldingen zijn {size} MB kleiner.
+	Nothing found.	Niets gevonden.
+	Nothing found	Niets gevonden
+	{number} of {count}	{number} van {count}
+	{count} found	{count} gevonden
+	Previous (Shift+F3)	Vorige (Shift+F3)
+	Next (F3)	Volgende (F3)
+	Go Back	Terug
+	Back to where you were before searching	Terug naar waar je was voor het zoeken
+	Close (Esc)	Sluiten (Esc)
+	Picture	Afbeelding
+	Drawing	Tekening
+	Element	Element
+kind	Group	Groep
+	Settings	Instellingen
+	Language	Taal
+	Window	Venster
+	Always on top	Altijd bovenop
+	Hide the menu	Menu verbergen
+	Reading	Lezen
+	Bold beginnings of words	Begin van woorden vet
+	Pasted links	Geplakte links
+	Get the picture of the page	De afbeelding van de pagina ophalen
+	Show it	Tonen
+	Background	Achtergrond
+	Grid	Raster
+	Snap to it	Erop uitlijnen
+	Made of	Gemaakt van
+	Dots	Punten
+	Lines	Lijnen
+	Distance	Afstand
+	Grid colour	Rasterkleur
+	New notes	Nieuwe notities
+	New lines	Nieuwe lijnen
+	Gap when arranging	Ruimte bij het schikken
+	Text in the Pins panel	Tekst in het pinspaneel
+	Wheel towards you	Wiel naar je toe
+	Comes closer	Komt dichterbij
+	Goes away	Gaat verder weg
+	Zoom speed	Zoomsnelheid
+	Click the keys of a command, then press the new ones. Del for none.	Klik op de toetsen van een opdracht en druk dan op de nieuwe. Del voor geen.
+	Press the keys…	Druk op de toetsen…
+	Usual	Standaard
+	{keys} was for "{name}", which has no keys now.	{keys} hoorde bij "{name}", dat nu geen toetsen heeft.
+	Same as the computer	Die van de computer
+	PNG picture	PNG-afbeelding
+	SVG drawing	SVG-tekening
+	There is nothing to export on this page.	Er is niets om te exporteren op deze pagina.
+	Exported {name}.	{name} geëxporteerd.
+	It could not be written: {error}	Schrijven is niet gelukt: {error}
+	Exporting…	Exporteren…
+	the graphics card could not draw it	de grafische kaart kon het niet tekenen
+	It could not be exported: {error}.	Exporteren is niet gelukt: {error}.
+	there is no folder for it	er is geen map voor het woordenboek
+	There is no folder for the dictionary.	Er is geen map voor het woordenboek.
+	The dictionary could not be saved: {error}	Het woordenboek kon niet worden opgeslagen: {error}
+	What came is not the dictionary, so it was not kept.	Wat binnenkwam is niet het woordenboek en is dus niet bewaard.
+	The dictionaries could not be read.	De woordenboeken konden niet worden gelezen.
+	It could not be fetched.	Het kon niet worden opgehaald.
+	{name} is ready.	{name} is klaar.
+	Getting {name}…	{name} ophalen…
+	Spelling in {name} is not installed.	Spelling voor {name} is niet geïnstalleerd.
+	Install ({size})	Installeren ({size})
+	No suggestions	Geen suggesties
+	Add to Dictionary	Aan woordenboek toevoegen
+	The word could not be saved: {error}	Het woord kon niet worden opgeslagen: {error}
+	While writing a note	Tijdens het schrijven van een notitie
+	Underline words that are not known	Onbekende woorden onderstrepen
+	Correct common slips	Veelgemaakte typefouten verbeteren
+	First language	Eerste taal
+	Second language	Tweede taal
+	None	Geen
+	✔ Found on this computer	✔ Gevonden op deze computer
+	Not found on this computer	Niet gevonden op deze computer
+	Touch screen	Aanraakscherm
+	One finger	Eén vinger
+	Moves the board	Beweegt het bord
+	Works like the mouse	Werkt als de muis
+	Two fingers	Twee vingers
+	Zoom as well as move	Zoomen én bewegen
+	With fingers too, not only the pen	Ook met vingers, niet alleen met de pen
+	Buttons	Knoppen
+	Larger, easier to touch	Groter, makkelijker aan te raken
+	Pen	Pen
+	Pressing harder	Harder drukken
+	Draws thicker lines	Tekent dikkere lijnen
+	Button on the pen	Knop op de pen
+	Opens the menu	Opent het menu
+	Nothing special	Niets bijzonders
+	Eraser of the pen	Gum van de pen
+	Takes drawings away	Haalt tekeningen weg
+	Erase	Uitgummen
+	Used before	Eerder gebruikt
+	New Note	Notitie
+	Write	Schrijven
+	Text Colour	Tekstkleur
+	Everywhere	Overal
+	Only Pinned	Alleen vastgemaakt
+	Not Pinned	Niet vastgemaakt
+	No Filter	Geen filter
+	Emails	E-mails
+	Any Stamp	Elke stempel
+	Larger Text	Groter
+	Smaller Text	Kleiner
+	Align	Uitlijnen

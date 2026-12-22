@@ -1,0 +1,436 @@
+# Русский (ru) words of BoardCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+# The rules are those of craft-i18n. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary, or comes from the shared catalogs of craft-i18n (MIT OR Apache-2.0).
+# No other product's localisation was consulted or copied; add entries the same way.
+@id	language.name	Русский
+	New Board	Новая доска
+	Open…	Открыть…
+	Save	Сохранить
+	Save As…	Сохранить как…
+	Compact File…	Сжать файл…
+	Export Board as Picture…	Экспортировать доску как изображение…
+	Export Pictures to a Folder…	Экспортировать изображения в папку…
+	Settings…	Настройки…
+	Quit	Выйти
+	Undo	Отменить
+	Redo	Вернуть
+	Cut	Вырезать
+	Copy	Копировать
+	Paste	Вставить
+	Delete	Удалить
+	Select All	Выделить всё
+	Select Nothing	Снять выделение
+	Find…	Найти…
+	Find Next	Найти далее
+	Find Previous	Найти предыдущее
+	See Everything	Показать всё
+	See the Selection	Показать выделенное
+	Zoom In	Увеличить
+	Zoom Out	Уменьшить
+	Show Grid	Показать сетку
+	Snap to Grid	Привязка к сетке
+	Fast Reading	Быстрое чтение
+	Layers	Слои
+	Legend	Легенда
+	Music Player	Музыкальный плеер
+	Fold the Pins Away	Свернуть закреплённое
+	Full Screen	Во весь экран
+	Always on Top	Поверх всех окон
+	Hide the Menu	Скрыть меню
+	Move the Window	Переместить окно
+	Pictures or PDF…	Изображения или PDF…
+	Note	Заметка
+	Task List	Список задач
+	Table	Таблица
+	Sketch	Набросок
+	Line	Линия
+	Curve	Кривая
+	Arrow	Стрелка
+	Curved Arrow	Изогнутая стрелка
+	Circle	Круг
+	Square	Квадрат
+	Triangle	Треугольник
+	Pentagon	Пятиугольник
+	Hexagon	Шестиугольник
+	Page	Страница
+	Crop	Обрезать
+	Grey	Оттенки серого
+	Caption	Подпись
+	Thicker Outline	Толще контур
+	Thinner Outline	Тоньше контур
+	More Opaque	Непрозрачнее
+	More Transparent	Прозрачнее
+	Show Link as Card	Показать ссылку карточкой
+	Show Link as Text	Показать ссылку текстом
+	Next Page of the PDF	Следующая страница PDF
+	Previous Page of the PDF	Предыдущая страница PDF
+	Bold	Полужирный
+	Italic	Курсив
+	Underline	Подчёркнутый
+	Strikethrough	Зачёркнутый
+	Larger	Крупнее
+	Smaller	Мельче
+	Align Left	По левому краю
+	Align to the Middle	Выровнять по центру
+	Align Right	По правому краю
+	List	Список
+	Numbered List	Нумерованный список
+	Tasks	Задачи
+	Number the Tasks	Нумеровать задачи
+	Space Out Lines	Раздвинуть строки
+	Title	Заголовок
+	Show Link Preview	Показать предпросмотр ссылки
+	Pin to the Window	Закрепить в окне
+	Group	Сгруппировать
+	Ungroup	Разгруппировать
+	Lock Group	Заблокировать группу
+	Bring to the Top	На самый верх
+	Send to the Bottom	В самый низ
+	Flip Left to Right	Отразить по горизонтали
+	Flip Upside Down	Отразить по вертикали
+	Turn Right	Повернуть вправо
+	Turn Left	Повернуть влево
+	Reset Size and Turn	Сбросить размер и поворот
+	Arrange Close Together	Разложить вплотную
+	Arrange in a Row	Разложить в ряд
+	Arrange in a Column	Разложить в столбец
+	Arrange in a Square	Разложить в квадрат
+	Same Height	Одинаковая высота
+	Same Width	Одинаковая ширина
+	Same Size	Одинаковый размер
+	Pick a Colour from the Board	Взять цвет с доски
+	Connect to Claude…	Подключить к Claude…
+	Shortcuts	Сочетания клавиш
+	About BoardCraft	О программе BoardCraft
+	File	Файл
+	Edit	Правка
+	View	Вид
+	Insert	Вставка
+	Images	Изображения
+	Text	Текст
+	Arrange	Упорядочить
+	Help	Справка
+	General	Общие
+	Board	Доска
+	Elements	Элементы
+	Spelling	Орфография
+	Mouse	Мышь
+	Pen and Touch	Перо и касания
+	3D Mouse	3D-мышь
+	Undone	Отменено
+	Done again	Повторено
+	Snapping to the grid.	Привязка к сетке включена.
+	No longer snapping to the grid.	Привязка к сетке выключена.
+	The menu is hidden. Right-click the board to bring it back.	Меню скрыто. Щёлкните доску правой кнопкой, чтобы вернуть его.
+	Drag anywhere to move the window. Ctrl+M or Esc when done.	Тяните в любом месте, чтобы переместить окно. Закончить: Ctrl+M или Esc.
+	The settings could not be saved: {error}	Не удалось сохранить настройки: {error}
+	Flip	Отразить
+	Turn	Повернуть
+	Reset	Сбросить
+	Make Equal	Уравнять
+	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Нет части BoardCraft, с которой общается Claude. Установите BoardCraft заново.
+	my last board	моя последняя доска
+	Give me an overview of {board}	Дай мне обзор доски {board}
+	What changed on {board} this month?	Что изменилось на доске {board} в этом месяце?
+	What is still to do on {board}?	Что ещё нужно сделать на доске {board}?
+	Describe the pictures in "{group}" on {board}	Опиши изображения в "{group}" на доске {board}
+	Describe the pictures on {board}	Опиши изображения на доске {board}
+	Connect to Claude	Подключить к Claude
+	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Спрашивайте Claude о своих досках: что на них написано и где, что и когда сделано и что на изображениях.
+	Claude is not on this computer yet.	На этом компьютере ещё нет Claude.
+	Get the Claude app	Скачать приложение Claude
+	Boards that Claude may read	Доски, которые может читать Claude
+	Choose…	Выбрать…
+	No folder chosen	Папка не выбрана
+	All boards in this folder, and in the folders inside it.	Все доски в этой папке и во вложенных папках.
+	The board that is open is not in this folder.	Открытая доска не в этой папке.
+	Claude app	Приложение Claude
+	Not installed	Не установлено
+	Not connected	Не подключено
+	✔ Connected	✔ Подключено
+	Use This Folder	Использовать эту папку
+	Connect	Подключить
+	Disconnect	Отключить
+	Close Claude completely and open it again, so that it sees the boards.	Полностью закройте Claude и откройте снова, чтобы он увидел доски.
+	Then ask Claude, for example	Затем спросите Claude, например
+	Copied. Paste it in Claude.	Скопировано. Вставьте в Claude.
+	Page {count}	Страница {count}
+	Unlock Group	Разблокировать группу
+	Open Recent	Открыть недавние
+	Rename	Переименовать
+	Tab Colour	Цвет вкладки
+	No Colour	Без цвета
+	New Page	Новая страница
+	Delete Page…	Удалить страницу…
+	New page	Новая страница
+	Select (Esc)	Выбор (Esc)
+	Draw lines and shapes	Рисовать линии и фигуры
+	Stamps	Штампы
+	Line colour	Цвет линии
+	Question	Вопрос
+	Seen	Просмотрено
+	No	Нет
+	Done	Готово
+	Attention	Внимание
+	Waiting	Ожидает
+	Words	Слова
+	New Word Stamp…	Новый штамп со словами…
+	Remove Saved Stamp	Удалить сохранённый штамп
+	Drag the corners.	Тяните за углы.
+	Cancel	Отмена
+	Caption colour	Цвет подписи
+	Outline colour	Цвет контура
+	Group colour	Цвет группы
+	Text colour	Цвет текста
+	No Highlight	Без выделения цветом
+	Highlight	Выделение цветом
+	Note colour	Цвет заметки
+	Row Above	Строка выше
+	Row Below	Строка ниже
+	Column to the Left	Столбец слева
+	Column to the Right	Столбец справа
+	Delete Row	Удалить строку
+	Delete Column	Удалить столбец
+	Join Cells	Объединить ячейки
+	Split Cell	Разделить ячейку
+	Heading Row	Строка заголовка
+	Delete Table	Удалить таблицу
+	Cell colour	Цвет ячейки
+	Like the Rest	Как остальные
+	Title colour	Цвет заголовка
+	Title to the left or in the middle	Заголовок слева или по центру
+	No Outline	Нет контура
+	Line width	Толщина линии
+	Line Width	Толщина линии
+	Title Colour	Цвет заголовка
+	Title Side	Сторона заголовка
+	Colour	Цвет
+	Move	Переместить
+	Resize	Изменить размер
+	Column Width	Ширина столбца
+	Move Task	Переместить задачу
+	Task	Задача
+	Finished Tasks	Выполненные задачи
+	Stamps go on an element: click a picture, a note or a group.	Штамп ставится на элемент: щёлкните изображение, заметку или группу.
+	Picked {color}. It is copied too.	Взят цвет {color}. Он также скопирован.
+	Draw	Рисование
+	Move Line End	Переместить
+	Stamp	Штамп
+	The board could not be read.	Не удалось прочитать доску.
+	Boards	Доски
+	All files	Все файлы
+	Saved {name}.	Сохранено: {name}.
+	This board was saved somewhere else.	Эта доска была сохранена в другом месте.
+	Save Mine as a Copy…	Сохранить мою как копию…
+	Reload, Losing Mine	Загрузить заново, потеряв мою
+	Reload	Загрузить заново
+	Not Now	Не сейчас
+	Pictures and PDFs	Изображения и PDF
+	{name} could not be read.	Не удалось прочитать {name}.
+	{count} files could not be read.	Не удалось прочитать файлов: {count}.
+	This picture cannot be read.	Это изображение нельзя прочитать.
+	Some pictures could not be written: {error}	Не удалось записать некоторые изображения: {error}
+	{count} pictures are in {name}.	Изображений в {name}: {count}.
+	Paste Picture	Вставить изображение
+	Only links to the web and to mail addresses can be opened.	Можно открывать только ссылки на сайты и адреса почты.
+	This link is not a proper address.	Эта ссылка не является правильным адресом.
+	It could not be opened: {error}	Не удалось открыть: {error}
+	The email could not be opened: {error}	Не удалось открыть письмо: {error}
+	This email cannot be read.	Это письмо нельзя прочитать.
+	The site refused with number {code}.	Сайт ответил отказом с номером {code}.
+	The site could not be reached.	Не удалось связаться с сайтом.
+	The site stopped answering.	Сайт перестал отвечать.
+	The PDF could not be read.	Не удалось прочитать PDF.
+	This page has no picture to show.	На этой странице нет изображения для показа.
+	Link Preview	Предпросмотр ссылки
+	Not available on this computer.	Недоступно на этом компьютере.
+	Looking for music…	Поиск музыки…
+	Open Spotify	Открыть Spotify
+	Hide Music Player	Скрыть музыкальный плеер
+	Nothing is playing.	Ничего не играет.
+	Pause	Пауза
+	Play	Воспроизвести
+	Next song	Следующая песня
+	Previous song	Предыдущая песня
+	Place in the song	Место в песне
+	Say what the colours of this board mean.	Укажите, что означают цвета этой доски.
+	Meaning	Значение
+	Remove	Удалить
+	Add a Colour	Добавить цвет
+	This page is empty.	Эта страница пуста.
+	See It	Показать
+	unknown	неизвестно
+	Made: {date}	Создано: {date}
+	Words changed: {date}	Текст изменён: {date}
+	Opening {name}…	Открывается {name}…
+	Drop pictures here, paste, or press T to write.	Перетащите сюда изображения, вставьте или нажмите T, чтобы писать.
+	Opened last	Недавно открытые
+	Wheel	Колесо
+	Click	Щелчок
+	Drag	Перетаскивание
+	Zoom	Масштаб
+	Move around	Движение по доске
+	Middle button	Средняя кнопка
+	Move sideways	Движение вбок
+	Choose more	Выделить больше
+	Choose less	Выделить меньше
+	Snap to others	Привязка к другим
+	Out of a group	Вынуть из группы
+	Open a link	Открыть ссылку
+	About	О программе
+	Version {number}	Версия {number}
+	An infinite board for pictures and notes.	Бесконечная доска для изображений и заметок.
+	Close	Закрыть
+	Move Layer	Переместить слой
+	There is nothing to paste.	Нечего вставлять.
+	Paste Email	Вставить письмо
+	Paste Text	Вставить текст
+	Show as Card	Показать карточкой
+	Show as Picture	Показать изображением
+	Opacity	Непрозрачность
+	Outline	Контур
+	Turn the Page	Перевернуть страницу
+	Choose a note or a picture to pin.	Выберите заметку или изображение, чтобы закрепить.
+	Pins	Закреплённое
+	Fold Pin	Свернуть закреплённое
+	Unpin	Открепить
+	Move Pin	Переместить закреплённое
+	Open Pin	Развернуть закреплённое
+	Pin	Закрепить
+	Resize Pin	Изменить размер закреплённого
+	Use it	Использовать
+	Not plugged in	Не подключена
+	Not on this system yet	Пока недоступно в этой системе
+	Found, but another program keeps it	Найдена, но занята другой программой
+	Zoom by	Масштаб меняет
+	Pushing and pulling	Толкать и тянуть
+	Lifting and pressing	Поднимать и нажимать
+	Speed of moving	Скорость движения
+	Speed of zooming	Скорость масштабирования
+	The other way round	Наоборот
+	Left and right	Влево и вправо
+	Up and down	Вверх и вниз
+	Save the changes?	Сохранить изменения?
+	"{name}" has changes that are not in its file yet.	В "{name}" есть изменения, которых ещё нет в файле.
+	Don't Save	Не сохранять
+	Saved somewhere else	Сохранено в другом месте
+	"{name}" was saved by another computer or program since it was opened here. Replacing it loses what was done there.	"{name}" сохранили на другом компьютере или в другой программе после открытия здесь. При замене пропадёт то, что было сделано там.
+	Save as a Copy…	Сохранить как копию…
+	Replace It	Заменить
+	Compact the file?	Сжать файл?
+	Large pictures become JPEG files, a little less exact and much smaller. PDFs and transparent pictures stay as they are. The board is not saved until you save it, and this can be undone until then.	Большие изображения станут файлами JPEG, чуть менее точными и намного меньше. PDF и прозрачные изображения останутся как есть. Доска не сохранена, пока вы её не сохраните, и до тех пор это можно отменить.
+	Compact	Сжать
+	Delete the page?	Удалить страницу?
+	"{page}" goes with everything on it. This cannot be undone.	"{page}" исчезнет со всем содержимым. Это нельзя отменить.
+	Word Stamp	Штамп со словами
+	Up to 10 letters.	До 10 букв.
+	Use It	Использовать
+	Keep it in this board	Оставить на этой доске
+	The pictures are {size} MB smaller.	Изображения стали меньше на {size} МБ.
+	Nothing found.	Ничего не найдено.
+	Nothing found	Nothing found
+	{number} of {count}	{number} из {count}
+	{count} found	Найдено: {count}
+	Previous (Shift+F3)	Предыдущее (Shift+F3)
+	Next (F3)	Следующее (F3)
+	Go Back	Вернуться
+	Back to where you were before searching	Вернуться туда, где вы были до поиска
+	Close (Esc)	Закрыть (Esc)
+	Picture	Изображение
+	Drawing	Рисунок
+	Element	Элемент
+kind	Group	Группа
+	Settings	Настройки
+	Language	Язык
+	Window	Окно
+	Always on top	Поверх всех окон
+	Hide the menu	Скрыть меню
+	Reading	Чтение
+	Bold beginnings of words	Жирное начало слов
+	Pasted links	Вставленные ссылки
+	Get the picture of the page	Загружать изображение страницы
+	Show it	Показывать
+	Background	Фон
+	Grid	Сетка
+	Snap to it	Привязка к ней
+	Made of	Состоит из
+	Dots	Точки
+	Lines	Линии
+	Distance	Расстояние
+	Grid colour	Цвет сетки
+	New notes	Новые заметки
+	New lines	Новые линии
+	Gap when arranging	Промежуток при раскладке
+	Text in the Pins panel	Текст на панели закреплённого
+	Wheel towards you	Колесо на себя
+	Comes closer	Приближает
+	Goes away	Отдаляет
+	Zoom speed	Скорость масштабирования
+	Click the keys of a command, then press the new ones. Del for none.	Щёлкните клавиши команды, затем нажмите новые. Del, чтобы не было никаких.
+	Press the keys…	Нажмите клавиши…
+	Usual	По умолчанию
+	{keys} was for "{name}", which has no keys now.	{keys} относилось к "{name}", теперь там нет клавиш.
+	Same as the computer	Как на компьютере
+	PNG picture	Изображение PNG
+	SVG drawing	Рисунок SVG
+	There is nothing to export on this page.	На этой странице нечего экспортировать.
+	Exported {name}.	Экспортировано: {name}.
+	It could not be written: {error}	Не удалось записать: {error}
+	Exporting…	Экспорт…
+	the graphics card could not draw it	видеокарта не смогла это нарисовать
+	It could not be exported: {error}.	Не удалось экспортировать: {error}.
+	there is no folder for it	нет папки для словаря
+	There is no folder for the dictionary.	Нет папки для словаря.
+	The dictionary could not be saved: {error}	Не удалось сохранить словарь: {error}
+	What came is not the dictionary, so it was not kept.	Пришёл не словарь, поэтому он не сохранён.
+	The dictionaries could not be read.	Не удалось прочитать словари.
+	It could not be fetched.	Не удалось скачать.
+	{name} is ready.	{name}: готово.
+	Getting {name}…	Скачивается {name}…
+	Spelling in {name} is not installed.	Орфография для языка {name} не установлена.
+	Install ({size})	Установить ({size})
+	No suggestions	Нет вариантов
+	Add to Dictionary	Добавить в словарь
+	The word could not be saved: {error}	Не удалось сохранить слово: {error}
+	While writing a note	При вводе заметки
+	Underline words that are not known	Подчёркивать незнакомые слова
+	Correct common slips	Исправлять частые опечатки
+	First language	Первый язык
+	Second language	Второй язык
+	None	Нет
+	✔ Found on this computer	✔ Есть на этом компьютере
+	Not found on this computer	Нет на этом компьютере
+	Touch screen	Сенсорный экран
+	One finger	Один палец
+	Moves the board	Двигает доску
+	Works like the mouse	Работает как мышь
+	Two fingers	Два пальца
+	Zoom as well as move	Меняют масштаб и двигают
+	With fingers too, not only the pen	И пальцами, а не только пером
+	Buttons	Кнопки
+	Larger, easier to touch	Крупнее, легче попасть
+	Pen	Перо
+	Pressing harder	Сильный нажим
+	Draws thicker lines	Рисует линии толще
+	Button on the pen	Кнопка на пере
+	Opens the menu	Открывает меню
+	Nothing special	Ничего особенного
+	Eraser of the pen	Ластик пера
+	Takes drawings away	Убирает рисунки
+	Erase	Стереть
+	Used before	Уже использованные
+	New Note	Заметка
+	Write	Писать
+	Text Colour	Цвет текста
+	Everywhere	Везде
+	Only Pinned	Только закреплённые
+	Not Pinned	Незакреплённые
+	No Filter	Без фильтра
+	Emails	Письма
+	Any Stamp	Любой штамп
+	Larger Text	Крупнее
+	Smaller Text	Мельче
+	Align	Выровнять

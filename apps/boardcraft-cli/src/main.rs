@@ -1,0 +1,85 @@
+//! BoardCraft without a window, for scripts and for AI agents.
+
+mod commands;
+mod mcp;
+
+use std::process::ExitCode;
+
+use board_core::{APP_NAME, VERSION};
+
+const HELP: &str = "\
+Usage: boardcraft-cli <command> ...
+
+Reading a board, which is never changed by it:
+  pages BOARD                      its pages
+  list BOARD [--page NAME]         every element, one JSON object on a line
+  read BOARD                       everything written on it, by page and group
+  overview BOARD                   its groups, how much is in each, and when
+  find BOARD WORDS...              the elements with these words
+  timeline BOARD [--from DAY] [--to DAY]
+                                   what was made and changed, the latest first
+  export BOARD OUT.svg [--page NAME]
+                                   a page as a drawing
+  export-pictures BOARD FOLDER [--page NAME]
+                                   its pictures, as they came
+
+Changing a board. Close it in every window first:
+  add-note BOARD TEXT [--title T] [--page NAME] [--at X,Y]
+  add-picture BOARD FILE... [--page NAME] [--at X,Y]
+  convert BOARD [NEW]              the same board as a new file: a .blk for
+                                   Blackboard becomes a .bcraft, and back.
+                                   The old file stays as it is
+  compact BOARD                    gives back the room of what was deleted
+
+For AI agents:
+  mcp --automation-read-root FOLDER --automation-write-root FOLDER
+                                   a server on standard input and output that
+                                   reads the boards in the first folder. It
+                                   changes nothing.
+  connect FOLDER                   lets the Claude app and Claude Code on this
+                                   computer use it for the boards in a folder
+  disconnect                       takes that back
+
+Without --at, new elements go under everything else. A day is written
+2026-12-22.
+";
+
+fn main() -> ExitCode {
+    let mut words = Vec::new();
+    for word in std::env::args_os().skip(1) {
+        match word.into_string() {
+            Ok(word) => words.push(word),
+            Err(word) => {
+                eprintln!("boardcraft-cli: cannot read {}", word.to_string_lossy());
+                return ExitCode::from(2);
+            }
+        }
+    }
+    let Some((command, rest)) = words.split_first() else {
+        print!("{APP_NAME} {VERSION}\n\n{HELP}");
+        return ExitCode::SUCCESS;
+    };
+    let result = match command.as_str() {
+        "--version" | "-V" => {
+            println!("{APP_NAME} {VERSION}");
+            Ok(())
+        }
+        "--help" | "-h" | "help" => {
+            print!("{APP_NAME} {VERSION}\n\n{HELP}");
+            Ok(())
+        }
+        "mcp" => mcp::run(rest),
+        command => commands::run(command, rest),
+    };
+    match result {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(commands::Failure::Usage(message)) => {
+            eprintln!("boardcraft-cli: {message}\nSee boardcraft-cli --help.");
+            ExitCode::from(2)
+        }
+        Err(commands::Failure::Work(message)) => {
+            eprintln!("boardcraft-cli: {message}");
+            ExitCode::FAILURE
+        }
+    }
+}

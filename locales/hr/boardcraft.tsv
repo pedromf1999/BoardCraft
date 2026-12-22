@@ -1,0 +1,436 @@
+# Hrvatski (hr) words of BoardCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+# The rules are those of craft-i18n. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary, or comes from the shared catalogs of craft-i18n (MIT OR Apache-2.0).
+# No other product's localisation was consulted or copied; add entries the same way.
+@id	language.name	Hrvatski
+	New Board	Nova ploča
+	Open…	Otvori…
+	Save	Spremi
+	Save As…	Spremi kao…
+	Compact File…	Smanji datoteku…
+	Export Board as Picture…	Izvezi ploču kao sliku…
+	Export Pictures to a Folder…	Izvezi slike u mapu…
+	Settings…	Postavke…
+	Quit	Izađi
+	Undo	Poništi
+	Redo	Ponovi
+	Cut	Izreži
+	Copy	Kopiraj
+	Paste	Zalijepi
+	Delete	Izbriši
+	Select All	Odaberi sve
+	Select Nothing	Ne odaberi ništa
+	Find…	Pronađi…
+	Find Next	Traži sljedeće
+	Find Previous	Traži prethodno
+	See Everything	Prikaži sve
+	See the Selection	Prikaži odabir
+	Zoom In	Povećaj
+	Zoom Out	Smanji
+	Show Grid	Prikaži mrežu
+	Snap to Grid	Privuci na mrežu
+	Fast Reading	Brzo čitanje
+	Layers	Slojevi
+	Legend	Legenda
+	Music Player	Reproduktor glazbe
+	Fold the Pins Away	Sklopi pribadače
+	Full Screen	Cijeli zaslon
+	Always on Top	Uvijek na vrhu
+	Hide the Menu	Sakrij izbornik
+	Move the Window	Pomakni prozor
+	Pictures or PDF…	Slike ili PDF…
+	Note	Bilješka
+	Task List	Popis zadataka
+	Table	Tablica
+	Sketch	Skica
+	Line	Linija
+	Curve	Krivulja
+	Arrow	Strelica
+	Curved Arrow	Zakrivljena strelica
+	Circle	Krug
+	Square	Kvadrat
+	Triangle	Trokut
+	Pentagon	Peterokut
+	Hexagon	Šesterokut
+	Page	Stranica
+	Crop	Obreži
+	Grey	Sivo
+	Caption	Opis
+	Thicker Outline	Deblji obris
+	Thinner Outline	Tanji obris
+	More Opaque	Neprozirnije
+	More Transparent	Prozirnije
+	Show Link as Card	Prikaži poveznicu kao karticu
+	Show Link as Text	Prikaži poveznicu kao tekst
+	Next Page of the PDF	Sljedeća stranica PDF-a
+	Previous Page of the PDF	Prethodna stranica PDF-a
+	Bold	Podebljano
+	Italic	Kurziv
+	Underline	Podcrtano
+	Strikethrough	Precrtano
+	Larger	Veće
+	Smaller	Manje
+	Align Left	Poravnaj lijevo
+	Align to the Middle	Poravnaj po sredini
+	Align Right	Poravnaj desno
+	List	Popis
+	Numbered List	Numerirani popis
+	Tasks	Zadaci
+	Number the Tasks	Numeriraj zadatke
+	Space Out Lines	Razmakni retke
+	Title	Naslov
+	Show Link Preview	Prikaži pretpregled poveznice
+	Pin to the Window	Pričvrsti na prozor
+	Group	Grupiraj
+	Ungroup	Razgrupiraj
+	Lock Group	Zaključaj grupu
+	Bring to the Top	Pomakni na vrh
+	Send to the Bottom	Pomakni na dno
+	Flip Left to Right	Zrcali vodoravno
+	Flip Upside Down	Zrcali okomito
+	Turn Right	Okreni udesno
+	Turn Left	Okreni ulijevo
+	Reset Size and Turn	Vrati veličinu i zakret
+	Arrange Close Together	Složi tijesno
+	Arrange in a Row	Složi u red
+	Arrange in a Column	Složi u stupac
+	Arrange in a Square	Složi u kvadrat
+	Same Height	Ista visina
+	Same Width	Ista širina
+	Same Size	Ista veličina
+	Pick a Colour from the Board	Uzmi boju s ploče
+	Connect to Claude…	Poveži s Claude…
+	Shortcuts	Prečaci
+	About BoardCraft	O programu BoardCraft
+	File	Datoteka
+	Edit	Uredi
+	View	Prikaz
+	Insert	Umetni
+	Images	Slike
+	Text	Tekst
+	Arrange	Rasporedi
+	Help	Pomoć
+	General	Općenito
+	Board	Ploča
+	Elements	Elementi
+	Spelling	Pravopis
+	Mouse	Miš
+	Pen and Touch	Olovka i dodir
+	3D Mouse	3D miš
+	Undone	Poništeno
+	Done again	Ponovljeno
+	Snapping to the grid.	Privlačenje na mrežu je uključeno.
+	No longer snapping to the grid.	Privlačenje na mrežu je isključeno.
+	The menu is hidden. Right-click the board to bring it back.	Izbornik je skriven. Vratit ćete ga desnim klikom na ploču.
+	Drag anywhere to move the window. Ctrl+M or Esc when done.	Povucite bilo gdje da pomaknete prozor. Za kraj Ctrl+M ili Esc.
+	The settings could not be saved: {error}	Postavke nije bilo moguće spremiti: {error}
+	Flip	Zrcali
+	Turn	Okreni
+	Reset	Vrati na zadano
+	Make Equal	Izjednači
+	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Nedostaje dio BoardCrafta s kojim Claude razgovara. Ponovno instalirajte BoardCraft.
+	my last board	moja zadnja ploča
+	Give me an overview of {board}	Daj mi pregled ploče {board}
+	What changed on {board} this month?	Što se ovaj mjesec promijenilo na ploči {board}?
+	What is still to do on {board}?	Što još treba napraviti na ploči {board}?
+	Describe the pictures in "{group}" on {board}	Opiši slike u "{group}" na ploči {board}
+	Describe the pictures on {board}	Opiši slike na ploči {board}
+	Connect to Claude	Poveži s Claude
+	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Pitajte Claude o svojim pločama: što na njima piše i gdje, što je kada napravljeno i što slike prikazuju.
+	Claude is not on this computer yet.	Claude još nije na ovom računalu.
+	Get the Claude app	Preuzmi aplikaciju Claude
+	Boards that Claude may read	Ploče koje Claude smije čitati
+	Choose…	Odaberi…
+	No folder chosen	Mapa nije odabrana
+	All boards in this folder, and in the folders inside it.	Sve ploče u ovoj mapi i u mapama u njoj.
+	The board that is open is not in this folder.	Otvorena ploča nije u ovoj mapi.
+	Claude app	Aplikacija Claude
+	Not installed	Nije instalirano
+	Not connected	Nije povezano
+	✔ Connected	✔ Povezano
+	Use This Folder	Koristi ovu mapu
+	Connect	Poveži
+	Disconnect	Prekini vezu
+	Close Claude completely and open it again, so that it sees the boards.	Potpuno zatvorite Claude i ponovno ga otvorite da vidi ploče.
+	Then ask Claude, for example	Zatim pitajte Claude, na primjer
+	Copied. Paste it in Claude.	Kopirano. Zalijepite u Claude.
+	Page {count}	Stranica {count}
+	Unlock Group	Otključaj grupu
+	Open Recent	Otvori nedavno
+	Rename	Preimenuj
+	Tab Colour	Boja kartice
+	No Colour	Bez boje
+	New Page	Nova stranica
+	Delete Page…	Izbriši stranicu…
+	New page	Nova stranica
+	Select (Esc)	Odaberi (Esc)
+	Draw lines and shapes	Crtaj linije i oblike
+	Stamps	Pečati
+	Line colour	Boja linije
+	Question	Pitanje
+	Seen	Viđeno
+	No	Ne
+	Done	Gotovo
+	Attention	Pažnja
+	Waiting	Čeka
+	Words	Riječi
+	New Word Stamp…	Novi pečat s riječima…
+	Remove Saved Stamp	Ukloni spremljeni pečat
+	Drag the corners.	Povucite kutove.
+	Cancel	Odustani
+	Caption colour	Boja opisa
+	Outline colour	Boja obrisa
+	Group colour	Boja grupe
+	Text colour	Boja teksta
+	No Highlight	Bez isticanja
+	Highlight	Isticanje
+	Note colour	Boja bilješke
+	Row Above	Redak iznad
+	Row Below	Redak ispod
+	Column to the Left	Stupac lijevo
+	Column to the Right	Stupac desno
+	Delete Row	Izbriši redak
+	Delete Column	Izbriši stupac
+	Join Cells	Spoji ćelije
+	Split Cell	Podijeli ćeliju
+	Heading Row	Redak zaglavlja
+	Delete Table	Izbriši tablicu
+	Cell colour	Boja ćelije
+	Like the Rest	Kao ostalo
+	Title colour	Boja naslova
+	Title to the left or in the middle	Naslov lijevo ili u sredini
+	No Outline	Bez obrisa
+	Line width	Debljina linije
+	Line Width	Debljina linije
+	Title Colour	Boja naslova
+	Title Side	Strana naslova
+	Colour	Boja
+	Move	Pomakni
+	Resize	Promijeni veličinu
+	Column Width	Širina stupca
+	Move Task	Pomakni zadatak
+	Task	Popis zadataka
+	Finished Tasks	Dovršeni zadaci
+	Stamps go on an element: click a picture, a note or a group.	Pečati idu na element: kliknite sliku, bilješku ili grupu.
+	Picked {color}. It is copied too.	Uzeta je boja {color}. Također je kopirana.
+	Draw	Crtanje
+	Move Line End	Pomakni
+	Stamp	Pečat
+	The board could not be read.	Ploču nije bilo moguće pročitati.
+	Boards	Ploče
+	All files	Sve datoteke
+	Saved {name}.	{name} je spremljeno.
+	This board was saved somewhere else.	Ova je ploča spremljena drugdje.
+	Save Mine as a Copy…	Spremi moju kao kopiju…
+	Reload, Losing Mine	Učitaj ponovno i izgubi moju
+	Reload	Učitaj ponovno
+	Not Now	Ne sada
+	Pictures and PDFs	Slike i PDF-ovi
+	{name} could not be read.	{name} nije bilo moguće pročitati.
+	{count} files could not be read.	Datoteke koje nije bilo moguće pročitati: {count}.
+	This picture cannot be read.	Ovu sliku nije moguće pročitati.
+	Some pictures could not be written: {error}	Neke slike nije bilo moguće zapisati: {error}
+	{count} pictures are in {name}.	Slike u {name}: {count}.
+	Paste Picture	Zalijepi sliku
+	Only links to the web and to mail addresses can be opened.	Mogu se otvoriti samo poveznice na web i na adrese e-pošte.
+	This link is not a proper address.	Ova poveznica nije ispravna adresa.
+	It could not be opened: {error}	Nije bilo moguće otvoriti: {error}
+	The email could not be opened: {error}	E-poštu nije bilo moguće otvoriti: {error}
+	This email cannot be read.	Ovu e-poštu nije moguće pročitati.
+	The site refused with number {code}.	Web-mjesto je odbilo s brojem {code}.
+	The site could not be reached.	Web-mjesto nije dostupno.
+	The site stopped answering.	Web-mjesto je prestalo odgovarati.
+	The PDF could not be read.	PDF nije bilo moguće pročitati.
+	This page has no picture to show.	Ova stranica nema sliku za prikaz.
+	Link Preview	Pretpregled poveznice
+	Not available on this computer.	Nije dostupno na ovom računalu.
+	Looking for music…	Traži se glazba…
+	Open Spotify	Otvori Spotify
+	Hide Music Player	Sakrij reproduktor glazbe
+	Nothing is playing.	Ništa ne svira.
+	Pause	Pauziraj
+	Play	Reproduciraj
+	Next song	Sljedeća pjesma
+	Previous song	Prethodna pjesma
+	Place in the song	Mjesto u pjesmi
+	Say what the colours of this board mean.	Napišite što znače boje ove ploče.
+	Meaning	Značenje
+	Remove	Ukloni
+	Add a Colour	Dodaj boju
+	This page is empty.	Ova je stranica prazna.
+	See It	Prikaži
+	unknown	nepoznato
+	Made: {date}	Stvoreno: {date}
+	Words changed: {date}	Tekst promijenjen: {date}
+	Opening {name}…	Otvara se {name}…
+	Drop pictures here, paste, or press T to write.	Ispustite slike ovdje, zalijepite ili pritisnite T za pisanje.
+	Opened last	Zadnje otvoreno
+	Wheel	Kotačić
+	Click	Klik
+	Drag	Povlačenje
+	Zoom	Zumiranje
+	Move around	Kretanje po ploči
+	Middle button	Srednja tipka
+	Move sideways	Kretanje u stranu
+	Choose more	Odaberi više
+	Choose less	Odaberi manje
+	Snap to others	Privuci na druge
+	Out of a group	Izvan grupe
+	Open a link	Otvori poveznicu
+	About	O programu
+	Version {number}	Verzija {number}
+	An infinite board for pictures and notes.	Beskonačna ploča za slike i bilješke.
+	Close	Zatvori
+	Move Layer	Pomakni sloj
+	There is nothing to paste.	Nema se što zalijepiti.
+	Paste Email	Zalijepi e-poštu
+	Paste Text	Zalijepi tekst
+	Show as Card	Prikaži kao karticu
+	Show as Picture	Prikaži kao sliku
+	Opacity	Neprozirnost
+	Outline	Obris
+	Turn the Page	Okreni stranicu
+	Choose a note or a picture to pin.	Odaberite bilješku ili sliku koju želite pričvrstiti.
+	Pins	Pribadače
+	Fold Pin	Sklopi pribadaču
+	Unpin	Otkvači
+	Move Pin	Pomakni pribadaču
+	Open Pin	Otvori pribadaču
+	Pin	Pričvrsti
+	Resize Pin	Promijeni veličinu pribadače
+	Use it	Koristi
+	Not plugged in	Nije priključen
+	Not on this system yet	Još nije dostupno na ovom sustavu
+	Found, but another program keeps it	Pronađen, ali ga koristi drugi program
+	Zoom by	Zumiranje
+	Pushing and pulling	Guranjem i povlačenjem
+	Lifting and pressing	Podizanjem i pritiskanjem
+	Speed of moving	Brzina kretanja
+	Speed of zooming	Brzina zumiranja
+	The other way round	Obrnuto
+	Left and right	Lijevo i desno
+	Up and down	Gore i dolje
+	Save the changes?	Spremiti promjene?
+	"{name}" has changes that are not in its file yet.	"{name}" ima promjene koje još nisu u datoteci.
+	Don't Save	Ne spremaj
+	Saved somewhere else	Spremljeno drugdje
+	"{name}" was saved by another computer or program since it was opened here. Replacing it loses what was done there.	"{name}" je spremilo drugo računalo ili program otkad je ovdje otvoreno. Zamjenom se gubi ono što je ondje napravljeno.
+	Save as a Copy…	Spremi kao kopiju…
+	Replace It	Zamijeni
+	Compact the file?	Smanjiti datoteku?
+	Large pictures become JPEG files, a little less exact and much smaller. PDFs and transparent pictures stay as they are. The board is not saved until you save it, and this can be undone until then.	Velike slike postaju JPEG datoteke, malo manje točne i mnogo manje. PDF-ovi i prozirne slike ostaju kakvi jesu. Ploča nije spremljena dok je ne spremite i dotad se ovo može poništiti.
+	Compact	Smanji
+	Delete the page?	Izbrisati stranicu?
+	"{page}" goes with everything on it. This cannot be undone.	"{page}" nestaje sa svime što je na njoj. To se ne može poništiti.
+	Word Stamp	Pečat s riječima
+	Up to 10 letters.	Do 10 slova.
+	Use It	Koristi
+	Keep it in this board	Zadrži na ovoj ploči
+	The pictures are {size} MB smaller.	Slike su manje za {size} MB.
+	Nothing found.	Ništa nije pronađeno.
+	Nothing found	Ništa nije pronađeno
+	{number} of {count}	{number} od {count}
+	{count} found	Pronađeno: {count}
+	Previous (Shift+F3)	Prethodno (Shift+F3)
+	Next (F3)	Sljedeće (F3)
+	Go Back	Vrati se
+	Back to where you were before searching	Natrag gdje ste bili prije traženja
+	Close (Esc)	Zatvori (Esc)
+	Picture	Slika
+	Drawing	Crtež
+	Element	Element
+kind	Group	Grupa
+	Settings	Postavke
+	Language	Jezik
+	Window	Prozor
+	Always on top	Uvijek na vrhu
+	Hide the menu	Sakrij izbornik
+	Reading	Čitanje
+	Bold beginnings of words	Podebljani počeci riječi
+	Pasted links	Zalijepljene poveznice
+	Get the picture of the page	Dohvati sliku stranice
+	Show it	Prikaži
+	Background	Pozadina
+	Grid	Mreža
+	Snap to it	Privuci na nju
+	Made of	Sastavljena od
+	Dots	Točke
+	Lines	Linije
+	Distance	Razmak
+	Grid colour	Boja mreže
+	New notes	Nove bilješke
+	New lines	Nove linije
+	Gap when arranging	Razmak pri slaganju
+	Text in the Pins panel	Tekst u oknu pribadača
+	Wheel towards you	Kotačić prema sebi
+	Comes closer	Približava
+	Goes away	Udaljava
+	Zoom speed	Brzina zumiranja
+	Click the keys of a command, then press the new ones. Del for none.	Kliknite tipke naredbe, zatim pritisnite nove. Del za nijednu.
+	Press the keys…	Pritisnite tipke…
+	Usual	Zadano
+	{keys} was for "{name}", which has no keys now.	{keys} je pripadalo naredbi "{name}", koja sada nema tipki.
+	Same as the computer	Kao na računalu
+	PNG picture	PNG slika
+	SVG drawing	SVG crtež
+	There is nothing to export on this page.	Na ovoj stranici nema ničega za izvoz.
+	Exported {name}.	{name} je izvezeno.
+	It could not be written: {error}	Nije bilo moguće zapisati: {error}
+	Exporting…	Izvozi se…
+	the graphics card could not draw it	grafička kartica to nije mogla nacrtati
+	It could not be exported: {error}.	Nije bilo moguće izvesti: {error}.
+	there is no folder for it	nema mape za rječnik
+	There is no folder for the dictionary.	Nema mape za rječnik.
+	The dictionary could not be saved: {error}	Rječnik nije bilo moguće spremiti: {error}
+	What came is not the dictionary, so it was not kept.	Ono što je stiglo nije rječnik pa nije zadržano.
+	The dictionaries could not be read.	Rječnike nije bilo moguće pročitati.
+	It could not be fetched.	Nije ga bilo moguće preuzeti.
+	{name} is ready.	{name} je spreman.
+	Getting {name}…	Preuzima se {name}…
+	Spelling in {name} is not installed.	Pravopis za jezik {name} nije instaliran.
+	Install ({size})	Instaliraj ({size})
+	No suggestions	Nema prijedloga
+	Add to Dictionary	Dodaj u rječnik
+	The word could not be saved: {error}	Riječ nije bilo moguće spremiti: {error}
+	While writing a note	Tijekom pisanja bilješke
+	Underline words that are not known	Podcrtaj nepoznate riječi
+	Correct common slips	Ispravi česte pogreške
+	First language	Prvi jezik
+	Second language	Drugi jezik
+	None	Nema
+	✔ Found on this computer	✔ Pronađeno na ovom računalu
+	Not found on this computer	Nije pronađeno na ovom računalu
+	Touch screen	Dodirni zaslon
+	One finger	Jedan prst
+	Moves the board	Pomiče ploču
+	Works like the mouse	Radi kao miš
+	Two fingers	Dva prsta
+	Zoom as well as move	Zumiraju i pomiču
+	With fingers too, not only the pen	I prstima, ne samo olovkom
+	Buttons	Gumbi
+	Larger, easier to touch	Veći, lakši za dodir
+	Pen	Olovka
+	Pressing harder	Jači pritisak
+	Draws thicker lines	Crta deblje linije
+	Button on the pen	Tipka na olovci
+	Opens the menu	Otvara izbornik
+	Nothing special	Ništa posebno
+	Eraser of the pen	Gumica olovke
+	Takes drawings away	Uklanja crteže
+	Erase	Izbriši
+	Used before	Već korišteno
+	New Note	Bilješka
+	Write	Piši
+	Text Colour	Boja teksta
+	Everywhere	Svugdje
+	Only Pinned	Samo pričvršćeno
+	Not Pinned	Nije pričvršćeno
+	No Filter	Bez filtra
+	Emails	E-pošta
+	Any Stamp	Bilo koji pečat
+	Larger Text	Veće
+	Smaller Text	Manje
+	Align	Poravnaj

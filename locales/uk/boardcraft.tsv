@@ -1,0 +1,436 @@
+# Українська (uk) words of BoardCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+# The rules are those of craft-i18n. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary, or comes from the shared catalogs of craft-i18n (MIT OR Apache-2.0).
+# No other product's localisation was consulted or copied; add entries the same way.
+@id	language.name	Українська
+	New Board	Нова дошка
+	Open…	Відкрити…
+	Save	Зберегти
+	Save As…	Зберегти як…
+	Compact File…	Стиснути файл…
+	Export Board as Picture…	Експортувати дошку як зображення…
+	Export Pictures to a Folder…	Експортувати зображення до папки…
+	Settings…	Налаштування…
+	Quit	Вийти
+	Undo	Скасувати
+	Redo	Повторити
+	Cut	Вирізати
+	Copy	Копіювати
+	Paste	Вставити
+	Delete	Видалити
+	Select All	Вибрати все
+	Select Nothing	Зняти виділення
+	Find…	Знайти…
+	Find Next	Знайти далі
+	Find Previous	Знайти попереднє
+	See Everything	Показати все
+	See the Selection	Показати виділене
+	Zoom In	Збільшити
+	Zoom Out	Зменшити
+	Show Grid	Показати сітку
+	Snap to Grid	Прив’язка до сітки
+	Fast Reading	Швидке читання
+	Layers	Шари
+	Legend	Легенда
+	Music Player	Музичний плеєр
+	Fold the Pins Away	Згорнути закріплене
+	Full Screen	Повний екран
+	Always on Top	Поверх усіх вікон
+	Hide the Menu	Сховати меню
+	Move the Window	Перемістити вікно
+	Pictures or PDF…	Зображення або PDF…
+	Note	Нотатка
+	Task List	Список завдань
+	Table	Таблиця
+	Sketch	Ескіз
+	Line	Лінія
+	Curve	Крива
+	Arrow	Стрілка
+	Curved Arrow	Вигнута стрілка
+	Circle	Коло
+	Square	Квадрат
+	Triangle	Трикутник
+	Pentagon	П’ятикутник
+	Hexagon	Шестикутник
+	Page	Сторінка
+	Crop	Обрізати
+	Grey	Відтінки сірого
+	Caption	Підпис
+	Thicker Outline	Товстіший контур
+	Thinner Outline	Тонший контур
+	More Opaque	Менш прозоро
+	More Transparent	Прозоріше
+	Show Link as Card	Показати посилання карткою
+	Show Link as Text	Показати посилання текстом
+	Next Page of the PDF	Наступна сторінка PDF
+	Previous Page of the PDF	Попередня сторінка PDF
+	Bold	Напівжирний
+	Italic	Курсив
+	Underline	Підкреслення
+	Strikethrough	Закреслення
+	Larger	Більше
+	Smaller	Менше
+	Align Left	Вирівняти ліворуч
+	Align to the Middle	Вирівняти по центру
+	Align Right	Вирівняти праворуч
+	List	Список
+	Numbered List	Нумерований список
+	Tasks	Завдання
+	Number the Tasks	Нумерувати завдання
+	Space Out Lines	Розсунути рядки
+	Title	Заголовок
+	Show Link Preview	Показати перегляд посилання
+	Pin to the Window	Закріпити у вікні
+	Group	Згрупувати
+	Ungroup	Розгрупувати
+	Lock Group	Заблокувати групу
+	Bring to the Top	На самий верх
+	Send to the Bottom	У самий низ
+	Flip Left to Right	Віддзеркалити горизонтально
+	Flip Upside Down	Віддзеркалити вертикально
+	Turn Right	Повернути праворуч
+	Turn Left	Повернути ліворуч
+	Reset Size and Turn	Скинути розмір і поворот
+	Arrange Close Together	Розкласти впритул
+	Arrange in a Row	Розкласти в ряд
+	Arrange in a Column	Розкласти в стовпець
+	Arrange in a Square	Розкласти в квадрат
+	Same Height	Однакова висота
+	Same Width	Однакова ширина
+	Same Size	Однаковий розмір
+	Pick a Colour from the Board	Узяти колір із дошки
+	Connect to Claude…	Під’єднати до Claude…
+	Shortcuts	Сполучення клавіш
+	About BoardCraft	Про BoardCraft
+	File	Файл
+	Edit	Редагування
+	View	Перегляд
+	Insert	Вставити
+	Images	Зображення
+	Text	Текст
+	Arrange	Упорядкувати
+	Help	Довідка
+	General	Загальні
+	Board	Дошка
+	Elements	Елементи
+	Spelling	Орфографія
+	Mouse	Миша
+	Pen and Touch	Перо й дотики
+	3D Mouse	3D-миша
+	Undone	Скасовано
+	Done again	Повторено
+	Snapping to the grid.	Прив’язку до сітки ввімкнено.
+	No longer snapping to the grid.	Прив’язку до сітки вимкнено.
+	The menu is hidden. Right-click the board to bring it back.	Меню сховано. Клацніть дошку правою кнопкою, щоб повернути його.
+	Drag anywhere to move the window. Ctrl+M or Esc when done.	Тягніть будь-де, щоб перемістити вікно. Закінчити: Ctrl+M або Esc.
+	The settings could not be saved: {error}	Не вдалося зберегти налаштування: {error}
+	Flip	Віддзеркалити
+	Turn	Повернути
+	Reset	Скинути
+	Make Equal	Зрівняти
+	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Немає частини BoardCraft, з якою спілкується Claude. Установіть BoardCraft знову.
+	my last board	моя остання дошка
+	Give me an overview of {board}	Дай мені огляд дошки {board}
+	What changed on {board} this month?	Що змінилося на дошці {board} цього місяця?
+	What is still to do on {board}?	Що ще треба зробити на дошці {board}?
+	Describe the pictures in "{group}" on {board}	Опиши зображення в "{group}" на дошці {board}
+	Describe the pictures on {board}	Опиши зображення на дошці {board}
+	Connect to Claude	Під’єднати до Claude
+	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Запитуйте Claude про свої дошки: що на них написано і де, що й коли зроблено та що на зображеннях.
+	Claude is not on this computer yet.	На цьому комп’ютері ще немає Claude.
+	Get the Claude app	Завантажити застосунок Claude
+	Boards that Claude may read	Дошки, які може читати Claude
+	Choose…	Вибрати…
+	No folder chosen	Папку не вибрано
+	All boards in this folder, and in the folders inside it.	Усі дошки в цій папці та вкладених папках.
+	The board that is open is not in this folder.	Відкритої дошки немає в цій папці.
+	Claude app	Застосунок Claude
+	Not installed	Не встановлено
+	Not connected	Не під’єднано
+	✔ Connected	✔ Під’єднано
+	Use This Folder	Використати цю папку
+	Connect	Під’єднати
+	Disconnect	Від’єднати
+	Close Claude completely and open it again, so that it sees the boards.	Повністю закрийте Claude і відкрийте знову, щоб він побачив дошки.
+	Then ask Claude, for example	Потім запитайте Claude, наприклад
+	Copied. Paste it in Claude.	Скопійовано. Вставте в Claude.
+	Page {count}	Сторінка {count}
+	Unlock Group	Розблокувати групу
+	Open Recent	Відкрити нещодавні
+	Rename	Перейменувати
+	Tab Colour	Колір вкладки
+	No Colour	Без кольору
+	New Page	Нова сторінка
+	Delete Page…	Видалити сторінку…
+	New page	Нова сторінка
+	Select (Esc)	Вибір (Esc)
+	Draw lines and shapes	Малювати лінії та фігури
+	Stamps	Штампи
+	Line colour	Колір лінії
+	Question	Питання
+	Seen	Переглянуто
+	No	Ні
+	Done	Готово
+	Attention	Увага
+	Waiting	Очікує
+	Words	Слова
+	New Word Stamp…	Новий штамп зі словами…
+	Remove Saved Stamp	Вилучити збережений штамп
+	Drag the corners.	Тягніть за кути.
+	Cancel	Скасувати
+	Caption colour	Колір підпису
+	Outline colour	Колір контуру
+	Group colour	Колір групи
+	Text colour	Колір тексту
+	No Highlight	Без виділення кольором
+	Highlight	Виділення кольором
+	Note colour	Колір нотатки
+	Row Above	Рядок вище
+	Row Below	Рядок нижче
+	Column to the Left	Стовпець ліворуч
+	Column to the Right	Стовпець праворуч
+	Delete Row	Видалити рядок
+	Delete Column	Видалити стовпець
+	Join Cells	Об’єднати клітинки
+	Split Cell	Розділити клітинку
+	Heading Row	Рядок заголовка
+	Delete Table	Видалити таблицю
+	Cell colour	Колір клітинки
+	Like the Rest	Як решта
+	Title colour	Колір заголовка
+	Title to the left or in the middle	Заголовок ліворуч або по центру
+	No Outline	Без контуру
+	Line width	Товщина лінії
+	Line Width	Товщина лінії
+	Title Colour	Колір заголовка
+	Title Side	Бік заголовка
+	Colour	Колір
+	Move	Перемістити
+	Resize	Змінити розмір
+	Column Width	Ширина стовпця
+	Move Task	Перемістити завдання
+	Task	Завдання
+	Finished Tasks	Виконані завдання
+	Stamps go on an element: click a picture, a note or a group.	Штамп ставлять на елемент: клацніть зображення, нотатку або групу.
+	Picked {color}. It is copied too.	Узято колір {color}. Його також скопійовано.
+	Draw	Малювати
+	Move Line End	Перемістити
+	Stamp	Штамп
+	The board could not be read.	Не вдалося прочитати дошку.
+	Boards	Дошки
+	All files	Усі файли
+	Saved {name}.	Збережено: {name}.
+	This board was saved somewhere else.	Цю дошку збережено в іншому місці.
+	Save Mine as a Copy…	Зберегти мою як копію…
+	Reload, Losing Mine	Завантажити знову, втративши мою
+	Reload	Завантажити знову
+	Not Now	Не зараз
+	Pictures and PDFs	Зображення та PDF
+	{name} could not be read.	Не вдалося прочитати {name}.
+	{count} files could not be read.	Не вдалося прочитати файлів: {count}.
+	This picture cannot be read.	Це зображення не можна прочитати.
+	Some pictures could not be written: {error}	Не вдалося записати деякі зображення: {error}
+	{count} pictures are in {name}.	Зображень у {name}: {count}.
+	Paste Picture	Вставити зображення
+	Only links to the web and to mail addresses can be opened.	Можна відкривати лише посилання на сайти й адреси пошти.
+	This link is not a proper address.	Це посилання не є правильною адресою.
+	It could not be opened: {error}	Не вдалося відкрити: {error}
+	The email could not be opened: {error}	Не вдалося відкрити лист: {error}
+	This email cannot be read.	Цей лист не можна прочитати.
+	The site refused with number {code}.	Сайт відмовив із номером {code}.
+	The site could not be reached.	Не вдалося зв’язатися із сайтом.
+	The site stopped answering.	Сайт перестав відповідати.
+	The PDF could not be read.	Не вдалося прочитати PDF.
+	This page has no picture to show.	На цій сторінці немає зображення для показу.
+	Link Preview	Перегляд посилання
+	Not available on this computer.	Недоступно на цьому комп’ютері.
+	Looking for music…	Пошук музики…
+	Open Spotify	Відкрити Spotify
+	Hide Music Player	Сховати музичний плеєр
+	Nothing is playing.	Нічого не грає.
+	Pause	Пауза
+	Play	Відтворити
+	Next song	Наступна пісня
+	Previous song	Попередня пісня
+	Place in the song	Місце в пісні
+	Say what the colours of this board mean.	Укажіть, що означають кольори цієї дошки.
+	Meaning	Значення
+	Remove	Видалити
+	Add a Colour	Додати колір
+	This page is empty.	Ця сторінка порожня.
+	See It	Показати
+	unknown	невідомо
+	Made: {date}	Створено: {date}
+	Words changed: {date}	Текст змінено: {date}
+	Opening {name}…	Відкривається {name}…
+	Drop pictures here, paste, or press T to write.	Перетягніть сюди зображення, вставте або натисніть T, щоб писати.
+	Opened last	Нещодавно відкриті
+	Wheel	Коліщатко
+	Click	Клацання
+	Drag	Перетягування
+	Zoom	Масштаб
+	Move around	Рух дошкою
+	Middle button	Середня кнопка
+	Move sideways	Рух убік
+	Choose more	Виділити більше
+	Choose less	Виділити менше
+	Snap to others	Прив’язка до інших
+	Out of a group	Вийняти з групи
+	Open a link	Відкрити посилання
+	About	Про застосунок
+	Version {number}	Версія {number}
+	An infinite board for pictures and notes.	Нескінченна дошка для зображень і нотаток.
+	Close	Закрити
+	Move Layer	Перемістити шар
+	There is nothing to paste.	Немає чого вставляти.
+	Paste Email	Вставити лист
+	Paste Text	Вставити текст
+	Show as Card	Показати карткою
+	Show as Picture	Показати зображенням
+	Opacity	Непрозорість
+	Outline	Контур
+	Turn the Page	Перегорнути сторінку
+	Choose a note or a picture to pin.	Виберіть нотатку або зображення, щоб закріпити.
+	Pins	Закріплене
+	Fold Pin	Згорнути закріплене
+	Unpin	Відкріпити
+	Move Pin	Перемістити закріплене
+	Open Pin	Розгорнути закріплене
+	Pin	Закріпити
+	Resize Pin	Змінити розмір закріпленого
+	Use it	Використовувати
+	Not plugged in	Не під’єднано
+	Not on this system yet	Поки недоступно в цій системі
+	Found, but another program keeps it	Знайдено, але її зайняла інша програма
+	Zoom by	Масштаб змінює
+	Pushing and pulling	Штовхати й тягнути
+	Lifting and pressing	Піднімати й натискати
+	Speed of moving	Швидкість руху
+	Speed of zooming	Швидкість масштабування
+	The other way round	Навпаки
+	Left and right	Ліворуч і праворуч
+	Up and down	Угору й униз
+	Save the changes?	Зберегти зміни?
+	"{name}" has changes that are not in its file yet.	У "{name}" є зміни, яких ще немає у файлі.
+	Don't Save	Не зберігати
+	Saved somewhere else	Збережено в іншому місці
+	"{name}" was saved by another computer or program since it was opened here. Replacing it loses what was done there.	"{name}" зберегли на іншому комп’ютері або в іншій програмі після відкриття тут. Після заміни пропаде те, що зроблено там.
+	Save as a Copy…	Зберегти як копію…
+	Replace It	Замінити
+	Compact the file?	Стиснути файл?
+	Large pictures become JPEG files, a little less exact and much smaller. PDFs and transparent pictures stay as they are. The board is not saved until you save it, and this can be undone until then.	Великі зображення стануть файлами JPEG, трохи менш точними й набагато меншими. PDF і прозорі зображення залишаться як є. Дошку не збережено, доки ви її не збережете, і до того часу це можна скасувати.
+	Compact	Стиснути
+	Delete the page?	Видалити сторінку?
+	"{page}" goes with everything on it. This cannot be undone.	"{page}" зникне з усім, що на ній є. Це не можна скасувати.
+	Word Stamp	Штамп зі словами
+	Up to 10 letters.	До 10 літер.
+	Use It	Використовувати
+	Keep it in this board	Залишити на цій дошці
+	The pictures are {size} MB smaller.	Зображення стали меншими на {size} МБ.
+	Nothing found.	Нічого не знайдено.
+	Nothing found	Nothing found
+	{number} of {count}	{number} з {count}
+	{count} found	Знайдено: {count}
+	Previous (Shift+F3)	Попереднє (Shift+F3)
+	Next (F3)	Наступне (F3)
+	Go Back	Повернутися назад
+	Back to where you were before searching	Повернутися туди, де ви були до пошуку
+	Close (Esc)	Закрити (Esc)
+	Picture	Зображення
+	Drawing	Малюнок
+	Element	Елемент
+kind	Group	Група
+	Settings	Налаштування
+	Language	Мова
+	Window	Вікно
+	Always on top	Поверх усіх вікон
+	Hide the menu	Сховати меню
+	Reading	Читання
+	Bold beginnings of words	Жирний початок слів
+	Pasted links	Вставлені посилання
+	Get the picture of the page	Завантажувати зображення сторінки
+	Show it	Показувати
+	Background	Тло
+	Grid	Сітка
+	Snap to it	Прив’язка до неї
+	Made of	Складається з
+	Dots	Крапки
+	Lines	Лінії
+	Distance	Відстань
+	Grid colour	Колір сітки
+	New notes	Нові нотатки
+	New lines	Нові лінії
+	Gap when arranging	Проміжок під час розкладання
+	Text in the Pins panel	Текст на панелі закріпленого
+	Wheel towards you	Коліщатко до себе
+	Comes closer	Наближає
+	Goes away	Віддаляє
+	Zoom speed	Швидкість масштабування
+	Click the keys of a command, then press the new ones. Del for none.	Клацніть клавіші команди, потім натисніть нові. Del, щоб не було жодних.
+	Press the keys…	Натисніть клавіші…
+	Usual	Типово
+	{keys} was for "{name}", which has no keys now.	{keys} належало до "{name}", тепер там немає клавіш.
+	Same as the computer	Як на комп’ютері
+	PNG picture	Зображення PNG
+	SVG drawing	Малюнок SVG
+	There is nothing to export on this page.	На цій сторінці немає чого експортувати.
+	Exported {name}.	Експортовано: {name}.
+	It could not be written: {error}	Не вдалося записати: {error}
+	Exporting…	Експорт…
+	the graphics card could not draw it	відеокарта не змогла це намалювати
+	It could not be exported: {error}.	Не вдалося експортувати: {error}.
+	there is no folder for it	немає папки для словника
+	There is no folder for the dictionary.	Немає папки для словника.
+	The dictionary could not be saved: {error}	Не вдалося зберегти словник: {error}
+	What came is not the dictionary, so it was not kept.	Надійшов не словник, тому його не збережено.
+	The dictionaries could not be read.	Не вдалося прочитати словники.
+	It could not be fetched.	Не вдалося завантажити.
+	{name} is ready.	{name}: готово.
+	Getting {name}…	Завантажується {name}…
+	Spelling in {name} is not installed.	Правопис для мови {name} не встановлено.
+	Install ({size})	Установити ({size})
+	No suggestions	Немає пропозицій
+	Add to Dictionary	Додати до словника
+	The word could not be saved: {error}	Не вдалося зберегти слово: {error}
+	While writing a note	Під час написання нотатки
+	Underline words that are not known	Підкреслювати невідомі слова
+	Correct common slips	Виправляти часті помилки
+	First language	Перша мова
+	Second language	Друга мова
+	None	Немає
+	✔ Found on this computer	✔ Є на цьому комп’ютері
+	Not found on this computer	Немає на цьому комп’ютері
+	Touch screen	Сенсорний екран
+	One finger	Один палець
+	Moves the board	Рухає дошку
+	Works like the mouse	Працює як миша
+	Two fingers	Два пальці
+	Zoom as well as move	Змінюють масштаб і рухають
+	With fingers too, not only the pen	І пальцями, а не лише пером
+	Buttons	Кнопки
+	Larger, easier to touch	Більші, легше влучити
+	Pen	Перо
+	Pressing harder	Сильніший натиск
+	Draws thicker lines	Малює товстіші лінії
+	Button on the pen	Кнопка на пері
+	Opens the menu	Відкриває меню
+	Nothing special	Нічого особливого
+	Eraser of the pen	Гумка пера
+	Takes drawings away	Прибирає малюнки
+	Erase	Стерти
+	Used before	Уже використані
+	New Note	Нотатка
+	Write	Писати
+	Text Colour	Колір тексту
+	Everywhere	Усюди
+	Only Pinned	Лише закріплені
+	Not Pinned	Незакріплені
+	No Filter	Без фільтра
+	Emails	Листи
+	Any Stamp	Будь-який штамп
+	Larger Text	Більше
+	Smaller Text	Менше
+	Align	Вирівняти

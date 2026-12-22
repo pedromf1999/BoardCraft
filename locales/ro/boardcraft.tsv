@@ -1,0 +1,436 @@
+# Română (ro) words of BoardCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+# The rules are those of craft-i18n. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary, or comes from the shared catalogs of craft-i18n (MIT OR Apache-2.0).
+# No other product's localisation was consulted or copied; add entries the same way.
+@id	language.name	Română
+	New Board	Tablă nouă
+	Open…	Deschide…
+	Save	Salvare
+	Save As…	Salvează ca…
+	Compact File…	Micșorează fișierul…
+	Export Board as Picture…	Exportă tabla ca imagine…
+	Export Pictures to a Folder…	Exportă imaginile într-un dosar…
+	Settings…	Setări…
+	Quit	Ieșire
+	Undo	Anulare acțiune
+	Redo	Refacere
+	Cut	Decupare
+	Copy	Copiere
+	Paste	Lipire
+	Delete	Ștergere
+	Select All	Selectare totală
+	Select Nothing	Nu selecta nimic
+	Find…	Caută…
+	Find Next	Căutare următorul
+	Find Previous	Căutare anteriorul
+	See Everything	Arată tot
+	See the Selection	Arată selecția
+	Zoom In	Mărire
+	Zoom Out	Micșorare
+	Show Grid	Arată grila
+	Snap to Grid	Aliniază la grilă
+	Fast Reading	Citire rapidă
+	Layers	Straturi
+	Legend	Legendă
+	Music Player	Player de muzică
+	Fold the Pins Away	Restrânge elementele fixate
+	Full Screen	Ecran complet
+	Always on Top	Mereu deasupra
+	Hide the Menu	Ascunde meniul
+	Move the Window	Mută fereastra
+	Pictures or PDF…	Imagini sau PDF…
+	Note	Notă
+	Task List	Listă de sarcini
+	Table	Tabel
+	Sketch	Schiță
+	Line	Linie
+	Curve	Curbă
+	Arrow	Săgeată
+	Curved Arrow	Săgeată curbată
+	Circle	Cerc
+	Square	Pătrat
+	Triangle	Triunghi
+	Pentagon	Pentagon
+	Hexagon	Hexagon
+	Page	Pagina
+	Crop	Decupare
+	Grey	Gri
+	Caption	Descriere
+	Thicker Outline	Contur mai gros
+	Thinner Outline	Contur mai subțire
+	More Opaque	Mai opac
+	More Transparent	Mai transparent
+	Show Link as Card	Arată linkul ca fișă
+	Show Link as Text	Arată linkul ca text
+	Next Page of the PDF	Pagina următoare din PDF
+	Previous Page of the PDF	Pagina anterioară din PDF
+	Bold	Aldin
+	Italic	Cursiv
+	Underline	Subliniere
+	Strikethrough	Tăiere cu o linie
+	Larger	Mai mare
+	Smaller	Mai mic
+	Align Left	Aliniere la stânga
+	Align to the Middle	Aliniază la centru
+	Align Right	Aliniere la dreapta
+	List	Listă
+	Numbered List	Listă numerotată
+	Tasks	Sarcini
+	Number the Tasks	Numerotează sarcinile
+	Space Out Lines	Spațiază rândurile
+	Title	Titlu
+	Show Link Preview	Arată previzualizarea linkului
+	Pin to the Window	Fixează în fereastră
+	Group	Grupează
+	Ungroup	Anulare grupare
+	Lock Group	Blochează grupul
+	Bring to the Top	Adu în față de tot
+	Send to the Bottom	Trimite în spate de tot
+	Flip Left to Right	Răsturnare orizontală
+	Flip Upside Down	Răsturnare verticală
+	Turn Right	Rotește la dreapta
+	Turn Left	Rotește la stânga
+	Reset Size and Turn	Resetează dimensiunea și rotația
+	Arrange Close Together	Aranjează strâns
+	Arrange in a Row	Aranjează pe un rând
+	Arrange in a Column	Aranjează pe o coloană
+	Arrange in a Square	Aranjează în pătrat
+	Same Height	Aceeași înălțime
+	Same Width	Aceeași lățime
+	Same Size	Aceeași dimensiune
+	Pick a Colour from the Board	Ia o culoare de pe tablă
+	Connect to Claude…	Conectează la Claude…
+	Shortcuts	Scurtături
+	About BoardCraft	Despre BoardCraft
+	File	Fișier
+	Edit	Editare
+	View	Vizualizare
+	Insert	Inserare
+	Images	Imagini
+	Text	Text
+	Arrange	Aranjare
+	Help	Ajutor
+	General	General
+	Board	Tablă
+	Elements	Elemente
+	Spelling	Ortografie
+	Mouse	Mouse
+	Pen and Touch	Stilou și atingere
+	3D Mouse	Mouse 3D
+	Undone	Anulat
+	Done again	Refăcut
+	Snapping to the grid.	Alinierea la grilă este pornită.
+	No longer snapping to the grid.	Alinierea la grilă este oprită.
+	The menu is hidden. Right-click the board to bring it back.	Meniul este ascuns. Clic dreapta pe tablă îl aduce înapoi.
+	Drag anywhere to move the window. Ctrl+M or Esc when done.	Trage de oriunde ca să muți fereastra. Ctrl+M sau Esc când ai terminat.
+	The settings could not be saved: {error}	Setările nu au putut fi salvate: {error}
+	Flip	Răsturnare
+	Turn	Rotire
+	Reset	Resetează
+	Make Equal	Uniformizare
+	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Lipsește partea din BoardCraft cu care vorbește Claude. Instalează din nou BoardCraft.
+	my last board	ultima mea tablă
+	Give me an overview of {board}	Fă-mi o prezentare generală a tablei {board}
+	What changed on {board} this month?	Ce s-a schimbat pe {board} luna aceasta?
+	What is still to do on {board}?	Ce a mai rămas de făcut pe {board}?
+	Describe the pictures in "{group}" on {board}	Descrie imaginile din "{group}" de pe {board}
+	Describe the pictures on {board}	Descrie imaginile de pe {board}
+	Connect to Claude	Conectează la Claude
+	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Întreabă-l pe Claude despre tablele tale: ce scrie pe ele și unde, ce s-a făcut și când și ce arată imaginile.
+	Claude is not on this computer yet.	Claude nu este încă pe acest computer.
+	Get the Claude app	Descarcă aplicația Claude
+	Boards that Claude may read	Table pe care Claude le poate citi
+	Choose…	Alege…
+	No folder chosen	Niciun dosar ales
+	All boards in this folder, and in the folders inside it.	Toate tablele din acest dosar și din dosarele din el.
+	The board that is open is not in this folder.	Tabla deschisă nu este în acest dosar.
+	Claude app	Aplicația Claude
+	Not installed	Neinstalat
+	Not connected	Neconectat
+	✔ Connected	✔ Conectat
+	Use This Folder	Folosește acest dosar
+	Connect	Conectează
+	Disconnect	Deconectează
+	Close Claude completely and open it again, so that it sees the boards.	Închide complet Claude și deschide-l din nou, ca să vadă tablele.
+	Then ask Claude, for example	Apoi întreabă-l pe Claude, de exemplu
+	Copied. Paste it in Claude.	Copiat. Lipește în Claude.
+	Page {count}	Pagina {count}
+	Unlock Group	Deblochează grupul
+	Open Recent	Deschide recente
+	Rename	Redenumire
+	Tab Colour	Culoarea filei
+	No Colour	Fără culoare
+	New Page	Pagină nouă
+	Delete Page…	Șterge pagina…
+	New page	Pagină nouă
+	Select (Esc)	Selectează (Esc)
+	Draw lines and shapes	Desenează linii și forme
+	Stamps	Ștampile
+	Line colour	Culoarea liniei
+	Question	Întrebare
+	Seen	Văzut
+	No	Nu
+	Done	Gata
+	Attention	Atenție
+	Waiting	În așteptare
+	Words	Cuvinte
+	New Word Stamp…	Ștampilă nouă cu cuvinte…
+	Remove Saved Stamp	Elimină ștampila păstrată
+	Drag the corners.	Trage de colțuri.
+	Cancel	Anulare
+	Caption colour	Culoarea descrierii
+	Outline colour	Culoarea conturului
+	Group colour	Culoarea grupului
+	Text colour	Culoarea textului
+	No Highlight	Fără evidențiere
+	Highlight	Evidențiere
+	Note colour	Culoarea notei
+	Row Above	Rând deasupra
+	Row Below	Rând dedesubt
+	Column to the Left	Coloană la stânga
+	Column to the Right	Coloană la dreapta
+	Delete Row	Șterge rândul
+	Delete Column	Șterge coloana
+	Join Cells	Îmbină celulele
+	Split Cell	Împarte celula
+	Heading Row	Rând de antet
+	Delete Table	Ștergere tabel
+	Cell colour	Culoarea celulei
+	Like the Rest	Ca restul
+	Title colour	Culoarea titlului
+	Title to the left or in the middle	Titlu la stânga sau în mijloc
+	No Outline	Fără contur
+	Line width	Grosimea liniei
+	Line Width	Grosimea liniei
+	Title Colour	Culoarea titlului
+	Title Side	Partea titlului
+	Colour	Culoare
+	Move	Mută
+	Resize	Redimensionează
+	Column Width	Lățimea coloanei
+	Move Task	Mută sarcina
+	Task	Listă de sarcini
+	Finished Tasks	Sarcini terminate
+	Stamps go on an element: click a picture, a note or a group.	Ștampilele se pun pe un element: dă clic pe o imagine, o notă sau un grup.
+	Picked {color}. It is copied too.	Ai luat {color}. Culoarea este și copiată.
+	Draw	Desenare
+	Move Line End	Mută
+	Stamp	Ștampilă
+	The board could not be read.	Tabla nu a putut fi citită.
+	Boards	Table
+	All files	Toate fișierele
+	Saved {name}.	{name} a fost salvat.
+	This board was saved somewhere else.	Această tablă a fost salvată în altă parte.
+	Save Mine as a Copy…	Salvează-o pe a mea ca o copie…
+	Reload, Losing Mine	Reîncarcă și pierde-o pe a mea
+	Reload	Reîncarcă
+	Not Now	Nu acum
+	Pictures and PDFs	Imagini și PDF-uri
+	{name} could not be read.	{name} nu a putut fi citit.
+	{count} files could not be read.	Fișiere care nu au putut fi citite: {count}.
+	This picture cannot be read.	Această imagine nu poate fi citită.
+	Some pictures could not be written: {error}	Unele imagini nu au putut fi scrise: {error}
+	{count} pictures are in {name}.	Imagini în {name}: {count}.
+	Paste Picture	Lipește imaginea
+	Only links to the web and to mail addresses can be opened.	Se pot deschide numai linkuri web și adrese de e-mail.
+	This link is not a proper address.	Acest link nu este o adresă corectă.
+	It could not be opened: {error}	Nu s-a putut deschide: {error}
+	The email could not be opened: {error}	E-mailul nu a putut fi deschis: {error}
+	This email cannot be read.	Acest e-mail nu poate fi citit.
+	The site refused with number {code}.	Site-ul a refuzat cu numărul {code}.
+	The site could not be reached.	Site-ul nu a putut fi contactat.
+	The site stopped answering.	Site-ul nu mai răspunde.
+	The PDF could not be read.	PDF-ul nu a putut fi citit.
+	This page has no picture to show.	Această pagină nu are o imagine de arătat.
+	Link Preview	Previzualizarea linkului
+	Not available on this computer.	Nu este disponibil pe acest computer.
+	Looking for music…	Se caută muzică…
+	Open Spotify	Deschide Spotify
+	Hide Music Player	Ascunde playerul de muzică
+	Nothing is playing.	Nu se redă nimic.
+	Pause	Pauză
+	Play	Redare
+	Next song	Melodia următoare
+	Previous song	Melodia anterioară
+	Place in the song	Locul din melodie
+	Say what the colours of this board mean.	Spune ce înseamnă culorile acestei table.
+	Meaning	Semnificație
+	Remove	Eliminare
+	Add a Colour	Adaugă o culoare
+	This page is empty.	Această pagină este goală.
+	See It	Arată
+	unknown	necunoscut
+	Made: {date}	Creat: {date}
+	Words changed: {date}	Text modificat: {date}
+	Opening {name}…	Se deschide {name}…
+	Drop pictures here, paste, or press T to write.	Trage imagini aici, lipește sau apasă T ca să scrii.
+	Opened last	Deschise recent
+	Wheel	Rotiță
+	Click	Clic
+	Drag	Tragere
+	Zoom	Zoom
+	Move around	Deplasare pe tablă
+	Middle button	Butonul din mijloc
+	Move sideways	Deplasare laterală
+	Choose more	Selectează mai mult
+	Choose less	Selectează mai puțin
+	Snap to others	Aliniază la celelalte
+	Out of a group	Scoate dintr-un grup
+	Open a link	Deschide un link
+	About	Despre
+	Version {number}	Versiunea {number}
+	An infinite board for pictures and notes.	O tablă nesfârșită pentru imagini și note.
+	Close	Închidere
+	Move Layer	Mută stratul
+	There is nothing to paste.	Nu este nimic de lipit.
+	Paste Email	Lipește e-mailul
+	Paste Text	Lipește textul
+	Show as Card	Arată ca fișă
+	Show as Picture	Arată ca imagine
+	Opacity	Opacitate
+	Outline	Contur
+	Turn the Page	Întoarce pagina
+	Choose a note or a picture to pin.	Alege o notă sau o imagine de fixat.
+	Pins	Fixate
+	Fold Pin	Restrânge elementul fixat
+	Unpin	Desprinde
+	Move Pin	Mută elementul fixat
+	Open Pin	Deschide elementul fixat
+	Pin	Fixează
+	Resize Pin	Redimensionează elementul fixat
+	Use it	Folosește-l
+	Not plugged in	Nu este conectat la computer
+	Not on this system yet	Încă indisponibil pe acest sistem
+	Found, but another program keeps it	Găsit, dar îl folosește alt program
+	Zoom by	Zoom prin
+	Pushing and pulling	Împingere și tragere
+	Lifting and pressing	Ridicare și apăsare
+	Speed of moving	Viteza de deplasare
+	Speed of zooming	Viteza de zoom
+	The other way round	Invers
+	Left and right	Stânga și dreapta
+	Up and down	Sus și jos
+	Save the changes?	Salvezi modificările?
+	"{name}" has changes that are not in its file yet.	"{name}" are modificări care nu sunt încă în fișier.
+	Don't Save	Nu salva
+	Saved somewhere else	Salvat în altă parte
+	"{name}" was saved by another computer or program since it was opened here. Replacing it loses what was done there.	"{name}" a fost salvat de alt computer sau program de când a fost deschis aici. Dacă îl înlocuiești, se pierde ce s-a făcut acolo.
+	Save as a Copy…	Salvează ca o copie…
+	Replace It	Înlocuiește
+	Compact the file?	Micșorezi fișierul?
+	Large pictures become JPEG files, a little less exact and much smaller. PDFs and transparent pictures stay as they are. The board is not saved until you save it, and this can be undone until then.	Imaginile mari devin fișiere JPEG, puțin mai puțin exacte și mult mai mici. PDF-urile și imaginile transparente rămân cum sunt. Tabla nu este salvată până nu o salvezi și până atunci se poate anula.
+	Compact	Micșorează
+	Delete the page?	Ștergi pagina?
+	"{page}" goes with everything on it. This cannot be undone.	"{page}" dispare cu tot ce este pe ea. Nu se poate anula.
+	Word Stamp	Ștampilă cu cuvinte
+	Up to 10 letters.	Cel mult 10 litere.
+	Use It	Folosește-l
+	Keep it in this board	Păstreaz-o pe această tablă
+	The pictures are {size} MB smaller.	Imaginile sunt mai mici cu {size} MB.
+	Nothing found.	Nu s-a găsit nimic.
+	Nothing found	Nu s-a găsit nimic
+	{number} of {count}	{number} din {count}
+	{count} found	Găsite: {count}
+	Previous (Shift+F3)	Anteriorul (Shift+F3)
+	Next (F3)	Următorul (F3)
+	Go Back	Înapoi
+	Back to where you were before searching	Înapoi unde erai înainte de căutare
+	Close (Esc)	Închide (Esc)
+	Picture	Imagine
+	Drawing	Desen
+	Element	Element
+kind	Group	Grup
+	Settings	Setări
+	Language	Limbă
+	Window	Fereastră
+	Always on top	Mereu deasupra
+	Hide the menu	Ascunde meniul
+	Reading	Citire
+	Bold beginnings of words	Începutul cuvintelor îngroșat
+	Pasted links	Linkuri lipite
+	Get the picture of the page	Preia imaginea paginii
+	Show it	Arată
+	Background	Fundal
+	Grid	Grilă
+	Snap to it	Aliniază la ea
+	Made of	Făcută din
+	Dots	Puncte
+	Lines	Linii
+	Distance	Distanță
+	Grid colour	Culoarea grilei
+	New notes	Note noi
+	New lines	Linii noi
+	Gap when arranging	Spațiu la aranjare
+	Text in the Pins panel	Text în panoul cu elemente fixate
+	Wheel towards you	Rotița spre tine
+	Comes closer	Apropie
+	Goes away	Depărtează
+	Zoom speed	Viteza de zoom
+	Click the keys of a command, then press the new ones. Del for none.	Dă clic pe tastele unei comenzi, apoi apasă-le pe cele noi. Del pentru niciuna.
+	Press the keys…	Apasă tastele…
+	Usual	Implicit
+	{keys} was for "{name}", which has no keys now.	{keys} era pentru "{name}", care acum nu are taste.
+	Same as the computer	Ca pe computer
+	PNG picture	Imagine PNG
+	SVG drawing	Desen SVG
+	There is nothing to export on this page.	Nu este nimic de exportat pe această pagină.
+	Exported {name}.	{name} a fost exportat.
+	It could not be written: {error}	Nu s-a putut scrie: {error}
+	Exporting…	Se exportă…
+	the graphics card could not draw it	placa grafică nu a putut să deseneze
+	It could not be exported: {error}.	Nu s-a putut exporta: {error}.
+	there is no folder for it	nu există un dosar pentru dicționar
+	There is no folder for the dictionary.	Nu există un dosar pentru dicționar.
+	The dictionary could not be saved: {error}	Dicționarul nu a putut fi salvat: {error}
+	What came is not the dictionary, so it was not kept.	Ce a sosit nu este dicționarul, așa că nu a fost păstrat.
+	The dictionaries could not be read.	Dicționarele nu au putut fi citite.
+	It could not be fetched.	Nu a putut fi descărcat.
+	{name} is ready.	{name} este gata.
+	Getting {name}…	Se descarcă {name}…
+	Spelling in {name} is not installed.	Ortografia pentru {name} nu este instalată.
+	Install ({size})	Instalează ({size})
+	No suggestions	Nicio sugestie
+	Add to Dictionary	Adăugare în dicționar
+	The word could not be saved: {error}	Cuvântul nu a putut fi salvat: {error}
+	While writing a note	Când scrii o notă
+	Underline words that are not known	Subliniază cuvintele necunoscute
+	Correct common slips	Corectează greșelile frecvente
+	First language	Prima limbă
+	Second language	A doua limbă
+	None	Niciunul
+	✔ Found on this computer	✔ Găsit pe acest computer
+	Not found on this computer	Negăsit pe acest computer
+	Touch screen	Ecran tactil
+	One finger	Un deget
+	Moves the board	Mută tabla
+	Works like the mouse	Lucrează ca mouse-ul
+	Two fingers	Două degete
+	Zoom as well as move	Fac zoom și mută
+	With fingers too, not only the pen	Și cu degetele, nu numai cu stiloul
+	Buttons	Butoane
+	Larger, easier to touch	Mai mari, mai ușor de atins
+	Pen	Stilou
+	Pressing harder	Apăsare mai tare
+	Draws thicker lines	Desenează linii mai groase
+	Button on the pen	Butonul de pe stilou
+	Opens the menu	Deschide meniul
+	Nothing special	Nimic special
+	Eraser of the pen	Radiera stiloului
+	Takes drawings away	Șterge desenele
+	Erase	Radiere
+	Used before	Folosite înainte
+	New Note	Notă
+	Write	Scriere
+	Text Colour	Culoarea textului
+	Everywhere	Peste tot
+	Only Pinned	Doar fixate
+	Not Pinned	Nefixate
+	No Filter	Fără filtru
+	Emails	E-mailuri
+	Any Stamp	Orice ștampilă
+	Larger Text	Mai mare
+	Smaller Text	Mai mic
+	Align	Aliniere

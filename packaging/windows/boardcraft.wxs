@@ -1,0 +1,64 @@
+<!-- The Windows installer. It installs for one person, so it needs no
+     administrator. build.ps1 gives the values between $( ). -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="BoardCraft" Manufacturer="BoardCraft" Version="$(Version)"
+           UpgradeCode="7D0B6A54-2F0C-4E0B-9C0B-5E3C6E0B7A11" Scope="perUser" Compressed="yes">
+    <!-- The version goes up only when publishing, so a newer build often has
+         the same one. Without this, Windows would keep the older program. -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer BoardCraft is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <Icon Id="AppIcon" SourceFile="$(Icon)" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="BoardCraft" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main">
+      <ComponentGroupRef Id="Program" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <ComponentGroup Id="Program" Directory="INSTALLFOLDER">
+      <Component Id="Files" Guid="5B9C7C0E-8F0B-4C56-9B57-0A3F6B1D2E01">
+        <File Id="Window" Source="$(Folder)\boardcraft.exe" />
+        <File Id="CommandLine" Source="$(Folder)\boardcraft-cli.exe" />
+        <File Id="Mit" Source="$(Folder)\LICENSE-MIT.txt" />
+        <File Id="Apache" Source="$(Folder)\LICENSE-APACHE.txt" />
+        <File Id="Others" Source="$(Folder)\THIRD-PARTY.txt" />
+        <RegistryValue Root="HKCU" Key="Software\BoardCraft" Name="Folder" Type="string"
+                       Value="[INSTALLFOLDER]" KeyPath="yes" />
+        <RemoveFolder Id="RemoveInstallFolder" Directory="INSTALLFOLDER" On="uninstall" />
+        <RemoveFolder Id="RemoveProgramsFolder" Directory="ProgramsFolder" On="uninstall" />
+      </Component>
+      <Component Id="Shortcut" Directory="ProgramMenuFolder" Guid="5B9C7C0E-8F0B-4C56-9B57-0A3F6B1D2E02">
+        <Shortcut Id="StartMenu" Name="BoardCraft" Target="[INSTALLFOLDER]boardcraft.exe"
+                  WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" />
+        <RegistryValue Root="HKCU" Key="Software\BoardCraft" Name="Shortcut" Type="integer"
+                       Value="1" KeyPath="yes" />
+      </Component>
+      <!-- A double click opens .bcraft files. For .blk files BoardCraft is only
+           offered under "Open with": what opens them stays Blackboard. -->
+      <Component Id="OpenWith" Guid="5B9C7C0E-8F0B-4C56-9B57-0A3F6B1D2E03">
+        <RegistryValue Root="HKCU" Key="Software\Classes\BoardCraft.Board" Type="string"
+                       Value="BoardCraft" KeyPath="yes" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\BoardCraft.Board\DefaultIcon" Type="string"
+                       Value="&quot;[INSTALLFOLDER]boardcraft.exe&quot;,0" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\BoardCraft.Board\shell\open\command"
+                       Type="string" Value="&quot;[INSTALLFOLDER]boardcraft.exe&quot; &quot;%1&quot;" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\.bcraft" Type="string"
+                       Value="BoardCraft.Board" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\.bcraft\OpenWithProgids" Name="BoardCraft.Board"
+                       Type="string" Value="" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\.blk\OpenWithProgids" Name="BoardCraft.Board"
+                       Type="string" Value="" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

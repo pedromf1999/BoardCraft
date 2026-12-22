@@ -1,0 +1,436 @@
+# Deutsch (de) words of BoardCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+# The rules are those of craft-i18n. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary, or comes from the shared catalogs of craft-i18n (MIT OR Apache-2.0).
+# No other product's localisation was consulted or copied; add entries the same way.
+@id	language.name	Deutsch
+	New Board	Neues Board
+	Open…	Öffnen…
+	Save	Speichern
+	Save As…	Speichern unter…
+	Compact File…	Datei verkleinern…
+	Export Board as Picture…	Board als Bild exportieren…
+	Export Pictures to a Folder…	Bilder in einen Ordner exportieren…
+	Settings…	Einstellungen…
+	Quit	Beenden
+	Undo	Rückgängig
+	Redo	Wiederholen
+	Cut	Ausschneiden
+	Copy	Kopieren
+	Paste	Einfügen
+	Delete	Löschen
+	Select All	Alles auswählen
+	Select Nothing	Nichts auswählen
+	Find…	Suchen…
+	Find Next	Weitersuchen
+	Find Previous	Rückwärts suchen
+	See Everything	Alles zeigen
+	See the Selection	Auswahl zeigen
+	Zoom In	Vergrößern
+	Zoom Out	Verkleinern
+	Show Grid	Raster anzeigen
+	Snap to Grid	Am Raster ausrichten
+	Fast Reading	Schnelles Lesen
+	Layers	Ebenen
+	Legend	Legende
+	Music Player	Musikplayer
+	Fold the Pins Away	Pins einklappen
+	Full Screen	Vollbild
+	Always on Top	Immer im Vordergrund
+	Hide the Menu	Menü ausblenden
+	Move the Window	Fenster verschieben
+	Pictures or PDF…	Bilder oder PDF…
+	Note	Notiz
+	Task List	Aufgabenliste
+	Table	Tabelle
+	Sketch	Skizze
+	Line	Linie
+	Curve	Kurve
+	Arrow	Pfeil
+	Curved Arrow	Gebogener Pfeil
+	Circle	Kreis
+	Square	Quadrat
+	Triangle	Dreieck
+	Pentagon	Fünfeck
+	Hexagon	Sechseck
+	Page	Seite
+	Crop	Zuschneiden
+	Grey	Grau
+	Caption	Beschriftung
+	Thicker Outline	Dickere Kontur
+	Thinner Outline	Dünnere Kontur
+	More Opaque	Deckender
+	More Transparent	Durchsichtiger
+	Show Link as Card	Link als Karte zeigen
+	Show Link as Text	Link als Text zeigen
+	Next Page of the PDF	Nächste Seite des PDF
+	Previous Page of the PDF	Vorherige Seite des PDF
+	Bold	Fett
+	Italic	Kursiv
+	Underline	Unterstrichen
+	Strikethrough	Durchstreichen
+	Larger	Größer
+	Smaller	Kleiner
+	Align Left	Linksbündig
+	Align to the Middle	Mittig ausrichten
+	Align Right	Rechtsbündig
+	List	Liste
+	Numbered List	Nummerierte Liste
+	Tasks	Aufgaben
+	Number the Tasks	Aufgaben nummerieren
+	Space Out Lines	Zeilen auseinanderrücken
+	Title	Titel
+	Show Link Preview	Linkvorschau anzeigen
+	Pin to the Window	Ans Fenster anheften
+	Group	Gruppieren
+	Ungroup	Gruppierung aufheben
+	Lock Group	Gruppe sperren
+	Bring to the Top	Ganz nach oben
+	Send to the Bottom	Ganz nach unten
+	Flip Left to Right	Waagerecht spiegeln
+	Flip Upside Down	Senkrecht spiegeln
+	Turn Right	Nach rechts drehen
+	Turn Left	Nach links drehen
+	Reset Size and Turn	Größe und Drehung zurücksetzen
+	Arrange Close Together	Dicht anordnen
+	Arrange in a Row	In einer Reihe anordnen
+	Arrange in a Column	In einer Spalte anordnen
+	Arrange in a Square	Im Quadrat anordnen
+	Same Height	Gleiche Höhe
+	Same Width	Gleiche Breite
+	Same Size	Gleiche Größe
+	Pick a Colour from the Board	Farbe vom Board aufnehmen
+	Connect to Claude…	Mit Claude verbinden…
+	Shortcuts	Tastenkürzel
+	About BoardCraft	Über BoardCraft
+	File	Datei
+	Edit	Bearbeiten
+	View	Ansicht
+	Insert	Einfügen
+	Images	Bilder
+	Text	Text
+	Arrange	Anordnen
+	Help	Hilfe
+	General	Allgemein
+	Board	Board
+	Elements	Elemente
+	Spelling	Rechtschreibung
+	Mouse	Maus
+	Pen and Touch	Stift und Touch
+	3D Mouse	3D-Maus
+	Undone	Rückgängig gemacht
+	Done again	Wiederholt
+	Snapping to the grid.	Wird am Raster ausgerichtet.
+	No longer snapping to the grid.	Wird nicht mehr am Raster ausgerichtet.
+	The menu is hidden. Right-click the board to bring it back.	Das Menü ist ausgeblendet. Ein Rechtsklick auf das Board holt es zurück.
+	Drag anywhere to move the window. Ctrl+M or Esc when done.	Ziehe an beliebiger Stelle, um das Fenster zu verschieben. Zum Beenden Ctrl+M oder Esc.
+	The settings could not be saved: {error}	Die Einstellungen konnten nicht gespeichert werden: {error}
+	Flip	Spiegeln
+	Turn	Drehen
+	Reset	Zurücksetzen
+	Make Equal	Angleichen
+	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Der Teil von BoardCraft, mit dem Claude spricht, fehlt. Installiere BoardCraft neu.
+	my last board	meinem letzten Board
+	Give me an overview of {board}	Gib mir einen Überblick über {board}
+	What changed on {board} this month?	Was hat sich diesen Monat auf {board} geändert?
+	What is still to do on {board}?	Was ist auf {board} noch zu tun?
+	Describe the pictures in "{group}" on {board}	Beschreibe die Bilder in "{group}" auf {board}
+	Describe the pictures on {board}	Beschreibe die Bilder auf {board}
+	Connect to Claude	Mit Claude verbinden
+	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Frag Claude nach deinen Boards: was darauf steht und wo, was wann gemacht wurde und was die Bilder zeigen.
+	Claude is not on this computer yet.	Claude ist noch nicht auf diesem Computer.
+	Get the Claude app	Claude-App holen
+	Boards that Claude may read	Boards, die Claude lesen darf
+	Choose…	Auswählen…
+	No folder chosen	Kein Ordner gewählt
+	All boards in this folder, and in the folders inside it.	Alle Boards in diesem Ordner und seinen Unterordnern.
+	The board that is open is not in this folder.	Das geöffnete Board liegt nicht in diesem Ordner.
+	Claude app	Claude-App
+	Not installed	Nicht installiert
+	Not connected	Nicht verbunden
+	✔ Connected	✔ Verbunden
+	Use This Folder	Diesen Ordner verwenden
+	Connect	Verbinden
+	Disconnect	Trennen
+	Close Claude completely and open it again, so that it sees the boards.	Schließe Claude vollständig und öffne es wieder, damit es die Boards sieht.
+	Then ask Claude, for example	Frage Claude dann zum Beispiel
+	Copied. Paste it in Claude.	Kopiert. Füge es in Claude ein.
+	Page {count}	Seite {count}
+	Unlock Group	Gruppe entsperren
+	Open Recent	Zuletzt geöffnet
+	Rename	Umbenennen
+	Tab Colour	Tabfarbe
+	No Colour	Keine Farbe
+	New Page	Neue Seite
+	Delete Page…	Seite löschen…
+	New page	Neue Seite
+	Select (Esc)	Auswählen (Esc)
+	Draw lines and shapes	Linien und Formen zeichnen
+	Stamps	Stempel
+	Line colour	Linienfarbe
+	Question	Frage
+	Seen	Gesehen
+	No	Nein
+	Done	Erledigt
+	Attention	Achtung
+	Waiting	Wartet
+	Words	Wörter
+	New Word Stamp…	Neuer Wortstempel…
+	Remove Saved Stamp	Gespeicherten Stempel entfernen
+	Drag the corners.	Ziehe an den Ecken.
+	Cancel	Abbrechen
+	Caption colour	Farbe der Beschriftung
+	Outline colour	Konturfarbe
+	Group colour	Gruppenfarbe
+	Text colour	Textfarbe
+	No Highlight	Keine Hervorhebung
+	Highlight	Hervorhebung
+	Note colour	Notizfarbe
+	Row Above	Zeile darüber
+	Row Below	Zeile darunter
+	Column to the Left	Spalte links
+	Column to the Right	Spalte rechts
+	Delete Row	Zeile löschen
+	Delete Column	Spalte löschen
+	Join Cells	Zellen verbinden
+	Split Cell	Zelle teilen
+	Heading Row	Kopfzeile
+	Delete Table	Tabelle löschen
+	Cell colour	Zellenfarbe
+	Like the Rest	Wie der Rest
+	Title colour	Titelfarbe
+	Title to the left or in the middle	Titel links oder in der Mitte
+	No Outline	Keine Kontur
+	Line width	Linienstärke
+	Line Width	Linienstärke
+	Title Colour	Titelfarbe
+	Title Side	Titelseite
+	Colour	Farbe
+	Move	Verschieben
+	Resize	Größe ändern
+	Column Width	Spaltenbreite
+	Move Task	Aufgabe verschieben
+	Task	Aufgabe
+	Finished Tasks	Erledigte Aufgaben
+	Stamps go on an element: click a picture, a note or a group.	Stempel gehören auf ein Element: Klicke auf ein Bild, eine Notiz oder eine Gruppe.
+	Picked {color}. It is copied too.	{color} aufgenommen. Die Farbe ist auch kopiert.
+	Draw	Zeichnen
+	Move Line End	Verschieben
+	Stamp	Stempel
+	The board could not be read.	Das Board konnte nicht gelesen werden.
+	Boards	Boards
+	All files	Alle Dateien
+	Saved {name}.	{name} gespeichert.
+	This board was saved somewhere else.	Dieses Board wurde anderswo gespeichert.
+	Save Mine as a Copy…	Meins als Kopie speichern…
+	Reload, Losing Mine	Neu laden, meins geht verloren
+	Reload	Neu laden
+	Not Now	Nicht jetzt
+	Pictures and PDFs	Bilder und PDFs
+	{name} could not be read.	{name} konnte nicht gelesen werden.
+	{count} files could not be read.	{count} Dateien konnten nicht gelesen werden.
+	This picture cannot be read.	Dieses Bild kann nicht gelesen werden.
+	Some pictures could not be written: {error}	Einige Bilder konnten nicht geschrieben werden: {error}
+	{count} pictures are in {name}.	{count} Bilder sind in {name}.
+	Paste Picture	Bild einfügen
+	Only links to the web and to mail addresses can be opened.	Nur Links ins Web und zu E-Mail-Adressen können geöffnet werden.
+	This link is not a proper address.	Dieser Link ist keine gültige Adresse.
+	It could not be opened: {error}	Öffnen nicht möglich: {error}
+	The email could not be opened: {error}	Die E-Mail konnte nicht geöffnet werden: {error}
+	This email cannot be read.	Diese E-Mail kann nicht gelesen werden.
+	The site refused with number {code}.	Die Website hat mit Nummer {code} abgelehnt.
+	The site could not be reached.	Die Website war nicht erreichbar.
+	The site stopped answering.	Die Website antwortet nicht mehr.
+	The PDF could not be read.	Das PDF konnte nicht gelesen werden.
+	This page has no picture to show.	Diese Seite hat kein Bild zum Anzeigen.
+	Link Preview	Linkvorschau
+	Not available on this computer.	Auf diesem Computer nicht verfügbar.
+	Looking for music…	Musik wird gesucht…
+	Open Spotify	Spotify öffnen
+	Hide Music Player	Musikplayer ausblenden
+	Nothing is playing.	Es läuft nichts.
+	Pause	Pause
+	Play	Wiedergeben
+	Next song	Nächstes Lied
+	Previous song	Vorheriges Lied
+	Place in the song	Stelle im Lied
+	Say what the colours of this board mean.	Sag, was die Farben dieses Boards bedeuten.
+	Meaning	Bedeutung
+	Remove	Entfernen
+	Add a Colour	Farbe hinzufügen
+	This page is empty.	Diese Seite ist leer.
+	See It	Zeigen
+	unknown	unbekannt
+	Made: {date}	Erstellt: {date}
+	Words changed: {date}	Text geändert: {date}
+	Opening {name}…	{name} wird geöffnet…
+	Drop pictures here, paste, or press T to write.	Lege Bilder hier ab, füge etwas ein oder drücke T zum Schreiben.
+	Opened last	Zuletzt geöffnet
+	Wheel	Mausrad
+	Click	Klick
+	Drag	Ziehen
+	Zoom	Zoom
+	Move around	Umhersehen
+	Middle button	Mittlere Taste
+	Move sideways	Seitwärts bewegen
+	Choose more	Mehr auswählen
+	Choose less	Weniger auswählen
+	Snap to others	An anderen ausrichten
+	Out of a group	Aus einer Gruppe heraus
+	Open a link	Link öffnen
+	About	Über
+	Version {number}	Version {number}
+	An infinite board for pictures and notes.	Ein endloses Board für Bilder und Notizen.
+	Close	Schließen
+	Move Layer	Ebene verschieben
+	There is nothing to paste.	Es gibt nichts einzufügen.
+	Paste Email	E-Mail einfügen
+	Paste Text	Text einfügen
+	Show as Card	Als Karte zeigen
+	Show as Picture	Als Bild zeigen
+	Opacity	Deckkraft
+	Outline	Kontur
+	Turn the Page	Umblättern
+	Choose a note or a picture to pin.	Wähle eine Notiz oder ein Bild zum Anheften.
+	Pins	Pins
+	Fold Pin	Pin einklappen
+	Unpin	Lösen
+	Move Pin	Pin verschieben
+	Open Pin	Pin aufklappen
+	Pin	Anheften
+	Resize Pin	Pin-Größe ändern
+	Use it	Verwenden
+	Not plugged in	Nicht angeschlossen
+	Not on this system yet	Auf diesem System noch nicht verfügbar
+	Found, but another program keeps it	Gefunden, aber ein anderes Programm belegt sie
+	Zoom by	Zoomen durch
+	Pushing and pulling	Drücken und Ziehen
+	Lifting and pressing	Anheben und Niederdrücken
+	Speed of moving	Tempo beim Bewegen
+	Speed of zooming	Tempo beim Zoomen
+	The other way round	Umgekehrt
+	Left and right	Links und rechts
+	Up and down	Auf und ab
+	Save the changes?	Änderungen speichern?
+	"{name}" has changes that are not in its file yet.	"{name}" hat Änderungen, die noch nicht in der Datei sind.
+	Don't Save	Nicht speichern
+	Saved somewhere else	Anderswo gespeichert
+	"{name}" was saved by another computer or program since it was opened here. Replacing it loses what was done there.	"{name}" wurde von einem anderen Computer oder Programm gespeichert, seit es hier geöffnet wurde. Beim Ersetzen geht verloren, was dort gemacht wurde.
+	Save as a Copy…	Als Kopie speichern…
+	Replace It	Ersetzen
+	Compact the file?	Datei verkleinern?
+	Large pictures become JPEG files, a little less exact and much smaller. PDFs and transparent pictures stay as they are. The board is not saved until you save it, and this can be undone until then.	Große Bilder werden zu JPEG-Dateien, etwas weniger genau und viel kleiner. PDFs und durchsichtige Bilder bleiben, wie sie sind. Das Board wird erst gespeichert, wenn du es speicherst, und bis dahin lässt sich das rückgängig machen.
+	Compact	Verkleinern
+	Delete the page?	Seite löschen?
+	"{page}" goes with everything on it. This cannot be undone.	"{page}" verschwindet mit allem, was darauf ist. Das lässt sich nicht rückgängig machen.
+	Word Stamp	Wortstempel
+	Up to 10 letters.	Bis zu 10 Buchstaben.
+	Use It	Verwenden
+	Keep it in this board	In diesem Board behalten
+	The pictures are {size} MB smaller.	Die Bilder sind {size} MB kleiner.
+	Nothing found.	Nichts gefunden.
+	Nothing found	Nothing found
+	{number} of {count}	{number} von {count}
+	{count} found	{count} gefunden
+	Previous (Shift+F3)	Vorheriges (Shift+F3)
+	Next (F3)	Nächstes (F3)
+	Go Back	Zurück
+	Back to where you were before searching	Zurück an die Stelle vor der Suche
+	Close (Esc)	Schließen (Esc)
+	Picture	Bild
+	Drawing	Zeichnung
+	Element	Element
+kind	Group	Gruppe
+	Settings	Einstellungen
+	Language	Sprache
+	Window	Fenster
+	Always on top	Immer im Vordergrund
+	Hide the menu	Menü ausblenden
+	Reading	Lesen
+	Bold beginnings of words	Fette Wortanfänge
+	Pasted links	Eingefügte Links
+	Get the picture of the page	Bild der Seite holen
+	Show it	Anzeigen
+	Background	Hintergrund
+	Grid	Raster
+	Snap to it	Daran ausrichten
+	Made of	Besteht aus
+	Dots	Punkten
+	Lines	Linien
+	Distance	Abstand
+	Grid colour	Rasterfarbe
+	New notes	Neue Notizen
+	New lines	Neue Linien
+	Gap when arranging	Abstand beim Anordnen
+	Text in the Pins panel	Text im Pin-Bereich
+	Wheel towards you	Mausrad zu dir hin
+	Comes closer	Kommt näher
+	Goes away	Geht weiter weg
+	Zoom speed	Zoomtempo
+	Click the keys of a command, then press the new ones. Del for none.	Klicke auf die Tasten eines Befehls und drücke dann die neuen. Del für keine.
+	Press the keys…	Drücke die Tasten…
+	Usual	Standard
+	{keys} was for "{name}", which has no keys now.	{keys} gehörte zu "{name}" und hat dort jetzt keine Tasten mehr.
+	Same as the computer	Wie der Computer
+	PNG picture	PNG-Bild
+	SVG drawing	SVG-Zeichnung
+	There is nothing to export on this page.	Auf dieser Seite gibt es nichts zu exportieren.
+	Exported {name}.	{name} exportiert.
+	It could not be written: {error}	Schreiben nicht möglich: {error}
+	Exporting…	Wird exportiert…
+	the graphics card could not draw it	Die Grafikkarte konnte es nicht zeichnen
+	It could not be exported: {error}.	Export nicht möglich: {error}.
+	there is no folder for it	es gibt keinen Ordner für das Wörterbuch
+	There is no folder for the dictionary.	Es gibt keinen Ordner für das Wörterbuch.
+	The dictionary could not be saved: {error}	Das Wörterbuch konnte nicht gespeichert werden: {error}
+	What came is not the dictionary, so it was not kept.	Was ankam, ist nicht das Wörterbuch und wurde daher nicht behalten.
+	The dictionaries could not be read.	Die Wörterbücher konnten nicht gelesen werden.
+	It could not be fetched.	Es konnte nicht geholt werden.
+	{name} is ready.	{name} ist bereit.
+	Getting {name}…	{name} wird geholt…
+	Spelling in {name} is not installed.	Die Rechtschreibung für {name} ist nicht installiert.
+	Install ({size})	Installieren ({size})
+	No suggestions	Keine Vorschläge
+	Add to Dictionary	Zum Wörterbuch hinzufügen
+	The word could not be saved: {error}	Das Wort konnte nicht gespeichert werden: {error}
+	While writing a note	Beim Schreiben einer Notiz
+	Underline words that are not known	Unbekannte Wörter unterstreichen
+	Correct common slips	Häufige Tippfehler korrigieren
+	First language	Erste Sprache
+	Second language	Zweite Sprache
+	None	Keine
+	✔ Found on this computer	✔ An diesem Computer gefunden
+	Not found on this computer	An diesem Computer nicht gefunden
+	Touch screen	Touchscreen
+	One finger	Ein Finger
+	Moves the board	Bewegt das Board
+	Works like the mouse	Wirkt wie die Maus
+	Two fingers	Zwei Finger
+	Zoom as well as move	Zoomen und bewegen
+	With fingers too, not only the pen	Auch mit Fingern, nicht nur mit dem Stift
+	Buttons	Schaltflächen
+	Larger, easier to touch	Größer, leichter zu treffen
+	Pen	Stift
+	Pressing harder	Fester drücken
+	Draws thicker lines	Zeichnet dickere Linien
+	Button on the pen	Taste am Stift
+	Opens the menu	Öffnet das Menü
+	Nothing special	Nichts Besonderes
+	Eraser of the pen	Radierer des Stifts
+	Takes drawings away	Entfernt Zeichnungen
+	Erase	Radieren
+	Used before	Zuletzt benutzt
+	New Note	Notiz
+	Write	Schreiben
+	Text Colour	Textfarbe
+	Everywhere	Überall
+	Only Pinned	Nur Angeheftete
+	Not Pinned	Nicht Angeheftete
+	No Filter	Kein Filter
+	Emails	E-Mails
+	Any Stamp	Beliebiger Stempel
+	Larger Text	Größer
+	Smaller Text	Kleiner
+	Align	Ausrichten

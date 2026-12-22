@@ -1,0 +1,436 @@
+# Dansk (da) words of BoardCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+# The rules are those of craft-i18n. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary, or comes from the shared catalogs of craft-i18n (MIT OR Apache-2.0).
+# No other product's localisation was consulted or copied; add entries the same way.
+@id	language.name	Dansk
+	New Board	Ny tavle
+	Open…	Åbn…
+	Save	Gem
+	Save As…	Gem som…
+	Compact File…	Komprimer fil…
+	Export Board as Picture…	Eksportér tavlen som billede…
+	Export Pictures to a Folder…	Eksportér billeder til en mappe…
+	Settings…	Indstillinger…
+	Quit	Afslut
+	Undo	Fortryd
+	Redo	Gør om
+	Cut	Klip
+	Copy	Kopiér
+	Paste	Indsæt
+	Delete	Slet
+	Select All	Markér alt
+	Select Nothing	Markér intet
+	Find…	Søg…
+	Find Next	Find næste
+	Find Previous	Find forrige
+	See Everything	Vis alt
+	See the Selection	Vis det markerede
+	Zoom In	Zoom ind
+	Zoom Out	Zoom ud
+	Show Grid	Vis gitter
+	Snap to Grid	Fastgør til gitter
+	Fast Reading	Hurtig læsning
+	Layers	Lag
+	Legend	Forklaring
+	Music Player	Musikafspiller
+	Fold the Pins Away	Fold nålene sammen
+	Full Screen	Fuldskærm
+	Always on Top	Altid øverst
+	Hide the Menu	Skjul menuen
+	Move the Window	Flyt vinduet
+	Pictures or PDF…	Billeder eller PDF…
+	Note	Note
+	Task List	Opgaveliste
+	Table	Tabel
+	Sketch	Skitse
+	Line	Linje
+	Curve	Kurve
+	Arrow	Pil
+	Curved Arrow	Buet pil
+	Circle	Cirkel
+	Square	Firkant
+	Triangle	Trekant
+	Pentagon	Femkant
+	Hexagon	Sekskant
+	Page	Side
+	Crop	Beskær
+	Grey	Grå
+	Caption	Billedtekst
+	Thicker Outline	Tykkere omrids
+	Thinner Outline	Tyndere omrids
+	More Opaque	Mere dækkende
+	More Transparent	Mere gennemsigtig
+	Show Link as Card	Vis link som kort
+	Show Link as Text	Vis link som tekst
+	Next Page of the PDF	Næste side i PDF-filen
+	Previous Page of the PDF	Forrige side i PDF-filen
+	Bold	Fed
+	Italic	Kursiv
+	Underline	Understreget
+	Strikethrough	Gennemstreget
+	Larger	Større
+	Smaller	Mindre
+	Align Left	Juster venstre
+	Align to the Middle	Centrér
+	Align Right	Juster højre
+	List	Liste
+	Numbered List	Nummereret liste
+	Tasks	Opgaver
+	Number the Tasks	Nummerér opgaverne
+	Space Out Lines	Giv linjerne mere luft
+	Title	Titel
+	Show Link Preview	Vis linkeksempel
+	Pin to the Window	Fastgør til vinduet
+	Group	Gruppér
+	Ungroup	Afgruppér
+	Lock Group	Lås gruppe
+	Bring to the Top	Læg øverst
+	Send to the Bottom	Læg nederst
+	Flip Left to Right	Vend vandret
+	Flip Upside Down	Vend lodret
+	Turn Right	Drej til højre
+	Turn Left	Drej til venstre
+	Reset Size and Turn	Nulstil størrelse og drejning
+	Arrange Close Together	Arrangér tæt sammen
+	Arrange in a Row	Arrangér i en række
+	Arrange in a Column	Arrangér i en kolonne
+	Arrange in a Square	Arrangér i et kvadrat
+	Same Height	Samme højde
+	Same Width	Samme bredde
+	Same Size	Samme størrelse
+	Pick a Colour from the Board	Hent en farve fra tavlen
+	Connect to Claude…	Forbind til Claude…
+	Shortcuts	Genveje
+	About BoardCraft	Om BoardCraft
+	File	Fil
+	Edit	Redigér
+	View	Vis
+	Insert	Indsæt
+	Images	Billeder
+	Text	Tekst
+	Arrange	Arrangér
+	Help	Hjælp
+	General	Generelt
+	Board	Tavle
+	Elements	Elementer
+	Spelling	Stavekontrol
+	Mouse	Mus
+	Pen and Touch	Pen og berøring
+	3D Mouse	3D-mus
+	Undone	Fortrudt
+	Done again	Gentaget
+	Snapping to the grid.	Fastgør til gitteret.
+	No longer snapping to the grid.	Fastgør ikke længere til gitteret.
+	The menu is hidden. Right-click the board to bring it back.	Menuen er skjult. Højreklik på tavlen for at få den tilbage.
+	Drag anywhere to move the window. Ctrl+M or Esc when done.	Træk hvor som helst for at flytte vinduet. Ctrl+M eller Esc, når du er færdig.
+	The settings could not be saved: {error}	Indstillingerne kunne ikke gemmes: {error}
+	Flip	Vend
+	Turn	Drej
+	Reset	Nulstil
+	Make Equal	Gør ens
+	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Den del af BoardCraft, som Claude taler med, mangler. Installer BoardCraft igen.
+	my last board	min seneste tavle
+	Give me an overview of {board}	Giv mig et overblik over {board}
+	What changed on {board} this month?	Hvad er ændret på {board} i denne måned?
+	What is still to do on {board}?	Hvad mangler der at blive gjort på {board}?
+	Describe the pictures in "{group}" on {board}	Beskriv billederne i "{group}" på {board}
+	Describe the pictures on {board}	Beskriv billederne på {board}
+	Connect to Claude	Forbind til Claude
+	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Spørg Claude om dine tavler: hvad der står på dem og hvor, hvad der blev lavet hvornår, og hvad billederne viser.
+	Claude is not on this computer yet.	Claude er ikke på denne computer endnu.
+	Get the Claude app	Hent Claude-appen
+	Boards that Claude may read	Tavler, som Claude må læse
+	Choose…	Vælg…
+	No folder chosen	Ingen mappe valgt
+	All boards in this folder, and in the folders inside it.	Alle tavler i denne mappe og i mapperne i den.
+	The board that is open is not in this folder.	Den åbne tavle er ikke i denne mappe.
+	Claude app	Claude-appen
+	Not installed	Ikke installeret
+	Not connected	Ikke forbundet
+	✔ Connected	✔ Forbundet
+	Use This Folder	Brug denne mappe
+	Connect	Forbind
+	Disconnect	Afbryd
+	Close Claude completely and open it again, so that it sees the boards.	Luk Claude helt, og åbn det igen, så det kan se tavlerne.
+	Then ask Claude, for example	Spørg så Claude, for eksempel
+	Copied. Paste it in Claude.	Kopieret. Sæt det ind i Claude.
+	Page {count}	Side {count}
+	Unlock Group	Lås gruppe op
+	Open Recent	Åbn seneste
+	Rename	Omdøb
+	Tab Colour	Fanefarve
+	No Colour	Ingen farve
+	New Page	Ny side
+	Delete Page…	Slet side…
+	New page	Ny side
+	Select (Esc)	Markér (Esc)
+	Draw lines and shapes	Tegn linjer og former
+	Stamps	Stempler
+	Line colour	Linjefarve
+	Question	Spørgsmål
+	Seen	Set
+	No	Nej
+	Done	Færdig
+	Attention	OBS
+	Waiting	Venter
+	Words	Ord
+	New Word Stamp…	Nyt ordstempel…
+	Remove Saved Stamp	Fjern gemt stempel
+	Drag the corners.	Træk i hjørnerne.
+	Cancel	Annullér
+	Caption colour	Billedtekstens farve
+	Outline colour	Omridsfarve
+	Group colour	Gruppefarve
+	Text colour	Tekstfarve
+	No Highlight	Ingen fremhævning
+	Highlight	Fremhævning
+	Note colour	Notefarve
+	Row Above	Række over
+	Row Below	Række under
+	Column to the Left	Kolonne til venstre
+	Column to the Right	Kolonne til højre
+	Delete Row	Slet række
+	Delete Column	Slet kolonne
+	Join Cells	Flet celler
+	Split Cell	Opdel celle
+	Heading Row	Overskriftsrække
+	Delete Table	Slet tabel
+	Cell colour	Cellefarve
+	Like the Rest	Som resten
+	Title colour	Titelfarve
+	Title to the left or in the middle	Titel til venstre eller i midten
+	No Outline	Intet omrids
+	Line width	Linjetykkelse
+	Line Width	Linjetykkelse
+	Title Colour	Titelfarve
+	Title Side	Titlens side
+	Colour	Farve
+	Move	Flyt
+	Resize	Ændr størrelse
+	Column Width	Kolonnebredde
+	Move Task	Flyt opgave
+	Task	Opgaveliste
+	Finished Tasks	Færdige opgaver
+	Stamps go on an element: click a picture, a note or a group.	Stempler sættes på et element: klik på et billede, en note eller en gruppe.
+	Picked {color}. It is copied too.	{color} hentet. Den er også kopieret.
+	Draw	Tegn
+	Move Line End	Flyt
+	Stamp	Stempel
+	The board could not be read.	Tavlen kunne ikke læses.
+	Boards	Tavler
+	All files	Alle filer
+	Saved {name}.	{name} er gemt.
+	This board was saved somewhere else.	Denne tavle blev gemt et andet sted.
+	Save Mine as a Copy…	Gem min som en kopi…
+	Reload, Losing Mine	Genindlæs og mist min
+	Reload	Genindlæs
+	Not Now	Ikke nu
+	Pictures and PDFs	Billeder og PDF-filer
+	{name} could not be read.	{name} kunne ikke læses.
+	{count} files could not be read.	{count} filer kunne ikke læses.
+	This picture cannot be read.	Dette billede kan ikke læses.
+	Some pictures could not be written: {error}	Nogle billeder kunne ikke skrives: {error}
+	{count} pictures are in {name}.	{count} billeder er i {name}.
+	Paste Picture	Indsæt billede
+	Only links to the web and to mail addresses can be opened.	Kun links til internettet og til mailadresser kan åbnes.
+	This link is not a proper address.	Dette link er ikke en gyldig adresse.
+	It could not be opened: {error}	Det kunne ikke åbnes: {error}
+	The email could not be opened: {error}	Mailen kunne ikke åbnes: {error}
+	This email cannot be read.	Denne mail kan ikke læses.
+	The site refused with number {code}.	Webstedet afviste med nummer {code}.
+	The site could not be reached.	Webstedet kunne ikke nås.
+	The site stopped answering.	Webstedet holdt op med at svare.
+	The PDF could not be read.	PDF-filen kunne ikke læses.
+	This page has no picture to show.	Denne side har intet billede at vise.
+	Link Preview	Linkeksempel
+	Not available on this computer.	Ikke tilgængelig på denne computer.
+	Looking for music…	Leder efter musik…
+	Open Spotify	Åbn Spotify
+	Hide Music Player	Skjul musikafspilleren
+	Nothing is playing.	Der spilles ikke noget.
+	Pause	Pause
+	Play	Afspil
+	Next song	Næste sang
+	Previous song	Forrige sang
+	Place in the song	Sted i sangen
+	Say what the colours of this board mean.	Fortæl, hvad farverne på denne tavle betyder.
+	Meaning	Betydning
+	Remove	Fjern
+	Add a Colour	Tilføj en farve
+	This page is empty.	Denne side er tom.
+	See It	Vis
+	unknown	ukendt
+	Made: {date}	Oprettet: {date}
+	Words changed: {date}	Tekst ændret: {date}
+	Opening {name}…	Åbner {name}…
+	Drop pictures here, paste, or press T to write.	Slip billeder her, sæt ind, eller tryk på T for at skrive.
+	Opened last	Senest åbnet
+	Wheel	Hjul
+	Click	Klik
+	Drag	Træk
+	Zoom	Zoom
+	Move around	Flyt rundt
+	Middle button	Midterknap
+	Move sideways	Flyt sidelæns
+	Choose more	Markér flere
+	Choose less	Markér færre
+	Snap to others	Fastgør til andre
+	Out of a group	Ud af en gruppe
+	Open a link	Åbn et link
+	About	Om
+	Version {number}	Version {number}
+	An infinite board for pictures and notes.	En uendelig tavle til billeder og noter.
+	Close	Luk
+	Move Layer	Flyt lag
+	There is nothing to paste.	Der er intet at sætte ind.
+	Paste Email	Indsæt mail
+	Paste Text	Indsæt tekst
+	Show as Card	Vis som kort
+	Show as Picture	Vis som billede
+	Opacity	Dækkeevne
+	Outline	Omrids
+	Turn the Page	Vend siden
+	Choose a note or a picture to pin.	Vælg en note eller et billede, der skal fastgøres.
+	Pins	Nåle
+	Fold Pin	Fold nål sammen
+	Unpin	Frigør
+	Move Pin	Flyt nål
+	Open Pin	Åbn nål
+	Pin	Fastgør
+	Resize Pin	Ændr nålens størrelse
+	Use it	Brug den
+	Not plugged in	Ikke tilsluttet
+	Not on this system yet	Endnu ikke på dette system
+	Found, but another program keeps it	Fundet, men et andet program bruger den
+	Zoom by	Zoom ved at
+	Pushing and pulling	Skubbe og trække
+	Lifting and pressing	Løfte og trykke ned
+	Speed of moving	Hastighed ved flytning
+	Speed of zooming	Hastighed ved zoom
+	The other way round	Den anden vej
+	Left and right	Venstre og højre
+	Up and down	Op og ned
+	Save the changes?	Gem ændringerne?
+	"{name}" has changes that are not in its file yet.	"{name}" har ændringer, der ikke er i filen endnu.
+	Don't Save	Gem ikke
+	Saved somewhere else	Gemt et andet sted
+	"{name}" was saved by another computer or program since it was opened here. Replacing it loses what was done there.	"{name}" er blevet gemt af en anden computer eller et andet program, siden den blev åbnet her. Hvis du erstatter den, går det tabt, som blev lavet der.
+	Save as a Copy…	Gem som en kopi…
+	Replace It	Erstat
+	Compact the file?	Komprimer filen?
+	Large pictures become JPEG files, a little less exact and much smaller. PDFs and transparent pictures stay as they are. The board is not saved until you save it, and this can be undone until then.	Store billeder bliver til JPEG-filer, lidt mindre nøjagtige og meget mindre. PDF-filer og gennemsigtige billeder forbliver, som de er. Tavlen gemmes først, når du gemmer den, og indtil da kan dette fortrydes.
+	Compact	Komprimer
+	Delete the page?	Slet siden?
+	"{page}" goes with everything on it. This cannot be undone.	"{page}" forsvinder med alt, hvad der er på den. Det kan ikke fortrydes.
+	Word Stamp	Ordstempel
+	Up to 10 letters.	Højst 10 bogstaver.
+	Use It	Brug den
+	Keep it in this board	Behold det på denne tavle
+	The pictures are {size} MB smaller.	Billederne er {size} MB mindre.
+	Nothing found.	Intet fundet.
+	Nothing found	Intet fundet
+	{number} of {count}	{number} af {count}
+	{count} found	{count} fundet
+	Previous (Shift+F3)	Forrige (Shift+F3)
+	Next (F3)	Næste (F3)
+	Go Back	Gå tilbage
+	Back to where you were before searching	Tilbage til hvor du var før søgningen
+	Close (Esc)	Luk (Esc)
+	Picture	Billede
+	Drawing	Tegning
+	Element	Element
+kind	Group	Gruppe
+	Settings	Indstillinger
+	Language	Sprog
+	Window	Vindue
+	Always on top	Altid øverst
+	Hide the menu	Skjul menuen
+	Reading	Læsning
+	Bold beginnings of words	Fed begyndelse på ord
+	Pasted links	Indsatte links
+	Get the picture of the page	Hent sidens billede
+	Show it	Vis
+	Background	Baggrund
+	Grid	Gitter
+	Snap to it	Fastgør til det
+	Made of	Består af
+	Dots	Prikker
+	Lines	Linjer
+	Distance	Afstand
+	Grid colour	Gitterfarve
+	New notes	Nye noter
+	New lines	Nye linjer
+	Gap when arranging	Mellemrum ved arrangering
+	Text in the Pins panel	Tekst i nålepanelet
+	Wheel towards you	Hjulet mod dig
+	Comes closer	Kommer tættere på
+	Goes away	Går længere væk
+	Zoom speed	Zoomhastighed
+	Click the keys of a command, then press the new ones. Del for none.	Klik på en kommandos taster, og tryk så på de nye. Del for ingen.
+	Press the keys…	Tryk på tasterne…
+	Usual	Standard
+	{keys} was for "{name}", which has no keys now.	{keys} hørte til "{name}", som nu ikke har nogen taster.
+	Same as the computer	Computerens
+	PNG picture	PNG-billede
+	SVG drawing	SVG-tegning
+	There is nothing to export on this page.	Der er intet at eksportere på denne side.
+	Exported {name}.	{name} er eksporteret.
+	It could not be written: {error}	Det kunne ikke skrives: {error}
+	Exporting…	Eksporterer…
+	the graphics card could not draw it	grafikkortet kunne ikke tegne det
+	It could not be exported: {error}.	Det kunne ikke eksporteres: {error}.
+	there is no folder for it	der er ingen mappe til ordbogen
+	There is no folder for the dictionary.	Der er ingen mappe til ordbogen.
+	The dictionary could not be saved: {error}	Ordbogen kunne ikke gemmes: {error}
+	What came is not the dictionary, so it was not kept.	Det, der kom, er ikke ordbogen, så det blev ikke beholdt.
+	The dictionaries could not be read.	Ordbøgerne kunne ikke læses.
+	It could not be fetched.	Den kunne ikke hentes.
+	{name} is ready.	{name} er klar.
+	Getting {name}…	Henter {name}…
+	Spelling in {name} is not installed.	Stavekontrol for {name} er ikke installeret.
+	Install ({size})	Installér ({size})
+	No suggestions	Ingen forslag
+	Add to Dictionary	Føj til ordbog
+	The word could not be saved: {error}	Ordet kunne ikke gemmes: {error}
+	While writing a note	Mens du skriver en note
+	Underline words that are not known	Understreg ukendte ord
+	Correct common slips	Ret almindelige slåfejl
+	First language	Første sprog
+	Second language	Andet sprog
+	None	Ingen
+	✔ Found on this computer	✔ Fundet på denne computer
+	Not found on this computer	Ikke fundet på denne computer
+	Touch screen	Berøringsskærm
+	One finger	Én finger
+	Moves the board	Flytter tavlen
+	Works like the mouse	Virker som musen
+	Two fingers	To fingre
+	Zoom as well as move	Zoomer og flytter
+	With fingers too, not only the pen	Også med fingrene, ikke kun med pennen
+	Buttons	Knapper
+	Larger, easier to touch	Større og lettere at ramme
+	Pen	Pen
+	Pressing harder	Trykke hårdere
+	Draws thicker lines	Tegner tykkere linjer
+	Button on the pen	Knap på pennen
+	Opens the menu	Åbner menuen
+	Nothing special	Ikke noget særligt
+	Eraser of the pen	Pennens viskelæder
+	Takes drawings away	Fjerner tegninger
+	Erase	Visk ud
+	Used before	Brugt før
+	New Note	Note
+	Write	Skriv
+	Text Colour	Tekstfarve
+	Everywhere	Overalt
+	Only Pinned	Kun fastgjorte
+	Not Pinned	Ikke fastgjorte
+	No Filter	Intet filter
+	Emails	Mails
+	Any Stamp	Ethvert stempel
+	Larger Text	Større
+	Smaller Text	Mindre
+	Align	Justér

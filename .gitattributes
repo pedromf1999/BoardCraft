@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.blk binary
+*.png binary
+# Exactly as published.
+assets/spelling/** -text

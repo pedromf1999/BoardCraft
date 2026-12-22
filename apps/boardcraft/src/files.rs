@@ -1,0 +1,515 @@
+//! Opening and saving, and files that come from elsewhere.
+
+use std::path::{Path, PathBuf};
+use std::sync::mpsc::{Receiver, TryRecvError, channel};
+use std::thread;
+use std::time::{Duration, Instant};
+
+use board_core::blk::{self, FileState, OpenError};
+use board_core::board::{Board, Item};
+use board_core::ops::{self, Arrangement};
+use board_core::picture;
+use board_render::{BoardPainter, Camera};
+use eframe::egui;
+
+use crate::app::App;
+use crate::document::{Document, file_name};
+use crate::language::{fill, tl};
+use crate::questions::{After, Question};
+
+/// How often the disk is asked whether the file is still the same.
+const WATCH_EVERY: Duration = Duration::from_secs(2);
+/// How much of the window new pictures take.
+const NEW_PICTURE: f64 = 0.5;
+
+/// A file being read in the background.
+pub struct Opening {
+    path: PathBuf,
+    result: Receiver<Result<(Board, Option<FileState>), OpenError>>,
+    /// Reading the same file again: the place that was in view stays.
+    keep: Option<(i64, Camera)>,
+}
+
+impl Opening {
+    pub fn start(path: PathBuf) -> Self {
+        let (sender, result) = channel();
+        let file = path.clone();
+        thread::spawn(move || {
+            // The state first: a save in between shows as a change.
+            let state = FileState::read(&file);
+            let _ = sender.send(blk::open(&file).map(|board| (board, state)));
+        });
+        Self {
+            path,
+            result,
+            keep: None,
+        }
+    }
+
+    pub fn name(&self) -> String {
+        file_name(&self.path)
+    }
+}
+
+/// Looks out for the open file being saved by another program or computer.
+#[derive(Default)]
+pub struct Watch {
+    asked: Option<Instant>,
+    /// The file as it was found when it had changed.
+    found: Option<FileState>,
+    /// The person knows, and goes on.
+    dismissed: Option<FileState>,
+    pub is_changed: bool,
+}
+
+impl App {
+    pub fn open_file(&mut self, path: PathBuf) {
+        self.opening = Some(Opening::start(path));
+    }
+
+    pub fn finish_opening(&mut self, ctx: &egui::Context) {
+        let Some(opening) = &mut self.opening else {
+            return;
+        };
+        let result = match opening.result.try_recv() {
+            Err(TryRecvError::Empty) => {
+                ctx.request_repaint_after(Duration::from_millis(10));
+                return;
+            }
+            Err(TryRecvError::Disconnected) => Err(tl("The board could not be read.").to_owned()),
+            Ok(result) => result.map_err(|error| error.to_string()),
+        };
+        let (path, keep) = (std::mem::take(&mut opening.path), opening.keep.take());
+        self.opening = None;
+        match result {
+            Err(error) => {
+                self.settings.recent.retain(|recent| *recent != path);
+                self.say(&format!("{}: {error}", file_name(&path)));
+            }
+            Ok((board, state)) => {
+                self.show_board(ctx, board);
+                self.doc.path = Some(path.clone());
+                self.doc.state = state;
+                if let Some((page, camera)) = keep {
+                    let pages = &self.doc.editor.board().pages;
+                    if let Some(at) = pages.iter().position(|other| other.id == page) {
+                        self.doc.editor.show_page(at);
+                        self.doc.look_at(camera);
+                    }
+                }
+                if let Some(camera) = self.first_view.take() {
+                    self.doc.look_at(camera);
+                }
+                self.settings.opened(&path);
+                self.settings_changed = true;
+            }
+        }
+    }
+
+    fn show_board(&mut self, ctx: &egui::Context, board: Board) {
+        self.writing = None;
+        self.naming = None;
+        self.exporting = None;
+        self.cropping = None;
+        self.drag = None;
+        self.last_stamp = None;
+        self.forget_search();
+        self.watch = Watch::default();
+        self.doc = Document::new(board, BoardPainter::new(&self.render, ctx));
+    }
+
+    /// Leaves the open board for something else, unless there is something
+    /// to save first.
+    pub fn leave_board(&mut self, ctx: &egui::Context, after: After) {
+        self.finish_crop(true);
+        if self.doc.editor.has_unsaved_changes() {
+            self.question = Some(Question::SaveFirst(after));
+        } else {
+            self.go_on(ctx, after);
+        }
+    }
+
+    pub fn go_on(&mut self, ctx: &egui::Context, after: After) {
+        match after {
+            After::New => self.show_board(ctx, Board::default()),
+            After::ChooseFile if self.is_alone => {}
+            After::ChooseFile => {
+                let dialog = rfd::FileDialog::new()
+                    .add_filter(tl("Boards"), &blk::ENDINGS)
+                    .add_filter(tl("All files"), &["*"]);
+                if let Some(path) = dialog.pick_file() {
+                    self.open_file(path);
+                }
+            }
+            After::Open(path) => self.open_file(path),
+            After::Reload => {
+                let keep = self
+                    .doc
+                    .view()
+                    .camera
+                    .map(|camera| (self.doc.editor.page_id(), camera));
+                if let Some(path) = self.doc.path.clone() {
+                    let mut opening = Opening::start(path);
+                    opening.keep = keep;
+                    self.opening = Some(opening);
+                }
+            }
+            After::Quit => self.close(ctx),
+        }
+    }
+
+    /// Returns whether the board is in its file now.
+    pub fn save(&mut self, ctx: &egui::Context) -> bool {
+        let path = self.doc.path.clone();
+        // A board of BeeRef keeps its file; ours goes beside it. One of
+        // Blackboard is saved where it is, for whoever goes on using it there.
+        let path = path.filter(|path| !blk::has_ending(path, "bee"));
+        let Some(path) = path else {
+            return self.save_as(ctx);
+        };
+        if self.is_saved_elsewhere(&path) {
+            self.question = Some(Question::SavedElsewhere);
+            return false;
+        }
+        self.save_to(ctx, &path, false)
+    }
+
+    fn is_saved_elsewhere(&self, path: &Path) -> bool {
+        let Some(state) = &self.doc.state else {
+            return false;
+        };
+        if state.looks_unchanged(path) {
+            return false;
+        }
+        FileState::read(path).is_some_and(|now| !now.is_same_save(state))
+    }
+
+    /// Also how a board is converted: the dialog offers both endings.
+    pub fn save_as(&mut self, ctx: &egui::Context) -> bool {
+        let path = self.doc.path.as_deref().unwrap_or(Path::new("Board"));
+        let name = file_name(&path.with_extension(blk::OURS));
+        self.ask_where_to_save(ctx, &name)
+    }
+
+    /// `Board (PC-NAME).bcraft`, beside the file that was changed elsewhere.
+    pub fn save_as_copy(&mut self, ctx: &egui::Context) -> bool {
+        let computer = std::env::var("COMPUTERNAME")
+            .or_else(|_| std::env::var("HOSTNAME"))
+            .unwrap_or_else(|_| "copy".to_owned());
+        let stem = self.doc.path.as_deref().and_then(Path::file_stem);
+        let stem = stem.unwrap_or_default().to_string_lossy();
+        let path = self.doc.path.as_deref();
+        let is_blackboard = path.is_some_and(|path| blk::has_ending(path, blk::BLACKBOARD));
+        let ending = if is_blackboard {
+            blk::BLACKBOARD
+        } else {
+            blk::OURS
+        };
+        self.ask_where_to_save(ctx, &format!("{stem} ({computer}).{ending}"))
+    }
+
+    fn ask_where_to_save(&mut self, ctx: &egui::Context, name: &str) -> bool {
+        if self.is_alone {
+            // Nobody is there to answer.
+            return false;
+        }
+        // The first is what a name without an ending gets.
+        let mut kinds = [("BoardCraft", blk::OURS), ("Blackboard", blk::BLACKBOARD)];
+        if blk::has_ending(Path::new(name), blk::BLACKBOARD) {
+            kinds.reverse();
+        }
+        let mut dialog = rfd::FileDialog::new().set_file_name(name);
+        for (kind, ending) in kinds {
+            dialog = dialog.add_filter(kind, &[ending]);
+        }
+        if let Some(folder) = self.doc.path.as_deref().and_then(Path::parent) {
+            dialog = dialog.set_directory(folder);
+        }
+        let Some(path) = dialog.save_file() else {
+            return false;
+        };
+        self.save_to(ctx, &blk::named_as_board(&path), false)
+    }
+
+    pub fn save_to(&mut self, ctx: &egui::Context, path: &Path, replace: bool) -> bool {
+        if self.writing.is_some() {
+            // What is written so far counts, and writing goes on.
+            self.show_writing();
+        }
+        let thumbnail = self.thumbnail(ctx);
+        match self.doc.save(path, replace, thumbnail) {
+            Ok(()) => {
+                self.watch = Watch::default();
+                self.settings.opened(path);
+                self.settings_changed = true;
+                self.say(&fill("Saved {name}.", &[("name", &file_name(path))]));
+                true
+            }
+            Err(error) => {
+                self.say(&error.to_string());
+                false
+            }
+        }
+    }
+
+    /// Asks the disk now and then. A file that changed has to be the same
+    /// twice in a row, so that one still arriving is left alone.
+    pub fn watch_file(&mut self, ctx: &egui::Context) {
+        let (Some(path), Some(state)) = (&self.doc.path, &self.doc.state) else {
+            return;
+        };
+        if self.measurement.is_some() {
+            return;
+        }
+        let is_time = self
+            .watch
+            .asked
+            .is_none_or(|asked| asked.elapsed() >= WATCH_EVERY);
+        ctx.request_repaint_after(WATCH_EVERY);
+        if !is_time || self.opening.is_some() {
+            return;
+        }
+        self.watch.asked = Some(Instant::now());
+        if state.looks_unchanged(path) {
+            self.watch.found = None;
+            self.watch.is_changed = false;
+            return;
+        }
+        let is_still = self
+            .watch
+            .found
+            .as_ref()
+            .is_some_and(|found| found.looks_unchanged(path));
+        if !is_still {
+            self.watch.found = FileState::read(path);
+            return;
+        }
+        let found = self.watch.found.as_ref();
+        let is_other = found.is_some_and(|found| !found.is_same_save(state));
+        self.watch.is_changed = is_other && self.watch.found != self.watch.dismissed;
+    }
+
+    pub fn saved_elsewhere_bar(&mut self, ctx: &egui::Context) {
+        if !self.watch.is_changed {
+            return;
+        }
+        let mut choice = None;
+        egui::Area::new(egui::Id::unique("saved elsewhere"))
+            .order(egui::Order::Foreground)
+            .pivot(egui::Align2::CENTER_TOP)
+            .fixed_pos(self.canvas_area.center_top() + egui::vec2(0.0, 64.0))
+            .show(ctx, |ui| {
+                crate::theme::floating().show(ui, |ui| {
+                    ui.horizontal(|ui| {
+                        ui.add_space(6.0);
+                        ui.label(tl("This board was saved somewhere else."));
+                        if self.doc.editor.has_unsaved_changes() {
+                            if ui.button(tl("Save Mine as a Copy…")).clicked() {
+                                choice = Some(0);
+                            }
+                            if ui.button(tl("Reload, Losing Mine")).clicked() {
+                                choice = Some(1);
+                            }
+                        } else if ui.button(tl("Reload")).clicked() {
+                            choice = Some(1);
+                        }
+                        if ui.button(tl("Not Now")).clicked() {
+                            choice = Some(2);
+                        }
+                    });
+                });
+            });
+        match choice {
+            Some(0) => {
+                self.save_as_copy(ctx);
+            }
+            Some(1) => self.go_on(ctx, After::Reload),
+            Some(_) => {
+                self.watch.dismissed.clone_from(&self.watch.found);
+                self.watch.is_changed = false;
+            }
+            None => {}
+        }
+    }
+
+    /// Asks for pictures and puts them on the board.
+    pub fn choose_pictures(&mut self, ctx: &egui::Context) {
+        if self.is_alone {
+            // Nobody is there to answer.
+            return;
+        }
+        let dialog = rfd::FileDialog::new()
+            .add_filter(
+                tl("Pictures and PDFs"),
+                &["png", "jpg", "jpeg", "webp", "gif", "bmp", "pdf"],
+            )
+            .add_filter(tl("All files"), &["*"]);
+        if let Some(files) = dialog.pick_files() {
+            self.add_files(ctx, &files);
+        }
+    }
+
+    /// Pictures become pictures, saved emails become notes.
+    pub fn add_files(&mut self, ctx: &egui::Context, files: &[PathBuf]) {
+        let mut items = Vec::new();
+        let mut unread = Vec::new();
+        for path in files {
+            let name = file_name(path);
+            let is_mail = path
+                .extension()
+                .is_some_and(|ending| ending.eq_ignore_ascii_case("eml"));
+            let item = std::fs::read(path).ok().and_then(|bytes| {
+                if is_mail {
+                    Some(board_core::mail::note(
+                        &bytes,
+                        &name,
+                        self.settings.note_color,
+                    ))
+                } else {
+                    ops::new_picture(bytes.into(), Some(&name))
+                }
+            });
+            match item {
+                Some(item) => items.push(item),
+                None => unread.push(name),
+            }
+        }
+        self.add_items(ctx, "Insert", items);
+        if let Some(first) = unread.first() {
+            self.say(&match unread.len() {
+                1 => fill("{name} could not be read.", &[("name", first)]),
+                count => fill(
+                    "{count} files could not be read.",
+                    &[("count", &count.to_string())],
+                ),
+            });
+        }
+    }
+
+    pub fn add_picture(&mut self, ctx: &egui::Context, bytes: Vec<u8>) {
+        match ops::new_picture(bytes.into(), None) {
+            Some(item) => self.add_items(ctx, "Paste Picture", vec![item]),
+            None => self.say(tl("This picture cannot be read.")),
+        }
+    }
+
+    /// New elements at the mouse, side by side when there are several.
+    /// Pictures come in as large as half of the window.
+    pub fn add_items(&mut self, ctx: &egui::Context, name: &'static str, items: Vec<Item>) {
+        let Some((at, sight)) = self.place_for_new(ctx) else {
+            return;
+        };
+        if items.is_empty() {
+            return;
+        }
+        self.menu_at = None;
+        let scene = self.doc.scene(ctx);
+        let holder = board_core::hit::group_at(self.doc.editor.board(), &scene, at, &[]);
+        let area = sight.area.size();
+        let pixel = sight.pixel();
+        let is_one = items.len() == 1;
+        let are_notes = items.iter().all(|item| item.kind == "text");
+        let ids = self.doc.editor.change(name, |edit| {
+            let mut z = ops::above_all(edit.board(), edit.page_id(), None);
+            let mut ids = Vec::new();
+            for mut item in items {
+                let size = item
+                    .picture
+                    .as_ref()
+                    .and_then(|file| picture::size_of(file, 0));
+                item.position = at;
+                item.scale = pixel;
+                if let Some([width, height]) = size.map(|size| size.map(f64::from)) {
+                    let across = f64::from(area.x) * NEW_PICTURE / width;
+                    let down = f64::from(area.y) * NEW_PICTURE / height;
+                    let scale = across.min(down) * pixel;
+                    item.scale = scale;
+                    item.position.x -= width * scale / 2.0;
+                    item.position.y -= height * scale / 2.0;
+                }
+                item.z = z;
+                z += 1.0;
+                ids.push(edit.add(item));
+            }
+            edit.select(ids.clone());
+            ids
+        });
+        if !is_one {
+            // Side by side needs their sizes, which the scene knows.
+            let scene = self.doc.scene(ctx);
+            let how = if are_notes {
+                Arrangement::Column
+            } else {
+                Arrangement::Optimal
+            };
+            let gap = 8.0 * pixel;
+            self.doc.editor.change(name, |edit| {
+                ops::arrange(edit, &scene, &ids, how, gap);
+            });
+            self.doc.editor.join_last_two();
+            let scene = self.doc.scene(ctx);
+            if let Some(bounds) = scene.bounds_of_all(&ids) {
+                let middle = bounds.center();
+                self.doc.editor.change(name, |edit| {
+                    let by = board_core::geom::Point::new(at.x - middle.x, at.y - middle.y);
+                    ops::move_by(edit, &ids, by);
+                });
+                self.doc.editor.join_last_two();
+            }
+        }
+        if holder.is_some() {
+            self.doc
+                .editor
+                .change(name, |edit| ops::put_in(edit, &ids, holder));
+            self.doc.editor.join_last_two();
+        }
+    }
+
+    /// Every picture of the page as a file of its own, as it came.
+    pub fn export_pictures(&mut self) {
+        if self.is_alone {
+            // Nobody is there to answer.
+            return;
+        }
+        let Some(folder) = rfd::FileDialog::new().pick_folder() else {
+            return;
+        };
+        let page = self.doc.editor.page_id();
+        let mut count = 0;
+        let mut error = None;
+        for item in self.doc.editor.board().items.values() {
+            let Some(bytes) = item.picture.as_ref().filter(|_| item.page == page) else {
+                continue;
+            };
+            let name = if item.picture_name.is_empty() {
+                format!("{:04}.{}", item.id, picture::file_ending(bytes))
+            } else {
+                file_name(Path::new(&item.picture_name))
+            };
+            match std::fs::write(free_name(&folder, &name), bytes) {
+                Ok(()) => count += 1,
+                Err(problem) => error = Some(problem),
+            }
+        }
+        self.say(&match error {
+            Some(error) => fill(
+                "Some pictures could not be written: {error}",
+                &[("error", &error.to_string())],
+            ),
+            None => fill(
+                "{count} pictures are in {name}.",
+                &[("count", &count.to_string()), ("name", &file_name(&folder))],
+            ),
+        });
+    }
+}
+
+/// `house.png`, or `house (2).png` when there is one already.
+fn free_name(folder: &Path, name: &str) -> PathBuf {
+    let whole = folder.join(name);
+    let (stem, ending) = name.rsplit_once('.').unwrap_or((name, "png"));
+    std::iter::once(whole)
+        .chain((2..).map(|count| folder.join(format!("{stem} ({count}).{ending}"))))
+        .find(|path| !path.exists())
+        .unwrap_or_default()
+}

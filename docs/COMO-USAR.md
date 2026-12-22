@@ -1,0 +1,189 @@
+# BoardCraft — Como usar
+
+## Instalar no Windows
+
+Há dois ficheiros, feitos por `packaging\windows\build.ps1` e deixados em
+`target\package\`:
+
+- **O instalador** (`boardcraft-0.2.0-windows-x64.msi`): instala só para o
+  teu utilizador, sem pedir administrador, e põe o BoardCraft no menu
+  Iniciar. Um duplo clique abre os `.bcraft` no BoardCraft. Os `.blk`
+  **continuam a abrir no Blackboard**; o BoardCraft
+  aparece em "Abrir com".
+- **O zip** (`…-portable.zip`): descompacta e corre, sem instalar.
+
+Nenhum dos dois está assinado. Por isso, o Windows pode avisar que não
+conhece o programa.
+
+## Antes de usar nos teus quadros
+
+O BoardCraft abre e grava também os `.blk`. Nesta primeira versão, trabalha
+numa **cópia** até confirmares que o Blackboard a abre como esperas.
+
+Se o mesmo ficheiro estiver aberto nos dois programas, quem o tiver aberto
+é avisado quando o outro grava.
+
+## `.bcraft` e `.blk`
+
+Os quadros novos gravam-se em **`.bcraft`**. Por dentro são iguais aos `.blk`
+do Blackboard, por isso passar de um para o outro não perde nada.
+
+- Um `.blk` aberto no BoardCraft **continua `.blk`** quando gravas, para o
+  poderes abrir no Blackboard.
+- **Para converter:** File → Save As, e escolhe "BoardCraft" ou
+  "Blackboard". Fica um ficheiro novo, e é nesse que continuas; o
+  antigo fica como estava.
+- O Blackboard não conhece os `.bcraft`: converte-os primeiro.
+
+Depois de converter ficas com dois quadros separados. O que mudares num não
+aparece no outro.
+
+## Descobrir os comandos
+
+- **F1** mostra os atalhos principais. Mudam-se em **File → Settings**.
+- A barra de ferramentas arrasta-se pela pega; a barra do elemento aparece
+  ao escolhê-lo; o botão direito tem o resto.
+- O **íman** da barra (ou **Shift+G**) encaixa na grelha o que moves ou
+  redimensionas. O botão ao lado mostra a grelha.
+- **File → Settings** tem tudo o resto, em separadores: geral, quadro,
+  elementos, ortografia, rato, caneta e toque, rato 3D e atalhos.
+
+## Língua
+
+O BoardCraft fala a língua do computador. Para escolher outra: **File →
+Settings → General → Language**. Há 30, e a mudança é imediata. Este guia usa
+os nomes em inglês.
+
+As traduções foram feitas com a ajuda de IA e ainda não foram revistas por
+quem fala cada língua. Se vires um erro, diz: cada uma é um ficheiro de texto
+em `locales/`. A língua do programa e as da ortografia são escolhas
+separadas.
+
+## Listas de tarefas
+
+Ao passar com o rato por uma tarefa, aparecem **seis pontos** antes do
+círculo. Arrasta-os para mudar a tarefa de lugar na lista.
+
+## Caneta e toque
+
+- **Um dedo** move o quadro; se um elemento estiver escolhido, move-o. Um
+  toque escolhe, e ficar com o dedo parado abre o menu do botão direito.
+- **Dois dedos** aproximam, afastam e movem.
+- **A caneta** faz o que o rato faz. Ao desenhar, mais força dá uma linha
+  mais grossa. A borracha da caneta tira desenhos.
+
+Em **File → Settings → Pen and Touch** vês se o computador tem ecrã tátil e
+caneta, e mudas o que faz um dedo, o botão da caneta e a borracha. **Larger,
+easier to touch** faz botões maiores.
+
+## Música
+
+**Ctrl+Shift+M**, o botão da nota musical ou **View → Music Player** mostram
+um pequeno leitor por cima do quadro, com o que está a tocar no computador:
+o Spotify, ou um vídeo no navegador. Se houver vários, o Spotify ganha.
+
+- Tem os botões para a música anterior, pausa e seguinte. A linha arrasta-se
+  para andar na música, quando o programa que toca o permite.
+- Arrasta-se para qualquer canto da janela, e fica lá da próxima vez.
+- Não precisa de conta nem de internet: pergunta ao Windows.
+- O volume muda-se no computador ou no próprio Spotify.
+
+## SpaceMouse
+
+Liga o SpaceMouse ao computador; o BoardCraft encontra-o sozinho, mesmo já
+aberto.
+
+- **Para os lados, para cima e para baixo:** o quadro acompanha a mão.
+- **Puxar para ti ou empurrar:** aproxima ou afasta, a partir do meio da
+  janela.
+- **Quanto mais força, mais depressa.** Um toque leve é lento e preciso.
+
+Em **File → Settings → 3D mouse** vês se está ligado e mudas as duas
+velocidades, o sentido de cada movimento, e se o zoom se faz a puxar e
+empurrar ou a levantar e carregar. Por agora, só no Windows.
+
+## Emails do Outlook
+
+- **Ligação ao email original:** no Outlook, copia a ligação do email e
+  cola-a no quadro com **Ctrl+V**. Fica uma nota com um envelope, que abre o
+  email no navegador ou no Outlook, conforme o que o Windows tiver escolhido
+  para essas ligações. Na versão web, a ligação é o endereço da página com o
+  email aberto. Se a ligação não trouxer o assunto, a nota chama-se "Email";
+  duplo clique no título muda-o.
+- **Email guardado:** guarda-o como `.eml` e arrasta o ficheiro para o
+  quadro. A nota fica com quem enviou, o texto e os anexos, e o envelope abre
+  essa cópia no programa de email.
+
+Arrastar um email diretamente do Outlook não funciona: o Outlook não entrega
+um ficheiro. Os `.msg` do Outlook clássico não são lidos.
+
+## Ortografia
+
+Na primeira nota que escreveres aparece um aviso com o botão **Install**, que
+descarrega o dicionário de português (1,6 MB, uma vez por computador). O
+inglês já vem incluído. Se carregares em **Not Now**, não há sublinhados nem
+correções, e o aviso volta quando abrires o programa outra vez.
+
+- As palavras desconhecidas ficam sublinhadas só enquanto escreves na nota.
+- **Botão direito** numa palavra sublinhada: sugestões e **Add to
+  Dictionary**. As tuas palavras ficam em
+  `%APPDATA%\BoardCraft\words.txt`.
+- Os erros comuns ("nao", "teh") corrigem-se ao acabar a palavra. **Ctrl+Z**
+  logo a seguir devolve o que escreveste.
+- As duas línguas e os dois interruptores estão em **File → Settings →
+  Spelling**.
+
+## Linha de comandos
+
+`boardcraft-cli.exe`, que vem com o instalador e no zip, trabalha com
+quadros sem abrir a janela. Escreve só `boardcraft-cli` para ver tudo.
+
+```powershell
+boardcraft-cli read quadro.bcraft
+```
+
+```powershell
+boardcraft-cli find quadro.bcraft parafusos
+```
+
+```powershell
+boardcraft-cli export quadro.bcraft quadro.svg
+```
+
+```powershell
+boardcraft-cli convert quadro.blk
+```
+
+O último faz um `quadro.bcraft` ao lado, ou o contrário se lhe deres um
+`.bcraft`. Nunca escreve por cima de um ficheiro que já exista.
+
+Os comandos que mudam um quadro (`add-note`, `add-picture`, `compact`)
+pedem que ele esteja fechado em todas as janelas.
+
+## Perguntar ao Claude
+
+1. Carrega no **balão com a estrela**, no fim da barra de ferramentas, ou em
+   **Help → Connect to Claude**.
+2. Escolhe a pasta dos quadros e carrega em **Connect**. Liga a app do Claude
+   e o Claude Code deste computador.
+3. Fecha o Claude por completo e volta a abri-lo.
+4. Pergunta-lhe o que quiseres. O painel tem exemplos: um clique copia-os.
+
+O que o Claude consegue ver:
+
+- **O mapa do quadro:** páginas, grupos, quanto há em cada um, o que querem
+  dizer as cores da legenda e em que meses se trabalhou.
+- **Tudo o que está escrito:** notas, títulos, descrições, tarefas, tabelas.
+- **O registo de datas:** o que foi feito e editado, dia a dia, com a hora.
+  Os elementos antigos não têm data própria, mas os grupos têm.
+- **As imagens**, para as descrever ou ler o que está nelas. Vê até 8 de cada
+  vez, recortadas como no quadro, sem o que foi desenhado por cima.
+
+Só lê, e só dentro da pasta escolhida. Lê o ficheiro gravado, por isso grava
+primeiro. O que lê vai para o Claude, como o que lá escreves.
+
+**Disconnect**, no mesmo painel, desfaz a ligação. Pela linha de comandos é
+`boardcraft-cli connect PASTA` e `boardcraft-cli disconnect`.
+
+Para instalar uma versão nova do BoardCraft, fecha antes o Claude: enquanto
+está ligado, tem o `boardcraft-cli.exe` aberto.

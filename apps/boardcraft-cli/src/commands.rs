@@ -1,0 +1,432 @@
+//! The commands that work on one board.
+
+use std::io::Write;
+use std::path::{Path, PathBuf};
+
+use board_core::blk::{self, SaveOptions};
+use board_core::board::{Board, Color, Item, Page};
+use board_core::connect::{self, Claude, State};
+use board_core::edit::Editor;
+use board_core::geom::{Point, Rect};
+use board_core::scene::Scene;
+use board_core::text::{Look, Text};
+use board_core::{ops, picture, svg, tell};
+use board_render::{FontMeasure, install_fonts};
+use serde_json::json;
+
+/// The colours of a new board, as in the window.
+const CANVAS: Color = Color([38, 38, 38, 255]);
+const NOTE: Color = Color([52, 52, 52, 255]);
+/// Between new elements, and from them to what is above.
+const GAP: f64 = 40.0;
+
+#[derive(Debug)]
+pub enum Failure {
+    /// It was not asked for properly.
+    Usage(String),
+    /// It could not be done.
+    Work(String),
+}
+
+pub type Done = Result<(), Failure>;
+
+pub fn usage(message: impl Into<String>) -> Failure {
+    Failure::Usage(message.into())
+}
+
+pub fn work(message: impl ToString) -> Failure {
+    Failure::Work(message.to_string())
+}
+
+/// What stands after a command: plain words, and `--name value`.
+pub struct Words {
+    plain: Vec<String>,
+    named: Vec<(String, String)>,
+}
+
+impl Words {
+    pub fn read(words: &[String], names: &[&str]) -> Result<Self, Failure> {
+        let mut read = Self {
+            plain: Vec::new(),
+            named: Vec::new(),
+        };
+        let mut words = words.iter();
+        while let Some(word) = words.next() {
+            if word == "--" {
+                read.plain.extend(words.by_ref().cloned());
+            } else if word.starts_with("--") {
+                if !names.contains(&word.as_str()) {
+                    return Err(usage(format!("unknown option {word}")));
+                }
+                let value = words.next();
+                let value = value.ok_or_else(|| usage(format!("{word} needs a value")))?;
+                read.named.push((word.clone(), value.clone()));
+            } else {
+                read.plain.push(word.clone());
+            }
+        }
+        Ok(read)
+    }
+
+    pub fn named(&self, name: &str) -> Option<&str> {
+        let mut named = self.named.iter().rev();
+        Some(&named.find(|(other, _)| other == name)?.1)
+    }
+
+    fn plain<const N: usize>(&self, names: [&str; N]) -> Result<[&str; N], Failure> {
+        let words: Vec<&str> = self.plain.iter().map(String::as_str).collect();
+        words
+            .try_into()
+            .map_err(|_| usage(format!("wanted: {}", names.join(" "))))
+    }
+}
+
+pub fn run(command: &str, words: &[String]) -> Done {
+    let read = |names: &[&str]| Words::read(words, names);
+    match command {
+        "pages" => pages(&read(&[])?),
+        "list" => list(&read(&["--page"])?),
+        "read" => {
+            let [board] = read(&[])?.plain(["BOARD"])?.map(PathBuf::from);
+            say(&tell::read(&open(&board)?))
+        }
+        "overview" => {
+            let [board] = read(&[])?.plain(["BOARD"])?.map(PathBuf::from);
+            say(&tell::overview(&open(&board)?))
+        }
+        "find" => find(&read(&[])?),
+        "timeline" => {
+            let words = read(&["--from", "--to"])?;
+            let [board] = words.plain(["BOARD"])?;
+            say(&timeline(&open(Path::new(board))?, &words)?)
+        }
+        "export" => export(&read(&["--page"])?),
+        "export-pictures" => export_pictures(&read(&["--page"])?),
+        "add-note" => add_note(&read(&["--title", "--page", "--at"])?),
+        "add-picture" => add_pictures(&read(&["--page", "--at"])?),
+        "convert" => convert(&read(&[])?),
+        "connect" => {
+            let [folder] = read(&[])?.plain(["FOLDER"])?.map(PathBuf::from);
+            if !folder.is_dir() {
+                return Err(work(format!("there is no folder {}", folder.display())));
+            }
+            let program = connect::program().ok_or_else(|| work("this program is not found"))?;
+            Claude::here().connect(&program, &folder).map_err(work)?;
+            say(&connections())
+        }
+        "disconnect" => {
+            let [] = read(&[])?.plain([])?;
+            Claude::here().disconnect().map_err(work)?;
+            say(&connections())
+        }
+        "compact" => {
+            let [board] = read(&[])?.plain(["BOARD"])?.map(PathBuf::from);
+            let size = || {
+                std::fs::metadata(&board)
+                    .map(|file| file.len())
+                    .map_err(work)
+            };
+            let before = size()?;
+            // Opening it first makes sure that it is a board.
+            open(&board)?;
+            blk::compact(&board).map_err(work)?;
+            say(&format!("{before} bytes before, {} after\n", size()?))
+        }
+        other => Err(usage(format!("unknown command \"{other}\""))),
+    }
+}
+
+fn connections() -> String {
+    let claude = Claude::here();
+    let one = |name: &str, state: State| match state {
+        State::Absent => format!("{name}: not on this computer\n"),
+        State::Off => format!("{name}: not connected\n"),
+        State::On(folder) => format!("{name}: reads {}\n", folder.display()),
+    };
+    one("Claude app", claude.app()) + &one("Claude Code", claude.code())
+}
+
+fn convert(words: &Words) -> Done {
+    let (from, to) = match &words.plain[..] {
+        [from] => (PathBuf::from(from), blk::converted_name(Path::new(from))),
+        [from, to] => (PathBuf::from(from), PathBuf::from(to)),
+        _ => return Err(usage("wanted: BOARD [NEW]")),
+    };
+    if !blk::is_named_board(&to) {
+        return Err(usage(format!(
+            "{} has to end in .{} or .{}",
+            to.display(),
+            blk::OURS,
+            blk::BLACKBOARD
+        )));
+    }
+    // Opening it first makes sure that it is a board.
+    open(&from)?;
+    blk::convert(&from, &to).map_err(|error| match error.kind() {
+        std::io::ErrorKind::AlreadyExists => work(format!("{} is there already", to.display())),
+        _ => work(error),
+    })?;
+    say(&format!("{}\n", to.display()))
+}
+
+/// Writes to standard output. A reader that went away, such as `head`, is
+/// no failure.
+fn say(text: &str) -> Done {
+    match std::io::stdout().write_all(text.as_bytes()) {
+        Err(error) if error.kind() != std::io::ErrorKind::BrokenPipe => Err(work(error)),
+        _ => Ok(()),
+    }
+}
+
+pub fn open(path: &Path) -> Result<Board, Failure> {
+    if !path.is_file() {
+        return Err(work(format!("there is no file {}", path.display())));
+    }
+    blk::open(path).map_err(work)
+}
+
+/// The page that was asked for, or the first.
+fn page<'a>(board: &'a Board, words: &Words) -> Result<&'a Page, Failure> {
+    let Some(name) = words.named("--page") else {
+        return board
+            .pages
+            .first()
+            .ok_or_else(|| work("the board has no pages"));
+    };
+    let mut pages = board.pages.iter();
+    pages
+        .find(|page| page.name == name)
+        .ok_or_else(|| work(format!("there is no page \"{name}\"")))
+}
+
+fn pages(words: &Words) -> Done {
+    let [board] = words.plain(["BOARD"])?;
+    let board = open(Path::new(board))?;
+    let mut out = String::new();
+    for page in &board.pages {
+        let count = board
+            .items
+            .values()
+            .filter(|item| item.page == page.id)
+            .count();
+        out.push_str(&format!("{}\t{count} elements\n", page.name));
+    }
+    say(&out)
+}
+
+fn list(words: &Words) -> Done {
+    let [board] = words.plain(["BOARD"])?;
+    let board = open(Path::new(board))?;
+    let only = match words.named("--page") {
+        Some(_) => Some(page(&board, words)?.id),
+        None => None,
+    };
+    let mut out = String::new();
+    for item in board.items.values() {
+        if only.is_some_and(|page| page != item.page) {
+            continue;
+        }
+        let page = board.pages.iter().find(|page| page.id == item.page);
+        let line = json!({
+            "id": item.id,
+            "type": item.kind,
+            "page": page.map(|page| &page.name),
+            "group": item.parent(),
+            "x": item.position.x,
+            "y": item.position.y,
+            "scale": item.scale,
+            "rotation": item.rotation,
+            "data": item.data,
+        });
+        out.push_str(&format!("{line}\n"));
+    }
+    say(&out)
+}
+
+fn find(words: &Words) -> Done {
+    let Some((board, wanted)) = words
+        .plain
+        .split_first()
+        .filter(|(_, rest)| !rest.is_empty())
+    else {
+        return Err(usage("wanted: BOARD WORDS"));
+    };
+    say(&found(&open(Path::new(board))?, &wanted.join(" ")))
+}
+
+pub fn found(board: &Board, words: &str) -> String {
+    let (found, has_all) = tell::search(board, words);
+    match (found.is_empty(), has_all) {
+        (true, _) => format!("Nothing on this board has \"{words}\".\n"),
+        (false, true) => tell::list(&found),
+        (false, false) => format!(
+            "Nothing has all of these words. These have some of them:\n{}",
+            tell::list(&found)
+        ),
+    }
+}
+
+fn timeline(board: &Board, words: &Words) -> Result<String, Failure> {
+    let day = |name| words.named(name).unwrap_or("");
+    timeline_between(board, day("--from"), day("--to"))
+}
+
+pub fn timeline_between(board: &Board, from: &str, to: &str) -> Result<String, Failure> {
+    for day in [from, to] {
+        let is_date = day.chars().all(|c| c.is_ascii_digit() || "-T:".contains(c));
+        if !day.is_empty() && (!is_date || day.len() < 4) {
+            return Err(usage(format!("\"{day}\" is not a day such as 2026-12-22")));
+        }
+    }
+    let (told, undated) = tell::timeline(board, from, to);
+    let mut out = tell::days(&told);
+    if told.is_empty() {
+        out.push_str("Nothing with a date in this time.\n");
+    }
+    if undated > 0 {
+        out.push_str(&format!(
+            "({undated} elements have no dates and are left out.)\n"
+        ));
+    }
+    Ok(out)
+}
+
+/// Runs what needs the letters of the board to be measured.
+fn with_measure<R>(run: impl FnOnce(&mut FontMeasure<'_>) -> R) -> R {
+    let ctx = egui::Context::default();
+    install_fonts(&ctx, &[]);
+    let mut run = Some(run);
+    let mut result = None;
+    // Letters can be measured only while a frame is being drawn.
+    let mut frame = ctx.run_ui(egui::RawInput::default(), |ui| {
+        if let Some(run) = run.take() {
+            result = Some(run(&mut FontMeasure(ui.ctx())));
+        }
+    });
+    // Nothing is drawn, so the pictures of the letters are not wanted.
+    frame.textures_delta.clear();
+    result.expect("the frame was drawn")
+}
+
+fn export(words: &Words) -> Done {
+    let [board, out] = words.plain(["BOARD", "OUT.svg"])?;
+    if !out.to_ascii_lowercase().ends_with(".svg") {
+        return Err(usage("without a window, pages are exported only as .svg"));
+    }
+    let board = open(Path::new(board))?;
+    let page = page(&board, words)?.id;
+    let drawing = with_measure(|measure| {
+        let scene = Scene::new(&board, page, measure);
+        svg::write(&scene, CANVAS)
+    });
+    std::fs::write(out, drawing).map_err(work)
+}
+
+fn export_pictures(words: &Words) -> Done {
+    let [board, folder] = words.plain(["BOARD", "FOLDER"])?;
+    let board = open(Path::new(board))?;
+    let only = match words.named("--page") {
+        Some(_) => Some(page(&board, words)?.id),
+        None => None,
+    };
+    let folder = Path::new(folder);
+    std::fs::create_dir_all(folder).map_err(work)?;
+    let mut count = 0;
+    for item in board.items.values() {
+        let Some(bytes) = &item.picture else { continue };
+        if only.is_some_and(|page| page != item.page) {
+            continue;
+        }
+        let file = folder.join(format!("{:04}.{}", item.id, picture::file_ending(bytes)));
+        if file.exists() {
+            return Err(work(format!(
+                "{} is already there. {count} pictures were written.",
+                file.display()
+            )));
+        }
+        std::fs::write(file, bytes).map_err(work)?;
+        count += 1;
+    }
+    say(&format!("{count} pictures\n"))
+}
+
+fn add_note(words: &Words) -> Done {
+    let [board, text] = words.plain(["BOARD", "TEXT"])?;
+    let mut note = ops::new_note(NOTE);
+    // Windows shells have no simple way to write a new line.
+    let text = Text::plain(&text.replace("\\n", "\n"), &Look::default());
+    note.set("text", Some(text.to_plain().into()));
+    note.set("html", Some(text.to_html().into()));
+    if let Some(title) = words.named("--title") {
+        note.set("title", Some(title.into()));
+    }
+    add(Path::new(board), words, vec![note])
+}
+
+fn add_pictures(words: &Words) -> Done {
+    let Some((board, files)) = words
+        .plain
+        .split_first()
+        .filter(|(_, rest)| !rest.is_empty())
+    else {
+        return Err(usage("wanted: BOARD FILE..."));
+    };
+    let mut pictures = Vec::new();
+    for file in files {
+        let path = Path::new(file);
+        let bytes = std::fs::read(path).map_err(|error| work(format!("{file}: {error}")))?;
+        let name = path.file_name().map(|name| name.to_string_lossy());
+        let picture = ops::new_picture(bytes.into(), name.as_deref());
+        pictures.push(picture.ok_or_else(|| work(format!("{file} cannot be read as a picture")))?);
+    }
+    add(Path::new(board), words, pictures)
+}
+
+/// Puts new elements on a board and saves it.
+fn add(path: &Path, words: &Words, items: Vec<Item>) -> Done {
+    let at = words.named("--at").map(|at| {
+        let numbers = at.split_once(',').and_then(|(x, y)| {
+            let (x, y): (f64, f64) = (x.trim().parse().ok()?, y.trim().parse().ok()?);
+            (x.is_finite() && y.is_finite()).then_some(Point::new(x, y))
+        });
+        numbers.ok_or_else(|| usage("--at needs X,Y"))
+    });
+    let at = at.transpose()?;
+    let board = open(path)?;
+    let page = page(&board, words)?.id;
+    let mut editor = Editor::new(board);
+    let ids = with_measure(|measure| {
+        let scene = Scene::new(editor.board(), page, measure);
+        let under = |all: Rect| Point::new(all.left, all.bottom + GAP);
+        let mut at = at.unwrap_or_else(|| scene.bounds.map_or(Point::default(), under));
+        let index = editor
+            .board()
+            .pages
+            .iter()
+            .position(|other| other.id == page);
+        editor.show_page(index.unwrap_or(0));
+        editor.change("Add", |edit| {
+            let mut ids = Vec::new();
+            for mut item in items {
+                item.position = at;
+                item.z = ops::above_all(edit.board(), page, None);
+                let id = edit.add(item);
+                let scene = Scene::new(edit.board(), page, measure);
+                if let Some(bounds) = scene.bounds_of_all(&[id]) {
+                    at.y = bounds.bottom + GAP;
+                }
+                ids.push(id);
+            }
+            ids
+        })
+    });
+    let options = SaveOptions {
+        source: Some(path.to_owned()),
+        ..SaveOptions::default()
+    };
+    blk::save(path, editor.board(), &options).map_err(work)?;
+    for id in ids {
+        say(&format!("{id}\n"))?;
+    }
+    Ok(())
+}

@@ -1,0 +1,436 @@
+# Svenska (sv) words of BoardCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+# The rules are those of craft-i18n. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary, or comes from the shared catalogs of craft-i18n (MIT OR Apache-2.0).
+# No other product's localisation was consulted or copied; add entries the same way.
+@id	language.name	Svenska
+	New Board	Ny tavla
+	Open…	Öppna…
+	Save	Spara
+	Save As…	Spara som…
+	Compact File…	Komprimera fil…
+	Export Board as Picture…	Exportera tavlan som bild…
+	Export Pictures to a Folder…	Exportera bilder till en mapp…
+	Settings…	Inställningar…
+	Quit	Avsluta
+	Undo	Ångra
+	Redo	Gör om
+	Cut	Klipp ut
+	Copy	Kopiera
+	Paste	Klistra in
+	Delete	Ta bort
+	Select All	Markera allt
+	Select Nothing	Markera inget
+	Find…	Sök…
+	Find Next	Sök nästa
+	Find Previous	Sök föregående
+	See Everything	Visa allt
+	See the Selection	Visa markeringen
+	Zoom In	Zooma in
+	Zoom Out	Zooma ut
+	Show Grid	Visa rutnät
+	Snap to Grid	Fäst mot rutnätet
+	Fast Reading	Snabbläsning
+	Layers	Lager
+	Legend	Förklaring
+	Music Player	Musikspelare
+	Fold the Pins Away	Fäll ihop nålarna
+	Full Screen	Helskärm
+	Always on Top	Alltid överst
+	Hide the Menu	Dölj menyn
+	Move the Window	Flytta fönstret
+	Pictures or PDF…	Bilder eller PDF…
+	Note	Anteckning
+	Task List	Uppgiftslista
+	Table	Tabell
+	Sketch	Skiss
+	Line	Linje
+	Curve	Kurva
+	Arrow	Pil
+	Curved Arrow	Böjd pil
+	Circle	Cirkel
+	Square	Fyrkant
+	Triangle	Triangel
+	Pentagon	Femhörning
+	Hexagon	Sexhörning
+	Page	Sida
+	Crop	Beskär
+	Grey	Grå
+	Caption	Bildtext
+	Thicker Outline	Tjockare kontur
+	Thinner Outline	Tunnare kontur
+	More Opaque	Mer täckande
+	More Transparent	Mer genomskinlig
+	Show Link as Card	Visa länk som kort
+	Show Link as Text	Visa länk som text
+	Next Page of the PDF	Nästa sida i PDF-filen
+	Previous Page of the PDF	Föregående sida i PDF-filen
+	Bold	Fet
+	Italic	Kursiv
+	Underline	Understruken
+	Strikethrough	Genomstruken
+	Larger	Större
+	Smaller	Mindre
+	Align Left	Vänsterjustera
+	Align to the Middle	Centrera
+	Align Right	Högerjustera
+	List	Lista
+	Numbered List	Numrerad lista
+	Tasks	Uppgifter
+	Number the Tasks	Numrera uppgifterna
+	Space Out Lines	Glesa ut raderna
+	Title	Titel
+	Show Link Preview	Visa förhandsvisning av länk
+	Pin to the Window	Nåla fast i fönstret
+	Group	Gruppera
+	Ungroup	Dela upp grupp
+	Lock Group	Lås grupp
+	Bring to the Top	Lägg överst
+	Send to the Bottom	Lägg underst
+	Flip Left to Right	Vänd vågrätt
+	Flip Upside Down	Vänd lodrätt
+	Turn Right	Rotera åt höger
+	Turn Left	Rotera åt vänster
+	Reset Size and Turn	Återställ storlek och rotation
+	Arrange Close Together	Ordna tätt ihop
+	Arrange in a Row	Ordna i en rad
+	Arrange in a Column	Ordna i en kolumn
+	Arrange in a Square	Ordna i en kvadrat
+	Same Height	Samma höjd
+	Same Width	Samma bredd
+	Same Size	Samma storlek
+	Pick a Colour from the Board	Hämta en färg från tavlan
+	Connect to Claude…	Anslut till Claude…
+	Shortcuts	Kortkommandon
+	About BoardCraft	Om BoardCraft
+	File	Arkiv
+	Edit	Redigera
+	View	Visa
+	Insert	Infoga
+	Images	Bilder
+	Text	Text
+	Arrange	Ordna
+	Help	Hjälp
+	General	Allmänt
+	Board	Tavla
+	Elements	Element
+	Spelling	Stavning
+	Mouse	Mus
+	Pen and Touch	Penna och pekskärm
+	3D Mouse	3D-mus
+	Undone	Ångrat
+	Done again	Gjort om
+	Snapping to the grid.	Fäster mot rutnätet.
+	No longer snapping to the grid.	Fäster inte längre mot rutnätet.
+	The menu is hidden. Right-click the board to bring it back.	Menyn är dold. Högerklicka på tavlan för att få tillbaka den.
+	Drag anywhere to move the window. Ctrl+M or Esc when done.	Dra var som helst för att flytta fönstret. Ctrl+M eller Esc när du är klar.
+	The settings could not be saved: {error}	Inställningarna kunde inte sparas: {error}
+	Flip	Vänd
+	Turn	Rotera
+	Reset	Återställ
+	Make Equal	Gör lika
+	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Den del av BoardCraft som Claude talar med saknas. Installera BoardCraft igen.
+	my last board	min senaste tavla
+	Give me an overview of {board}	Ge mig en översikt över {board}
+	What changed on {board} this month?	Vad har ändrats på {board} den här månaden?
+	What is still to do on {board}?	Vad återstår att göra på {board}?
+	Describe the pictures in "{group}" on {board}	Beskriv bilderna i "{group}" på {board}
+	Describe the pictures on {board}	Beskriv bilderna på {board}
+	Connect to Claude	Anslut till Claude
+	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Fråga Claude om dina tavlor: vad som står på dem och var, vad som gjordes när och vad bilderna visar.
+	Claude is not on this computer yet.	Claude finns inte på den här datorn än.
+	Get the Claude app	Hämta Claude-appen
+	Boards that Claude may read	Tavlor som Claude får läsa
+	Choose…	Välj…
+	No folder chosen	Ingen mapp vald
+	All boards in this folder, and in the folders inside it.	Alla tavlor i den här mappen och i mapparna i den.
+	The board that is open is not in this folder.	Den öppna tavlan ligger inte i den här mappen.
+	Claude app	Claude-appen
+	Not installed	Inte installerad
+	Not connected	Inte ansluten
+	✔ Connected	✔ Ansluten
+	Use This Folder	Använd den här mappen
+	Connect	Anslut
+	Disconnect	Koppla från
+	Close Claude completely and open it again, so that it sees the boards.	Stäng Claude helt och öppna det igen, så att det ser tavlorna.
+	Then ask Claude, for example	Fråga sedan Claude, till exempel
+	Copied. Paste it in Claude.	Kopierat. Klistra in det i Claude.
+	Page {count}	Sida {count}
+	Unlock Group	Lås upp grupp
+	Open Recent	Öppna senaste
+	Rename	Byt namn
+	Tab Colour	Flikfärg
+	No Colour	Ingen färg
+	New Page	Ny sida
+	Delete Page…	Ta bort sida…
+	New page	Ny sida
+	Select (Esc)	Markera (Esc)
+	Draw lines and shapes	Rita linjer och former
+	Stamps	Stämplar
+	Line colour	Linjefärg
+	Question	Fråga
+	Seen	Sett
+	No	Nej
+	Done	Klart
+	Attention	Obs
+	Waiting	Väntar
+	Words	Ord
+	New Word Stamp…	Ny ordstämpel…
+	Remove Saved Stamp	Ta bort sparad stämpel
+	Drag the corners.	Dra i hörnen.
+	Cancel	Avbryt
+	Caption colour	Bildtextens färg
+	Outline colour	Konturfärg
+	Group colour	Gruppfärg
+	Text colour	Textfärg
+	No Highlight	Ingen överstrykning
+	Highlight	Överstrykning
+	Note colour	Anteckningens färg
+	Row Above	Rad ovanför
+	Row Below	Rad nedanför
+	Column to the Left	Kolumn till vänster
+	Column to the Right	Kolumn till höger
+	Delete Row	Ta bort rad
+	Delete Column	Ta bort kolumn
+	Join Cells	Slå ihop celler
+	Split Cell	Dela cell
+	Heading Row	Rubrikrad
+	Delete Table	Ta bort tabell
+	Cell colour	Cellfärg
+	Like the Rest	Som resten
+	Title colour	Titelfärg
+	Title to the left or in the middle	Titel till vänster eller i mitten
+	No Outline	Ingen kontur
+	Line width	Linjetjocklek
+	Line Width	Linjebredd
+	Title Colour	Titelfärg
+	Title Side	Titelns sida
+	Colour	Färg
+	Move	Flytta
+	Resize	Ändra storlek
+	Column Width	Kolumnbredd
+	Move Task	Flytta uppgift
+	Task	Uppgiftslista
+	Finished Tasks	Klara uppgifter
+	Stamps go on an element: click a picture, a note or a group.	Stämplar sätts på ett element: klicka på en bild, en anteckning eller en grupp.
+	Picked {color}. It is copied too.	{color} hämtad. Den är också kopierad.
+	Draw	Rita
+	Move Line End	Flytta
+	Stamp	Stämpel
+	The board could not be read.	Tavlan kunde inte läsas.
+	Boards	Tavlor
+	All files	Alla filer
+	Saved {name}.	{name} har sparats.
+	This board was saved somewhere else.	Den här tavlan har sparats på annat håll.
+	Save Mine as a Copy…	Spara min som en kopia…
+	Reload, Losing Mine	Läs in igen och förlora min
+	Reload	Läs in igen
+	Not Now	Inte nu
+	Pictures and PDFs	Bilder och PDF-filer
+	{name} could not be read.	{name} kunde inte läsas.
+	{count} files could not be read.	{count} filer kunde inte läsas.
+	This picture cannot be read.	Den här bilden kan inte läsas.
+	Some pictures could not be written: {error}	Några bilder kunde inte skrivas: {error}
+	{count} pictures are in {name}.	{count} bilder finns i {name}.
+	Paste Picture	Klistra in bild
+	Only links to the web and to mail addresses can be opened.	Bara länkar till webben och till e-postadresser kan öppnas.
+	This link is not a proper address.	Den här länken är ingen giltig adress.
+	It could not be opened: {error}	Det gick inte att öppna: {error}
+	The email could not be opened: {error}	E-postmeddelandet kunde inte öppnas: {error}
+	This email cannot be read.	Det här e-postmeddelandet kan inte läsas.
+	The site refused with number {code}.	Webbplatsen nekade med nummer {code}.
+	The site could not be reached.	Webbplatsen kunde inte nås.
+	The site stopped answering.	Webbplatsen slutade svara.
+	The PDF could not be read.	PDF-filen kunde inte läsas.
+	This page has no picture to show.	Den här sidan har ingen bild att visa.
+	Link Preview	Förhandsvisning av länk
+	Not available on this computer.	Inte tillgängligt på den här datorn.
+	Looking for music…	Letar efter musik…
+	Open Spotify	Öppna Spotify
+	Hide Music Player	Dölj musikspelaren
+	Nothing is playing.	Inget spelas.
+	Pause	Pausa
+	Play	Spela upp
+	Next song	Nästa låt
+	Previous song	Föregående låt
+	Place in the song	Plats i låten
+	Say what the colours of this board mean.	Berätta vad färgerna på den här tavlan betyder.
+	Meaning	Betydelse
+	Remove	Ta bort
+	Add a Colour	Lägg till en färg
+	This page is empty.	Den här sidan är tom.
+	See It	Visa
+	unknown	okänt
+	Made: {date}	Skapad: {date}
+	Words changed: {date}	Text ändrad: {date}
+	Opening {name}…	Öppnar {name}…
+	Drop pictures here, paste, or press T to write.	Släpp bilder här, klistra in eller tryck på T för att skriva.
+	Opened last	Senast öppnade
+	Wheel	Hjul
+	Click	Klick
+	Drag	Dra
+	Zoom	Zoom
+	Move around	Flytta runt
+	Middle button	Mittknappen
+	Move sideways	Flytta i sidled
+	Choose more	Markera fler
+	Choose less	Markera färre
+	Snap to others	Fäst mot andra
+	Out of a group	Ut ur en grupp
+	Open a link	Öppna en länk
+	About	Om
+	Version {number}	Version {number}
+	An infinite board for pictures and notes.	En oändlig tavla för bilder och anteckningar.
+	Close	Stäng
+	Move Layer	Flytta lager
+	There is nothing to paste.	Det finns inget att klistra in.
+	Paste Email	Klistra in e-post
+	Paste Text	Klistra in text
+	Show as Card	Visa som kort
+	Show as Picture	Visa som bild
+	Opacity	Opacitet
+	Outline	Kontur
+	Turn the Page	Vänd blad
+	Choose a note or a picture to pin.	Välj en anteckning eller en bild att nåla fast.
+	Pins	Nålar
+	Fold Pin	Fäll ihop nål
+	Unpin	Lossa
+	Move Pin	Flytta nål
+	Open Pin	Öppna nål
+	Pin	Nåla fast
+	Resize Pin	Ändra nålens storlek
+	Use it	Använd den
+	Not plugged in	Inte ansluten till datorn
+	Not on this system yet	Finns inte på det här systemet än
+	Found, but another program keeps it	Hittad, men ett annat program använder den
+	Zoom by	Zooma genom att
+	Pushing and pulling	Trycka och dra
+	Lifting and pressing	Lyfta och trycka ned
+	Speed of moving	Hastighet vid flytt
+	Speed of zooming	Hastighet vid zoomning
+	The other way round	Åt andra hållet
+	Left and right	Vänster och höger
+	Up and down	Upp och ned
+	Save the changes?	Spara ändringarna?
+	"{name}" has changes that are not in its file yet.	"{name}" har ändringar som inte finns i filen än.
+	Don't Save	Spara inte
+	Saved somewhere else	Sparad på annat håll
+	"{name}" was saved by another computer or program since it was opened here. Replacing it loses what was done there.	"{name}" har sparats av en annan dator eller ett annat program sedan den öppnades här. Om du ersätter den går det som gjordes där förlorat.
+	Save as a Copy…	Spara som en kopia…
+	Replace It	Ersätt
+	Compact the file?	Komprimera filen?
+	Large pictures become JPEG files, a little less exact and much smaller. PDFs and transparent pictures stay as they are. The board is not saved until you save it, and this can be undone until then.	Stora bilder blir JPEG-filer, lite mindre exakta och mycket mindre. PDF-filer och genomskinliga bilder förblir som de är. Tavlan sparas inte förrän du sparar den, och fram till dess kan detta ångras.
+	Compact	Komprimera
+	Delete the page?	Ta bort sidan?
+	"{page}" goes with everything on it. This cannot be undone.	"{page}" försvinner med allt som finns på den. Det går inte att ångra.
+	Word Stamp	Ordstämpel
+	Up to 10 letters.	Högst 10 bokstäver.
+	Use It	Använd den
+	Keep it in this board	Behåll den på den här tavlan
+	The pictures are {size} MB smaller.	Bilderna är {size} MB mindre.
+	Nothing found.	Inget hittades.
+	Nothing found	Nothing found
+	{number} of {count}	{number} av {count}
+	{count} found	{count} hittade
+	Previous (Shift+F3)	Föregående (Shift+F3)
+	Next (F3)	Nästa (F3)
+	Go Back	Gå tillbaka
+	Back to where you were before searching	Tillbaka till där du var före sökningen
+	Close (Esc)	Stäng (Esc)
+	Picture	Bild
+	Drawing	Teckning
+	Element	Element
+kind	Group	Grupp
+	Settings	Inställningar
+	Language	Språk
+	Window	Fönster
+	Always on top	Alltid överst
+	Hide the menu	Dölj menyn
+	Reading	Läsning
+	Bold beginnings of words	Fet början på ord
+	Pasted links	Inklistrade länkar
+	Get the picture of the page	Hämta sidans bild
+	Show it	Visa
+	Background	Bakgrund
+	Grid	Rutnät
+	Snap to it	Fäst mot det
+	Made of	Består av
+	Dots	Punkter
+	Lines	Linjer
+	Distance	Avstånd
+	Grid colour	Rutnätets färg
+	New notes	Nya anteckningar
+	New lines	Nya linjer
+	Gap when arranging	Mellanrum vid ordning
+	Text in the Pins panel	Text i nålpanelen
+	Wheel towards you	Hjulet mot dig
+	Comes closer	Kommer närmare
+	Goes away	Går längre bort
+	Zoom speed	Zoomhastighet
+	Click the keys of a command, then press the new ones. Del for none.	Klicka på ett kommandos tangenter och tryck sedan på de nya. Del för inga.
+	Press the keys…	Tryck på tangenterna…
+	Usual	Standard
+	{keys} was for "{name}", which has no keys now.	{keys} hörde till "{name}", som nu saknar tangenter.
+	Same as the computer	Samma som datorn
+	PNG picture	PNG-bild
+	SVG drawing	SVG-teckning
+	There is nothing to export on this page.	Det finns inget att exportera på den här sidan.
+	Exported {name}.	{name} har exporterats.
+	It could not be written: {error}	Det gick inte att skriva: {error}
+	Exporting…	Exporterar…
+	the graphics card could not draw it	grafikkortet kunde inte rita det
+	It could not be exported: {error}.	Det gick inte att exportera: {error}.
+	there is no folder for it	det finns ingen mapp för ordlistan
+	There is no folder for the dictionary.	Det finns ingen mapp för ordlistan.
+	The dictionary could not be saved: {error}	Ordlistan kunde inte sparas: {error}
+	What came is not the dictionary, so it was not kept.	Det som kom är inte ordlistan, så det behölls inte.
+	The dictionaries could not be read.	Ordlistorna kunde inte läsas.
+	It could not be fetched.	Den kunde inte hämtas.
+	{name} is ready.	{name} är klar.
+	Getting {name}…	Hämtar {name}…
+	Spelling in {name} is not installed.	Stavning för {name} är inte installerad.
+	Install ({size})	Installera ({size})
+	No suggestions	Inga förslag
+	Add to Dictionary	Lägg till i ordlistan
+	The word could not be saved: {error}	Ordet kunde inte sparas: {error}
+	While writing a note	När du skriver en anteckning
+	Underline words that are not known	Stryk under okända ord
+	Correct common slips	Rätta vanliga slarvfel
+	First language	Första språket
+	Second language	Andra språket
+	None	Ingen
+	✔ Found on this computer	✔ Hittad på den här datorn
+	Not found on this computer	Hittades inte på den här datorn
+	Touch screen	Pekskärm
+	One finger	Ett finger
+	Moves the board	Flyttar tavlan
+	Works like the mouse	Fungerar som musen
+	Two fingers	Två fingrar
+	Zoom as well as move	Zoomar och flyttar
+	With fingers too, not only the pen	Även med fingrarna, inte bara med pennan
+	Buttons	Knappar
+	Larger, easier to touch	Större och lättare att träffa
+	Pen	Penna
+	Pressing harder	Trycka hårdare
+	Draws thicker lines	Ritar tjockare linjer
+	Button on the pen	Knapp på pennan
+	Opens the menu	Öppnar menyn
+	Nothing special	Inget särskilt
+	Eraser of the pen	Pennans suddgummi
+	Takes drawings away	Tar bort teckningar
+	Erase	Sudda
+	Used before	Använda förut
+	New Note	Anteckning
+	Write	Skriv
+	Text Colour	Textfärg
+	Everywhere	Överallt
+	Only Pinned	Endast fastnålade
+	Not Pinned	Ej fastnålade
+	No Filter	Inget filter
+	Emails	E-post
+	Any Stamp	Valfri stämpel
+	Larger Text	Större
+	Smaller Text	Mindre
+	Align	Justera

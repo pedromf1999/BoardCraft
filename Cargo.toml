@@ -1,0 +1,85 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/*"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+board-core = { path = "crates/board-core" }
+board-music = { path = "crates/board-music" }
+board-pen = { path = "crates/board-pen" }
+board-puck = { path = "crates/board-puck" }
+board-render = { path = "crates/board-render" }
+# The window. Same egui version as the ArtCraft apps (docs/ARTCRAFT.md §4).
+eframe = { version = "0.37", default-features = false, features = [
+    "accesskit",
+    "default_fonts",
+    "wayland",
+    "wgpu",
+    "x11",
+] }
+egui = { version = "0.37", default-features = false }
+egui-wgpu = { version = "0.37", default-features = false }
+# Reading boards: a .blk file is an SQLite database. "bundled" builds SQLite
+# in, so nothing has to be installed.
+rusqlite = { version = "0.44", default-features = false, features = ["bundled"] }
+# Keys keep their order, and numbers come back exactly as they were.
+serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }
+# Icons and thumbnails are text inside the file.
+base64 = "0.22"
+# Only the formats a board can hold.
+image = { version = "0.25", default-features = false, features = [
+    "bmp",
+    "gif",
+    "jpeg",
+    "png",
+    "webp",
+] }
+
+# Pages of PDFs, in pure Rust. Its fonts stand in for those that a PDF only
+# names.
+hayro = "0.10"
+# Dialogs for opening and saving, and the system's clipboard.
+rfd = "0.18"
+arboard = { version = "3.7", default-features = false, features = [
+    "image-data",
+    "wayland-data-control",
+] }
+# Previews of pasted links.
+# Checks that a fetched dictionary is the right one. ureq brings it anyway.
+aws-lc-rs = { version = "1", default-features = false, features = ["aws-lc-sys"] }
+ureq = { version = "3", default-features = false, features = ["gzip", "rustls"] }
+
+# The languages of the program, and reading spelling dictionaries. ArtCraft's
+# own, which are not on crates.io, so the exact version is named here.
+craft-i18n = { git = "https://github.com/storytold/craft-libs", rev = "3e6760c4aa2a2e13ed8c1b7de4a9a31d346046ea" }
+craft-i18n-build = { git = "https://github.com/storytold/craft-libs", rev = "3e6760c4aa2a2e13ed8c1b7de4a9a31d346046ea" }
+craft-proof = { git = "https://github.com/storytold/craft-libs", rev = "3e6760c4aa2a2e13ed8c1b7de4a9a31d346046ea" }
+
+# What music plays, how a 3D mouse is pushed and what touches the screen,
+# asked of Windows.
+# Microsoft's, and already in the tree through wgpu. Only board-music,
+# board-puck and board-pen use it, and only its safe part.
+windows = "0.62"
+windows-core = "0.62"
+
+# The icon and version number in the Windows programs, while building.
+winresource = "0.1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+# Libraries are always optimised: egui and image decoding are far too slow
+# otherwise. Leaving out their debug info keeps the build folder small.
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"

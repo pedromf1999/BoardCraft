@@ -1,0 +1,436 @@
+# हिन्दी (hi) words of BoardCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+# The rules are those of craft-i18n. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary, or comes from the shared catalogs of craft-i18n (MIT OR Apache-2.0).
+# No other product's localisation was consulted or copied; add entries the same way.
+@id	language.name	हिन्दी
+	New Board	नया बोर्ड
+	Open…	खोलें…
+	Save	सहेजें
+	Save As…	इस रूप में सहेजें…
+	Compact File…	फ़ाइल छोटी करें…
+	Export Board as Picture…	बोर्ड को चित्र के रूप में निर्यात करें…
+	Export Pictures to a Folder…	चित्रों को फ़ोल्डर में निर्यात करें…
+	Settings…	सेटिंग्स…
+	Quit	बाहर निकलें
+	Undo	पूर्ववत करें
+	Redo	फिर से करें
+	Cut	काटें
+	Copy	कॉपी करें
+	Paste	चिपकाएँ
+	Delete	हटाएँ
+	Select All	सभी चुनें
+	Select Nothing	कुछ न चुनें
+	Find…	खोजें…
+	Find Next	अगला खोजें
+	Find Previous	पिछला खोजें
+	See Everything	सब दिखाएँ
+	See the Selection	चुना हुआ दिखाएँ
+	Zoom In	ज़ूम इन
+	Zoom Out	ज़ूम आउट
+	Show Grid	ग्रिड दिखाएँ
+	Snap to Grid	ग्रिड से मिलाएँ
+	Fast Reading	तेज़ पठन
+	Layers	परतें
+	Legend	लेजेंड
+	Music Player	संगीत प्लेयर
+	Fold the Pins Away	पिन समेटें
+	Full Screen	फ़ुल स्क्रीन
+	Always on Top	हमेशा सबसे ऊपर
+	Hide the Menu	मेन्यू छिपाएँ
+	Move the Window	विंडो खिसकाएँ
+	Pictures or PDF…	चित्र या PDF…
+	Note	नोट
+	Task List	कार्य सूची
+	Table	तालिका
+	Sketch	रेखाचित्र
+	Line	रेखा
+	Curve	वक्र
+	Arrow	तीर
+	Curved Arrow	मुड़ा तीर
+	Circle	वृत्त
+	Square	वर्ग
+	Triangle	त्रिभुज
+	Pentagon	पंचभुज
+	Hexagon	षट्भुज
+	Page	पृष्ठ
+	Crop	क्रॉप करें
+	Grey	स्लेटी
+	Caption	विवरण
+	Thicker Outline	मोटी रूपरेखा
+	Thinner Outline	पतली रूपरेखा
+	More Opaque	अधिक अपारदर्शी
+	More Transparent	अधिक पारदर्शी
+	Show Link as Card	लिंक कार्ड के रूप में दिखाएँ
+	Show Link as Text	लिंक पाठ के रूप में दिखाएँ
+	Next Page of the PDF	PDF का अगला पृष्ठ
+	Previous Page of the PDF	PDF का पिछला पृष्ठ
+	Bold	बोल्ड
+	Italic	इटैलिक
+	Underline	अधोरेखन
+	Strikethrough	स्ट्राइकथ्रू
+	Larger	बड़ा
+	Smaller	छोटा
+	Align Left	बाएँ संरेखित करें
+	Align to the Middle	बीच में रखें
+	Align Right	दाएँ संरेखित करें
+	List	सूची
+	Numbered List	क्रमांकित सूची
+	Tasks	कार्य
+	Number the Tasks	कार्यों को क्रमांक दें
+	Space Out Lines	पंक्तियों के बीच जगह बढ़ाएँ
+	Title	शीर्षक
+	Show Link Preview	लिंक का पूर्वावलोकन दिखाएँ
+	Pin to the Window	विंडो पर पिन करें
+	Group	समूह बनाएँ
+	Ungroup	समूह तोड़ें
+	Lock Group	समूह लॉक करें
+	Bring to the Top	सबसे आगे लाएँ
+	Send to the Bottom	सबसे पीछे भेजें
+	Flip Left to Right	आड़ा पलटें
+	Flip Upside Down	खड़ा पलटें
+	Turn Right	दाएँ घुमाएँ
+	Turn Left	बाएँ घुमाएँ
+	Reset Size and Turn	आकार और घुमाव रीसेट करें
+	Arrange Close Together	सटाकर सजाएँ
+	Arrange in a Row	पंक्ति में सजाएँ
+	Arrange in a Column	स्तंभ में सजाएँ
+	Arrange in a Square	वर्ग में सजाएँ
+	Same Height	समान ऊँचाई
+	Same Width	समान चौड़ाई
+	Same Size	समान आकार
+	Pick a Colour from the Board	बोर्ड से रंग लें
+	Connect to Claude…	Claude से जोड़ें…
+	Shortcuts	शॉर्टकट
+	About BoardCraft	BoardCraft के बारे में
+	File	फ़ाइल
+	Edit	संपादन
+	View	व्यू
+	Insert	प्रविष्ट करें
+	Images	चित्र
+	Text	टेक्स्ट
+	Arrange	व्यवस्थित करें
+	Help	सहायता
+	General	सामान्य
+	Board	बोर्ड
+	Elements	तत्व
+	Spelling	वर्तनी
+	Mouse	माउस
+	Pen and Touch	पेन और स्पर्श
+	3D Mouse	3D माउस
+	Undone	पूर्ववत किया गया
+	Done again	फिर से किया गया
+	Snapping to the grid.	ग्रिड से मिलाना चालू है।
+	No longer snapping to the grid.	ग्रिड से मिलाना बंद है।
+	The menu is hidden. Right-click the board to bring it back.	मेन्यू छिपा है। वापस लाने के लिए बोर्ड पर दायाँ क्लिक करें।
+	Drag anywhere to move the window. Ctrl+M or Esc when done.	विंडो खिसकाने के लिए कहीं से भी खींचें। हो जाने पर Ctrl+M या Esc.
+	The settings could not be saved: {error}	सेटिंग सहेजी नहीं जा सकीं: {error}
+	Flip	पलटें
+	Turn	घुमाएँ
+	Reset	रीसेट करें
+	Make Equal	बराबर करें
+	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	BoardCraft का वह हिस्सा नहीं मिला जिससे Claude बात करता है। BoardCraft फिर से इंस्टॉल करें।
+	my last board	मेरा पिछला बोर्ड
+	Give me an overview of {board}	मुझे {board} का सार बताओ
+	What changed on {board} this month?	इस महीने {board} पर क्या बदला?
+	What is still to do on {board}?	{board} पर क्या करना बाकी है?
+	Describe the pictures in "{group}" on {board}	{board} पर "{group}" के चित्रों का वर्णन करो
+	Describe the pictures on {board}	{board} के चित्रों का वर्णन करो
+	Connect to Claude	Claude से जोड़ें
+	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Claude से अपने बोर्ड के बारे में पूछें: उन पर क्या और कहाँ लिखा है, क्या कब किया गया, और चित्रों में क्या है।
+	Claude is not on this computer yet.	इस कंप्यूटर पर अभी Claude नहीं है।
+	Get the Claude app	Claude ऐप पाएँ
+	Boards that Claude may read	बोर्ड जिन्हें Claude पढ़ सकता है
+	Choose…	चुनें…
+	No folder chosen	कोई फ़ोल्डर नहीं चुना गया
+	All boards in this folder, and in the folders inside it.	इस फ़ोल्डर और इसके अंदर के फ़ोल्डरों के सभी बोर्ड।
+	The board that is open is not in this folder.	खुला हुआ बोर्ड इस फ़ोल्डर में नहीं है।
+	Claude app	Claude ऐप
+	Not installed	इंस्टॉल नहीं है
+	Not connected	जुड़ा नहीं है
+	✔ Connected	✔ जुड़ा है
+	Use This Folder	यह फ़ोल्डर इस्तेमाल करें
+	Connect	जोड़ें
+	Disconnect	अलग करें
+	Close Claude completely and open it again, so that it sees the boards.	Claude को पूरी तरह बंद करके फिर खोलें, ताकि उसे बोर्ड दिखें।
+	Then ask Claude, for example	फिर Claude से पूछें, जैसे
+	Copied. Paste it in Claude.	कॉपी हो गया। इसे Claude में चिपकाएँ।
+	Page {count}	पृष्ठ {count}
+	Unlock Group	समूह अनलॉक करें
+	Open Recent	हाल के खोलें
+	Rename	नाम बदलें
+	Tab Colour	टैब का रंग
+	No Colour	कोई रंग नहीं
+	New Page	नया पृष्ठ
+	Delete Page…	पृष्ठ हटाएँ…
+	New page	नया पृष्ठ
+	Select (Esc)	चुनें (Esc)
+	Draw lines and shapes	रेखाएँ और आकृतियाँ बनाएँ
+	Stamps	मुहरें
+	Line colour	रेखा का रंग
+	Question	प्रश्न
+	Seen	देखा
+	No	नहीं
+	Done	पूरा
+	Attention	ध्यान दें
+	Waiting	प्रतीक्षा में
+	Words	शब्द
+	New Word Stamp…	नई शब्द मुहर…
+	Remove Saved Stamp	रखी हुई मुहर हटाएँ
+	Drag the corners.	कोने खींचें।
+	Cancel	रद्द करें
+	Caption colour	विवरण का रंग
+	Outline colour	रूपरेखा का रंग
+	Group colour	समूह का रंग
+	Text colour	पाठ का रंग
+	No Highlight	कोई हाइलाइट नहीं
+	Highlight	हाइलाइट
+	Note colour	नोट का रंग
+	Row Above	ऊपर पंक्ति
+	Row Below	नीचे पंक्ति
+	Column to the Left	बाएँ स्तंभ
+	Column to the Right	दाएँ स्तंभ
+	Delete Row	पंक्ति हटाएँ
+	Delete Column	स्तंभ हटाएँ
+	Join Cells	सेल मिलाएँ
+	Split Cell	सेल बाँटें
+	Heading Row	शीर्ष पंक्ति
+	Delete Table	तालिका हटाएँ
+	Cell colour	सेल का रंग
+	Like the Rest	बाकी जैसा
+	Title colour	शीर्षक का रंग
+	Title to the left or in the middle	शीर्षक बाएँ या बीच में
+	No Outline	कोई रूपरेखा नहीं
+	Line width	रेखा की मोटाई
+	Line Width	रेखा की मोटाई
+	Title Colour	शीर्षक का रंग
+	Title Side	शीर्षक की ओर
+	Colour	रंग
+	Move	खिसकाएँ
+	Resize	आकार बदलें
+	Column Width	स्तंभ की चौड़ाई
+	Move Task	कार्य खिसकाएँ
+	Task	कार्य सूची
+	Finished Tasks	पूरे हुए कार्य
+	Stamps go on an element: click a picture, a note or a group.	मुहर किसी तत्व पर लगती है: चित्र, नोट या समूह पर क्लिक करें।
+	Picked {color}. It is copied too.	{color} लिया गया। यह कॉपी भी हो गया है।
+	Draw	ड्रॉ
+	Move Line End	खिसकाएँ
+	Stamp	मुहर
+	The board could not be read.	बोर्ड पढ़ा नहीं जा सका।
+	Boards	बोर्ड
+	All files	सभी फ़ाइलें
+	Saved {name}.	{name} सहेजा गया।
+	This board was saved somewhere else.	यह बोर्ड कहीं और सहेजा गया।
+	Save Mine as a Copy…	मेरा वाला प्रति के रूप में सहेजें…
+	Reload, Losing Mine	फिर से लोड करें और मेरा वाला छोड़ें
+	Reload	फिर से लोड करें
+	Not Now	अभी नहीं
+	Pictures and PDFs	चित्र और PDF
+	{name} could not be read.	{name} पढ़ा नहीं जा सका।
+	{count} files could not be read.	{count} फ़ाइलें पढ़ी नहीं जा सकीं।
+	This picture cannot be read.	यह चित्र पढ़ा नहीं जा सकता।
+	Some pictures could not be written: {error}	कुछ चित्र लिखे नहीं जा सके: {error}
+	{count} pictures are in {name}.	{count} चित्र {name} में हैं।
+	Paste Picture	चित्र चिपकाएँ
+	Only links to the web and to mail addresses can be opened.	केवल वेब और ईमेल पतों के लिंक खोले जा सकते हैं।
+	This link is not a proper address.	यह लिंक सही पता नहीं है।
+	It could not be opened: {error}	खोला नहीं जा सका: {error}
+	The email could not be opened: {error}	ईमेल खोला नहीं जा सका: {error}
+	This email cannot be read.	यह ईमेल पढ़ा नहीं जा सकता।
+	The site refused with number {code}.	साइट ने संख्या {code} के साथ मना किया।
+	The site could not be reached.	साइट तक पहुँचा नहीं जा सका।
+	The site stopped answering.	साइट ने जवाब देना बंद कर दिया।
+	The PDF could not be read.	PDF पढ़ा नहीं जा सका।
+	This page has no picture to show.	इस पृष्ठ पर दिखाने के लिए कोई चित्र नहीं है।
+	Link Preview	लिंक का पूर्वावलोकन
+	Not available on this computer.	इस कंप्यूटर पर उपलब्ध नहीं।
+	Looking for music…	संगीत खोजा जा रहा है…
+	Open Spotify	Spotify खोलें
+	Hide Music Player	संगीत प्लेयर छिपाएँ
+	Nothing is playing.	कुछ नहीं बज रहा।
+	Pause	पॉज़ करें
+	Play	चलाएँ
+	Next song	अगला गाना
+	Previous song	पिछला गाना
+	Place in the song	गाने में स्थान
+	Say what the colours of this board mean.	बताएँ कि इस बोर्ड के रंगों का क्या अर्थ है।
+	Meaning	अर्थ
+	Remove	हटाएँ
+	Add a Colour	रंग जोड़ें
+	This page is empty.	यह पृष्ठ खाली है।
+	See It	देखें
+	unknown	अज्ञात
+	Made: {date}	बनाया गया: {date}
+	Words changed: {date}	पाठ बदला गया: {date}
+	Opening {name}…	{name} खुल रहा है…
+	Drop pictures here, paste, or press T to write.	चित्र यहाँ छोड़ें, चिपकाएँ, या लिखने के लिए T दबाएँ।
+	Opened last	हाल में खोले गए
+	Wheel	व्हील
+	Click	क्लिक
+	Drag	खींचना
+	Zoom	ज़ूम
+	Move around	इधर-उधर जाना
+	Middle button	बीच का बटन
+	Move sideways	बग़ल में जाना
+	Choose more	और चुनें
+	Choose less	कम चुनें
+	Snap to others	दूसरों से मिलाएँ
+	Out of a group	समूह से बाहर
+	Open a link	लिंक खोलें
+	About	के बारे में
+	Version {number}	संस्करण {number}
+	An infinite board for pictures and notes.	चित्रों और नोट के लिए अनंत बोर्ड।
+	Close	बंद करें
+	Move Layer	परत खिसकाएँ
+	There is nothing to paste.	चिपकाने के लिए कुछ नहीं है।
+	Paste Email	ईमेल चिपकाएँ
+	Paste Text	पाठ चिपकाएँ
+	Show as Card	कार्ड के रूप में दिखाएँ
+	Show as Picture	चित्र के रूप में दिखाएँ
+	Opacity	अपारदर्शिता
+	Outline	रूपरेखा
+	Turn the Page	पृष्ठ पलटें
+	Choose a note or a picture to pin.	पिन करने के लिए कोई नोट या चित्र चुनें।
+	Pins	पिन
+	Fold Pin	पिन समेटें
+	Unpin	पिन हटाएँ
+	Move Pin	पिन खिसकाएँ
+	Open Pin	पिन खोलें
+	Pin	पिन करें
+	Resize Pin	पिन का आकार बदलें
+	Use it	इस्तेमाल करें
+	Not plugged in	कंप्यूटर से जुड़ा नहीं है
+	Not on this system yet	इस सिस्टम पर अभी उपलब्ध नहीं
+	Found, but another program keeps it	मिला, पर कोई दूसरा प्रोग्राम इस्तेमाल कर रहा है
+	Zoom by	ज़ूम का तरीका
+	Pushing and pulling	धकेलना और खींचना
+	Lifting and pressing	उठाना और दबाना
+	Speed of moving	चलने की गति
+	Speed of zooming	ज़ूम की गति
+	The other way round	उलटी दिशा
+	Left and right	बाएँ और दाएँ
+	Up and down	ऊपर और नीचे
+	Save the changes?	बदलाव सहेजें?
+	"{name}" has changes that are not in its file yet.	"{name}" में ऐसे बदलाव हैं जो अभी फ़ाइल में नहीं हैं।
+	Don't Save	सहेजें नहीं
+	Saved somewhere else	कहीं और सहेजा गया
+	"{name}" was saved by another computer or program since it was opened here. Replacing it loses what was done there.	"{name}" को यहाँ खोलने के बाद किसी दूसरे कंप्यूटर या प्रोग्राम ने सहेजा। बदलने पर वहाँ किया गया काम खो जाएगा।
+	Save as a Copy…	प्रति के रूप में सहेजें…
+	Replace It	बदलें
+	Compact the file?	फ़ाइल छोटी करें?
+	Large pictures become JPEG files, a little less exact and much smaller. PDFs and transparent pictures stay as they are. The board is not saved until you save it, and this can be undone until then.	बड़े चित्र JPEG फ़ाइल बन जाते हैं, थोड़े कम सटीक और बहुत छोटे। PDF और पारदर्शी चित्र जैसे हैं वैसे रहते हैं। बोर्ड तब तक नहीं सहेजा जाता जब तक आप न सहेजें, और तब तक इसे पूर्ववत किया जा सकता है।
+	Compact	छोटा करें
+	Delete the page?	पृष्ठ हटाएँ?
+	"{page}" goes with everything on it. This cannot be undone.	"{page}" अपनी हर चीज़ के साथ चला जाएगा। इसे पूर्ववत नहीं किया जा सकता।
+	Word Stamp	शब्द मुहर
+	Up to 10 letters.	अधिकतम 10 अक्षर।
+	Use It	इस्तेमाल करें
+	Keep it in this board	इस बोर्ड में रखें
+	The pictures are {size} MB smaller.	चित्र {size} MB छोटे हो गए।
+	Nothing found.	कुछ नहीं मिला।
+	Nothing found	कुछ नहीं मिला
+	{number} of {count}	{count} में से {number}
+	{count} found	{count} मिले
+	Previous (Shift+F3)	पिछला (Shift+F3)
+	Next (F3)	अगला (F3)
+	Go Back	पीछे जाएँ
+	Back to where you were before searching	खोज से पहले वाली जगह पर लौटें
+	Close (Esc)	बंद करें (Esc)
+	Picture	चित्र
+	Drawing	आरेखण
+	Element	तत्व
+kind	Group	समूह
+	Settings	सेटिंग्स
+	Language	भाषा
+	Window	विंडो
+	Always on top	हमेशा सबसे ऊपर
+	Hide the menu	मेन्यू छिपाएँ
+	Reading	पढ़ना
+	Bold beginnings of words	शब्दों की शुरुआत मोटी
+	Pasted links	चिपकाए गए लिंक
+	Get the picture of the page	पृष्ठ का चित्र लाएँ
+	Show it	दिखाएँ
+	Background	पृष्ठभूमि
+	Grid	ग्रिड
+	Snap to it	उससे मिलाएँ
+	Made of	किससे बना
+	Dots	बिंदु
+	Lines	रेखाएँ
+	Distance	दूरी
+	Grid colour	ग्रिड का रंग
+	New notes	नए नोट
+	New lines	नई रेखाएँ
+	Gap when arranging	सजाते समय जगह
+	Text in the Pins panel	पिन पैनल का पाठ
+	Wheel towards you	व्हील अपनी ओर
+	Comes closer	पास आता है
+	Goes away	दूर जाता है
+	Zoom speed	ज़ूम की गति
+	Click the keys of a command, then press the new ones. Del for none.	किसी आदेश की कुंजियों पर क्लिक करें, फिर नई दबाएँ। कोई न रखने के लिए Del.
+	Press the keys…	कुंजियाँ दबाएँ…
+	Usual	सामान्य
+	{keys} was for "{name}", which has no keys now.	{keys} "{name}" की थी, जिसकी अब कोई कुंजी नहीं है।
+	Same as the computer	कंप्यूटर जैसी
+	PNG picture	PNG चित्र
+	SVG drawing	SVG आरेखण
+	There is nothing to export on this page.	इस पृष्ठ पर निर्यात करने के लिए कुछ नहीं है।
+	Exported {name}.	{name} निर्यात हो गया।
+	It could not be written: {error}	लिखा नहीं जा सका: {error}
+	Exporting…	निर्यात हो रहा है…
+	the graphics card could not draw it	ग्राफ़िक्स कार्ड इसे नहीं बना सका
+	It could not be exported: {error}.	निर्यात नहीं हो सका: {error}.
+	there is no folder for it	शब्दकोश के लिए कोई फ़ोल्डर नहीं है
+	There is no folder for the dictionary.	शब्दकोश के लिए कोई फ़ोल्डर नहीं है।
+	The dictionary could not be saved: {error}	शब्दकोश सहेजा नहीं जा सका: {error}
+	What came is not the dictionary, so it was not kept.	जो आया वह शब्दकोश नहीं है, इसलिए उसे नहीं रखा गया।
+	The dictionaries could not be read.	शब्दकोश पढ़े नहीं जा सके।
+	It could not be fetched.	इसे लाया नहीं जा सका।
+	{name} is ready.	{name} तैयार है।
+	Getting {name}…	{name} लाया जा रहा है…
+	Spelling in {name} is not installed.	{name} की वर्तनी जाँच इंस्टॉल नहीं है।
+	Install ({size})	इंस्टॉल करें ({size})
+	No suggestions	कोई सुझाव नहीं
+	Add to Dictionary	शब्दकोश में जोड़ें
+	The word could not be saved: {error}	शब्द सहेजा नहीं जा सका: {error}
+	While writing a note	नोट लिखते समय
+	Underline words that are not known	अनजान शब्दों को रेखांकित करें
+	Correct common slips	आम ग़लतियाँ सुधारें
+	First language	पहली भाषा
+	Second language	दूसरी भाषा
+	None	कोई नहीं
+	✔ Found on this computer	✔ इस कंप्यूटर पर मिला
+	Not found on this computer	इस कंप्यूटर पर नहीं मिला
+	Touch screen	टचस्क्रीन
+	One finger	एक उँगली
+	Moves the board	बोर्ड खिसकाती है
+	Works like the mouse	माउस की तरह काम करती है
+	Two fingers	दो उँगलियाँ
+	Zoom as well as move	ज़ूम भी करती हैं और खिसकाती भी हैं
+	With fingers too, not only the pen	उँगलियों से भी, केवल पेन से नहीं
+	Buttons	बटन
+	Larger, easier to touch	बड़े, छूने में आसान
+	Pen	पेन
+	Pressing harder	ज़ोर से दबाना
+	Draws thicker lines	मोटी रेखाएँ बनाता है
+	Button on the pen	पेन का बटन
+	Opens the menu	मेन्यू खोलता है
+	Nothing special	कुछ ख़ास नहीं
+	Eraser of the pen	पेन का रबड़
+	Takes drawings away	आरेखण हटाता है
+	Erase	मिटाएँ
+	Used before	पहले इस्तेमाल किए गए
+	New Note	नोट
+	Write	लिखें
+	Text Colour	पाठ का रंग
+	Everywhere	हर जगह
+	Only Pinned	केवल पिन किए हुए
+	Not Pinned	बिना पिन वाले
+	No Filter	कोई फ़िल्टर नहीं
+	Emails	ईमेल
+	Any Stamp	कोई भी मुहर
+	Larger Text	बड़ा
+	Smaller Text	छोटा
+	Align	संरेखित करें

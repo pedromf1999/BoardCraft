@@ -1,0 +1,436 @@
+# Српски (sr) words of BoardCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+# The rules are those of craft-i18n. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary, or comes from the shared catalogs of craft-i18n (MIT OR Apache-2.0).
+# No other product's localisation was consulted or copied; add entries the same way.
+@id	language.name	Српски
+	New Board	Нова табла
+	Open…	Отвори…
+	Save	Сачувај
+	Save As…	Сачувај као…
+	Compact File…	Смањи датотеку…
+	Export Board as Picture…	Извези таблу као слику…
+	Export Pictures to a Folder…	Извези слике у фасциклу…
+	Settings…	Подешавања…
+	Quit	Изађи
+	Undo	Опозови
+	Redo	Понови
+	Cut	Исеци
+	Copy	Копирај
+	Paste	Налепи
+	Delete	Обриши
+	Select All	Изабери све
+	Select Nothing	Не изабери ништа
+	Find…	Пронађи…
+	Find Next	Пронађи следеће
+	Find Previous	Пронађи претходно
+	See Everything	Прикажи све
+	See the Selection	Прикажи изабрано
+	Zoom In	Увећај
+	Zoom Out	Умањи
+	Show Grid	Прикажи мрежу
+	Snap to Grid	Приљуби уз мрежу
+	Fast Reading	Брзо читање
+	Layers	Слојеви
+	Legend	Легенда
+	Music Player	Плејер музике
+	Fold the Pins Away	Склопи чиоде
+	Full Screen	Цео екран
+	Always on Top	Увек на врху
+	Hide the Menu	Сакриј мени
+	Move the Window	Помери прозор
+	Pictures or PDF…	Слике или PDF…
+	Note	Белешка
+	Task List	Листа задатака
+	Table	Табела
+	Sketch	Скица
+	Line	Линија
+	Curve	Крива
+	Arrow	Стрелица
+	Curved Arrow	Закривљена стрелица
+	Circle	Круг
+	Square	Квадрат
+	Triangle	Троугао
+	Pentagon	Петоугао
+	Hexagon	Шестоугао
+	Page	Страница
+	Crop	Опсеци
+	Grey	Сиво
+	Caption	Опис
+	Thicker Outline	Дебљи обрис
+	Thinner Outline	Тањи обрис
+	More Opaque	Непрозирније
+	More Transparent	Прозирније
+	Show Link as Card	Прикажи везу као картицу
+	Show Link as Text	Прикажи везу као текст
+	Next Page of the PDF	Следећа страница PDF-а
+	Previous Page of the PDF	Претходна страница PDF-а
+	Bold	Подебљано
+	Italic	Курзив
+	Underline	Подвучено
+	Strikethrough	Прецртано
+	Larger	Веће
+	Smaller	Мање
+	Align Left	Лево поравнање
+	Align to the Middle	Поравнај по средини
+	Align Right	Десно поравнање
+	List	Листа
+	Numbered List	Нумерисана листа
+	Tasks	Задаци
+	Number the Tasks	Нумериши задатке
+	Space Out Lines	Размакни редове
+	Title	Наслов
+	Show Link Preview	Прикажи преглед везе
+	Pin to the Window	Закачи на прозор
+	Group	Груписање
+	Ungroup	Разгруписање
+	Lock Group	Закључај групу
+	Bring to the Top	Помери на врх
+	Send to the Bottom	Помери на дно
+	Flip Left to Right	Обрни водоравно
+	Flip Upside Down	Обрни усправно
+	Turn Right	Окрени удесно
+	Turn Left	Окрени улево
+	Reset Size and Turn	Врати величину и окрет
+	Arrange Close Together	Сложи тесно
+	Arrange in a Row	Сложи у ред
+	Arrange in a Column	Сложи у колону
+	Arrange in a Square	Сложи у квадрат
+	Same Height	Иста висина
+	Same Width	Иста ширина
+	Same Size	Иста величина
+	Pick a Colour from the Board	Узми боју са табле
+	Connect to Claude…	Повежи са Claude…
+	Shortcuts	Пречице
+	About BoardCraft	О програму BoardCraft
+	File	Фајл
+	Edit	Уреди
+	View	Приказ
+	Insert	Уметање
+	Images	Слике
+	Text	Текст
+	Arrange	Ређање
+	Help	Помоћ
+	General	Опште
+	Board	Табла
+	Elements	Елементи
+	Spelling	Правопис
+	Mouse	Миш
+	Pen and Touch	Оловка и додир
+	3D Mouse	3D миш
+	Undone	Опозвано
+	Done again	Поновљено
+	Snapping to the grid.	Приљубљивање уз мрежу је укључено.
+	No longer snapping to the grid.	Приљубљивање уз мрежу је искључено.
+	The menu is hidden. Right-click the board to bring it back.	Мени је сакривен. Вратите га десним кликом на таблу.
+	Drag anywhere to move the window. Ctrl+M or Esc when done.	Превуците било где да померите прозор. За крај Ctrl+M или Esc.
+	The settings could not be saved: {error}	Подешавања није било могуће сачувати: {error}
+	Flip	Обрни
+	Turn	Окрени
+	Reset	Врати
+	Make Equal	Изједначи
+	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Недостаје део BoardCraft-а са којим Claude разговара. Поново инсталирајте BoardCraft.
+	my last board	моја последња табла
+	Give me an overview of {board}	Дај ми преглед табле {board}
+	What changed on {board} this month?	Шта се овог месеца променило на табли {board}?
+	What is still to do on {board}?	Шта још треба урадити на табли {board}?
+	Describe the pictures in "{group}" on {board}	Опиши слике у "{group}" на табли {board}
+	Describe the pictures on {board}	Опиши слике на табли {board}
+	Connect to Claude	Повежи са Claude
+	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Питајте Claude о својим таблама: шта на њима пише и где, шта је када урађено и шта слике приказују.
+	Claude is not on this computer yet.	Claude још није на овом рачунару.
+	Get the Claude app	Преузми апликацију Claude
+	Boards that Claude may read	Табле које Claude сме да чита
+	Choose…	Изабери…
+	No folder chosen	Фасцикла није изабрана
+	All boards in this folder, and in the folders inside it.	Све табле у овој фасцикли и у фасциклама у њој.
+	The board that is open is not in this folder.	Отворена табла није у овој фасцикли.
+	Claude app	Апликација Claude
+	Not installed	Није инсталирано
+	Not connected	Није повезано
+	✔ Connected	✔ Повезано
+	Use This Folder	Користи ову фасциклу
+	Connect	Повежи
+	Disconnect	Прекини везу
+	Close Claude completely and open it again, so that it sees the boards.	Потпуно затворите Claude и поново га отворите да види табле.
+	Then ask Claude, for example	Затим питајте Claude, на пример
+	Copied. Paste it in Claude.	Копирано. Налепите у Claude.
+	Page {count}	Страница {count}
+	Unlock Group	Откључај групу
+	Open Recent	Отвори недавно
+	Rename	Преименуј
+	Tab Colour	Боја картице
+	No Colour	Без боје
+	New Page	Нова страница
+	Delete Page…	Избриши страницу…
+	New page	Нова страница
+	Select (Esc)	Изабери (Esc)
+	Draw lines and shapes	Цртај линије и облике
+	Stamps	Печати
+	Line colour	Боја линије
+	Question	Питање
+	Seen	Виђено
+	No	Не
+	Done	Готово
+	Attention	Пажња
+	Waiting	Чека
+	Words	Речи
+	New Word Stamp…	Нови печат са речима…
+	Remove Saved Stamp	Уклони сачувани печат
+	Drag the corners.	Превуците углове.
+	Cancel	Откажи
+	Caption colour	Боја описа
+	Outline colour	Боја обриса
+	Group colour	Боја групе
+	Text colour	Боја текста
+	No Highlight	Без истицања
+	Highlight	Истицање
+	Note colour	Боја белешке
+	Row Above	Ред изнад
+	Row Below	Ред испод
+	Column to the Left	Колона лево
+	Column to the Right	Колона десно
+	Delete Row	Избриши ред
+	Delete Column	Избриши колону
+	Join Cells	Споји ћелије
+	Split Cell	Подели ћелију
+	Heading Row	Ред заглавља
+	Delete Table	Обриши табелу
+	Cell colour	Боја ћелије
+	Like the Rest	Као остало
+	Title colour	Боја наслова
+	Title to the left or in the middle	Наслов лево или у средини
+	No Outline	Без обриса
+	Line width	Дебљина линије
+	Line Width	Дебљина линије
+	Title Colour	Боја наслова
+	Title Side	Страна наслова
+	Colour	Боја
+	Move	Помери
+	Resize	Промени величину
+	Column Width	Ширина колоне
+	Move Task	Помери задатак
+	Task	Листа задатака
+	Finished Tasks	Завршени задаци
+	Stamps go on an element: click a picture, a note or a group.	Печати иду на елемент: кликните слику, белешку или групу.
+	Picked {color}. It is copied too.	Узета је боја {color}. Такође је копирана.
+	Draw	Цртање
+	Move Line End	Помери
+	Stamp	Печат
+	The board could not be read.	Таблу није било могуће прочитати.
+	Boards	Табле
+	All files	Све датотеке
+	Saved {name}.	{name} је сачувано.
+	This board was saved somewhere else.	Ова табла је сачувана на другом месту.
+	Save Mine as a Copy…	Сачувај моју као копију…
+	Reload, Losing Mine	Учитај поново и изгуби моју
+	Reload	Учитај поново
+	Not Now	Не сада
+	Pictures and PDFs	Слике и PDF датотеке
+	{name} could not be read.	{name} није било могуће прочитати.
+	{count} files could not be read.	Датотеке које није било могуће прочитати: {count}.
+	This picture cannot be read.	Ову слику није могуће прочитати.
+	Some pictures could not be written: {error}	Неке слике није било могуће записати: {error}
+	{count} pictures are in {name}.	Слике у {name}: {count}.
+	Paste Picture	Налепи слику
+	Only links to the web and to mail addresses can be opened.	Могу се отворити само везе ка вебу и ка адресама е-поште.
+	This link is not a proper address.	Ова веза није исправна адреса.
+	It could not be opened: {error}	Није било могуће отворити: {error}
+	The email could not be opened: {error}	Е-пошту није било могуће отворити: {error}
+	This email cannot be read.	Ову е-пошту није могуће прочитати.
+	The site refused with number {code}.	Сајт је одбио са бројем {code}.
+	The site could not be reached.	Сајт није доступан.
+	The site stopped answering.	Сајт је престао да одговара.
+	The PDF could not be read.	PDF није било могуће прочитати.
+	This page has no picture to show.	Ова страница нема слику за приказ.
+	Link Preview	Преглед везе
+	Not available on this computer.	Није доступно на овом рачунару.
+	Looking for music…	Тражи се музика…
+	Open Spotify	Отвори Spotify
+	Hide Music Player	Сакриј плејер музике
+	Nothing is playing.	Ништа не свира.
+	Pause	Паузирај
+	Play	Пусти
+	Next song	Следећа песма
+	Previous song	Претходна песма
+	Place in the song	Место у песми
+	Say what the colours of this board mean.	Напишите шта значе боје ове табле.
+	Meaning	Значење
+	Remove	Уклони
+	Add a Colour	Додај боју
+	This page is empty.	Ова страница је празна.
+	See It	Прикажи
+	unknown	непознато
+	Made: {date}	Направљено: {date}
+	Words changed: {date}	Текст промењен: {date}
+	Opening {name}…	Отвара се {name}…
+	Drop pictures here, paste, or press T to write.	Спустите слике овде, налепите или притисните T за писање.
+	Opened last	Последње отворено
+	Wheel	Точкић
+	Click	Клик
+	Drag	Превлачење
+	Zoom	Зумирање
+	Move around	Кретање по табли
+	Middle button	Средње дугме
+	Move sideways	Кретање у страну
+	Choose more	Изабери више
+	Choose less	Изабери мање
+	Snap to others	Приљуби уз друге
+	Out of a group	Изван групе
+	Open a link	Отвори везу
+	About	О програму
+	Version {number}	Верзија {number}
+	An infinite board for pictures and notes.	Бесконачна табла за слике и белешке.
+	Close	Затвори
+	Move Layer	Помери слој
+	There is nothing to paste.	Нема шта да се налепи.
+	Paste Email	Налепи е-пошту
+	Paste Text	Налепи текст
+	Show as Card	Прикажи као картицу
+	Show as Picture	Прикажи као слику
+	Opacity	Непрозирност
+	Outline	Обрис
+	Turn the Page	Окрени страницу
+	Choose a note or a picture to pin.	Изаберите белешку или слику коју желите да закачите.
+	Pins	Чиоде
+	Fold Pin	Склопи чиоду
+	Unpin	Откачи
+	Move Pin	Помери чиоду
+	Open Pin	Отвори чиоду
+	Pin	Закачи
+	Resize Pin	Промени величину чиоде
+	Use it	Користи
+	Not plugged in	Није прикључен
+	Not on this system yet	Још није доступно на овом систему
+	Found, but another program keeps it	Пронађен, али га користи други програм
+	Zoom by	Зумирање
+	Pushing and pulling	Гурањем и повлачењем
+	Lifting and pressing	Подизањем и притискањем
+	Speed of moving	Брзина кретања
+	Speed of zooming	Брзина зумирања
+	The other way round	Обрнуто
+	Left and right	Лево и десно
+	Up and down	Горе и доле
+	Save the changes?	Сачувати промене?
+	"{name}" has changes that are not in its file yet.	"{name}" има промене које још нису у датотеци.
+	Don't Save	Не чувај
+	Saved somewhere else	Сачувано на другом месту
+	"{name}" was saved by another computer or program since it was opened here. Replacing it loses what was done there.	"{name}" је сачувао други рачунар или програм откако је овде отворено. Заменом се губи оно што је тамо урађено.
+	Save as a Copy…	Сачувај као копију…
+	Replace It	Замени
+	Compact the file?	Смањити датотеку?
+	Large pictures become JPEG files, a little less exact and much smaller. PDFs and transparent pictures stay as they are. The board is not saved until you save it, and this can be undone until then.	Велике слике постају JPEG датотеке, мало мање тачне и много мање. PDF датотеке и прозирне слике остају какве јесу. Табла није сачувана док је не сачувате и дотад ово може да се опозове.
+	Compact	Смањи
+	Delete the page?	Избрисати страницу?
+	"{page}" goes with everything on it. This cannot be undone.	"{page}" нестаје са свиме што је на њој. То не може да се опозове.
+	Word Stamp	Печат са речима
+	Up to 10 letters.	До 10 слова.
+	Use It	Користи
+	Keep it in this board	Задржи на овој табли
+	The pictures are {size} MB smaller.	Слике су мање за {size} MB.
+	Nothing found.	Ништа није пронађено.
+	Nothing found	Ништа није пронађено
+	{number} of {count}	{number} од {count}
+	{count} found	Пронађено: {count}
+	Previous (Shift+F3)	Претходно (Shift+F3)
+	Next (F3)	Следеће (F3)
+	Go Back	Врати се назад
+	Back to where you were before searching	Назад где сте били пре тражења
+	Close (Esc)	Затвори (Esc)
+	Picture	Слика
+	Drawing	Цртеж
+	Element	Елемент
+kind	Group	Група
+	Settings	Подешавања
+	Language	Језик
+	Window	Прозор
+	Always on top	Увек на врху
+	Hide the menu	Сакриј мени
+	Reading	Читање
+	Bold beginnings of words	Подебљани почеци речи
+	Pasted links	Налепљене везе
+	Get the picture of the page	Преузми слику странице
+	Show it	Прикажи
+	Background	Позадина
+	Grid	Мрежа
+	Snap to it	Приљуби уз њу
+	Made of	Састављена од
+	Dots	Тачке
+	Lines	Линије
+	Distance	Размак
+	Grid colour	Боја мреже
+	New notes	Нове белешке
+	New lines	Нове линије
+	Gap when arranging	Размак при слагању
+	Text in the Pins panel	Текст у окну чиода
+	Wheel towards you	Точкић ка себи
+	Comes closer	Приближава
+	Goes away	Удаљава
+	Zoom speed	Брзина зумирања
+	Click the keys of a command, then press the new ones. Del for none.	Кликните тастере команде, затим притисните нове. Del за ниједан.
+	Press the keys…	Притисните тастере…
+	Usual	Уобичајено
+	{keys} was for "{name}", which has no keys now.	{keys} је припадало команди "{name}", која сада нема тастере.
+	Same as the computer	Као на рачунару
+	PNG picture	PNG слика
+	SVG drawing	SVG цртеж
+	There is nothing to export on this page.	На овој страници нема ничега за извоз.
+	Exported {name}.	{name} је извезено.
+	It could not be written: {error}	Није било могуће записати: {error}
+	Exporting…	Извози се…
+	the graphics card could not draw it	графичка картица то није могла да нацрта
+	It could not be exported: {error}.	Није било могуће извести: {error}.
+	there is no folder for it	нема фасцикле за речник
+	There is no folder for the dictionary.	Нема фасцикле за речник.
+	The dictionary could not be saved: {error}	Речник није било могуће сачувати: {error}
+	What came is not the dictionary, so it was not kept.	Оно што је стигло није речник, па није задржано.
+	The dictionaries could not be read.	Речнике није било могуће прочитати.
+	It could not be fetched.	Није било могуће преузети га.
+	{name} is ready.	{name} је спреман.
+	Getting {name}…	Преузима се {name}…
+	Spelling in {name} is not installed.	Правопис за језик {name} није инсталиран.
+	Install ({size})	Инсталирај ({size})
+	No suggestions	Нема предлога
+	Add to Dictionary	Додај у речник
+	The word could not be saved: {error}	Реч није било могуће сачувати: {error}
+	While writing a note	Током писања белешке
+	Underline words that are not known	Подвуци непознате речи
+	Correct common slips	Исправи честе грешке
+	First language	Први језик
+	Second language	Други језик
+	None	Ништа
+	✔ Found on this computer	✔ Пронађено на овом рачунару
+	Not found on this computer	Није пронађено на овом рачунару
+	Touch screen	Екран на додир
+	One finger	Један прст
+	Moves the board	Помера таблу
+	Works like the mouse	Ради као миш
+	Two fingers	Два прста
+	Zoom as well as move	Зумирају и померају
+	With fingers too, not only the pen	И прстима, не само оловком
+	Buttons	Дугмад
+	Larger, easier to touch	Већа, лакша за додир
+	Pen	Оловка
+	Pressing harder	Јачи притисак
+	Draws thicker lines	Црта дебље линије
+	Button on the pen	Дугме на оловци
+	Opens the menu	Отвара мени
+	Nothing special	Ништа посебно
+	Eraser of the pen	Гумица оловке
+	Takes drawings away	Уклања цртеже
+	Erase	Избриши
+	Used before	Већ коришћено
+	New Note	Белешка
+	Write	Пиши
+	Text Colour	Боја текста
+	Everywhere	Свуда
+	Only Pinned	Само закачено
+	Not Pinned	Није закачено
+	No Filter	Без филтера
+	Emails	Е-пошта
+	Any Stamp	Било који печат
+	Larger Text	Веће
+	Smaller Text	Мање
+	Align	Поравнање

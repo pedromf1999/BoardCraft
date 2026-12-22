@@ -1,0 +1,436 @@
+# 日本語 (ja) words of BoardCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+# The rules are those of craft-i18n. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary, or comes from the shared catalogs of craft-i18n (MIT OR Apache-2.0).
+# No other product's localisation was consulted or copied; add entries the same way.
+@id	language.name	日本語
+	New Board	新しいボード
+	Open…	開く…
+	Save	保存
+	Save As…	名前を付けて保存…
+	Compact File…	ファイルを圧縮…
+	Export Board as Picture…	ボードを画像として書き出す…
+	Export Pictures to a Folder…	画像をフォルダーに書き出す…
+	Settings…	設定…
+	Quit	終了
+	Undo	取り消し
+	Redo	やり直し
+	Cut	切り取り
+	Copy	コピー
+	Paste	貼り付け
+	Delete	削除
+	Select All	すべて選択
+	Select Nothing	選択を解除
+	Find…	検索…
+	Find Next	次を検索
+	Find Previous	前を検索
+	See Everything	全体を表示
+	See the Selection	選択範囲を表示
+	Zoom In	ズームイン
+	Zoom Out	ズームアウト
+	Show Grid	グリッドを表示
+	Snap to Grid	グリッドに合わせる
+	Fast Reading	速読
+	Layers	レイヤー
+	Legend	凡例
+	Music Player	音楽プレーヤー
+	Fold the Pins Away	ピンをたたむ
+	Full Screen	フルスクリーン
+	Always on Top	常に手前に表示
+	Hide the Menu	メニューを隠す
+	Move the Window	ウィンドウを移動
+	Pictures or PDF…	画像または PDF…
+	Note	メモ
+	Task List	タスクリスト
+	Table	表
+	Sketch	スケッチ
+	Line	直線
+	Curve	曲線
+	Arrow	矢印
+	Curved Arrow	曲がった矢印
+	Circle	円形
+	Square	正方形
+	Triangle	三角形
+	Pentagon	五角形
+	Hexagon	六角形
+	Page	ページ
+	Crop	切り抜き
+	Grey	グレー
+	Caption	説明文
+	Thicker Outline	輪郭を太く
+	Thinner Outline	輪郭を細く
+	More Opaque	より不透明に
+	More Transparent	より透明に
+	Show Link as Card	リンクをカードで表示
+	Show Link as Text	リンクを文字で表示
+	Next Page of the PDF	PDF の次のページ
+	Previous Page of the PDF	PDF の前のページ
+	Bold	太字
+	Italic	斜体
+	Underline	下線
+	Strikethrough	取り消し線
+	Larger	大きく
+	Smaller	小さく
+	Align Left	左揃え
+	Align to the Middle	中央揃え
+	Align Right	右揃え
+	List	箇条書き
+	Numbered List	番号付きリスト
+	Tasks	タスク
+	Number the Tasks	タスクに番号を付ける
+	Space Out Lines	行間を広げる
+	Title	タイトル
+	Show Link Preview	リンクのプレビューを表示
+	Pin to the Window	ウィンドウにピン留め
+	Group	グループ
+	Ungroup	グループ解除
+	Lock Group	グループをロック
+	Bring to the Top	最前面へ
+	Send to the Bottom	最背面へ
+	Flip Left to Right	左右反転
+	Flip Upside Down	上下反転
+	Turn Right	右に回転
+	Turn Left	左に回転
+	Reset Size and Turn	サイズと回転をリセット
+	Arrange Close Together	詰めて並べる
+	Arrange in a Row	横一列に並べる
+	Arrange in a Column	縦一列に並べる
+	Arrange in a Square	正方形に並べる
+	Same Height	高さを揃える
+	Same Width	幅を揃える
+	Same Size	サイズを揃える
+	Pick a Colour from the Board	ボードから色を取る
+	Connect to Claude…	Claude に接続…
+	Shortcuts	ショートカット
+	About BoardCraft	BoardCraft について
+	File	ファイル
+	Edit	編集
+	View	表示
+	Insert	挿入
+	Images	画像
+	Text	テキスト
+	Arrange	配置
+	Help	ヘルプ
+	General	一般
+	Board	ボード
+	Elements	要素
+	Spelling	スペルチェック
+	Mouse	マウス
+	Pen and Touch	ペンとタッチ
+	3D Mouse	3D マウス
+	Undone	元に戻しました
+	Done again	やり直しました
+	Snapping to the grid.	グリッドに合わせます。
+	No longer snapping to the grid.	グリッドに合わせません。
+	The menu is hidden. Right-click the board to bring it back.	メニューは隠れています。ボードを右クリックすると戻ります。
+	Drag anywhere to move the window. Ctrl+M or Esc when done.	どこでもドラッグしてウィンドウを移動できます。終わったら Ctrl+M か Esc。
+	The settings could not be saved: {error}	設定を保存できませんでした: {error}
+	Flip	反転
+	Turn	回転
+	Reset	リセット
+	Make Equal	揃える
+	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Claude とやり取りする BoardCraft の部品がありません。BoardCraft をもう一度インストールしてください。
+	my last board	最近のボード
+	Give me an overview of {board}	{board} の概要を教えて
+	What changed on {board} this month?	{board} で今月何が変わった？
+	What is still to do on {board}?	{board} に残っている作業は？
+	Describe the pictures in "{group}" on {board}	{board} の "{group}" にある画像を説明して
+	Describe the pictures on {board}	{board} の画像を説明して
+	Connect to Claude	Claude に接続
+	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	ボードについて Claude に質問できます。何がどこに書かれているか、いつ何をしたか、画像に何が写っているか。
+	Claude is not on this computer yet.	このコンピューターにはまだ Claude がありません。
+	Get the Claude app	Claude アプリを入手
+	Boards that Claude may read	Claude が読めるボード
+	Choose…	選ぶ…
+	No folder chosen	フォルダーが選ばれていません
+	All boards in this folder, and in the folders inside it.	このフォルダーとその中のフォルダーにあるすべてのボード。
+	The board that is open is not in this folder.	開いているボードはこのフォルダーにありません。
+	Claude app	Claude アプリ
+	Not installed	未インストール
+	Not connected	未接続
+	✔ Connected	✔ 接続済み
+	Use This Folder	このフォルダーを使う
+	Connect	接続
+	Disconnect	接続を解除
+	Close Claude completely and open it again, so that it sees the boards.	Claude を完全に閉じて開き直すと、ボードが見えるようになります。
+	Then ask Claude, for example	それから Claude に聞いてみましょう。例えば
+	Copied. Paste it in Claude.	コピーしました。Claude に貼り付けてください。
+	Page {count}	ページ {count}
+	Unlock Group	グループのロックを解除
+	Open Recent	最近使ったファイルを開く
+	Rename	名前を変更
+	Tab Colour	タブの色
+	No Colour	色なし
+	New Page	新しいページ
+	Delete Page…	ページを削除…
+	New page	新しいページ
+	Select (Esc)	選択 (Esc)
+	Draw lines and shapes	線と図形を描く
+	Stamps	スタンプ
+	Line colour	線の色
+	Question	質問
+	Seen	確認済み
+	No	いいえ
+	Done	完了
+	Attention	注意
+	Waiting	待機中
+	Words	文字
+	New Word Stamp…	新しい文字スタンプ…
+	Remove Saved Stamp	保存したスタンプを削除
+	Drag the corners.	角をドラッグしてください。
+	Cancel	キャンセル
+	Caption colour	説明文の色
+	Outline colour	輪郭の色
+	Group colour	グループの色
+	Text colour	文字の色
+	No Highlight	強調なし
+	Highlight	蛍光ペン
+	Note colour	メモの色
+	Row Above	上に行
+	Row Below	下に行
+	Column to the Left	左に列
+	Column to the Right	右に列
+	Delete Row	行を削除
+	Delete Column	列を削除
+	Join Cells	セルを結合
+	Split Cell	セルを分割
+	Heading Row	見出し行
+	Delete Table	テーブルを削除
+	Cell colour	セルの色
+	Like the Rest	ほかと同じ
+	Title colour	タイトルの色
+	Title to the left or in the middle	タイトルを左か中央に
+	No Outline	輪郭なし
+	Line width	線の太さ
+	Line Width	線の太さ
+	Title Colour	タイトルの色
+	Title Side	タイトルの側
+	Colour	色
+	Move	移動
+	Resize	サイズ変更
+	Column Width	列の幅
+	Move Task	タスクを移動
+	Task	タスク
+	Finished Tasks	完了したタスク
+	Stamps go on an element: click a picture, a note or a group.	スタンプは要素の上に押します。画像、メモ、グループをクリックしてください。
+	Picked {color}. It is copied too.	{color} を取りました。コピーもしました。
+	Draw	描画
+	Move Line End	移動
+	Stamp	スタンプ
+	The board could not be read.	ボードを読み取れませんでした。
+	Boards	ボード
+	All files	すべてのファイル
+	Saved {name}.	{name} を保存しました。
+	This board was saved somewhere else.	このボードは別の場所で保存されました。
+	Save Mine as a Copy…	自分の版をコピーとして保存…
+	Reload, Losing Mine	再読み込みして自分の版を破棄
+	Reload	再読み込み
+	Not Now	今はしない
+	Pictures and PDFs	画像と PDF
+	{name} could not be read.	{name} を読み取れませんでした。
+	{count} files could not be read.	{count} 個のファイルを読み取れませんでした。
+	This picture cannot be read.	この画像は読み取れません。
+	Some pictures could not be written: {error}	一部の画像を書き込めませんでした: {error}
+	{count} pictures are in {name}.	{count} 枚の画像が {name} にあります。
+	Paste Picture	画像を貼り付け
+	Only links to the web and to mail addresses can be opened.	開けるのはウェブとメールアドレスへのリンクだけです。
+	This link is not a proper address.	このリンクは正しいアドレスではありません。
+	It could not be opened: {error}	開けませんでした: {error}
+	The email could not be opened: {error}	メールを開けませんでした: {error}
+	This email cannot be read.	このメールは読み取れません。
+	The site refused with number {code}.	サイトに拒否されました。番号 {code}。
+	The site could not be reached.	サイトに接続できませんでした。
+	The site stopped answering.	サイトが応答しなくなりました。
+	The PDF could not be read.	PDF を読み取れませんでした。
+	This page has no picture to show.	このページには表示する画像がありません。
+	Link Preview	リンクのプレビュー
+	Not available on this computer.	このコンピューターでは使えません。
+	Looking for music…	音楽を探しています…
+	Open Spotify	Spotify を開く
+	Hide Music Player	音楽プレーヤーを隠す
+	Nothing is playing.	何も再生していません。
+	Pause	一時停止
+	Play	再生
+	Next song	次の曲
+	Previous song	前の曲
+	Place in the song	曲の中の位置
+	Say what the colours of this board mean.	このボードの色の意味を書いてください。
+	Meaning	意味
+	Remove	削除
+	Add a Colour	色を追加
+	This page is empty.	このページは空です。
+	See It	見る
+	unknown	不明
+	Made: {date}	作成: {date}
+	Words changed: {date}	文字の変更: {date}
+	Opening {name}…	{name} を開いています…
+	Drop pictures here, paste, or press T to write.	ここに画像をドロップするか、貼り付けるか、T を押して書きます。
+	Opened last	最近開いたもの
+	Wheel	ホイール
+	Click	クリック
+	Drag	ドラッグ
+	Zoom	ズーム
+	Move around	動き回る
+	Middle button	中央ボタン
+	Move sideways	横に動く
+	Choose more	選択を増やす
+	Choose less	選択を減らす
+	Snap to others	ほかの要素に合わせる
+	Out of a group	グループから出す
+	Open a link	リンクを開く
+	About	概要
+	Version {number}	バージョン {number}
+	An infinite board for pictures and notes.	画像とメモのための無限のボード。
+	Close	閉じる
+	Move Layer	レイヤーを移動
+	There is nothing to paste.	貼り付けるものがありません。
+	Paste Email	メールを貼り付け
+	Paste Text	文字を貼り付け
+	Show as Card	カードで表示
+	Show as Picture	画像で表示
+	Opacity	不透明度
+	Outline	輪郭
+	Turn the Page	ページをめくる
+	Choose a note or a picture to pin.	ピン留めするメモか画像を選んでください。
+	Pins	ピン
+	Fold Pin	ピンをたたむ
+	Unpin	ピンを外す
+	Move Pin	ピンを移動
+	Open Pin	ピンを開く
+	Pin	ピン留め
+	Resize Pin	ピンのサイズ変更
+	Use it	使う
+	Not plugged in	接続されていません
+	Not on this system yet	このシステムではまだ使えません
+	Found, but another program keeps it	見つかりましたが、別のプログラムが使用中です
+	Zoom by	ズームの方法
+	Pushing and pulling	押すと引く
+	Lifting and pressing	持ち上げると押し下げる
+	Speed of moving	移動の速さ
+	Speed of zooming	ズームの速さ
+	The other way round	逆向き
+	Left and right	左右
+	Up and down	上下
+	Save the changes?	変更を保存しますか？
+	"{name}" has changes that are not in its file yet.	"{name}" には、まだファイルにない変更があります。
+	Don't Save	保存しない
+	Saved somewhere else	別の場所で保存されました
+	"{name}" was saved by another computer or program since it was opened here. Replacing it loses what was done there.	"{name}" は、ここで開いた後に別のコンピューターかプログラムで保存されました。置き換えると、そこでの作業は失われます。
+	Save as a Copy…	コピーとして保存…
+	Replace It	置き換える
+	Compact the file?	ファイルを圧縮しますか？
+	Large pictures become JPEG files, a little less exact and much smaller. PDFs and transparent pictures stay as they are. The board is not saved until you save it, and this can be undone until then.	大きな画像は JPEG ファイルになり、少し精度が下がりますが、ずっと小さくなります。PDF と透明な画像はそのままです。ボードは保存するまで保存されず、それまでは元に戻せます。
+	Compact	圧縮
+	Delete the page?	ページを削除しますか？
+	"{page}" goes with everything on it. This cannot be undone.	"{page}" は、その上のすべてと一緒に消えます。元に戻せません。
+	Word Stamp	文字スタンプ
+	Up to 10 letters.	10 文字まで。
+	Use It	使う
+	Keep it in this board	このボードに残す
+	The pictures are {size} MB smaller.	画像が {size} MB 小さくなりました。
+	Nothing found.	何も見つかりませんでした。
+	Nothing found	何も見つかりませんでした
+	{number} of {count}	{number} / {count}
+	{count} found	{count} 件見つかりました
+	Previous (Shift+F3)	前へ (Shift+F3)
+	Next (F3)	次へ (F3)
+	Go Back	戻る
+	Back to where you were before searching	検索前の場所に戻る
+	Close (Esc)	閉じる (Esc)
+	Picture	画像
+	Drawing	描画
+	Element	要素
+kind	Group	グループ
+	Settings	設定
+	Language	言語
+	Window	ウィンドウ
+	Always on top	常に手前に表示
+	Hide the menu	メニューを隠す
+	Reading	読み方
+	Bold beginnings of words	単語の始めを太字に
+	Pasted links	貼り付けたリンク
+	Get the picture of the page	ページの画像を取得する
+	Show it	表示
+	Background	背景
+	Grid	グリッド
+	Snap to it	グリッドに合わせる
+	Made of	種類
+	Dots	点
+	Lines	線
+	Distance	間隔
+	Grid colour	グリッドの色
+	New notes	新しいメモ
+	New lines	新しい線
+	Gap when arranging	並べるときの間隔
+	Text in the Pins panel	ピンのパネルの文字
+	Wheel towards you	ホイールを手前に回す
+	Comes closer	近づく
+	Goes away	遠ざかる
+	Zoom speed	ズームの速さ
+	Click the keys of a command, then press the new ones. Del for none.	コマンドのキーをクリックし、新しいキーを押します。なしにするには Del。
+	Press the keys…	キーを押してください…
+	Usual	標準
+	{keys} was for "{name}", which has no keys now.	{keys} は "{name}" のものでした。そちらのキーはなくなりました。
+	Same as the computer	コンピューターと同じ
+	PNG picture	PNG 画像
+	SVG drawing	SVG 描画
+	There is nothing to export on this page.	このページには書き出すものがありません。
+	Exported {name}.	{name} を書き出しました。
+	It could not be written: {error}	書き込めませんでした: {error}
+	Exporting…	書き出しています…
+	the graphics card could not draw it	グラフィックカードが描画できませんでした
+	It could not be exported: {error}.	書き出せませんでした: {error}。
+	there is no folder for it	辞書用のフォルダーがありません
+	There is no folder for the dictionary.	辞書用のフォルダーがありません。
+	The dictionary could not be saved: {error}	辞書を保存できませんでした: {error}
+	What came is not the dictionary, so it was not kept.	届いたものは辞書ではないため、残しませんでした。
+	The dictionaries could not be read.	辞書を読み取れませんでした。
+	It could not be fetched.	取得できませんでした。
+	{name} is ready.	{name} の準備ができました。
+	Getting {name}…	{name} を取得しています…
+	Spelling in {name} is not installed.	{name} のスペルチェックはインストールされていません。
+	Install ({size})	インストール ({size})
+	No suggestions	候補なし
+	Add to Dictionary	辞書に追加
+	The word could not be saved: {error}	単語を保存できませんでした: {error}
+	While writing a note	メモを書くとき
+	Underline words that are not known	知らない単語に下線を引く
+	Correct common slips	よくある打ち間違いを直す
+	First language	第 1 言語
+	Second language	第 2 言語
+	None	なし
+	✔ Found on this computer	✔ このコンピューターで見つかりました
+	Not found on this computer	このコンピューターでは見つかりません
+	Touch screen	タッチスクリーン
+	One finger	1 本指
+	Moves the board	ボードを動かす
+	Works like the mouse	マウスと同じように働く
+	Two fingers	2 本指
+	Zoom as well as move	ズームしながら動かす
+	With fingers too, not only the pen	ペンだけでなく指でも
+	Buttons	ボタン
+	Larger, easier to touch	大きくて触りやすい
+	Pen	ペン
+	Pressing harder	強く押す
+	Draws thicker lines	太い線を描く
+	Button on the pen	ペンのボタン
+	Opens the menu	メニューを開く
+	Nothing special	特になし
+	Eraser of the pen	ペンの消しゴム
+	Takes drawings away	描画を消す
+	Erase	消す
+	Used before	使用済み
+	New Note	メモ
+	Write	書く
+	Text Colour	文字の色
+	Everywhere	すべて
+	Only Pinned	ピン留めのみ
+	Not Pinned	ピン留め以外
+	No Filter	フィルターなし
+	Emails	メール
+	Any Stamp	すべてのスタンプ
+	Larger Text	大きく
+	Smaller Text	小さく
+	Align	整列

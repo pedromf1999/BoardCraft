@@ -1,0 +1,403 @@
+//! What is remembered on this computer: how the window looks and works,
+//! and nothing of the boards.
+
+use std::path::{Path, PathBuf};
+
+use board_core::board::Color;
+use board_core::spelling::language;
+use serde_json::{Map, Value, json};
+
+const RECENT_BOARDS: usize = 12;
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Settings {
+    pub recent: Vec<PathBuf>,
+    /// The language of the program, or `auto` for that of the computer.
+    pub language: String,
+    pub canvas: Color,
+    pub grid: bool,
+    pub grid_dots: bool,
+    pub grid_size: f64,
+    pub grid_color: Color,
+    pub snap_to_grid: bool,
+    /// Turning the wheel towards you comes closer.
+    pub wheel_pulls: bool,
+    /// How much one notch of the wheel zooms, from 1 to 10.
+    pub wheel_speed: f64,
+    /// A 3D mouse: whether it is used, and its two speeds, from 1 to 10.
+    pub puck: bool,
+    pub puck_move_speed: f64,
+    pub puck_zoom_speed: f64,
+    /// Lifting its cap zooms, and not pulling it.
+    pub puck_lift_zooms: bool,
+    /// Left and right, up and down, zoom.
+    pub puck_inverted: [bool; 3],
+    /// One finger moves the board, and does not work like the mouse.
+    pub finger_moves: bool,
+    pub fingers_zoom: bool,
+    pub fingers_draw: bool,
+    pub large_buttons: bool,
+    /// A pen that presses harder draws thicker lines.
+    pub pen_pressure: bool,
+    pub pen_button: SideButton,
+    pub pen_erases: bool,
+    /// Between elements that are arranged, in pixels of their usual size.
+    pub gap: f64,
+    /// Bold beginnings of words.
+    pub reading: bool,
+    /// New notes, drawings and words get the last colours used.
+    pub note_color: Color,
+    pub line_color: Color,
+    pub line_width: f64,
+    pub recent_colors: Vec<Color>,
+    pub link_previews: bool,
+    /// Underline words that are not known, while a note is written.
+    pub spelling: bool,
+    /// Correct common slips while writing.
+    pub corrects_slips: bool,
+    /// The languages of the notes. The second may be empty, for none.
+    pub languages: [String; 2],
+    /// The size of words in the Pins panel, in points.
+    pub pin_points: f64,
+    /// Where the toolbar is: which corner is closest, and how far it is
+    /// from it.
+    pub bar_corner: [f32; 2],
+    pub bar_offset: [f32; 2],
+    pub bar_upright: bool,
+    /// The music player, and the corner of the board it is in.
+    pub music: bool,
+    pub music_corner: [f32; 2],
+    pub show_hints: bool,
+    pub hide_menu: bool,
+    pub always_on_top: bool,
+    /// Shortcuts that were changed: the command's id and its keys.
+    pub shortcuts: Vec<(String, String)>,
+    /// Keys of a newer version.
+    extra: Map<String, Value>,
+    file: Option<PathBuf>,
+}
+
+/// What the button on the side of a pen does.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum SideButton {
+    #[default]
+    Menu,
+    Move,
+    /// The same as without it.
+    Tip,
+}
+
+impl SideButton {
+    fn name(self) -> &'static str {
+        match self {
+            Self::Menu => "menu",
+            Self::Move => "move",
+            Self::Tip => "tip",
+        }
+    }
+
+    fn named(name: &str) -> Option<Self> {
+        let mut all = [Self::Menu, Self::Move, Self::Tip].into_iter();
+        all.find(|button| button.name() == name)
+    }
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Self {
+            recent: Vec::new(),
+            language: crate::language::AUTO.to_owned(),
+            canvas: Color([0x27, 0x27, 0x27, 255]),
+            grid: true,
+            grid_dots: true,
+            grid_size: 100.0,
+            grid_color: Color([255, 255, 255, 38]),
+            snap_to_grid: false,
+            wheel_pulls: true,
+            wheel_speed: 5.0,
+            puck: true,
+            puck_move_speed: 5.0,
+            puck_zoom_speed: 5.0,
+            puck_lift_zooms: false,
+            puck_inverted: [false; 3],
+            finger_moves: true,
+            fingers_zoom: true,
+            fingers_draw: true,
+            large_buttons: false,
+            pen_pressure: true,
+            pen_button: SideButton::Menu,
+            pen_erases: true,
+            gap: 8.0,
+            reading: false,
+            note_color: Color([52, 52, 52, 255]),
+            line_color: Color([235, 87, 87, 255]),
+            line_width: 4.0,
+            recent_colors: Vec::new(),
+            link_previews: true,
+            spelling: true,
+            corrects_slips: true,
+            languages: ["pt-pt".to_owned(), "en".to_owned()],
+            pin_points: 14.0,
+            bar_corner: [0.0, 0.0],
+            bar_offset: [12.0, 12.0],
+            bar_upright: false,
+            music: false,
+            music_corner: [1.0, 1.0],
+            show_hints: true,
+            hide_menu: false,
+            always_on_top: false,
+            shortcuts: Vec::new(),
+            extra: Map::new(),
+            file: None,
+        }
+    }
+}
+
+/// Where the settings are kept: the usual folder of each system.
+pub fn folder() -> Option<PathBuf> {
+    if let Some(folder) = std::env::var_os("BOARDCRAFT_SETTINGS") {
+        return Some(PathBuf::from(folder));
+    }
+    let home = || std::env::var_os("HOME").map(PathBuf::from);
+    let base = if cfg!(windows) {
+        std::env::var_os("APPDATA").map(PathBuf::from)
+    } else if cfg!(target_os = "macos") {
+        home().map(|home| home.join("Library/Application Support"))
+    } else {
+        std::env::var_os("XDG_CONFIG_HOME")
+            .map(PathBuf::from)
+            .or_else(|| home().map(|home| home.join(".config")))
+    };
+    base.map(|base| base.join("BoardCraft"))
+}
+
+impl Settings {
+    pub fn load() -> Self {
+        let Some(file) = folder().map(|folder| folder.join("settings.json")) else {
+            return Self::default();
+        };
+        let stored = std::fs::read(&file)
+            .ok()
+            .and_then(|bytes| serde_json::from_slice::<Map<String, Value>>(&bytes).ok())
+            .unwrap_or_default();
+        let mut settings = Self::from_map(stored);
+        settings.file = Some(file);
+        settings
+    }
+
+    fn from_map(mut stored: Map<String, Value>) -> Self {
+        let mut settings = Self::default();
+        let mut take = |key: &str| stored.shift_remove(key);
+        macro_rules! read {
+            ($field:ident, $read:expr) => {
+                if let Some(value) = take(stringify!($field)).as_ref().and_then($read) {
+                    settings.$field = value;
+                }
+            };
+        }
+        let pair = |value: &Value| {
+            let list = value.as_array()?;
+            Some([
+                list.first()?.as_f64()? as f32,
+                list.get(1)?.as_f64()? as f32,
+            ])
+        };
+        let between =
+            |low: f64, high: f64| move |value: &Value| Some(value.as_f64()?.clamp(low, high));
+        read!(recent, |value| Some(
+            value
+                .as_array()?
+                .iter()
+                .filter_map(|path| Some(PathBuf::from(path.as_str()?)))
+                .collect()
+        ));
+        read!(language, |value| Some(value.as_str()?.to_owned()));
+        read!(canvas, Color::from_json);
+        read!(grid, Value::as_bool);
+        read!(grid_dots, Value::as_bool);
+        read!(grid_size, between(4.0, 10_000.0));
+        read!(grid_color, Color::from_json);
+        read!(snap_to_grid, Value::as_bool);
+        read!(wheel_pulls, Value::as_bool);
+        read!(wheel_speed, between(1.0, 10.0));
+        read!(puck, Value::as_bool);
+        read!(puck_move_speed, between(1.0, 10.0));
+        read!(puck_zoom_speed, between(1.0, 10.0));
+        read!(puck_lift_zooms, Value::as_bool);
+        read!(puck_inverted, |value| {
+            let one = |at: usize| value.get(at)?.as_bool();
+            Some([one(0)?, one(1)?, one(2)?])
+        });
+        read!(finger_moves, Value::as_bool);
+        read!(fingers_zoom, Value::as_bool);
+        read!(fingers_draw, Value::as_bool);
+        read!(large_buttons, Value::as_bool);
+        read!(pen_pressure, Value::as_bool);
+        read!(pen_button, |value| SideButton::named(value.as_str()?));
+        read!(pen_erases, Value::as_bool);
+        read!(gap, between(0.0, 1000.0));
+        read!(reading, Value::as_bool);
+        read!(note_color, Color::from_json);
+        read!(line_color, Color::from_json);
+        read!(line_width, between(0.5, 100.0));
+        read!(recent_colors, |value| Some(
+            value
+                .as_array()?
+                .iter()
+                .filter_map(Color::from_json)
+                .collect()
+        ));
+        read!(link_previews, Value::as_bool);
+        read!(spelling, Value::as_bool);
+        read!(corrects_slips, Value::as_bool);
+        read!(languages, |value| {
+            let id = |at: usize| Some(value.get(at)?.as_str()?.to_owned());
+            // The first one has to be there.
+            language(&id(0)?).map(|first| [first.id.to_owned(), id(1).unwrap_or_default()])
+        });
+        read!(pin_points, between(6.0, 48.0));
+        read!(bar_corner, pair);
+        read!(bar_offset, pair);
+        read!(bar_upright, Value::as_bool);
+        read!(music, Value::as_bool);
+        read!(music_corner, pair);
+        read!(show_hints, Value::as_bool);
+        read!(hide_menu, Value::as_bool);
+        read!(always_on_top, Value::as_bool);
+        read!(shortcuts, |value| Some(
+            value
+                .as_object()?
+                .iter()
+                .filter_map(|(id, keys)| Some((id.clone(), keys.as_str()?.to_owned())))
+                .collect()
+        ));
+        settings.extra = stored;
+        settings
+    }
+
+    fn to_map(&self) -> Map<String, Value> {
+        let colors: Vec<Value> = self.recent_colors.iter().map(|c| c.to_json()).collect();
+        let recent: Vec<Value> = self
+            .recent
+            .iter()
+            .map(|path| path.to_string_lossy().into())
+            .collect();
+        let shortcuts: Map<String, Value> = self
+            .shortcuts
+            .iter()
+            .map(|(id, keys)| (id.clone(), keys.as_str().into()))
+            .collect();
+        let known = json!({
+            "recent": recent,
+            "canvas": self.canvas.to_json(),
+            "grid": self.grid,
+            "grid_dots": self.grid_dots,
+            "grid_size": self.grid_size,
+            "grid_color": self.grid_color.to_json(),
+            "snap_to_grid": self.snap_to_grid,
+            "wheel_pulls": self.wheel_pulls,
+            "wheel_speed": self.wheel_speed,
+            "puck": self.puck,
+            "puck_move_speed": self.puck_move_speed,
+            "puck_zoom_speed": self.puck_zoom_speed,
+            "puck_lift_zooms": self.puck_lift_zooms,
+            "puck_inverted": self.puck_inverted,
+            "finger_moves": self.finger_moves,
+            "fingers_zoom": self.fingers_zoom,
+            "fingers_draw": self.fingers_draw,
+            "large_buttons": self.large_buttons,
+            "pen_pressure": self.pen_pressure,
+            "pen_button": self.pen_button.name(),
+            "pen_erases": self.pen_erases,
+            "gap": self.gap,
+            "reading": self.reading,
+            "note_color": self.note_color.to_json(),
+            "line_color": self.line_color.to_json(),
+            "line_width": self.line_width,
+            "recent_colors": colors,
+            "link_previews": self.link_previews,
+            "spelling": self.spelling,
+            "corrects_slips": self.corrects_slips,
+            "languages": self.languages,
+            "pin_points": self.pin_points,
+            "bar_corner": self.bar_corner,
+            "bar_offset": self.bar_offset,
+            "bar_upright": self.bar_upright,
+            "music": self.music,
+            "music_corner": self.music_corner,
+            "show_hints": self.show_hints,
+            "hide_menu": self.hide_menu,
+            "always_on_top": self.always_on_top,
+            "shortcuts": shortcuts,
+        });
+        let mut map = self.extra.clone();
+        if let Value::Object(known) = known {
+            map.extend(known);
+        }
+        map.insert("language".to_owned(), self.language.as_str().into());
+        map
+    }
+
+    /// Writes them next to the old ones first, so that a power cut leaves
+    /// one or the other.
+    pub fn save(&self) -> std::io::Result<()> {
+        let Some(file) = &self.file else {
+            return Ok(());
+        };
+        if let Some(folder) = file.parent() {
+            std::fs::create_dir_all(folder)?;
+        }
+        let new = file.with_extension("new");
+        std::fs::write(&new, serde_json::to_vec_pretty(&self.to_map())?)?;
+        std::fs::rename(new, file)
+    }
+
+    pub fn opened(&mut self, path: &Path) {
+        self.recent.retain(|other| other != path);
+        self.recent.insert(0, path.to_owned());
+        self.recent.truncate(RECENT_BOARDS);
+    }
+
+    pub fn used_color(&mut self, color: Color) {
+        self.recent_colors.retain(|other| *other != color);
+        self.recent_colors.insert(0, color);
+        self.recent_colors.truncate(10);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn settings_come_back_as_they_were_written() {
+        let mut settings = Settings {
+            language: "pt-pt".to_owned(),
+            grid: false,
+            wheel_pulls: false,
+            line_width: 7.5,
+            puck_inverted: [false, true, false],
+            puck_zoom_speed: 3.0,
+            finger_moves: false,
+            pen_button: SideButton::Move,
+            canvas: Color([1, 2, 3, 255]),
+            languages: ["en".to_owned(), String::new()],
+            shortcuts: vec![("save".to_owned(), "Ctrl+K".to_owned())],
+            ..Settings::default()
+        };
+        settings.opened(Path::new("a.blk"));
+        settings.extra.insert("newer".to_owned(), json!([1]));
+        assert_eq!(Settings::from_map(settings.to_map()), settings);
+    }
+
+    #[test]
+    fn nonsense_in_the_file_is_ignored() {
+        let stored = json!({ "grid": 3, "gap": -5, "canvas": "red", "recent": {} });
+        let Value::Object(stored) = stored else {
+            panic!()
+        };
+        let settings = Settings::from_map(stored);
+        assert_eq!(settings.gap, 0.0);
+        assert_eq!(settings.canvas, Settings::default().canvas);
+    }
+}

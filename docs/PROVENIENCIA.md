@@ -1,0 +1,37 @@
+# Proveniência
+
+Registo do que o BoardCraft aprendeu a partir de fontes que não são suas.
+Serve para mostrar, a quem perguntar (o ArtCraft, por exemplo), que o código
+é novo.
+
+## Regras
+
+- O código Python do Blackboard e os testes dele (GPL-3) nunca se leem.
+  O autor decidiu-o a 21 de dezembro de 2026. O registo de
+  leituras que havia aqui estava vazio nessa data.
+- As dúvidas sobre comportamento resolvem-se com o documento de design, a
+  ver o Blackboard a funcionar, ou a perguntar ao autor.
+- Cada imagem, ícone, letra ou ficheiro de teste novo fica também aqui:
+  quem o fez, ou de onde vem, e com que licença.
+
+## Fontes de partida
+
+| Data | Fonte | O que é | Notas |
+|---|---|---|---|
+| 2026-12-04 | Documento de design do Blackboard 18.5 (`docs/DOCUMENTO-DE-DESIGN.md` no repositório dele) | Escrito pelo autor com o Claude: o que o programa faz e porquê, sem código | Especificação do comportamento. Não vai neste repositório |
+| 2026-12-04 | `docs/FILE-FORMAT.md` | Formato `.blk`, descrito a partir de ficheiros reais e de experiências com o programa | Interoperabilidade |
+| 2026-12-04 | `amostra/sample.blk`, `sample-rows.json` | Quadro de exemplo gravado pelo Blackboard 18.5. As imagens são gradientes gerados para o efeito. | Ficheiros de teste |
+
+## Recursos (imagens, ícones, letras)
+
+| Recurso | Origem | Licença |
+|---|---|---|
+| Letras da interface (Ubuntu Light, Hack, Noto Emoji, emoji-icon-font, egui-icons) | Vêm dentro da biblioteca `epaint_default_fonts` 0.37.0, sem alterações | (MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0 |
+| Letras de substituição para PDF que só dizem o nome delas | Vêm dentro da biblioteca `hayro` 0.10, sem alterações | Ver `THIRD-PARTY.txt`, que vai com cada pacote |
+| Ícone do programa (`assets/app-icon/`) | Desenhado pelo autor do BoardCraft para o Blackboard (agosto de 2026); não é o ícone do BeeRef. Confirmou-o e autorizou o uso aqui a 22 de dezembro de 2026. `boardcraft.svg` é o original; os outros tamanhos são feitos a partir dele por `write_the_icon_files`, em `apps/boardcraft/src/icons.rs`. | MIT OR Apache-2.0 no BoardCraft, por decisão do autor |
+| Ícones dos botões, stamps e envelope | Desenhados por nós em código (`apps/boardcraft/src/icons.rs`, `crates/board-core/src/stamps.rs`) | MIT OR Apache-2.0 |
+| Dicionários de inglês (`assets/spelling/en-gb`, `en-us`) | SCOWL 2026.02.25, de Kevin Atkinson, copiados sem alterações de `storytold/craft-i18n` (commit `78acd5c5`, `language-data/`), que os inclui nas apps do ArtCraft | Licença própria do SCOWL, permissiva, e BSD: ver `LICENCE-SCOWL.txt` ao lado. O ArtCraft ainda não a tem na lista geral |
+| Dicionários das outras línguas | Não vão com o programa. O utilizador descarrega-os da coleção do LibreOffice, no commit e com as somas de verificação que o ArtCraft usa (`crates/board-core/src/spelling/languages.rs`). As licenças vêm com eles. | GPL, LGPL ou MPL, conforme a língua |
+| Listas de erros comuns (`crates/board-core/src/spelling/slips/`) | Escritas por nós, de conhecimento geral. As do LibreOffice e do Blackboard não foram consultadas. | MIT OR Apache-2.0 |
+| Traduções (`locales/`) | Escritas com a ajuda de IA a partir do sentido simples do inglês, sem consultar as de outros programas, e ainda não revistas por falantes. As palavras comuns (Save, Undo, …) vêm dos catálogos de `storytold/craft-i18n` (commit `78acd5c5`), algumas corrigidas. O sérvio em letra latina é o cirílico passado letra a letra. | MIT OR Apache-2.0 |
+| Letras das notas (Segoe UI) | São as do Windows, lidas do computador, tal como as do chinês, japonês, coreano e hindi. Não vão com o programa. | — |

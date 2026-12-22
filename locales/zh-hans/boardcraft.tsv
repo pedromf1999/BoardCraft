@@ -1,0 +1,436 @@
+# 简体中文 (zh-hans) words of BoardCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+# The rules are those of craft-i18n. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary, or comes from the shared catalogs of craft-i18n (MIT OR Apache-2.0).
+# No other product's localisation was consulted or copied; add entries the same way.
+@id	language.name	简体中文
+	New Board	新建画板
+	Open…	打开…
+	Save	保存
+	Save As…	另存为…
+	Compact File…	压缩文件…
+	Export Board as Picture…	将画板导出为图片…
+	Export Pictures to a Folder…	将图片导出到文件夹…
+	Settings…	设置…
+	Quit	退出
+	Undo	撤销
+	Redo	重做
+	Cut	剪切
+	Copy	复制
+	Paste	粘贴
+	Delete	删除
+	Select All	全选
+	Select Nothing	取消全选
+	Find…	查找…
+	Find Next	查找下一个
+	Find Previous	查找上一个
+	See Everything	显示全部
+	See the Selection	显示所选内容
+	Zoom In	放大
+	Zoom Out	缩小
+	Show Grid	显示网格
+	Snap to Grid	对齐网格
+	Fast Reading	快速阅读
+	Layers	图层
+	Legend	图例
+	Music Player	音乐播放器
+	Fold the Pins Away	收起固定项
+	Full Screen	全屏
+	Always on Top	始终置顶
+	Hide the Menu	隐藏菜单
+	Move the Window	移动窗口
+	Pictures or PDF…	图片或 PDF…
+	Note	便笺
+	Task List	任务列表
+	Table	表格
+	Sketch	手绘
+	Line	直线
+	Curve	曲线
+	Arrow	箭头
+	Curved Arrow	弯曲箭头
+	Circle	圆形
+	Square	正方形
+	Triangle	三角形
+	Pentagon	五边形
+	Hexagon	六边形
+	Page	页面
+	Crop	裁剪
+	Grey	灰度
+	Caption	说明文字
+	Thicker Outline	加粗轮廓
+	Thinner Outline	减细轮廓
+	More Opaque	更不透明
+	More Transparent	更透明
+	Show Link as Card	以卡片显示链接
+	Show Link as Text	以文字显示链接
+	Next Page of the PDF	PDF 下一页
+	Previous Page of the PDF	PDF 上一页
+	Bold	粗体
+	Italic	斜体
+	Underline	下划线
+	Strikethrough	删除线
+	Larger	放大
+	Smaller	缩小
+	Align Left	左对齐
+	Align to the Middle	居中对齐
+	Align Right	右对齐
+	List	列表
+	Numbered List	编号列表
+	Tasks	任务
+	Number the Tasks	给任务编号
+	Space Out Lines	增大行距
+	Title	标题
+	Show Link Preview	显示链接预览
+	Pin to the Window	固定到窗口
+	Group	组合
+	Ungroup	取消组合
+	Lock Group	锁定组
+	Bring to the Top	移到最前
+	Send to the Bottom	移到最后
+	Flip Left to Right	水平翻转
+	Flip Upside Down	垂直翻转
+	Turn Right	向右旋转
+	Turn Left	向左旋转
+	Reset Size and Turn	重置大小和旋转
+	Arrange Close Together	紧密排列
+	Arrange in a Row	排成一行
+	Arrange in a Column	排成一列
+	Arrange in a Square	排成方形
+	Same Height	高度相同
+	Same Width	宽度相同
+	Same Size	大小相同
+	Pick a Colour from the Board	从画板取色
+	Connect to Claude…	连接 Claude…
+	Shortcuts	快捷键
+	About BoardCraft	关于 BoardCraft
+	File	文件
+	Edit	编辑
+	View	视图
+	Insert	插入
+	Images	图片
+	Text	文本
+	Arrange	排列
+	Help	帮助
+	General	常规
+	Board	画板
+	Elements	元素
+	Spelling	拼写
+	Mouse	鼠标
+	Pen and Touch	笔和触控
+	3D Mouse	3D 鼠标
+	Undone	已撤销
+	Done again	已重做
+	Snapping to the grid.	正在对齐网格。
+	No longer snapping to the grid.	不再对齐网格。
+	The menu is hidden. Right-click the board to bring it back.	菜单已隐藏。在画板上单击右键即可恢复。
+	Drag anywhere to move the window. Ctrl+M or Esc when done.	在任意位置拖动即可移动窗口。按 Ctrl+M 或 Esc 结束。
+	The settings could not be saved: {error}	无法保存设置：{error}
+	Flip	翻转
+	Turn	旋转
+	Reset	重置
+	Make Equal	统一大小
+	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	缺少 BoardCraft 中与 Claude 通信的部分。请重新安装 BoardCraft。
+	my last board	我最近的画板
+	Give me an overview of {board}	给我概述一下 {board}
+	What changed on {board} this month?	{board} 这个月有什么变化？
+	What is still to do on {board}?	{board} 还有什么要做？
+	Describe the pictures in "{group}" on {board}	描述 {board} 中 "{group}" 里的图片
+	Describe the pictures on {board}	描述 {board} 中的图片
+	Connect to Claude	连接 Claude
+	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	向 Claude 询问您的画板：上面写了什么、写在哪里，何时做了什么，以及图片里有什么。
+	Claude is not on this computer yet.	这台电脑上还没有 Claude。
+	Get the Claude app	获取 Claude 应用
+	Boards that Claude may read	Claude 可以读取的画板
+	Choose…	选择…
+	No folder chosen	未选择文件夹
+	All boards in this folder, and in the folders inside it.	此文件夹及其子文件夹中的所有画板。
+	The board that is open is not in this folder.	当前打开的画板不在此文件夹中。
+	Claude app	Claude 应用
+	Not installed	未安装
+	Not connected	未连接
+	✔ Connected	✔ 已连接
+	Use This Folder	使用此文件夹
+	Connect	连接
+	Disconnect	断开连接
+	Close Claude completely and open it again, so that it sees the boards.	请完全关闭 Claude 再重新打开，它才能看到画板。
+	Then ask Claude, for example	然后可以问 Claude，例如
+	Copied. Paste it in Claude.	已复制。请粘贴到 Claude 中。
+	Page {count}	第 {count} 页
+	Unlock Group	解锁组
+	Open Recent	打开最近的文件
+	Rename	重命名
+	Tab Colour	标签颜色
+	No Colour	无颜色
+	New Page	新建页面
+	Delete Page…	删除页面…
+	New page	新建页面
+	Select (Esc)	选择 (Esc)
+	Draw lines and shapes	绘制线条和形状
+	Stamps	图章
+	Line colour	线条颜色
+	Question	疑问
+	Seen	已看
+	No	否
+	Done	完成
+	Attention	注意
+	Waiting	等待中
+	Words	文字
+	New Word Stamp…	新建文字图章…
+	Remove Saved Stamp	移除保存的图章
+	Drag the corners.	拖动四角。
+	Cancel	取消
+	Caption colour	说明文字颜色
+	Outline colour	轮廓颜色
+	Group colour	组颜色
+	Text colour	文字颜色
+	No Highlight	无突出显示
+	Highlight	突出显示
+	Note colour	便笺颜色
+	Row Above	上方插入行
+	Row Below	下方插入行
+	Column to the Left	左侧插入列
+	Column to the Right	右侧插入列
+	Delete Row	删除行
+	Delete Column	删除列
+	Join Cells	合并单元格
+	Split Cell	拆分单元格
+	Heading Row	标题行
+	Delete Table	删除表格
+	Cell colour	单元格颜色
+	Like the Rest	与其他相同
+	Title colour	标题颜色
+	Title to the left or in the middle	标题居左或居中
+	No Outline	无轮廓
+	Line width	线条粗细
+	Line Width	线宽
+	Title Colour	标题颜色
+	Title Side	标题所在边
+	Colour	颜色
+	Move	移动
+	Resize	调整大小
+	Column Width	列宽
+	Move Task	移动任务
+	Task	任务
+	Finished Tasks	已完成的任务
+	Stamps go on an element: click a picture, a note or a group.	图章要盖在元素上：请单击图片、便笺或组。
+	Picked {color}. It is copied too.	已取色 {color}，并已复制。
+	Draw	绘制
+	Move Line End	移动
+	Stamp	图章
+	The board could not be read.	无法读取画板。
+	Boards	画板
+	All files	所有文件
+	Saved {name}.	{name} 已保存。
+	This board was saved somewhere else.	此画板已在别处保存。
+	Save Mine as a Copy…	将我的版本另存为副本…
+	Reload, Losing Mine	重新加载并放弃我的版本
+	Reload	重新加载
+	Not Now	以后再说
+	Pictures and PDFs	图片和 PDF
+	{name} could not be read.	无法读取 {name}。
+	{count} files could not be read.	有 {count} 个文件无法读取。
+	This picture cannot be read.	无法读取这张图片。
+	Some pictures could not be written: {error}	有些图片无法写入：{error}
+	{count} pictures are in {name}.	{count} 张图片已放入 {name}。
+	Paste Picture	粘贴图片
+	Only links to the web and to mail addresses can be opened.	只能打开网页链接和电子邮件地址。
+	This link is not a proper address.	此链接不是有效的地址。
+	It could not be opened: {error}	无法打开：{error}
+	The email could not be opened: {error}	无法打开邮件：{error}
+	This email cannot be read.	无法读取这封邮件。
+	The site refused with number {code}.	网站拒绝了请求，编号 {code}。
+	The site could not be reached.	无法连接到网站。
+	The site stopped answering.	网站停止响应。
+	The PDF could not be read.	无法读取 PDF。
+	This page has no picture to show.	此页面没有可显示的图片。
+	Link Preview	链接预览
+	Not available on this computer.	在这台电脑上不可用。
+	Looking for music…	正在查找音乐…
+	Open Spotify	打开 Spotify
+	Hide Music Player	隐藏音乐播放器
+	Nothing is playing.	没有正在播放的内容。
+	Pause	暂停
+	Play	播放
+	Next song	下一首
+	Previous song	上一首
+	Place in the song	歌曲中的位置
+	Say what the colours of this board mean.	说明此画板中各种颜色的含义。
+	Meaning	含义
+	Remove	删除
+	Add a Colour	添加颜色
+	This page is empty.	此页面是空的。
+	See It	查看
+	unknown	未知
+	Made: {date}	创建：{date}
+	Words changed: {date}	文字修改：{date}
+	Opening {name}…	正在打开 {name}…
+	Drop pictures here, paste, or press T to write.	将图片拖到这里、粘贴，或按 T 开始书写。
+	Opened last	最近打开
+	Wheel	滚轮
+	Click	单击
+	Drag	拖动
+	Zoom	缩放
+	Move around	四处移动
+	Middle button	中键
+	Move sideways	左右移动
+	Choose more	多选
+	Choose less	减选
+	Snap to others	对齐其他元素
+	Out of a group	移出组
+	Open a link	打开链接
+	About	关于
+	Version {number}	版本 {number}
+	An infinite board for pictures and notes.	用于图片和便笺的无限画板。
+	Close	关闭
+	Move Layer	移动图层
+	There is nothing to paste.	没有可粘贴的内容。
+	Paste Email	粘贴邮件
+	Paste Text	粘贴文字
+	Show as Card	以卡片显示
+	Show as Picture	以图片显示
+	Opacity	不透明度
+	Outline	轮廓
+	Turn the Page	翻页
+	Choose a note or a picture to pin.	请选择要固定的便笺或图片。
+	Pins	固定项
+	Fold Pin	收起固定项
+	Unpin	取消固定
+	Move Pin	移动固定项
+	Open Pin	展开固定项
+	Pin	固定
+	Resize Pin	调整固定项大小
+	Use it	使用
+	Not plugged in	未插入
+	Not on this system yet	此系统上暂不可用
+	Found, but another program keeps it	已找到，但被其他程序占用
+	Zoom by	缩放方式
+	Pushing and pulling	推和拉
+	Lifting and pressing	抬起和按下
+	Speed of moving	移动速度
+	Speed of zooming	缩放速度
+	The other way round	反向
+	Left and right	左和右
+	Up and down	上和下
+	Save the changes?	保存更改？
+	"{name}" has changes that are not in its file yet.	"{name}" 有尚未写入文件的更改。
+	Don't Save	不保存
+	Saved somewhere else	已在别处保存
+	"{name}" was saved by another computer or program since it was opened here. Replacing it loses what was done there.	"{name}" 在此处打开后，被另一台电脑或另一个程序保存过。替换会丢失那边所做的内容。
+	Save as a Copy…	另存为副本…
+	Replace It	替换
+	Compact the file?	压缩文件？
+	Large pictures become JPEG files, a little less exact and much smaller. PDFs and transparent pictures stay as they are. The board is not saved until you save it, and this can be undone until then.	大图片会变成 JPEG 文件，精度略低，但小得多。PDF 和透明图片保持不变。在你保存之前，画板不会被保存，这一步也可以撤销。
+	Compact	压缩
+	Delete the page?	删除页面？
+	"{page}" goes with everything on it. This cannot be undone.	"{page}" 及其上的所有内容都会消失。此操作无法撤销。
+	Word Stamp	文字图章
+	Up to 10 letters.	最多 10 个字。
+	Use It	使用
+	Keep it in this board	保存在此画板中
+	The pictures are {size} MB smaller.	图片减小了 {size} MB。
+	Nothing found.	未找到任何内容。
+	Nothing found	未找到
+	{number} of {count}	第 {number} 个，共 {count} 个
+	{count} found	找到 {count} 个
+	Previous (Shift+F3)	上一个 (Shift+F3)
+	Next (F3)	下一个 (F3)
+	Go Back	返回
+	Back to where you were before searching	回到查找前的位置
+	Close (Esc)	关闭 (Esc)
+	Picture	图片
+	Drawing	绘图
+	Element	元素
+kind	Group	组
+	Settings	设置
+	Language	语言
+	Window	窗口
+	Always on top	始终置顶
+	Hide the menu	隐藏菜单
+	Reading	阅读
+	Bold beginnings of words	加粗词首
+	Pasted links	粘贴的链接
+	Get the picture of the page	获取网页图片
+	Show it	显示
+	Background	背景
+	Grid	网格
+	Snap to it	对齐网格
+	Made of	样式
+	Dots	点
+	Lines	线条
+	Distance	间距
+	Grid colour	网格颜色
+	New notes	新便笺
+	New lines	新线条
+	Gap when arranging	排列间距
+	Text in the Pins panel	固定项面板的文字
+	Wheel towards you	滚轮向自己滚动
+	Comes closer	拉近
+	Goes away	拉远
+	Zoom speed	缩放速度
+	Click the keys of a command, then press the new ones. Del for none.	单击某个命令的按键，然后按下新按键。按 Del 表示不设按键。
+	Press the keys…	请按键…
+	Usual	默认
+	{keys} was for "{name}", which has no keys now.	{keys} 原属于 "{name}"，它现在没有按键。
+	Same as the computer	与电脑相同
+	PNG picture	PNG 图片
+	SVG drawing	SVG 绘图
+	There is nothing to export on this page.	此页面没有可导出的内容。
+	Exported {name}.	{name} 已导出。
+	It could not be written: {error}	无法写入：{error}
+	Exporting…	正在导出…
+	the graphics card could not draw it	显卡无法绘制
+	It could not be exported: {error}.	无法导出：{error}。
+	there is no folder for it	没有存放词典的文件夹
+	There is no folder for the dictionary.	没有存放词典的文件夹。
+	The dictionary could not be saved: {error}	无法保存词典：{error}
+	What came is not the dictionary, so it was not kept.	收到的不是词典，因此没有保留。
+	The dictionaries could not be read.	无法读取词典。
+	It could not be fetched.	无法获取。
+	{name} is ready.	{name} 已就绪。
+	Getting {name}…	正在获取 {name}…
+	Spelling in {name} is not installed.	尚未安装 {name} 的拼写检查。
+	Install ({size})	安装 ({size})
+	No suggestions	没有建议
+	Add to Dictionary	添加到词典
+	The word could not be saved: {error}	无法保存该词：{error}
+	While writing a note	书写便笺时
+	Underline words that are not known	给不认识的词加下划线
+	Correct common slips	更正常见的输入错误
+	First language	第一语言
+	Second language	第二语言
+	None	无
+	✔ Found on this computer	✔ 已在这台电脑上找到
+	Not found on this computer	未在这台电脑上找到
+	Touch screen	触摸屏
+	One finger	一根手指
+	Moves the board	移动画板
+	Works like the mouse	与鼠标相同
+	Two fingers	两根手指
+	Zoom as well as move	既缩放又移动
+	With fingers too, not only the pen	手指也可以，不只是笔
+	Buttons	按钮
+	Larger, easier to touch	更大，更容易点到
+	Pen	笔
+	Pressing harder	用力按压
+	Draws thicker lines	画出更粗的线条
+	Button on the pen	笔上的按钮
+	Opens the menu	打开菜单
+	Nothing special	无特殊作用
+	Eraser of the pen	笔的橡皮擦
+	Takes drawings away	擦除绘图
+	Erase	擦除
+	Used before	以前用过
+	New Note	便笺
+	Write	书写
+	Text Colour	文字颜色
+	Everywhere	所有位置
+	Only Pinned	仅固定项
+	Not Pinned	未固定
+	No Filter	不筛选
+	Emails	邮件
+	Any Stamp	任意图章
+	Larger Text	放大
+	Smaller Text	缩小
+	Align	对齐

@@ -1,0 +1,31 @@
+[package]
+name = "boardcraft"
+description = "BoardCraft: an infinite reference board for design work."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+arboard.workspace = true
+aws-lc-rs.workspace = true
+base64.workspace = true
+board-core.workspace = true
+board-music.workspace = true
+board-pen.workspace = true
+board-puck.workspace = true
+board-render.workspace = true
+craft-i18n.workspace = true
+eframe.workspace = true
+image.workspace = true
+rfd.workspace = true
+serde_json.workspace = true
+ureq.workspace = true
+
+[build-dependencies]
+craft-i18n-build.workspace = true
+winresource.workspace = true

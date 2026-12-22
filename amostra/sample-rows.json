@@ -1,0 +1,543 @@
+{
+ "rows": [
+  {
+   "id": 1,
+   "type": "group",
+   "x": 0.0,
+   "y": 0.0,
+   "z": -0.002,
+   "scale": 1.0,
+   "rotation": 0.0,
+   "flip": 1,
+   "data": {
+    "box_color": [
+     30,
+     30,
+     30,
+     255
+    ],
+    "locked": false,
+    "created": "2026-12-04T15:13:47",
+    "modified": "2026-12-04T15:13:47",
+    "title": "Outer group",
+    "title_align": "center",
+    "header_color": null
+   }
+  },
+  {
+   "id": 2,
+   "type": "pixmap",
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0,
+   "scale": 0.5,
+   "rotation": 0.0,
+   "flip": 1,
+   "data": {
+    "filename": null,
+    "opacity": 1.0,
+    "grayscale": false,
+    "outline_width": 0,
+    "outline_color": [
+     235,
+     235,
+     235,
+     255
+    ],
+    "caption": "A photograph, stored as JPEG",
+    "caption_color": [
+     52,
+     52,
+     52,
+     255
+    ],
+    "crop": [
+     0.0,
+     0.0,
+     1600.0,
+     1000.0
+    ]
+   },
+   "sqlar": {
+    "name": "0002.jpg",
+    "sz": 74615
+   }
+  },
+  {
+   "id": 3,
+   "type": "pixmap",
+   "x": 900.0,
+   "y": 0.0,
+   "z": 0.0,
+   "scale": 1.0,
+   "rotation": 0.0,
+   "flip": 1,
+   "data": {
+    "filename": null,
+    "opacity": 1.0,
+    "grayscale": false,
+    "outline_width": 0,
+    "outline_color": [
+     235,
+     235,
+     235,
+     255
+    ],
+    "caption": "",
+    "caption_color": [
+     52,
+     52,
+     52,
+     255
+    ],
+    "crop": [
+     0.0,
+     0.0,
+     200.0,
+     200.0
+    ]
+   },
+   "sqlar": {
+    "name": "0003.png",
+    "sz": 160537
+   }
+  },
+  {
+   "id": 4,
+   "type": "pixmap",
+   "x": 0.0,
+   "y": 700.0,
+   "z": 0.0,
+   "scale": 0.6,
+   "rotation": 15.0,
+   "flip": -1,
+   "data": {
+    "filename": null,
+    "opacity": 0.8,
+    "grayscale": true,
+    "outline_width": 6,
+    "outline_color": [
+     242,
+     98,
+     31,
+     255
+    ],
+    "caption": "",
+    "caption_color": [
+     52,
+     52,
+     52,
+     255
+    ],
+    "crop": [
+     100.0,
+     50.0,
+     600.0,
+     450.0
+    ]
+   },
+   "sqlar": {
+    "name": "0004.jpg",
+    "sz": 33509
+   }
+  },
+  {
+   "id": 5,
+   "type": "text",
+   "x": 1200.0,
+   "y": 0.0,
+   "z": 0.0,
+   "scale": 1.0,
+   "rotation": 0.0,
+   "flip": 1,
+   "data": {
+    "text": "Plain, bold, italic, underlined, big and highlighted.\nfirst point\nsecond point\nnumbered one\nnumbered two\na link",
+    "html": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" color:#ffffff;\">Plain, </span><span style=\" font-weight:700; color:#ffffff;\">bold</span><span style=\" color:#ffffff;\">, </span><span style=\" font-style:italic; color:#ffffff;\">italic</span><span style=\" color:#ffffff;\">, </span><span style=\" text-decoration: underline; color:#ffffff;\">underlined</span><span style=\" color:#ffffff;\">, </span><span style=\" font-size:20pt; color:#ffffff;\">big</span><span style=\" color:#ffffff;\"> and </span><span style=\" color:#000000; background-color:#ffe066;\">highlighted</span><span style=\" color:#ffffff;\">.</span></p>\n<ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\">\n<li style=\" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" color:#ffffff;\">first point</span></li>\n<li style=\" margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" color:#ffffff;\">second point</span></li></ul>\n<ol style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\">\n<li style=\" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" color:#ffffff;\">numbered one</span></li>\n<li style=\" margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" color:#ffffff;\">numbered two</span></li></ol>\n<p style=\" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><a href=\"https://example.com\"><span style=\" text-decoration: underline; color:#ffffff;\">a link</span></a></p></body></html>",
+    "box_color": [
+     25,
+     91,
+     166,
+     255
+    ],
+    "title": "Formatted note",
+    "title_align": "center",
+    "header_color": null,
+    "title_size": 23.0
+   }
+  },
+  {
+   "id": 6,
+   "type": "text",
+   "x": 1700.0,
+   "y": 0.0,
+   "z": 0.0,
+   "scale": 1.0,
+   "rotation": 0.0,
+   "flip": 1,
+   "data": {
+    "text": "\nr1c1\nr1c2\nr1c3\nr2c1\nr2c2\nr2c3\nr3c1\nr3c2\nr3c3\nText",
+    "html": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<table border=\"1\" style=\" border-color:#ffffff; border-style:solid;\" cellspacing=\"0\" cellpadding=\"4\">\n<tr>\n<td width=\"90\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">r1c1</p></td>\n<td width=\"90\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">r1c2</p></td>\n<td width=\"90\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">r1c3</p></td></tr>\n<tr>\n<td>\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">r2c1</p></td>\n<td>\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">r2c2</p></td>\n<td>\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">r2c3</p></td></tr>\n<tr>\n<td>\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">r3c1</p></td>\n<td>\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">r3c2</p></td>\n<td>\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">r3c3</p></td></tr></table>\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">Text</p></body></html>",
+    "box_color": [
+     0,
+     0,
+     0,
+     255
+    ],
+    "title": "Table",
+    "title_align": "center",
+    "header_color": null,
+    "title_size": 10.35
+   }
+  },
+  {
+   "id": 7,
+   "type": "draw",
+   "x": 500.0,
+   "y": 300.0,
+   "z": 0.0,
+   "scale": 1.0,
+   "rotation": 0.0,
+   "flip": 1,
+   "data": {
+    "kind": "line",
+    "color": [
+     28,
+     117,
+     189,
+     255
+    ],
+    "width": 6,
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      400.0,
+      150.0
+     ]
+    ],
+    "ends": {
+     "start": {
+      "item": 2
+     },
+     "end": {
+      "item": 5
+     }
+    }
+   }
+  },
+  {
+   "id": 8,
+   "type": "draw",
+   "x": 900.0,
+   "y": 300.0,
+   "z": 0.0,
+   "scale": 1.0,
+   "rotation": 0.0,
+   "flip": 1,
+   "data": {
+    "kind": "sketch",
+    "color": [
+     85,
+     179,
+     59,
+     255
+    ],
+    "width": 4,
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      30.0,
+      40.0
+     ],
+     [
+      80.0,
+      20.0
+     ],
+     [
+      120.0,
+      90.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "type": "text",
+   "x": 1000000000.0,
+   "y": -3000000000.0,
+   "z": 0.0,
+   "scale": 0.0001,
+   "rotation": 0.0,
+   "flip": 1,
+   "data": {
+    "text": "far away: x = 1e9, scale 1e-4",
+    "html": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">far away: x = 1e9, scale 1e-4</p></body></html>",
+    "box_color": [
+     0,
+     0,
+     0,
+     255
+    ],
+    "title": "",
+    "title_align": "center",
+    "header_color": null
+   }
+  },
+  {
+   "id": 10,
+   "type": "pixmap",
+   "x": -1700000000.0,
+   "y": 3900000000.0,
+   "z": 0.0,
+   "scale": 2700000.0,
+   "rotation": 0.0,
+   "flip": 1,
+   "data": {
+    "filename": null,
+    "opacity": 1.0,
+    "grayscale": false,
+    "outline_width": 0,
+    "outline_color": [
+     235,
+     235,
+     235,
+     255
+    ],
+    "caption": "",
+    "caption_color": [
+     52,
+     52,
+     52,
+     255
+    ],
+    "crop": [
+     0.0,
+     0.0,
+     300.0,
+     200.0
+    ]
+   },
+   "sqlar": {
+    "name": "0010.png",
+    "sz": 180578
+   }
+  },
+  {
+   "id": 11,
+   "type": "text",
+   "x": 1200.0,
+   "y": 400.0,
+   "z": 0.001,
+   "scale": 1.0,
+   "rotation": 0.0,
+   "flip": 1,
+   "data": {
+    "text": "sketch\nrender\nprint\nmodel",
+    "html": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<ul style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\">\n<li class=\"unchecked\" style=\" margin-top:0px; margin-bottom:0px; margin-left:13.8531px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">sketch</li>\n<li class=\"unchecked\" style=\" margin-top:0px; margin-bottom:0px; margin-left:13.8531px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">render</li>\n<li class=\"unchecked\" style=\" margin-top:0px; margin-bottom:0px; margin-left:13.8531px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">print</li>\n<li style=\" text-decoration: line-through;\" class=\"checked\" style=\" margin-top:0px; margin-bottom:0px; margin-left:13.8531px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">model</li></ul></body></html>",
+    "box_color": [
+     0,
+     0,
+     0,
+     255
+    ],
+    "tasks_numbered": true,
+    "title": "Task list",
+    "title_align": "center",
+    "header_color": null,
+    "title_size": 10.35
+   }
+  },
+  {
+   "id": 12,
+   "type": "text",
+   "x": -43.0,
+   "y": 37.0,
+   "z": 1099511627776.0,
+   "scale": 1.5555555555555556,
+   "rotation": 0.0,
+   "flip": 1,
+   "data": {
+    "text": "a pinned note",
+    "html": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">a pinned note</p></body></html>",
+    "box_color": [
+     0,
+     0,
+     0,
+     255
+    ],
+    "title": "",
+    "title_align": "center",
+    "header_color": null,
+    "pin": {
+     "order": 0,
+     "after": null,
+     "board_scale": 1.0,
+     "minimized": false,
+     "corner": [
+      0,
+      0
+     ],
+     "offset": [
+      8.0,
+      53.0
+     ]
+    }
+   }
+  },
+  {
+   "id": 13,
+   "type": "group",
+   "x": 0.0,
+   "y": 0.0,
+   "z": -0.001,
+   "scale": 1.5,
+   "rotation": 355.0,
+   "flip": 1,
+   "data": {
+    "box_color": [
+     52,
+     52,
+     52,
+     255
+    ],
+    "locked": false,
+    "created": "2026-12-04T15:13:47",
+    "modified": "2026-12-04T15:13:47",
+    "title": "Inner group",
+    "title_align": "center",
+    "header_color": null,
+    "parent_group": 1
+   }
+  },
+  {
+   "id": 14,
+   "type": "text",
+   "x": 900.0,
+   "y": 1400.0,
+   "z": 0.0,
+   "scale": 1.0,
+   "rotation": 0.0,
+   "flip": 1,
+   "data": {
+    "text": "beside it, in the outer group",
+    "html": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">beside it, in the outer group</p></body></html>",
+    "box_color": [
+     0,
+     0,
+     0,
+     255
+    ],
+    "title": "",
+    "title_align": "center",
+    "header_color": null,
+    "parent_group": 1
+   }
+  },
+  {
+   "id": 15,
+   "type": "text",
+   "x": 0.0,
+   "y": 1400.0,
+   "z": 0.0,
+   "scale": 1.0,
+   "rotation": 0.0,
+   "flip": 1,
+   "data": {
+    "text": "inside the inner group",
+    "html": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">inside the inner group</p></body></html>",
+    "box_color": [
+     0,
+     0,
+     0,
+     255
+    ],
+    "title": "",
+    "title_align": "center",
+    "header_color": null,
+    "parent_group": 13
+   }
+  },
+  {
+   "id": 16,
+   "type": "pixmap",
+   "x": 0.0,
+   "y": 1500.0,
+   "z": 0.0,
+   "scale": 1.0,
+   "rotation": 0.0,
+   "flip": 1,
+   "data": {
+    "filename": null,
+    "opacity": 1.0,
+    "grayscale": false,
+    "outline_width": 0,
+    "outline_color": [
+     235,
+     235,
+     235,
+     255
+    ],
+    "caption": "",
+    "caption_color": [
+     52,
+     52,
+     52,
+     255
+    ],
+    "crop": [
+     0.0,
+     0.0,
+     400.0,
+     300.0
+    ],
+    "parent_group": 13
+   },
+   "sqlar": {
+    "name": "0016.png",
+    "sz": 360955
+   }
+  },
+  {
+   "id": 17,
+   "type": "text",
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0,
+   "scale": 1.0,
+   "rotation": 0.0,
+   "flip": 1,
+   "data": {
+    "text": "on the second page",
+    "html": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">on the second page</p></body></html>",
+    "box_color": [
+     0,
+     0,
+     0,
+     255
+    ],
+    "title": "",
+    "title_align": "center",
+    "header_color": null
+   }
+  }
+ ],
+ "blackboard_meta": {
+  "saved_by_version": "18.5",
+  "thumbnail": "<base64 PNG, 644 chars>",
+  "legend": "[{\"color\": [25, 91, 166, 255], \"text\": \"Ideas\"}, {\"color\": [230, 155, 34, 255], \"text\": \"To do\"}]",
+  "pins_tab": "{\"corner\": [1, 0], \"offset\": [48, 16], \"minimized\": false}",
+  "save_mark": "sample",
+  "sheets": "{\"current\": 1, \"sheets\": [{\"id\": 1, \"name\": \"Page 1\", \"color\": null}, {\"id\": 2, \"name\": \"Page 2\", \"color\": null, \"legend\": [], \"pins_tab\": {\"corner\": [1, 0], \"offset\": [48, 16], \"minimized\": false}}]}"
+ },
+ "blackboard_item_sheets": [
+  [
+   17,
+   2
+  ]
+ ]
+}

@@ -1,0 +1,436 @@
+# Eesti (et) words of BoardCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+# The rules are those of craft-i18n. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary, or comes from the shared catalogs of craft-i18n (MIT OR Apache-2.0).
+# No other product's localisation was consulted or copied; add entries the same way.
+@id	language.name	Eesti
+	New Board	Uus tahvel
+	Open…	Ava…
+	Save	Salvesta
+	Save As…	Salvesta kui…
+	Compact File…	Tihenda fail…
+	Export Board as Picture…	Ekspordi tahvel pildina…
+	Export Pictures to a Folder…	Ekspordi pildid kausta…
+	Settings…	Sätted…
+	Quit	Välju
+	Undo	Võta tagasi
+	Redo	Tee uuesti
+	Cut	Lõika
+	Copy	Kopeeri
+	Paste	Kleebi
+	Delete	Kustuta
+	Select All	Vali kõik
+	Select Nothing	Ära vali midagi
+	Find…	Otsi…
+	Find Next	Otsi järgmine
+	Find Previous	Otsi eelmine
+	See Everything	Näita kõike
+	See the Selection	Näita valitut
+	Zoom In	Suurenda
+	Zoom Out	Vähenda
+	Show Grid	Näita ruudustikku
+	Snap to Grid	Joonda ruudustikuga
+	Fast Reading	Kiirlugemine
+	Layers	Kihid
+	Legend	Legend
+	Music Player	Muusikamängija
+	Fold the Pins Away	Voldi kinnitatud kokku
+	Full Screen	Täisekraan
+	Always on Top	Alati pealmine
+	Hide the Menu	Peida menüü
+	Move the Window	Liiguta akent
+	Pictures or PDF…	Pildid või PDF…
+	Note	Märge
+	Task List	Ülesannete loend
+	Table	Tabel
+	Sketch	Visand
+	Line	Joon
+	Curve	Kõver
+	Arrow	Nool
+	Curved Arrow	Kaardus nool
+	Circle	Ring
+	Square	Ruut
+	Triangle	Kolmnurk
+	Pentagon	Viisnurk
+	Hexagon	Kuusnurk
+	Page	Leht
+	Crop	Kärbi
+	Grey	Hall
+	Caption	Pildiallkiri
+	Thicker Outline	Paksem kontuur
+	Thinner Outline	Peenem kontuur
+	More Opaque	Katvam
+	More Transparent	Läbipaistvam
+	Show Link as Card	Näita linki kaardina
+	Show Link as Text	Näita linki tekstina
+	Next Page of the PDF	PDF-i järgmine leht
+	Previous Page of the PDF	PDF-i eelmine leht
+	Bold	Paks
+	Italic	Kursiiv
+	Underline	Allajoon
+	Strikethrough	Läbikriipsutus
+	Larger	Suurem
+	Smaller	Väiksem
+	Align Left	Joonda vasakule
+	Align to the Middle	Joonda keskele
+	Align Right	Joonda paremale
+	List	Loend
+	Numbered List	Nummerdatud loend
+	Tasks	Ülesanded
+	Number the Tasks	Nummerda ülesanded
+	Space Out Lines	Hõrenda ridu
+	Title	Pealkiri
+	Show Link Preview	Näita lingi eelvaadet
+	Pin to the Window	Kinnita aknale
+	Group	Rühmita
+	Ungroup	Tühista rühmitus
+	Lock Group	Lukusta rühm
+	Bring to the Top	Too kõige ette
+	Send to the Bottom	Vii kõige taha
+	Flip Left to Right	Peegelda rõhtsalt
+	Flip Upside Down	Peegelda püstiselt
+	Turn Right	Pööra paremale
+	Turn Left	Pööra vasakule
+	Reset Size and Turn	Lähtesta suurus ja pööre
+	Arrange Close Together	Paiguta tihedalt
+	Arrange in a Row	Paiguta ritta
+	Arrange in a Column	Paiguta veergu
+	Arrange in a Square	Paiguta ruutu
+	Same Height	Sama kõrgus
+	Same Width	Sama laius
+	Same Size	Sama suurus
+	Pick a Colour from the Board	Võta tahvlilt värv
+	Connect to Claude…	Ühenda Claude’iga…
+	Shortcuts	Kiirklahvid
+	About BoardCraft	Teave: BoardCraft
+	File	Fail
+	Edit	Redigeerimine
+	View	Vaade
+	Insert	Lisa
+	Images	Pildid
+	Text	Tekst
+	Arrange	Paiguta
+	Help	Abi
+	General	Üldine
+	Board	Tahvel
+	Elements	Elemendid
+	Spelling	Õigekiri
+	Mouse	Hiir
+	Pen and Touch	Pliiats ja puude
+	3D Mouse	3D-hiir
+	Undone	Tagasi võetud
+	Done again	Uuesti tehtud
+	Snapping to the grid.	Ruudustikuga joondamine on sees.
+	No longer snapping to the grid.	Ruudustikuga joondamine on väljas.
+	The menu is hidden. Right-click the board to bring it back.	Menüü on peidetud. Paremklõps tahvlil toob selle tagasi.
+	Drag anywhere to move the window. Ctrl+M or Esc when done.	Akna liigutamiseks lohista ükskõik kust. Lõpetamiseks Ctrl+M või Esc.
+	The settings could not be saved: {error}	Sätteid ei saanud salvestada: {error}
+	Flip	Peegelda
+	Turn	Pööra
+	Reset	Lähtesta
+	Make Equal	Ühtlusta
+	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	BoardCrafti osa, millega Claude suhtleb, on puudu. Paigalda BoardCraft uuesti.
+	my last board	minu viimane tahvel
+	Give me an overview of {board}	Anna mulle ülevaade: {board}
+	What changed on {board} this month?	Mis on sel kuul muutunud: {board}?
+	What is still to do on {board}?	Mis on veel teha: {board}?
+	Describe the pictures in "{group}" on {board}	Kirjelda pilte rühmas "{group}": {board}
+	Describe the pictures on {board}	Kirjelda pilte: {board}
+	Connect to Claude	Ühenda Claude’iga
+	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Küsi Claude’ilt oma tahvlite kohta: mis neil kirjas on ja kus, mida millal tehti ja mida pildid näitavad.
+	Claude is not on this computer yet.	Claude’i pole veel selles arvutis.
+	Get the Claude app	Hangi Claude’i rakendus
+	Boards that Claude may read	Tahvlid, mida Claude tohib lugeda
+	Choose…	Vali…
+	No folder chosen	Kausta pole valitud
+	All boards in this folder, and in the folders inside it.	Kõik tahvlid selles kaustas ja selle alamkaustades.
+	The board that is open is not in this folder.	Avatud tahvel pole selles kaustas.
+	Claude app	Claude’i rakendus
+	Not installed	Pole paigaldatud
+	Not connected	Pole ühendatud
+	✔ Connected	✔ Ühendatud
+	Use This Folder	Kasuta seda kausta
+	Connect	Ühenda
+	Disconnect	Katkesta ühendus
+	Close Claude completely and open it again, so that it sees the boards.	Sulge Claude täielikult ja ava uuesti, et see tahvleid näeks.
+	Then ask Claude, for example	Seejärel küsi Claude’ilt näiteks
+	Copied. Paste it in Claude.	Kopeeritud. Kleebi see Claude’i.
+	Page {count}	Leht {count}
+	Unlock Group	Ava rühma lukk
+	Open Recent	Ava hiljutised
+	Rename	Nimeta ümber
+	Tab Colour	Vahekaardi värv
+	No Colour	Värvita
+	New Page	Uus leht
+	Delete Page…	Kustuta leht…
+	New page	Uus leht
+	Select (Esc)	Vali (Esc)
+	Draw lines and shapes	Joonista jooni ja kujundeid
+	Stamps	Templid
+	Line colour	Joone värv
+	Question	Küsimus
+	Seen	Nähtud
+	No	Ei
+	Done	Valmis
+	Attention	Tähelepanu
+	Waiting	Ootel
+	Words	Sõnad
+	New Word Stamp…	Uus sõnadega tempel…
+	Remove Saved Stamp	Eemalda hoitud tempel
+	Drag the corners.	Lohista nurki.
+	Cancel	Loobu
+	Caption colour	Pildiallkirja värv
+	Outline colour	Kontuuri värv
+	Group colour	Rühma värv
+	Text colour	Teksti värv
+	No Highlight	Esiletõstuta
+	Highlight	Esiletõst
+	Note colour	Märkme värv
+	Row Above	Rida üles
+	Row Below	Rida alla
+	Column to the Left	Veerg vasakule
+	Column to the Right	Veerg paremale
+	Delete Row	Kustuta rida
+	Delete Column	Kustuta veerg
+	Join Cells	Ühenda lahtrid
+	Split Cell	Poolita lahter
+	Heading Row	Päiserida
+	Delete Table	Kustuta tabel
+	Cell colour	Lahtri värv
+	Like the Rest	Nagu ülejäänud
+	Title colour	Pealkirja värv
+	Title to the left or in the middle	Pealkiri vasakul või keskel
+	No Outline	Kontuurita
+	Line width	Joone paksus
+	Line Width	Joone paksus
+	Title Colour	Pealkirja värv
+	Title Side	Pealkirja külg
+	Colour	Värv
+	Move	Liiguta
+	Resize	Muuda suurust
+	Column Width	Veeru laius
+	Move Task	Liiguta ülesannet
+	Task	Ülesannete loend
+	Finished Tasks	Tehtud ülesanded
+	Stamps go on an element: click a picture, a note or a group.	Tempel käib elemendi peale: klõpsa pildil, märkmel või rühmal.
+	Picked {color}. It is copied too.	Võetud värv {color}. See on ka kopeeritud.
+	Draw	Joonista
+	Move Line End	Liiguta
+	Stamp	Tempel
+	The board could not be read.	Tahvlit ei saanud lugeda.
+	Boards	Tahvlid
+	All files	Kõik failid
+	Saved {name}.	{name} on salvestatud.
+	This board was saved somewhere else.	See tahvel salvestati mujal.
+	Save Mine as a Copy…	Salvesta minu oma koopiana…
+	Reload, Losing Mine	Laadi uuesti ja kaota minu oma
+	Reload	Laadi uuesti
+	Not Now	Mitte praegu
+	Pictures and PDFs	Pildid ja PDF-id
+	{name} could not be read.	Ei saanud lugeda: {name}.
+	{count} files could not be read.	{count} faili ei saanud lugeda.
+	This picture cannot be read.	Seda pilti ei saa lugeda.
+	Some pictures could not be written: {error}	Mõnda pilti ei saanud kirjutada: {error}
+	{count} pictures are in {name}.	Pilte kaustas {name}: {count}.
+	Paste Picture	Kleebi pilt
+	Only links to the web and to mail addresses can be opened.	Avada saab ainult veebi- ja e-posti aadresside linke.
+	This link is not a proper address.	See link pole õige aadress.
+	It could not be opened: {error}	Ei saanud avada: {error}
+	The email could not be opened: {error}	E-kirja ei saanud avada: {error}
+	This email cannot be read.	Seda e-kirja ei saa lugeda.
+	The site refused with number {code}.	Sait keeldus numbriga {code}.
+	The site could not be reached.	Saidiga ei saanud ühendust.
+	The site stopped answering.	Sait lõpetas vastamise.
+	The PDF could not be read.	PDF-i ei saanud lugeda.
+	This page has no picture to show.	Sellel lehel pole pilti, mida näidata.
+	Link Preview	Lingi eelvaade
+	Not available on this computer.	Pole selles arvutis saadaval.
+	Looking for music…	Muusika otsimine…
+	Open Spotify	Ava Spotify
+	Hide Music Player	Peida muusikamängija
+	Nothing is playing.	Midagi ei mängi.
+	Pause	Peata
+	Play	Esita
+	Next song	Järgmine lugu
+	Previous song	Eelmine lugu
+	Place in the song	Koht loos
+	Say what the colours of this board mean.	Kirjuta, mida selle tahvli värvid tähendavad.
+	Meaning	Tähendus
+	Remove	Eemalda
+	Add a Colour	Lisa värv
+	This page is empty.	See leht on tühi.
+	See It	Näita
+	unknown	teadmata
+	Made: {date}	Loodud: {date}
+	Words changed: {date}	Teksti muudetud: {date}
+	Opening {name}…	Avamine: {name}…
+	Drop pictures here, paste, or press T to write.	Lohista pildid siia, kleebi või vajuta kirjutamiseks T.
+	Opened last	Viimati avatud
+	Wheel	Ratas
+	Click	Klõps
+	Drag	Lohistamine
+	Zoom	Suum
+	Move around	Tahvlil liikumine
+	Middle button	Keskmine nupp
+	Move sideways	Külgsuunas liikumine
+	Choose more	Vali rohkem
+	Choose less	Vali vähem
+	Snap to others	Joonda teistega
+	Out of a group	Rühmast välja
+	Open a link	Ava link
+	About	Teave
+	Version {number}	Versioon {number}
+	An infinite board for pictures and notes.	Lõputu tahvel piltidele ja märkmetele.
+	Close	Sulge
+	Move Layer	Liiguta kihti
+	There is nothing to paste.	Pole midagi kleepida.
+	Paste Email	Kleebi e-kiri
+	Paste Text	Kleebi tekst
+	Show as Card	Näita kaardina
+	Show as Picture	Näita pildina
+	Opacity	Katvus
+	Outline	Kontuur
+	Turn the Page	Pööra lehte
+	Choose a note or a picture to pin.	Vali märge või pilt, mida kinnitada.
+	Pins	Kinnitatud
+	Fold Pin	Voldi kinnitatu kokku
+	Unpin	Vabasta
+	Move Pin	Liiguta kinnitatut
+	Open Pin	Ava kinnitatu
+	Pin	Kinnita
+	Resize Pin	Muuda kinnitatu suurust
+	Use it	Kasuta
+	Not plugged in	Pole arvutiga ühendatud
+	Not on this system yet	Selles süsteemis veel puudub
+	Found, but another program keeps it	Leitud, kuid teine programm kasutab seda
+	Zoom by	Suumimine
+	Pushing and pulling	Lükates ja tõmmates
+	Lifting and pressing	Tõstes ja vajutades
+	Speed of moving	Liikumise kiirus
+	Speed of zooming	Suumimise kiirus
+	The other way round	Vastupidi
+	Left and right	Vasak ja parem
+	Up and down	Üles ja alla
+	Save the changes?	Kas salvestada muudatused?
+	"{name}" has changes that are not in its file yet.	"{name}" sisaldab muudatusi, mida failis veel pole.
+	Don't Save	Ära salvesta
+	Saved somewhere else	Mujal salvestatud
+	"{name}" was saved by another computer or program since it was opened here. Replacing it loses what was done there.	"{name}" salvestas teine arvuti või programm pärast siin avamist. Asendades läheb seal tehtu kaotsi.
+	Save as a Copy…	Salvesta koopiana…
+	Replace It	Asenda
+	Compact the file?	Kas tihendada fail?
+	Large pictures become JPEG files, a little less exact and much smaller. PDFs and transparent pictures stay as they are. The board is not saved until you save it, and this can be undone until then.	Suurtest piltidest saavad JPEG-failid, veidi vähem täpsed ja palju väiksemad. PDF-id ja läbipaistvad pildid jäävad nii, nagu on. Tahvel pole salvestatud enne, kui selle salvestad, ja seni saab selle tagasi võtta.
+	Compact	Tihenda
+	Delete the page?	Kas kustutada leht?
+	"{page}" goes with everything on it. This cannot be undone.	"{page}" kaob koos kõigega, mis sellel on. Seda ei saa tagasi võtta.
+	Word Stamp	Sõnadega tempel
+	Up to 10 letters.	Kuni 10 tähte.
+	Use It	Kasuta
+	Keep it in this board	Hoia sellel tahvlil
+	The pictures are {size} MB smaller.	Pildid on {size} MB väiksemad.
+	Nothing found.	Midagi ei leitud.
+	Nothing found	Midagi ei leitud
+	{number} of {count}	{number} / {count}
+	{count} found	Leitud: {count}
+	Previous (Shift+F3)	Eelmine (Shift+F3)
+	Next (F3)	Järgmine (F3)
+	Go Back	Mine tagasi
+	Back to where you were before searching	Tagasi sinna, kus olid enne otsimist
+	Close (Esc)	Sulge (Esc)
+	Picture	Pilt
+	Drawing	Joonistus
+	Element	Element
+kind	Group	Rühm
+	Settings	Sätted
+	Language	Keel
+	Window	Aken
+	Always on top	Alati pealmine
+	Hide the menu	Peida menüü
+	Reading	Lugemine
+	Bold beginnings of words	Sõnade algus rasvaselt
+	Pasted links	Kleebitud lingid
+	Get the picture of the page	Too lehe pilt
+	Show it	Näitamine
+	Background	Taust
+	Grid	Ruudustik
+	Snap to it	Joonda sellega
+	Made of	Koosneb
+	Dots	Punktid
+	Lines	Jooned
+	Distance	Vahemaa
+	Grid colour	Ruudustiku värv
+	New notes	Uued märkmed
+	New lines	Uued jooned
+	Gap when arranging	Vahe paigutamisel
+	Text in the Pins panel	Tekst kinnitatute paneelil
+	Wheel towards you	Ratas enda poole
+	Comes closer	Toob lähemale
+	Goes away	Viib kaugemale
+	Zoom speed	Suumimise kiirus
+	Click the keys of a command, then press the new ones. Del for none.	Klõpsa käsu klahvidel ja vajuta uusi. Del, kui ei soovi ühtegi.
+	Press the keys…	Vajuta klahve…
+	Usual	Tavaline
+	{keys} was for "{name}", which has no keys now.	{keys} kuulus käsule "{name}", millel nüüd klahve pole.
+	Same as the computer	Nagu arvutis
+	PNG picture	PNG-pilt
+	SVG drawing	SVG-joonistus
+	There is nothing to export on this page.	Sellel lehel pole midagi eksportida.
+	Exported {name}.	{name} on eksporditud.
+	It could not be written: {error}	Ei saanud kirjutada: {error}
+	Exporting…	Eksportimine…
+	the graphics card could not draw it	graafikakaart ei saanud seda joonistada
+	It could not be exported: {error}.	Ei saanud eksportida: {error}.
+	there is no folder for it	sõnastiku jaoks pole kausta
+	There is no folder for the dictionary.	Sõnastiku jaoks pole kausta.
+	The dictionary could not be saved: {error}	Sõnastikku ei saanud salvestada: {error}
+	What came is not the dictionary, so it was not kept.	Saabunu pole sõnastik, seega seda ei hoitud alles.
+	The dictionaries could not be read.	Sõnastikke ei saanud lugeda.
+	It could not be fetched.	Seda ei saanud alla laadida.
+	{name} is ready.	{name} on valmis.
+	Getting {name}…	Allalaadimine: {name}…
+	Spelling in {name} is not installed.	Õigekiri pole paigaldatud: {name}.
+	Install ({size})	Paigalda ({size})
+	No suggestions	Soovitusi pole
+	Add to Dictionary	Lisa sõnastikku
+	The word could not be saved: {error}	Sõna ei saanud salvestada: {error}
+	While writing a note	Märkme kirjutamisel
+	Underline words that are not known	Kriipsuta tundmatud sõnad alla
+	Correct common slips	Paranda tavalised vead
+	First language	Esimene keel
+	Second language	Teine keel
+	None	Puudub
+	✔ Found on this computer	✔ Leitud selles arvutis
+	Not found on this computer	Selles arvutis ei leitud
+	Touch screen	Puuteekraan
+	One finger	Üks sõrm
+	Moves the board	Liigutab tahvlit
+	Works like the mouse	Töötab nagu hiir
+	Two fingers	Kaks sõrme
+	Zoom as well as move	Suumivad ja liigutavad
+	With fingers too, not only the pen	Ka sõrmedega, mitte ainult pliiatsiga
+	Buttons	Nupud
+	Larger, easier to touch	Suuremad, neid on lihtsam tabada
+	Pen	Pliiats
+	Pressing harder	Tugevam vajutus
+	Draws thicker lines	Joonistab paksemaid jooni
+	Button on the pen	Pliiatsi nupp
+	Opens the menu	Avab menüü
+	Nothing special	Ei midagi erilist
+	Eraser of the pen	Pliiatsi kustutuskumm
+	Takes drawings away	Eemaldab joonistusi
+	Erase	Kustuta
+	Used before	Varem kasutatud
+	New Note	Märge
+	Write	Kirjuta
+	Text Colour	Teksti värv
+	Everywhere	Kõikjal
+	Only Pinned	Ainult kinnitatud
+	Not Pinned	Kinnitamata
+	No Filter	Filtrita
+	Emails	E-kirjad
+	Any Stamp	Mis tahes tempel
+	Larger Text	Suurem
+	Smaller Text	Väiksem
+	Align	Joonda

@@ -1,0 +1,19 @@
+[package]
+name = "board-pen"
+description = "Whether a touch on the screen is a finger or a pen, and which end of the pen."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = [
+    "Devices_Input",
+    "Foundation",
+    "Foundation_Collections",
+    "UI_Input",
+] }

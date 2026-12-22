@@ -1,0 +1,436 @@
+# Türkçe (tr) words of BoardCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+# The rules are those of craft-i18n. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary, or comes from the shared catalogs of craft-i18n (MIT OR Apache-2.0).
+# No other product's localisation was consulted or copied; add entries the same way.
+@id	language.name	Türkçe
+	New Board	Yeni Pano
+	Open…	Aç…
+	Save	Kaydet
+	Save As…	Farklı Kaydet…
+	Compact File…	Dosyayı Küçült…
+	Export Board as Picture…	Panoyu Resim Olarak Dışa Aktar…
+	Export Pictures to a Folder…	Resimleri Klasöre Aktar…
+	Settings…	Ayarlar…
+	Quit	Çıkış
+	Undo	Geri Al
+	Redo	Yinele
+	Cut	Kes
+	Copy	Kopyala
+	Paste	Yapıştır
+	Delete	Sil
+	Select All	Tümünü Seç
+	Select Nothing	Hiçbirini Seçme
+	Find…	Bul…
+	Find Next	Sonrakini Bul
+	Find Previous	Öncekini Bul
+	See Everything	Tümünü Göster
+	See the Selection	Seçimi Göster
+	Zoom In	Yakınlaştır
+	Zoom Out	Uzaklaştır
+	Show Grid	Izgarayı Göster
+	Snap to Grid	Izgaraya Yapış
+	Fast Reading	Hızlı Okuma
+	Layers	Katmanlar
+	Legend	Gösterge
+	Music Player	Müzik Çalar
+	Fold the Pins Away	İğnelenenleri Daralt
+	Full Screen	Tam ekran
+	Always on Top	Her Zaman Üstte
+	Hide the Menu	Menüyü Gizle
+	Move the Window	Pencereyi Taşı
+	Pictures or PDF…	Resimler veya PDF…
+	Note	Not
+	Task List	Görev Listesi
+	Table	Tablo
+	Sketch	Eskiz
+	Line	Çizgi
+	Curve	Eğri
+	Arrow	Ok
+	Curved Arrow	Kavisli Ok
+	Circle	Daire
+	Square	Kare
+	Triangle	Üçgen
+	Pentagon	Beşgen
+	Hexagon	Altıgen
+	Page	Sayfa
+	Crop	Kırp
+	Grey	Gri
+	Caption	Açıklama
+	Thicker Outline	Daha Kalın Çerçeve
+	Thinner Outline	Daha İnce Çerçeve
+	More Opaque	Daha Opak
+	More Transparent	Daha Saydam
+	Show Link as Card	Bağlantıyı Kart Olarak Göster
+	Show Link as Text	Bağlantıyı Metin Olarak Göster
+	Next Page of the PDF	PDF’in Sonraki Sayfası
+	Previous Page of the PDF	PDF’in Önceki Sayfası
+	Bold	Kalın
+	Italic	İtalik
+	Underline	Altı Çizili
+	Strikethrough	Üstü Çizili
+	Larger	Daha Büyük
+	Smaller	Daha Küçük
+	Align Left	Sola Hizala
+	Align to the Middle	Ortaya Hizala
+	Align Right	Sağa Hizala
+	List	Liste
+	Numbered List	Numaralı Liste
+	Tasks	Görevler
+	Number the Tasks	Görevleri Numaralandır
+	Space Out Lines	Satırların Arasını Aç
+	Title	Başlık
+	Show Link Preview	Bağlantı Önizlemesini Göster
+	Pin to the Window	Pencereye İğnele
+	Group	Grupla
+	Ungroup	Grubu çöz
+	Lock Group	Grubu Kilitle
+	Bring to the Top	En Öne Getir
+	Send to the Bottom	En Arkaya Gönder
+	Flip Left to Right	Yatay Çevir
+	Flip Upside Down	Dikey Çevir
+	Turn Right	Sağa Döndür
+	Turn Left	Sola Döndür
+	Reset Size and Turn	Boyutu ve Dönüşü Sıfırla
+	Arrange Close Together	Sıkışık Diz
+	Arrange in a Row	Satır Halinde Diz
+	Arrange in a Column	Sütun Halinde Diz
+	Arrange in a Square	Kare Halinde Diz
+	Same Height	Aynı Yükseklik
+	Same Width	Aynı Genişlik
+	Same Size	Aynı Boyut
+	Pick a Colour from the Board	Panodan Renk Al
+	Connect to Claude…	Claude’a Bağlan…
+	Shortcuts	Kısayollar
+	About BoardCraft	BoardCraft Hakkında
+	File	Dosya
+	Edit	Düzen
+	View	Görünüm
+	Insert	Ekle
+	Images	Resimler
+	Text	Metin
+	Arrange	Sırala
+	Help	Yardım
+	General	Genel
+	Board	Pano
+	Elements	Öğeler
+	Spelling	Yazım
+	Mouse	Fare
+	Pen and Touch	Kalem ve Dokunma
+	3D Mouse	3B fare
+	Undone	Geri alındı
+	Done again	Yinelendi
+	Snapping to the grid.	Izgaraya yapışma açık.
+	No longer snapping to the grid.	Izgaraya yapışma kapalı.
+	The menu is hidden. Right-click the board to bring it back.	Menü gizli. Geri getirmek için panoya sağ tıkla.
+	Drag anywhere to move the window. Ctrl+M or Esc when done.	Pencereyi taşımak için herhangi bir yerden sürükle. Bitirmek için Ctrl+M veya Esc.
+	The settings could not be saved: {error}	Ayarlar kaydedilemedi: {error}
+	Flip	Çevir
+	Turn	Döndür
+	Reset	Sıfırla
+	Make Equal	Eşitle
+	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Claude’un konuştuğu BoardCraft parçası eksik. BoardCraft’ı yeniden yükleyin.
+	my last board	son panom
+	Give me an overview of {board}	Bana {board} hakkında genel bir bakış ver
+	What changed on {board} this month?	Bu ay {board} üzerinde ne değişti?
+	What is still to do on {board}?	{board} üzerinde yapılacak ne kaldı?
+	Describe the pictures in "{group}" on {board}	{board} üzerindeki "{group}" içindeki resimleri anlat
+	Describe the pictures on {board}	{board} üzerindeki resimleri anlat
+	Connect to Claude	Claude’a Bağlan
+	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Claude’a panolarınızı sorun: üzerlerinde ne, nerede yazıyor, ne zaman ne yapıldı ve resimlerde ne var.
+	Claude is not on this computer yet.	Claude henüz bu bilgisayarda yok.
+	Get the Claude app	Claude uygulamasını indir
+	Boards that Claude may read	Claude’un okuyabileceği panolar
+	Choose…	Seç…
+	No folder chosen	Klasör seçilmedi
+	All boards in this folder, and in the folders inside it.	Bu klasördeki ve içindeki klasörlerdeki tüm panolar.
+	The board that is open is not in this folder.	Açık olan pano bu klasörde değil.
+	Claude app	Claude uygulaması
+	Not installed	Yüklü değil
+	Not connected	Bağlı değil
+	✔ Connected	✔ Bağlı
+	Use This Folder	Bu klasörü kullan
+	Connect	Bağlan
+	Disconnect	Bağlantıyı kes
+	Close Claude completely and open it again, so that it sees the boards.	Panoları görmesi için Claude’u tamamen kapatıp yeniden aç.
+	Then ask Claude, for example	Sonra Claude’a sor, örneğin
+	Copied. Paste it in Claude.	Kopyalandı. Claude’a yapıştır.
+	Page {count}	Sayfa {count}
+	Unlock Group	Grubun Kilidini Aç
+	Open Recent	Son Kullanılanı Aç
+	Rename	Yeniden adlandır
+	Tab Colour	Sekme Rengi
+	No Colour	Renk Yok
+	New Page	Yeni Sayfa
+	Delete Page…	Sayfayı Sil…
+	New page	Yeni Sayfa
+	Select (Esc)	Seç (Esc)
+	Draw lines and shapes	Çizgi ve şekil çiz
+	Stamps	Damgalar
+	Line colour	Çizgi rengi
+	Question	Soru
+	Seen	Görüldü
+	No	Hayır
+	Done	Bitti
+	Attention	Dikkat
+	Waiting	Bekliyor
+	Words	Sözcükler
+	New Word Stamp…	Yeni sözcük damgası…
+	Remove Saved Stamp	Saklanan damgayı kaldır
+	Drag the corners.	Köşeleri sürükle.
+	Cancel	İptal
+	Caption colour	Açıklama rengi
+	Outline colour	Çerçeve rengi
+	Group colour	Grup rengi
+	Text colour	Metin rengi
+	No Highlight	Vurgu yok
+	Highlight	Vurgula
+	Note colour	Not rengi
+	Row Above	Üste satır
+	Row Below	Alta satır
+	Column to the Left	Sola sütun
+	Column to the Right	Sağa sütun
+	Delete Row	Satırı sil
+	Delete Column	Sütunu sil
+	Join Cells	Hücreleri birleştir
+	Split Cell	Hücreyi böl
+	Heading Row	Başlık satırı
+	Delete Table	Tabloyu Sil
+	Cell colour	Hücre rengi
+	Like the Rest	Diğerleri gibi
+	Title colour	Başlık rengi
+	Title to the left or in the middle	Başlık solda veya ortada
+	No Outline	Çerçeve yok
+	Line width	Çizgi kalınlığı
+	Line Width	Çizgi kalınlığı
+	Title Colour	Başlık rengi
+	Title Side	Başlığın yanı
+	Colour	Renk
+	Move	Taşı
+	Resize	Yeniden boyutlandır
+	Column Width	Sütun genişliği
+	Move Task	Görevi taşı
+	Task	Görev
+	Finished Tasks	Biten görevler
+	Stamps go on an element: click a picture, a note or a group.	Damga bir öğenin üzerine konur: bir resme, nota veya gruba tıkla.
+	Picked {color}. It is copied too.	{color} alındı. Renk kopyalandı da.
+	Draw	Çiz
+	Move Line End	Taşı
+	Stamp	Damga
+	The board could not be read.	Pano okunamadı.
+	Boards	Panolar
+	All files	Tüm dosyalar
+	Saved {name}.	{name} kaydedildi.
+	This board was saved somewhere else.	Bu pano başka bir yerde kaydedildi.
+	Save Mine as a Copy…	Benimkini kopya olarak kaydet…
+	Reload, Losing Mine	Yeniden yükle, benimki kaybolsun
+	Reload	Yeniden yükle
+	Not Now	Şimdi değil
+	Pictures and PDFs	Resimler ve PDF’ler
+	{name} could not be read.	{name} okunamadı.
+	{count} files could not be read.	{count} dosya okunamadı.
+	This picture cannot be read.	Bu resim okunamıyor.
+	Some pictures could not be written: {error}	Bazı resimler yazılamadı: {error}
+	{count} pictures are in {name}.	{count} resim {name} içinde.
+	Paste Picture	Resim Yapıştır
+	Only links to the web and to mail addresses can be opened.	Yalnızca web ve e-posta adresi bağlantıları açılabilir.
+	This link is not a proper address.	Bu bağlantı geçerli bir adres değil.
+	It could not be opened: {error}	Açılamadı: {error}
+	The email could not be opened: {error}	E-posta açılamadı: {error}
+	This email cannot be read.	Bu e-posta okunamıyor.
+	The site refused with number {code}.	Site {code} numarasıyla reddetti.
+	The site could not be reached.	Siteye ulaşılamadı.
+	The site stopped answering.	Site yanıt vermeyi bıraktı.
+	The PDF could not be read.	PDF okunamadı.
+	This page has no picture to show.	Bu sayfada gösterilecek resim yok.
+	Link Preview	Bağlantı Önizlemesi
+	Not available on this computer.	Bu bilgisayarda kullanılamıyor.
+	Looking for music…	Müzik aranıyor…
+	Open Spotify	Spotify’ı Aç
+	Hide Music Player	Müzik çaları gizle
+	Nothing is playing.	Hiçbir şey çalmıyor.
+	Pause	Duraklat
+	Play	Çal
+	Next song	Sonraki şarkı
+	Previous song	Önceki şarkı
+	Place in the song	Şarkıdaki yer
+	Say what the colours of this board mean.	Bu panodaki renklerin ne anlama geldiğini yaz.
+	Meaning	Anlam
+	Remove	Kaldır
+	Add a Colour	Renk ekle
+	This page is empty.	Bu sayfa boş.
+	See It	Göster
+	unknown	bilinmiyor
+	Made: {date}	Oluşturuldu: {date}
+	Words changed: {date}	Metin değişti: {date}
+	Opening {name}…	{name} açılıyor…
+	Drop pictures here, paste, or press T to write.	Resimleri buraya bırak, yapıştır veya yazmak için T’ye bas.
+	Opened last	Son açılanlar
+	Wheel	Tekerlek
+	Click	Tıklama
+	Drag	Sürükleme
+	Zoom	Yakınlaştırma
+	Move around	Panoda gezinme
+	Middle button	Orta düğme
+	Move sideways	Yana kaydırma
+	Choose more	Daha çok seç
+	Choose less	Daha az seç
+	Snap to others	Diğerlerine yapış
+	Out of a group	Gruptan çıkar
+	Open a link	Bağlantı aç
+	About	Hakkında
+	Version {number}	Sürüm {number}
+	An infinite board for pictures and notes.	Resimler ve notlar için sonsuz bir pano.
+	Close	Kapat
+	Move Layer	Katmanı taşı
+	There is nothing to paste.	Yapıştırılacak bir şey yok.
+	Paste Email	E-posta Yapıştır
+	Paste Text	Metin Yapıştır
+	Show as Card	Kart olarak göster
+	Show as Picture	Resim olarak göster
+	Opacity	Opaklık
+	Outline	Çerçeve
+	Turn the Page	Sayfayı Çevir
+	Choose a note or a picture to pin.	İğnelemek için bir not veya resim seç.
+	Pins	İğnelenenler
+	Fold Pin	İğneleneni daralt
+	Unpin	İğneyi kaldır
+	Move Pin	İğneleneni taşı
+	Open Pin	İğneleneni aç
+	Pin	İğnele
+	Resize Pin	İğneleneni boyutlandır
+	Use it	Kullan
+	Not plugged in	Takılı değil
+	Not on this system yet	Bu sistemde henüz yok
+	Found, but another program keeps it	Bulundu ama başka bir program kullanıyor
+	Zoom by	Yakınlaştırma yolu
+	Pushing and pulling	İtme ve çekme
+	Lifting and pressing	Kaldırma ve bastırma
+	Speed of moving	Hareket hızı
+	Speed of zooming	Yakınlaştırma hızı
+	The other way round	Ters yönde
+	Left and right	Sol ve sağ
+	Up and down	Yukarı ve aşağı
+	Save the changes?	Değişiklikler kaydedilsin mi?
+	"{name}" has changes that are not in its file yet.	"{name}" henüz dosyasında olmayan değişiklikler içeriyor.
+	Don't Save	Kaydetme
+	Saved somewhere else	Başka Yerde Kaydedildi
+	"{name}" was saved by another computer or program since it was opened here. Replacing it loses what was done there.	"{name}" burada açıldıktan sonra başka bir bilgisayar veya program tarafından kaydedildi. Değiştirirsen orada yapılanlar kaybolur.
+	Save as a Copy…	Kopya olarak kaydet…
+	Replace It	Değiştir
+	Compact the file?	Dosya küçültülsün mü?
+	Large pictures become JPEG files, a little less exact and much smaller. PDFs and transparent pictures stay as they are. The board is not saved until you save it, and this can be undone until then.	Büyük resimler JPEG dosyası olur, biraz daha az kesin ve çok daha küçük. PDF’ler ve saydam resimler olduğu gibi kalır. Pano sen kaydedene kadar kaydedilmez ve o zamana kadar bu geri alınabilir.
+	Compact	Küçült
+	Delete the page?	Sayfa silinsin mi?
+	"{page}" goes with everything on it. This cannot be undone.	"{page}" üzerindeki her şeyle birlikte gider. Bu geri alınamaz.
+	Word Stamp	Sözcük Damgası
+	Up to 10 letters.	En çok 10 harf.
+	Use It	Kullan
+	Keep it in this board	Bu panoda sakla
+	The pictures are {size} MB smaller.	Resimler {size} MB daha küçük.
+	Nothing found.	Hiçbir şey bulunamadı.
+	Nothing found	Nothing found
+	{number} of {count}	{number} / {count}
+	{count} found	{count} bulundu
+	Previous (Shift+F3)	Önceki (Shift+F3)
+	Next (F3)	Sonraki (F3)
+	Go Back	Geri Git
+	Back to where you were before searching	Aramadan önceki yere dön
+	Close (Esc)	Kapat (Esc)
+	Picture	Resim
+	Drawing	Çizim
+	Element	Öğe
+kind	Group	Grup
+	Settings	Ayarlar
+	Language	Dil
+	Window	Pencere
+	Always on top	Her Zaman Üstte
+	Hide the menu	Menüyü Gizle
+	Reading	Okuma
+	Bold beginnings of words	Sözcük başları kalın
+	Pasted links	Yapıştırılan bağlantılar
+	Get the picture of the page	Sayfanın resmini getir
+	Show it	Göster
+	Background	Arka plan
+	Grid	Izgara
+	Snap to it	Ona yapış
+	Made of	Neden yapılı
+	Dots	Noktalar
+	Lines	Çizgiler
+	Distance	Aralık
+	Grid colour	Izgara rengi
+	New notes	Yeni notlar
+	New lines	Yeni çizgiler
+	Gap when arranging	Dizerken boşluk
+	Text in the Pins panel	İğnelenenler panelindeki metin
+	Wheel towards you	Tekerlek sana doğru
+	Comes closer	Yakınlaştırır
+	Goes away	Uzaklaştırır
+	Zoom speed	Yakınlaştırma hızı
+	Click the keys of a command, then press the new ones. Del for none.	Bir komutun tuşlarına tıkla, sonra yenilerine bas. Hiçbiri için Del.
+	Press the keys…	Tuşlara bas…
+	Usual	Varsayılan
+	{keys} was for "{name}", which has no keys now.	{keys} "{name}" komutunundu, şimdi onun tuşu yok.
+	Same as the computer	Bilgisayarla aynı
+	PNG picture	PNG resmi
+	SVG drawing	SVG çizimi
+	There is nothing to export on this page.	Bu sayfada dışa aktarılacak bir şey yok.
+	Exported {name}.	{name} dışa aktarıldı.
+	It could not be written: {error}	Yazılamadı: {error}
+	Exporting…	Dışa aktarılıyor…
+	the graphics card could not draw it	ekran kartı bunu çizemedi
+	It could not be exported: {error}.	Dışa aktarılamadı: {error}.
+	there is no folder for it	sözlük için klasör yok
+	There is no folder for the dictionary.	Sözlük için klasör yok.
+	The dictionary could not be saved: {error}	Sözlük kaydedilemedi: {error}
+	What came is not the dictionary, so it was not kept.	Gelen şey sözlük değil, bu yüzden saklanmadı.
+	The dictionaries could not be read.	Sözlükler okunamadı.
+	It could not be fetched.	İndirilemedi.
+	{name} is ready.	{name} hazır.
+	Getting {name}…	{name} indiriliyor…
+	Spelling in {name} is not installed.	{name} için yazım denetimi yüklü değil.
+	Install ({size})	Yükle ({size})
+	No suggestions	Öneri yok
+	Add to Dictionary	Sözlüğe Ekle
+	The word could not be saved: {error}	Sözcük kaydedilemedi: {error}
+	While writing a note	Not yazarken
+	Underline words that are not known	Bilinmeyen sözcüklerin altını çiz
+	Correct common slips	Sık yapılan hataları düzelt
+	First language	Birinci dil
+	Second language	İkinci dil
+	None	Hiçbiri
+	✔ Found on this computer	✔ Bu bilgisayarda bulundu
+	Not found on this computer	Bu bilgisayarda bulunamadı
+	Touch screen	Dokunmatik ekran
+	One finger	Tek parmak
+	Moves the board	Panoyu taşır
+	Works like the mouse	Fare gibi çalışır
+	Two fingers	İki parmak
+	Zoom as well as move	Yakınlaştırır ve taşır
+	With fingers too, not only the pen	Yalnız kalemle değil, parmakla da
+	Buttons	Düğmeler
+	Larger, easier to touch	Daha büyük, dokunması daha kolay
+	Pen	Kalem
+	Pressing harder	Daha sert bastırma
+	Draws thicker lines	Daha kalın çizgiler çizer
+	Button on the pen	Kalemdeki düğme
+	Opens the menu	Menüyü açar
+	Nothing special	Özel bir şey yok
+	Eraser of the pen	Kalemin silgisi
+	Takes drawings away	Çizimleri kaldırır
+	Erase	Sil
+	Used before	Önceden kullanılanlar
+	New Note	Not
+	Write	Yaz
+	Text Colour	Metin rengi
+	Everywhere	Her yerde
+	Only Pinned	Yalnızca iğneliler
+	Not Pinned	İğnelenmemiş
+	No Filter	Filtre yok
+	Emails	E-postalar
+	Any Stamp	Herhangi bir damga
+	Larger Text	Daha Büyük
+	Smaller Text	Daha Küçük
+	Align	Hizala

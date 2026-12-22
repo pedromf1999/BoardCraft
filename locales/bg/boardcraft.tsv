@@ -1,0 +1,436 @@
+# Български (bg) words of BoardCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+# The rules are those of craft-i18n. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary, or comes from the shared catalogs of craft-i18n (MIT OR Apache-2.0).
+# No other product's localisation was consulted or copied; add entries the same way.
+@id	language.name	Български
+	New Board	Нова дъска
+	Open…	Отваряне…
+	Save	Запазване
+	Save As…	Запазване като…
+	Compact File…	Свиване на файла…
+	Export Board as Picture…	Експортиране на дъската като изображение…
+	Export Pictures to a Folder…	Експортиране на изображения в папка…
+	Settings…	Настройки…
+	Quit	Изход
+	Undo	Отмяна
+	Redo	Повторение
+	Cut	Изрязване
+	Copy	Копиране
+	Paste	Поставяне
+	Delete	Изтриване
+	Select All	Избиране на всичко
+	Select Nothing	Без избор
+	Find…	Търсене…
+	Find Next	Търсене на следващо
+	Find Previous	Търсене на предишно
+	See Everything	Показване на всичко
+	See the Selection	Показване на избраното
+	Zoom In	Увеличаване
+	Zoom Out	Намаляване
+	Show Grid	Показване на мрежата
+	Snap to Grid	Прилепване към мрежата
+	Fast Reading	Бързо четене
+	Layers	Слоеве
+	Legend	Легенда
+	Music Player	Музикален плейър
+	Fold the Pins Away	Сгъване на закачените
+	Full Screen	Цял екран
+	Always on Top	Винаги най-отгоре
+	Hide the Menu	Скриване на менюто
+	Move the Window	Преместване на прозореца
+	Pictures or PDF…	Изображения или PDF…
+	Note	Бележка
+	Task List	Списък със задачи
+	Table	Таблица
+	Sketch	Скица
+	Line	Линия
+	Curve	Крива
+	Arrow	Стрелка
+	Curved Arrow	Извита стрелка
+	Circle	Кръг
+	Square	Квадрат
+	Triangle	Триъгълник
+	Pentagon	Петоъгълник
+	Hexagon	Шестоъгълник
+	Page	Страница
+	Crop	Изрязване
+	Grey	Сиво
+	Caption	Надпис
+	Thicker Outline	По-дебел контур
+	Thinner Outline	По-тънък контур
+	More Opaque	По-плътно
+	More Transparent	По-прозрачно
+	Show Link as Card	Връзката като карта
+	Show Link as Text	Връзката като текст
+	Next Page of the PDF	Следваща страница на PDF
+	Previous Page of the PDF	Предишна страница на PDF
+	Bold	Получер
+	Italic	Курсив
+	Underline	Подчертаване
+	Strikethrough	Зачертаване
+	Larger	По-голямо
+	Smaller	По-малко
+	Align Left	Подравняване вляво
+	Align to the Middle	Подравняване в средата
+	Align Right	Подравняване вдясно
+	List	Списък
+	Numbered List	Номериран списък
+	Tasks	Задачи
+	Number the Tasks	Номериране на задачите
+	Space Out Lines	Раздалечаване на редовете
+	Title	Заглавие
+	Show Link Preview	Показване на преглед на връзката
+	Pin to the Window	Закачане към прозореца
+	Group	Групиране
+	Ungroup	Разгрупиране
+	Lock Group	Заключване на групата
+	Bring to the Top	Преместване най-отгоре
+	Send to the Bottom	Преместване най-отдолу
+	Flip Left to Right	Обръщане хоризонтално
+	Flip Upside Down	Обръщане вертикално
+	Turn Right	Завъртане надясно
+	Turn Left	Завъртане наляво
+	Reset Size and Turn	Нулиране на размера и завъртането
+	Arrange Close Together	Подреждане плътно
+	Arrange in a Row	Подреждане в ред
+	Arrange in a Column	Подреждане в колона
+	Arrange in a Square	Подреждане в квадрат
+	Same Height	Еднаква височина
+	Same Width	Еднаква ширина
+	Same Size	Еднакъв размер
+	Pick a Colour from the Board	Вземане на цвят от дъската
+	Connect to Claude…	Свързване с Claude…
+	Shortcuts	Клавишни комбинации
+	About BoardCraft	Относно BoardCraft
+	File	Файл
+	Edit	Редактиране
+	View	Изглед
+	Insert	Вмъкване
+	Images	Изображения
+	Text	Текст
+	Arrange	Подреждане
+	Help	Помощ
+	General	Общи
+	Board	Дъска
+	Elements	Елементи
+	Spelling	Правопис
+	Mouse	Мишка
+	Pen and Touch	Писалка и докосване
+	3D Mouse	3D мишка
+	Undone	Отменено
+	Done again	Повторено
+	Snapping to the grid.	Прилепването към мрежата е включено.
+	No longer snapping to the grid.	Прилепването към мрежата е изключено.
+	The menu is hidden. Right-click the board to bring it back.	Менюто е скрито. Щракнете с десния бутон върху дъската, за да го върнете.
+	Drag anywhere to move the window. Ctrl+M or Esc when done.	Плъзнете където и да е, за да преместите прозореца. Край с Ctrl+M или Esc.
+	The settings could not be saved: {error}	Настройките не можаха да бъдат запазени: {error}
+	Flip	Обръщане
+	Turn	Завъртане
+	Reset	Нулиране
+	Make Equal	Изравняване
+	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Липсва частта от BoardCraft, с която говори Claude. Инсталирайте BoardCraft отново.
+	my last board	последната ми дъска
+	Give me an overview of {board}	Направи ми преглед на {board}
+	What changed on {board} this month?	Какво се промени на {board} този месец?
+	What is still to do on {board}?	Какво остава да се направи на {board}?
+	Describe the pictures in "{group}" on {board}	Опиши изображенията в "{group}" на {board}
+	Describe the pictures on {board}	Опиши изображенията на {board}
+	Connect to Claude	Свързване с Claude
+	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Питайте Claude за дъските си: какво пише на тях и къде, какво кога е правено и какво показват картините.
+	Claude is not on this computer yet.	Claude още не е на този компютър.
+	Get the Claude app	Изтегляне на приложението Claude
+	Boards that Claude may read	Дъски, които Claude може да чете
+	Choose…	Избор…
+	No folder chosen	Няма избрана папка
+	All boards in this folder, and in the folders inside it.	Всички дъски в тази папка и в папките в нея.
+	The board that is open is not in this folder.	Отворената дъска не е в тази папка.
+	Claude app	Приложение Claude
+	Not installed	Не е инсталирано
+	Not connected	Не е свързано
+	✔ Connected	✔ Свързано
+	Use This Folder	Използване на тази папка
+	Connect	Свързване
+	Disconnect	Прекъсване
+	Close Claude completely and open it again, so that it sees the boards.	Затворете напълно Claude и го отворете отново, за да види дъските.
+	Then ask Claude, for example	След това попитайте Claude, например
+	Copied. Paste it in Claude.	Копирано. Поставете го в Claude.
+	Page {count}	Страница {count}
+	Unlock Group	Отключване на групата
+	Open Recent	Отваряне на скорошни
+	Rename	Преименуване
+	Tab Colour	Цвят на раздела
+	No Colour	Без цвят
+	New Page	Нова страница
+	Delete Page…	Изтриване на страницата…
+	New page	Нова страница
+	Select (Esc)	Избиране (Esc)
+	Draw lines and shapes	Рисуване на линии и фигури
+	Stamps	Печати
+	Line colour	Цвят на линията
+	Question	Въпрос
+	Seen	Видяно
+	No	Не
+	Done	Готово
+	Attention	Внимание
+	Waiting	Изчаква
+	Words	Думи
+	New Word Stamp…	Нов печат с думи…
+	Remove Saved Stamp	Премахване на запазен печат
+	Drag the corners.	Плъзнете ъглите.
+	Cancel	Отказ
+	Caption colour	Цвят на надписа
+	Outline colour	Цвят на контура
+	Group colour	Цвят на групата
+	Text colour	Цвят на текста
+	No Highlight	Без открояване
+	Highlight	Открояване
+	Note colour	Цвят на бележката
+	Row Above	Ред отгоре
+	Row Below	Ред отдолу
+	Column to the Left	Колона отляво
+	Column to the Right	Колона отдясно
+	Delete Row	Изтриване на реда
+	Delete Column	Изтриване на колоната
+	Join Cells	Сливане на клетки
+	Split Cell	Разделяне на клетка
+	Heading Row	Заглавен ред
+	Delete Table	Изтриване на таблица
+	Cell colour	Цвят на клетката
+	Like the Rest	Като останалите
+	Title colour	Цвят на заглавието
+	Title to the left or in the middle	Заглавие отляво или в средата
+	No Outline	Без контур
+	Line width	Дебелина на линията
+	Line Width	Дебелина на линията
+	Title Colour	Цвят на заглавието
+	Title Side	Страна на заглавието
+	Colour	Цвят
+	Move	Преместване
+	Resize	Промяна на размера
+	Column Width	Ширина на колоната
+	Move Task	Преместване на задача
+	Task	Задача
+	Finished Tasks	Завършени задачи
+	Stamps go on an element: click a picture, a note or a group.	Печатите се поставят върху елемент: щракнете върху изображение, бележка или група.
+	Picked {color}. It is copied too.	Взет е цвят {color}. Той е и копиран.
+	Draw	Рисуване
+	Move Line End	Преместване
+	Stamp	Печат
+	The board could not be read.	Дъската не можа да бъде прочетена.
+	Boards	Дъски
+	All files	Всички файлове
+	Saved {name}.	{name} е запазено.
+	This board was saved somewhere else.	Тази дъска е запазена другаде.
+	Save Mine as a Copy…	Запазване на моята като копие…
+	Reload, Losing Mine	Презареждане и загуба на моята
+	Reload	Презареждане
+	Not Now	Не сега
+	Pictures and PDFs	Изображения и PDF файлове
+	{name} could not be read.	{name} не можа да бъде прочетено.
+	{count} files could not be read.	{count} файла не можаха да бъдат прочетени.
+	This picture cannot be read.	Това изображение не може да бъде прочетено.
+	Some pictures could not be written: {error}	Някои изображения не можаха да бъдат записани: {error}
+	{count} pictures are in {name}.	{count} изображения са в {name}.
+	Paste Picture	Поставяне на изображение
+	Only links to the web and to mail addresses can be opened.	Могат да се отварят само връзки към уеб и имейл адреси.
+	This link is not a proper address.	Тази връзка не е правилен адрес.
+	It could not be opened: {error}	Не можа да се отвори: {error}
+	The email could not be opened: {error}	Имейлът не можа да се отвори: {error}
+	This email cannot be read.	Този имейл не може да бъде прочетен.
+	The site refused with number {code}.	Сайтът отказа с номер {code}.
+	The site could not be reached.	Няма достъп до сайта.
+	The site stopped answering.	Сайтът спря да отговаря.
+	The PDF could not be read.	PDF файлът не можа да бъде прочетен.
+	This page has no picture to show.	Тази страница няма изображение за показване.
+	Link Preview	Преглед на връзката
+	Not available on this computer.	Не е налично на този компютър.
+	Looking for music…	Търсене на музика…
+	Open Spotify	Отваряне на Spotify
+	Hide Music Player	Скриване на музикалния плейър
+	Nothing is playing.	Нищо не се възпроизвежда.
+	Pause	Пауза
+	Play	Възпроизвеждане
+	Next song	Следваща песен
+	Previous song	Предишна песен
+	Place in the song	Място в песента
+	Say what the colours of this board mean.	Кажете какво означават цветовете на тази дъска.
+	Meaning	Значение
+	Remove	Премахване
+	Add a Colour	Добавяне на цвят
+	This page is empty.	Тази страница е празна.
+	See It	Показване
+	unknown	неизвестно
+	Made: {date}	Създадено: {date}
+	Words changed: {date}	Текстът е променен: {date}
+	Opening {name}…	Отваряне на {name}…
+	Drop pictures here, paste, or press T to write.	Пуснете изображения тук, поставете или натиснете T, за да пишете.
+	Opened last	Последно отворени
+	Wheel	Колелце
+	Click	Щракване
+	Drag	Плъзгане
+	Zoom	Мащаб
+	Move around	Движение по дъската
+	Middle button	Среден бутон
+	Move sideways	Движение встрани
+	Choose more	Избиране на повече
+	Choose less	Избиране на по-малко
+	Snap to others	Прилепване към другите
+	Out of a group	Извън група
+	Open a link	Отваряне на връзка
+	About	Относно
+	Version {number}	Версия {number}
+	An infinite board for pictures and notes.	Безкрайна дъска за изображения и бележки.
+	Close	Затваряне
+	Move Layer	Преместване на слой
+	There is nothing to paste.	Няма какво да се постави.
+	Paste Email	Поставяне на имейл
+	Paste Text	Поставяне на текст
+	Show as Card	Показване като карта
+	Show as Picture	Показване като изображение
+	Opacity	Непрозрачност
+	Outline	Контур
+	Turn the Page	Обръщане на страницата
+	Choose a note or a picture to pin.	Изберете бележка или изображение за закачане.
+	Pins	Закачени
+	Fold Pin	Сгъване на закаченото
+	Unpin	Откачане
+	Move Pin	Преместване на закаченото
+	Open Pin	Отваряне на закаченото
+	Pin	Закачане
+	Resize Pin	Промяна на размера на закаченото
+	Use it	Използване
+	Not plugged in	Не е включена
+	Not on this system yet	Още не е налично на тази система
+	Found, but another program keeps it	Намерена, но друга програма я използва
+	Zoom by	Мащабиране чрез
+	Pushing and pulling	Бутане и дърпане
+	Lifting and pressing	Повдигане и натискане
+	Speed of moving	Скорост на движение
+	Speed of zooming	Скорост на мащабиране
+	The other way round	Наобратно
+	Left and right	Наляво и надясно
+	Up and down	Нагоре и надолу
+	Save the changes?	Да се запазят ли промените?
+	"{name}" has changes that are not in its file yet.	"{name}" има промени, които още не са във файла.
+	Don't Save	Не записвай
+	Saved somewhere else	Запазено другаде
+	"{name}" was saved by another computer or program since it was opened here. Replacing it loses what was done there.	"{name}" е запазено от друг компютър или програма, след като е отворено тук. При замяна се губи направеното там.
+	Save as a Copy…	Запазване като копие…
+	Replace It	Замяна
+	Compact the file?	Да се свие ли файлът?
+	Large pictures become JPEG files, a little less exact and much smaller. PDFs and transparent pictures stay as they are. The board is not saved until you save it, and this can be undone until then.	Големите изображения стават JPEG файлове, малко по-неточни и много по-малки. PDF файловете и прозрачните изображения остават каквито са. Дъската не е запазена, докато не я запазите, и дотогава това може да се отмени.
+	Compact	Свиване
+	Delete the page?	Да се изтрие ли страницата?
+	"{page}" goes with everything on it. This cannot be undone.	"{page}" изчезва с всичко на нея. Това не може да се отмени.
+	Word Stamp	Печат с думи
+	Up to 10 letters.	До 10 букви.
+	Use It	Използване
+	Keep it in this board	Запазване в тази дъска
+	The pictures are {size} MB smaller.	Изображенията са с {size} МБ по-малки.
+	Nothing found.	Нищо не е намерено.
+	Nothing found	Нищо не е намерено
+	{number} of {count}	{number} от {count}
+	{count} found	Намерени: {count}
+	Previous (Shift+F3)	Предишно (Shift+F3)
+	Next (F3)	Следващо (F3)
+	Go Back	Връщане назад
+	Back to where you were before searching	Връщане там, където бяхте преди търсенето
+	Close (Esc)	Затваряне (Esc)
+	Picture	Изображение
+	Drawing	Рисунка
+	Element	Елемент
+kind	Group	Група
+	Settings	Настройки
+	Language	Език
+	Window	Прозорец
+	Always on top	Винаги най-отгоре
+	Hide the menu	Скриване на менюто
+	Reading	Четене
+	Bold beginnings of words	Удебелено начало на думите
+	Pasted links	Поставени връзки
+	Get the picture of the page	Вземане на изображението на страницата
+	Show it	Показване
+	Background	Фон
+	Grid	Мрежа
+	Snap to it	Прилепване към нея
+	Made of	Съставена от
+	Dots	Точки
+	Lines	Линии
+	Distance	Разстояние
+	Grid colour	Цвят на мрежата
+	New notes	Нови бележки
+	New lines	Нови линии
+	Gap when arranging	Разстояние при подреждане
+	Text in the Pins panel	Текст в панела със закачени
+	Wheel towards you	Колелцето към вас
+	Comes closer	Приближава
+	Goes away	Отдалечава
+	Zoom speed	Скорост на мащабиране
+	Click the keys of a command, then press the new ones. Del for none.	Щракнете клавишите на команда, после натиснете новите. Del за никакви.
+	Press the keys…	Натиснете клавишите…
+	Usual	По подразбиране
+	{keys} was for "{name}", which has no keys now.	{keys} беше за "{name}", която вече няма клавиши.
+	Same as the computer	Като на компютъра
+	PNG picture	PNG изображение
+	SVG drawing	SVG рисунка
+	There is nothing to export on this page.	На тази страница няма какво да се експортира.
+	Exported {name}.	{name} е експортирано.
+	It could not be written: {error}	Не можа да се запише: {error}
+	Exporting…	Експортиране…
+	the graphics card could not draw it	графичната карта не можа да го нарисува
+	It could not be exported: {error}.	Не можа да се експортира: {error}.
+	there is no folder for it	няма папка за речника
+	There is no folder for the dictionary.	Няма папка за речника.
+	The dictionary could not be saved: {error}	Речникът не можа да бъде запазен: {error}
+	What came is not the dictionary, so it was not kept.	Полученото не е речникът, затова не беше запазено.
+	The dictionaries could not be read.	Речниците не можаха да бъдат прочетени.
+	It could not be fetched.	Не можа да бъде изтеглен.
+	{name} is ready.	{name} е готов.
+	Getting {name}…	Изтегляне на {name}…
+	Spelling in {name} is not installed.	Правописът за {name} не е инсталиран.
+	Install ({size})	Инсталиране ({size})
+	No suggestions	Няма предложения
+	Add to Dictionary	Добавяне в речника
+	The word could not be saved: {error}	Думата не можа да бъде запазена: {error}
+	While writing a note	При писане на бележка
+	Underline words that are not known	Подчертаване на непознати думи
+	Correct common slips	Поправяне на чести грешки
+	First language	Първи език
+	Second language	Втори език
+	None	Няма
+	✔ Found on this computer	✔ Намерено на този компютър
+	Not found on this computer	Не е намерено на този компютър
+	Touch screen	Сензорен екран
+	One finger	Един пръст
+	Moves the board	Движи дъската
+	Works like the mouse	Работи като мишката
+	Two fingers	Два пръста
+	Zoom as well as move	Мащабират и движат
+	With fingers too, not only the pen	И с пръсти, не само с писалката
+	Buttons	Бутони
+	Larger, easier to touch	По-големи, по-лесни за докосване
+	Pen	Писалка
+	Pressing harder	По-силен натиск
+	Draws thicker lines	Рисува по-дебели линии
+	Button on the pen	Бутон на писалката
+	Opens the menu	Отваря менюто
+	Nothing special	Нищо особено
+	Eraser of the pen	Гума на писалката
+	Takes drawings away	Премахва рисунки
+	Erase	Изтриване
+	Used before	Вече използвани
+	New Note	Бележка
+	Write	Писане
+	Text Colour	Цвят на текста
+	Everywhere	Навсякъде
+	Only Pinned	Само закачени
+	Not Pinned	Незакачени
+	No Filter	Без филтър
+	Emails	Имейли
+	Any Stamp	Всеки печат
+	Larger Text	По-голямо
+	Smaller Text	По-малко
+	Align	Подравняване

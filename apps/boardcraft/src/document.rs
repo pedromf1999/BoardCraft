@@ -1,0 +1,184 @@
+//! The open board: what is in it, what is seen of it, and its file.
+
+use crate::language::tl;
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicU64, Ordering};
+
+use board_core::blk::{self, FileState, SaveError, SaveOptions};
+use board_core::board::Board;
+use board_core::edit::{Edit, Editor};
+use board_core::geom::{Point, Rect};
+use board_core::ops;
+use board_core::scene::{Looks, Scene};
+use board_render::{BoardPainter, Camera, FontMeasure};
+use eframe::egui::{Context, Rect as Area};
+
+pub struct Document {
+    /// Tells this board from those open before it in the same window.
+    pub number: u64,
+    pub editor: Editor,
+    pub path: Option<PathBuf>,
+    /// The file as it was when it was last read or written.
+    pub state: Option<FileState>,
+    pub painter: BoardPainter,
+    views: HashMap<i64, View>,
+    looks: Looks,
+    /// The element whose title or caption is being written: it has room for
+    /// one, even without words.
+    pub open_band: Option<i64>,
+    scene: Arc<Scene>,
+    /// What the scene was made from: revision and page.
+    seen: Option<(u64, i64, Option<i64>)>,
+}
+
+/// What is seen of a page.
+#[derive(Default)]
+pub struct View {
+    pub camera: Option<Camera>,
+    pub zooming: Option<Zooming>,
+    /// How far down the Pins panel was scrolled.
+    pub pins_scroll: f32,
+}
+
+/// A zoom on its way.
+pub struct Zooming {
+    /// The screen point that stays still, from the middle of the window.
+    pub at: Point,
+    /// How much is left, as a natural logarithm.
+    pub left: f64,
+}
+
+impl Document {
+    pub fn new(board: Board, painter: BoardPainter) -> Self {
+        static COUNT: AtomicU64 = AtomicU64::new(0);
+        Self {
+            number: COUNT.fetch_add(1, Ordering::Relaxed),
+            editor: Editor::new(board),
+            path: None,
+            state: None,
+            painter,
+            views: HashMap::new(),
+            looks: Looks::default(),
+            open_band: None,
+            scene: Arc::default(),
+            seen: None,
+        }
+    }
+
+    /// The page in view, ready to draw. It is made again only after a
+    /// change.
+    pub fn scene(&mut self, ctx: &Context) -> Arc<Scene> {
+        let now = (
+            self.editor.revision(),
+            self.editor.page_id(),
+            self.open_band,
+        );
+        if self.seen != Some(now) {
+            self.looks.open_band = self.open_band;
+            self.scene = Arc::new(Scene::build(
+                self.editor.board(),
+                now.1,
+                &mut FontMeasure(ctx),
+                &mut self.looks,
+            ));
+            self.seen = Some(now);
+        }
+        self.scene.clone()
+    }
+
+    /// The page as it was last drawn.
+    pub fn last_scene(&self) -> &Scene {
+        &self.scene
+    }
+
+    pub fn view(&mut self) -> &mut View {
+        self.views.entry(self.editor.page_id()).or_default()
+    }
+
+    pub fn camera(&mut self, ctx: &Context, area: Area) -> Camera {
+        let scene = self.scene(ctx);
+        *self
+            .view()
+            .camera
+            .get_or_insert_with(|| everything(&scene, area))
+    }
+
+    pub fn look_at(&mut self, camera: Camera) {
+        let view = self.view();
+        view.camera = Some(camera);
+        view.zooming = None;
+    }
+
+    /// Changes the places or sizes of elements: lines that are fastened to
+    /// them follow. `scene` is the board before.
+    pub fn change_places<T>(
+        &mut self,
+        name: &'static str,
+        scene: &Scene,
+        change: impl FnOnce(&mut Edit<'_>) -> T,
+    ) -> T {
+        self.editor.change(name, |edit| {
+            let result = change(edit);
+            ops::carry_lines(edit, scene);
+            result
+        })
+    }
+
+    pub fn name(&self) -> String {
+        match &self.path {
+            Some(path) => file_name(path),
+            None => tl("New Board").to_owned(),
+        }
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.path.is_none() && self.editor.board().items.is_empty()
+    }
+
+    /// Writes the board. `replace` is for a file that someone else changed.
+    pub fn save(
+        &mut self,
+        path: &Path,
+        replace: bool,
+        thumbnail: Option<String>,
+    ) -> Result<(), SaveError> {
+        let page = self.editor.page();
+        self.editor.finish();
+        let mut board = self.editor.board().clone();
+        board.current_page = page;
+        let options = SaveOptions {
+            source: self.path.clone(),
+            replace,
+            thumbnail,
+        };
+        let state = blk::save(path, &board, &options)?;
+        self.path = Some(path.to_owned());
+        self.state = Some(state);
+        self.editor.mark_saved();
+        Ok(())
+    }
+}
+
+pub fn everything(scene: &Scene, area: Area) -> Camera {
+    let bounds = scene
+        .bounds
+        .unwrap_or(Rect::new(-400.0, -400.0, 400.0, 400.0));
+    showing(bounds, area)
+}
+
+/// A look at a part of the board, with some room around it.
+pub fn showing(bounds: Rect, area: Area) -> Camera {
+    let mut camera = Camera::showing(bounds, area.width().into(), area.height().into());
+    // One small element should not fill the window with its pixels.
+    camera.zoom = camera.zoom.min(1e6);
+    camera
+}
+
+pub fn file_name(path: &Path) -> String {
+    path.file_name()
+        .unwrap_or(path.as_os_str())
+        .to_string_lossy()
+        .into_owned()
+}

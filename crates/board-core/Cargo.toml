@@ -1,0 +1,20 @@
+[package]
+name = "board-core"
+description = "BoardCraft's model, .blk files, commands and undo. No UI."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+base64.workspace = true
+craft-proof.workspace = true
+hayro.workspace = true
+image.workspace = true
+rusqlite.workspace = true
+serde_json.workspace = true
+

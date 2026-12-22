@@ -1,0 +1,436 @@
+# Tiếng Việt (vi) words of BoardCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+# The rules are those of craft-i18n. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary, or comes from the shared catalogs of craft-i18n (MIT OR Apache-2.0).
+# No other product's localisation was consulted or copied; add entries the same way.
+@id	language.name	Tiếng Việt
+	New Board	Bảng mới
+	Open…	Mở…
+	Save	Lưu
+	Save As…	Lưu thành…
+	Compact File…	Thu gọn tệp…
+	Export Board as Picture…	Xuất bảng thành ảnh…
+	Export Pictures to a Folder…	Xuất ảnh ra thư mục…
+	Settings…	Cài đặt…
+	Quit	Thoát
+	Undo	Hoàn tác
+	Redo	Làm lại
+	Cut	Cắt
+	Copy	Sao chép
+	Paste	Dán
+	Delete	Xóa
+	Select All	Chọn tất cả
+	Select Nothing	Bỏ chọn tất cả
+	Find…	Tìm…
+	Find Next	Tìm tiếp
+	Find Previous	Tìm trước đó
+	See Everything	Xem tất cả
+	See the Selection	Xem phần đã chọn
+	Zoom In	Phóng to
+	Zoom Out	Thu nhỏ
+	Show Grid	Hiện lưới
+	Snap to Grid	Bám vào lưới
+	Fast Reading	Đọc nhanh
+	Layers	Lớp
+	Legend	Chú giải
+	Music Player	Trình phát nhạc
+	Fold the Pins Away	Thu gọn mục đã ghim
+	Full Screen	Toàn màn hình
+	Always on Top	Luôn ở trên cùng
+	Hide the Menu	Ẩn menu
+	Move the Window	Di chuyển cửa sổ
+	Pictures or PDF…	Ảnh hoặc PDF…
+	Note	Ghi chú
+	Task List	Danh sách việc
+	Table	Bảng
+	Sketch	Phác thảo
+	Line	Đường thẳng
+	Curve	Đường cong
+	Arrow	Mũi tên
+	Curved Arrow	Mũi tên cong
+	Circle	Hình tròn
+	Square	Hình vuông
+	Triangle	Tam giác
+	Pentagon	Hình ngũ giác
+	Hexagon	Hình lục giác
+	Page	Trang
+	Crop	Cắt xén
+	Grey	Màu xám
+	Caption	Chú thích
+	Thicker Outline	Viền dày hơn
+	Thinner Outline	Viền mỏng hơn
+	More Opaque	Đậm hơn
+	More Transparent	Trong suốt hơn
+	Show Link as Card	Hiện liên kết dạng thẻ
+	Show Link as Text	Hiện liên kết dạng chữ
+	Next Page of the PDF	Trang sau của PDF
+	Previous Page of the PDF	Trang trước của PDF
+	Bold	Đậm
+	Italic	Nghiêng
+	Underline	Gạch chân
+	Strikethrough	Gạch ngang
+	Larger	Lớn hơn
+	Smaller	Nhỏ hơn
+	Align Left	Căn trái
+	Align to the Middle	Căn giữa
+	Align Right	Căn phải
+	List	Danh sách
+	Numbered List	Danh sách đánh số
+	Tasks	Việc cần làm
+	Number the Tasks	Đánh số các việc
+	Space Out Lines	Giãn dòng
+	Title	Tiêu đề
+	Show Link Preview	Hiện bản xem trước liên kết
+	Pin to the Window	Ghim vào cửa sổ
+	Group	Tạo nhóm
+	Ungroup	Bỏ nhóm
+	Lock Group	Khóa nhóm
+	Bring to the Top	Đưa lên trên cùng
+	Send to the Bottom	Đưa xuống dưới cùng
+	Flip Left to Right	Lật ngang
+	Flip Upside Down	Lật dọc
+	Turn Right	Xoay phải
+	Turn Left	Xoay trái
+	Reset Size and Turn	Đặt lại kích thước và góc xoay
+	Arrange Close Together	Xếp sát nhau
+	Arrange in a Row	Xếp thành hàng
+	Arrange in a Column	Xếp thành cột
+	Arrange in a Square	Xếp thành hình vuông
+	Same Height	Cùng chiều cao
+	Same Width	Cùng chiều rộng
+	Same Size	Cùng kích thước
+	Pick a Colour from the Board	Lấy màu từ bảng
+	Connect to Claude…	Kết nối với Claude…
+	Shortcuts	Phím tắt
+	About BoardCraft	Giới thiệu BoardCraft
+	File	Tệp
+	Edit	Sửa
+	View	Xem
+	Insert	Chèn
+	Images	Ảnh
+	Text	Văn bản
+	Arrange	Sắp xếp
+	Help	Trợ giúp
+	General	Chung
+	Board	Bảng
+	Elements	Phần tử
+	Spelling	Chính tả
+	Mouse	Chuột
+	Pen and Touch	Bút và cảm ứng
+	3D Mouse	Chuột 3D
+	Undone	Đã hoàn tác
+	Done again	Đã làm lại
+	Snapping to the grid.	Đang bám vào lưới.
+	No longer snapping to the grid.	Không còn bám vào lưới.
+	The menu is hidden. Right-click the board to bring it back.	Menu đang ẩn. Bấm chuột phải vào bảng để hiện lại.
+	Drag anywhere to move the window. Ctrl+M or Esc when done.	Kéo ở bất cứ đâu để di chuyển cửa sổ. Nhấn Ctrl+M hoặc Esc khi xong.
+	The settings could not be saved: {error}	Không lưu được cài đặt: {error}
+	Flip	Lật
+	Turn	Xoay
+	Reset	Đặt lại
+	Make Equal	Làm bằng nhau
+	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Thiếu phần của BoardCraft mà Claude giao tiếp. Hãy cài đặt lại BoardCraft.
+	my last board	bảng gần nhất của tôi
+	Give me an overview of {board}	Cho tôi cái nhìn tổng quan về {board}
+	What changed on {board} this month?	Tháng này có gì thay đổi trên {board}?
+	What is still to do on {board}?	Còn việc gì phải làm trên {board}?
+	Describe the pictures in "{group}" on {board}	Mô tả các ảnh trong "{group}" trên {board}
+	Describe the pictures on {board}	Mô tả các ảnh trên {board}
+	Connect to Claude	Kết nối với Claude
+	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Hỏi Claude về các bảng của bạn: có gì được viết và ở đâu, việc gì đã làm khi nào, và hình ảnh cho thấy gì.
+	Claude is not on this computer yet.	Máy tính này chưa có Claude.
+	Get the Claude app	Tải ứng dụng Claude
+	Boards that Claude may read	Các bảng Claude được đọc
+	Choose…	Chọn…
+	No folder chosen	Chưa chọn thư mục
+	All boards in this folder, and in the folders inside it.	Mọi bảng trong thư mục này và các thư mục con.
+	The board that is open is not in this folder.	Bảng đang mở không nằm trong thư mục này.
+	Claude app	Ứng dụng Claude
+	Not installed	Chưa cài đặt
+	Not connected	Chưa kết nối
+	✔ Connected	✔ Đã kết nối
+	Use This Folder	Dùng thư mục này
+	Connect	Kết nối
+	Disconnect	Ngắt kết nối
+	Close Claude completely and open it again, so that it sees the boards.	Đóng hẳn Claude rồi mở lại để nó thấy các bảng.
+	Then ask Claude, for example	Sau đó hỏi Claude, ví dụ
+	Copied. Paste it in Claude.	Đã sao chép. Hãy dán vào Claude.
+	Page {count}	Trang {count}
+	Unlock Group	Mở khóa nhóm
+	Open Recent	Mở gần đây
+	Rename	Đổi tên
+	Tab Colour	Màu thẻ
+	No Colour	Không màu
+	New Page	Trang mới
+	Delete Page…	Xóa trang…
+	New page	Trang mới
+	Select (Esc)	Chọn (Esc)
+	Draw lines and shapes	Vẽ đường và hình
+	Stamps	Con dấu
+	Line colour	Màu đường
+	Question	Câu hỏi
+	Seen	Đã xem
+	No	Không
+	Done	Xong
+	Attention	Chú ý
+	Waiting	Đang chờ
+	Words	Từ
+	New Word Stamp…	Con dấu chữ mới…
+	Remove Saved Stamp	Bỏ con dấu đã giữ
+	Drag the corners.	Kéo các góc.
+	Cancel	Hủy
+	Caption colour	Màu chú thích
+	Outline colour	Màu viền
+	Group colour	Màu nhóm
+	Text colour	Màu chữ
+	No Highlight	Không tô nền
+	Highlight	Tô nền
+	Note colour	Màu ghi chú
+	Row Above	Hàng phía trên
+	Row Below	Hàng phía dưới
+	Column to the Left	Cột bên trái
+	Column to the Right	Cột bên phải
+	Delete Row	Xóa hàng
+	Delete Column	Xóa cột
+	Join Cells	Gộp ô
+	Split Cell	Tách ô
+	Heading Row	Hàng tiêu đề
+	Delete Table	Xóa bảng
+	Cell colour	Màu ô
+	Like the Rest	Giống phần còn lại
+	Title colour	Màu tiêu đề
+	Title to the left or in the middle	Tiêu đề bên trái hoặc ở giữa
+	No Outline	Không có viền
+	Line width	Độ dày đường
+	Line Width	Độ dày đường
+	Title Colour	Màu tiêu đề
+	Title Side	Phía của tiêu đề
+	Colour	Màu
+	Move	Di chuyển
+	Resize	Đổi kích thước
+	Column Width	Chiều rộng cột
+	Move Task	Di chuyển việc
+	Task	Danh sách việc
+	Finished Tasks	Việc đã xong
+	Stamps go on an element: click a picture, a note or a group.	Con dấu đặt trên một phần tử: bấm vào ảnh, ghi chú hoặc nhóm.
+	Picked {color}. It is copied too.	Đã lấy màu {color}. Màu cũng đã được sao chép.
+	Draw	Vẽ
+	Move Line End	Di chuyển
+	Stamp	Con dấu
+	The board could not be read.	Không đọc được bảng.
+	Boards	Các bảng
+	All files	Tất cả tệp
+	Saved {name}.	Đã lưu {name}.
+	This board was saved somewhere else.	Bảng này đã được lưu ở nơi khác.
+	Save Mine as a Copy…	Lưu bản của tôi thành bản sao…
+	Reload, Losing Mine	Tải lại và bỏ bản của tôi
+	Reload	Tải lại
+	Not Now	Để sau
+	Pictures and PDFs	Ảnh và PDF
+	{name} could not be read.	Không đọc được {name}.
+	{count} files could not be read.	Không đọc được {count} tệp.
+	This picture cannot be read.	Không đọc được ảnh này.
+	Some pictures could not be written: {error}	Không ghi được một số ảnh: {error}
+	{count} pictures are in {name}.	{count} ảnh nằm trong {name}.
+	Paste Picture	Dán ảnh
+	Only links to the web and to mail addresses can be opened.	Chỉ mở được liên kết đến web và địa chỉ email.
+	This link is not a proper address.	Liên kết này không phải địa chỉ hợp lệ.
+	It could not be opened: {error}	Không mở được: {error}
+	The email could not be opened: {error}	Không mở được email: {error}
+	This email cannot be read.	Không đọc được email này.
+	The site refused with number {code}.	Trang web từ chối với số {code}.
+	The site could not be reached.	Không kết nối được với trang web.
+	The site stopped answering.	Trang web ngừng phản hồi.
+	The PDF could not be read.	Không đọc được PDF.
+	This page has no picture to show.	Trang này không có ảnh để hiện.
+	Link Preview	Xem trước liên kết
+	Not available on this computer.	Không dùng được trên máy tính này.
+	Looking for music…	Đang tìm nhạc…
+	Open Spotify	Mở Spotify
+	Hide Music Player	Ẩn trình phát nhạc
+	Nothing is playing.	Không có gì đang phát.
+	Pause	Tạm dừng
+	Play	Phát
+	Next song	Bài sau
+	Previous song	Bài trước
+	Place in the song	Vị trí trong bài
+	Say what the colours of this board mean.	Hãy ghi ý nghĩa các màu của bảng này.
+	Meaning	Ý nghĩa
+	Remove	Gỡ bỏ
+	Add a Colour	Thêm màu
+	This page is empty.	Trang này trống.
+	See It	Xem
+	unknown	không rõ
+	Made: {date}	Tạo: {date}
+	Words changed: {date}	Sửa chữ: {date}
+	Opening {name}…	Đang mở {name}…
+	Drop pictures here, paste, or press T to write.	Thả ảnh vào đây, dán, hoặc nhấn T để viết.
+	Opened last	Mở gần đây
+	Wheel	Con lăn
+	Click	Bấm
+	Drag	Kéo
+	Zoom	Thu phóng
+	Move around	Di chuyển quanh bảng
+	Middle button	Nút giữa
+	Move sideways	Di chuyển ngang
+	Choose more	Chọn thêm
+	Choose less	Chọn bớt
+	Snap to others	Bám vào phần tử khác
+	Out of a group	Đưa ra khỏi nhóm
+	Open a link	Mở liên kết
+	About	Giới thiệu
+	Version {number}	Phiên bản {number}
+	An infinite board for pictures and notes.	Một bảng vô tận cho ảnh và ghi chú.
+	Close	Đóng
+	Move Layer	Di chuyển lớp
+	There is nothing to paste.	Không có gì để dán.
+	Paste Email	Dán email
+	Paste Text	Dán chữ
+	Show as Card	Hiện dạng thẻ
+	Show as Picture	Hiện dạng ảnh
+	Opacity	Độ đậm
+	Outline	Viền
+	Turn the Page	Lật trang
+	Choose a note or a picture to pin.	Chọn một ghi chú hoặc ảnh để ghim.
+	Pins	Đã ghim
+	Fold Pin	Thu gọn mục ghim
+	Unpin	Bỏ ghim
+	Move Pin	Di chuyển mục ghim
+	Open Pin	Mở mục ghim
+	Pin	Ghim
+	Resize Pin	Đổi kích thước mục ghim
+	Use it	Dùng
+	Not plugged in	Chưa cắm vào máy
+	Not on this system yet	Chưa có trên hệ thống này
+	Found, but another program keeps it	Đã thấy, nhưng chương trình khác đang giữ
+	Zoom by	Thu phóng bằng cách
+	Pushing and pulling	Đẩy và kéo
+	Lifting and pressing	Nhấc và ấn
+	Speed of moving	Tốc độ di chuyển
+	Speed of zooming	Tốc độ thu phóng
+	The other way round	Ngược lại
+	Left and right	Trái và phải
+	Up and down	Lên và xuống
+	Save the changes?	Lưu thay đổi?
+	"{name}" has changes that are not in its file yet.	"{name}" có những thay đổi chưa có trong tệp.
+	Don't Save	Không lưu
+	Saved somewhere else	Đã lưu ở nơi khác
+	"{name}" was saved by another computer or program since it was opened here. Replacing it loses what was done there.	"{name}" đã được máy tính hoặc chương trình khác lưu sau khi mở ở đây. Nếu thay thế, những gì làm ở đó sẽ mất.
+	Save as a Copy…	Lưu thành bản sao…
+	Replace It	Thay thế
+	Compact the file?	Thu gọn tệp?
+	Large pictures become JPEG files, a little less exact and much smaller. PDFs and transparent pictures stay as they are. The board is not saved until you save it, and this can be undone until then.	Ảnh lớn sẽ thành tệp JPEG, kém chính xác hơn một chút và nhỏ hơn nhiều. PDF và ảnh trong suốt giữ nguyên. Bảng chỉ được lưu khi bạn lưu, và trước đó vẫn hoàn tác được.
+	Compact	Thu gọn
+	Delete the page?	Xóa trang?
+	"{page}" goes with everything on it. This cannot be undone.	"{page}" sẽ mất cùng mọi thứ trên đó. Không thể hoàn tác.
+	Word Stamp	Con dấu chữ
+	Up to 10 letters.	Tối đa 10 chữ cái.
+	Use It	Dùng
+	Keep it in this board	Giữ trong bảng này
+	The pictures are {size} MB smaller.	Các ảnh nhỏ hơn {size} MB.
+	Nothing found.	Không tìm thấy gì.
+	Nothing found	Nothing found
+	{number} of {count}	{number} / {count}
+	{count} found	Tìm thấy {count}
+	Previous (Shift+F3)	Trước (Shift+F3)
+	Next (F3)	Sau (F3)
+	Go Back	Quay lại
+	Back to where you were before searching	Về chỗ trước khi tìm
+	Close (Esc)	Đóng (Esc)
+	Picture	Ảnh
+	Drawing	Hình vẽ
+	Element	Phần tử
+kind	Group	Nhóm
+	Settings	Cài đặt
+	Language	Ngôn ngữ
+	Window	Cửa sổ
+	Always on top	Luôn ở trên cùng
+	Hide the menu	Ẩn menu
+	Reading	Đọc
+	Bold beginnings of words	In đậm đầu từ
+	Pasted links	Liên kết đã dán
+	Get the picture of the page	Lấy ảnh của trang
+	Show it	Hiển thị
+	Background	Nền
+	Grid	Lưới
+	Snap to it	Bám vào lưới
+	Made of	Tạo bằng
+	Dots	Chấm
+	Lines	Đường
+	Distance	Khoảng cách
+	Grid colour	Màu lưới
+	New notes	Ghi chú mới
+	New lines	Đường mới
+	Gap when arranging	Khoảng trống khi xếp
+	Text in the Pins panel	Chữ trong khung ghim
+	Wheel towards you	Lăn về phía bạn
+	Comes closer	Lại gần
+	Goes away	Ra xa
+	Zoom speed	Tốc độ thu phóng
+	Click the keys of a command, then press the new ones. Del for none.	Bấm vào phím của một lệnh, rồi nhấn phím mới. Del để không có phím nào.
+	Press the keys…	Nhấn phím…
+	Usual	Mặc định
+	{keys} was for "{name}", which has no keys now.	{keys} từng thuộc về "{name}", lệnh này giờ không có phím.
+	Same as the computer	Giống máy tính
+	PNG picture	Ảnh PNG
+	SVG drawing	Hình vẽ SVG
+	There is nothing to export on this page.	Trang này không có gì để xuất.
+	Exported {name}.	Đã xuất {name}.
+	It could not be written: {error}	Không ghi được: {error}
+	Exporting…	Đang xuất…
+	the graphics card could not draw it	card đồ họa không vẽ được
+	It could not be exported: {error}.	Không xuất được: {error}.
+	there is no folder for it	không có thư mục cho từ điển
+	There is no folder for the dictionary.	Không có thư mục cho từ điển.
+	The dictionary could not be saved: {error}	Không lưu được từ điển: {error}
+	What came is not the dictionary, so it was not kept.	Thứ nhận được không phải từ điển nên không được giữ lại.
+	The dictionaries could not be read.	Không đọc được từ điển.
+	It could not be fetched.	Không tải được.
+	{name} is ready.	{name} đã sẵn sàng.
+	Getting {name}…	Đang tải {name}…
+	Spelling in {name} is not installed.	Chưa cài kiểm tra chính tả cho {name}.
+	Install ({size})	Cài đặt ({size})
+	No suggestions	Không có gợi ý
+	Add to Dictionary	Thêm vào từ điển
+	The word could not be saved: {error}	Không lưu được từ: {error}
+	While writing a note	Khi viết ghi chú
+	Underline words that are not known	Gạch chân từ lạ
+	Correct common slips	Sửa lỗi gõ thường gặp
+	First language	Ngôn ngữ thứ nhất
+	Second language	Ngôn ngữ thứ hai
+	None	Không có
+	✔ Found on this computer	✔ Có trên máy tính này
+	Not found on this computer	Không có trên máy tính này
+	Touch screen	Màn hình cảm ứng
+	One finger	Một ngón tay
+	Moves the board	Di chuyển bảng
+	Works like the mouse	Hoạt động như chuột
+	Two fingers	Hai ngón tay
+	Zoom as well as move	Vừa thu phóng vừa di chuyển
+	With fingers too, not only the pen	Cả bằng ngón tay, không chỉ bằng bút
+	Buttons	Nút
+	Larger, easier to touch	Lớn hơn, dễ chạm hơn
+	Pen	Bút
+	Pressing harder	Ấn mạnh hơn
+	Draws thicker lines	Vẽ đường dày hơn
+	Button on the pen	Nút trên bút
+	Opens the menu	Mở menu
+	Nothing special	Không có gì đặc biệt
+	Eraser of the pen	Đầu tẩy của bút
+	Takes drawings away	Xóa hình vẽ
+	Erase	Tẩy
+	Used before	Đã dùng trước đây
+	New Note	Ghi chú
+	Write	Viết
+	Text Colour	Màu chữ
+	Everywhere	Mọi nơi
+	Only Pinned	Chỉ mục đã ghim
+	Not Pinned	Chưa ghim
+	No Filter	Không lọc
+	Emails	Email
+	Any Stamp	Con dấu bất kỳ
+	Larger Text	Lớn hơn
+	Smaller Text	Nhỏ hơn
+	Align	Căn chỉnh

@@ -1,0 +1,21 @@
+[package]
+name = "boardcraft-cli"
+description = "BoardCraft without a window."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+base64.workspace = true
+board-core.workspace = true
+board-render.workspace = true
+egui.workspace = true
+serde_json.workspace = true
+
+[build-dependencies]
+winresource.workspace = true

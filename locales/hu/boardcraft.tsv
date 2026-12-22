@@ -1,0 +1,436 @@
+# Magyar (hu) words of BoardCraft.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+# The rules are those of craft-i18n. A missing entry shows in English.
+#
+# Clean room: every entry was written from the plain meaning of the English text in ordinary
+# computing vocabulary, or comes from the shared catalogs of craft-i18n (MIT OR Apache-2.0).
+# No other product's localisation was consulted or copied; add entries the same way.
+@id	language.name	Magyar
+	New Board	Új tábla
+	Open…	Megnyitás…
+	Save	Mentés
+	Save As…	Mentés másként…
+	Compact File…	Fájl kicsinyítése…
+	Export Board as Picture…	Tábla exportálása képként…
+	Export Pictures to a Folder…	Képek exportálása mappába…
+	Settings…	Beállítások…
+	Quit	Kilépés
+	Undo	Visszavonás
+	Redo	Újra
+	Cut	Kivágás
+	Copy	Másolás
+	Paste	Beillesztés
+	Delete	Törlés
+	Select All	Az összes kijelölése
+	Select Nothing	Kijelölés megszüntetése
+	Find…	Keresés…
+	Find Next	Következő keresése
+	Find Previous	Előző keresése
+	See Everything	Minden látszik
+	See the Selection	Kijelölés mutatása
+	Zoom In	Nagyítás
+	Zoom Out	Kicsinyítés
+	Show Grid	Rács megjelenítése
+	Snap to Grid	Igazítás a rácshoz
+	Fast Reading	Gyorsolvasás
+	Layers	Rétegek
+	Legend	Jelmagyarázat
+	Music Player	Zenelejátszó
+	Fold the Pins Away	Kitűzöttek összecsukása
+	Full Screen	Teljes képernyő
+	Always on Top	Mindig felül
+	Hide the Menu	Menü elrejtése
+	Move the Window	Ablak mozgatása
+	Pictures or PDF…	Képek vagy PDF…
+	Note	Jegyzet
+	Task List	Feladatlista
+	Table	Táblázat
+	Sketch	Vázlat
+	Line	Vonal
+	Curve	Görbe
+	Arrow	Nyíl
+	Curved Arrow	Hajlított nyíl
+	Circle	Kör
+	Square	Négyzet
+	Triangle	Háromszög
+	Pentagon	Ötszög
+	Hexagon	Hatszög
+	Page	Oldal
+	Crop	Körülvágás
+	Grey	Szürke
+	Caption	Felirat
+	Thicker Outline	Vastagabb körvonal
+	Thinner Outline	Vékonyabb körvonal
+	More Opaque	Fedőbb
+	More Transparent	Átlátszóbb
+	Show Link as Card	Hivatkozás kártyaként
+	Show Link as Text	Hivatkozás szövegként
+	Next Page of the PDF	A PDF következő oldala
+	Previous Page of the PDF	A PDF előző oldala
+	Bold	Félkövér
+	Italic	Dőlt
+	Underline	Aláhúzott
+	Strikethrough	Áthúzott
+	Larger	Nagyobb
+	Smaller	Kisebb
+	Align Left	Balra igazítás
+	Align to the Middle	Igazítás középre
+	Align Right	Jobbra igazítás
+	List	Lista
+	Numbered List	Számozott lista
+	Tasks	Feladatok
+	Number the Tasks	Feladatok számozása
+	Space Out Lines	Sorok széthúzása
+	Title	Cím
+	Show Link Preview	Hivatkozás előnézete
+	Pin to the Window	Kitűzés az ablakra
+	Group	Csoportosítás
+	Ungroup	Csoportbontás
+	Lock Group	Csoport zárolása
+	Bring to the Top	Legfelülre
+	Send to the Bottom	Legalulra
+	Flip Left to Right	Tükrözés vízszintesen
+	Flip Upside Down	Tükrözés függőlegesen
+	Turn Right	Forgatás jobbra
+	Turn Left	Forgatás balra
+	Reset Size and Turn	Méret és forgatás visszaállítása
+	Arrange Close Together	Elrendezés szorosan
+	Arrange in a Row	Elrendezés sorba
+	Arrange in a Column	Elrendezés oszlopba
+	Arrange in a Square	Elrendezés négyzetbe
+	Same Height	Azonos magasság
+	Same Width	Azonos szélesség
+	Same Size	Azonos méret
+	Pick a Colour from the Board	Szín felvétele a tábláról
+	Connect to Claude…	Kapcsolódás a Claude-hoz…
+	Shortcuts	Gyorsbillentyűk
+	About BoardCraft	A BoardCraft névjegye
+	File	Fájl
+	Edit	Szerkesztés
+	View	Nézet
+	Insert	Beszúrás
+	Images	Képek
+	Text	Szöveg
+	Arrange	Elrendezés
+	Help	Súgó
+	General	Általános
+	Board	Tábla
+	Elements	Elemek
+	Spelling	Helyesírás
+	Mouse	Egér
+	Pen and Touch	Toll és érintés
+	3D Mouse	3D egér
+	Undone	Visszavonva
+	Done again	Újra végrehajtva
+	Snapping to the grid.	Rácshoz igazítás bekapcsolva.
+	No longer snapping to the grid.	Rácshoz igazítás kikapcsolva.
+	The menu is hidden. Right-click the board to bring it back.	A menü rejtve van. Jobb kattintás a táblára visszahozza.
+	Drag anywhere to move the window. Ctrl+M or Esc when done.	Húzd bárhol az ablak mozgatásához. Befejezés: Ctrl+M vagy Esc.
+	The settings could not be saved: {error}	A beállításokat nem sikerült menteni: {error}
+	Flip	Tükrözés
+	Turn	Forgatás
+	Reset	Visszaállít
+	Make Equal	Egyformára
+	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Hiányzik a BoardCraft azon része, amellyel Claude beszél. Telepítsd újra a BoardCraftot.
+	my last board	a legutóbbi táblám
+	Give me an overview of {board}	Adj áttekintést erről: {board}
+	What changed on {board} this month?	Mi változott ebben a hónapban itt: {board}?
+	What is still to do on {board}?	Mi van még hátra itt: {board}?
+	Describe the pictures in "{group}" on {board}	Írd le a képeket a "{group}" csoportban itt: {board}
+	Describe the pictures on {board}	Írd le a képeket itt: {board}
+	Connect to Claude	Kapcsolódás a Claude-hoz
+	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Kérdezd Claude-ot a tábláidról: mi van rájuk írva és hol, mi mikor készült, és mit mutatnak a képek.
+	Claude is not on this computer yet.	A Claude még nincs ezen a számítógépen.
+	Get the Claude app	A Claude alkalmazás letöltése
+	Boards that Claude may read	Táblák, amelyeket a Claude olvashat
+	Choose…	Választás…
+	No folder chosen	Nincs mappa kiválasztva
+	All boards in this folder, and in the folders inside it.	Minden tábla ebben a mappában és a benne lévő mappákban.
+	The board that is open is not in this folder.	A megnyitott tábla nincs ebben a mappában.
+	Claude app	Claude alkalmazás
+	Not installed	Nincs telepítve
+	Not connected	Nincs kapcsolódva
+	✔ Connected	✔ Kapcsolódva
+	Use This Folder	Ennek a mappának a használata
+	Connect	Kapcsolódás
+	Disconnect	Leválasztás
+	Close Claude completely and open it again, so that it sees the boards.	Zárd be teljesen a Claude-ot, majd nyisd meg újra, hogy lássa a táblákat.
+	Then ask Claude, for example	Ezután kérdezd a Claude-ot, például
+	Copied. Paste it in Claude.	Másolva. Illeszd be a Claude-ba.
+	Page {count}	{count}. oldal
+	Unlock Group	Csoport feloldása
+	Open Recent	Legutóbbiak megnyitása
+	Rename	Átnevezés
+	Tab Colour	Lap színe
+	No Colour	Nincs szín
+	New Page	Új oldal
+	Delete Page…	Oldal törlése…
+	New page	Új oldal
+	Select (Esc)	Kijelölés (Esc)
+	Draw lines and shapes	Vonalak és alakzatok rajzolása
+	Stamps	Bélyegzők
+	Line colour	Vonal színe
+	Question	Kérdés
+	Seen	Láttam
+	No	Nem
+	Done	Kész
+	Attention	Figyelem
+	Waiting	Várakozik
+	Words	Szavak
+	New Word Stamp…	Új szöveges bélyegző…
+	Remove Saved Stamp	Megőrzött bélyegző eltávolítása
+	Drag the corners.	Húzd a sarkokat.
+	Cancel	Mégse
+	Caption colour	Felirat színe
+	Outline colour	Körvonal színe
+	Group colour	Csoport színe
+	Text colour	Szöveg színe
+	No Highlight	Nincs kiemelés
+	Highlight	Kiemelés
+	Note colour	Jegyzet színe
+	Row Above	Sor fölé
+	Row Below	Sor alá
+	Column to the Left	Oszlop balra
+	Column to the Right	Oszlop jobbra
+	Delete Row	Sor törlése
+	Delete Column	Oszlop törlése
+	Join Cells	Cellák egyesítése
+	Split Cell	Cella felosztása
+	Heading Row	Fejlécsor
+	Delete Table	Táblázat törlése
+	Cell colour	Cella színe
+	Like the Rest	Mint a többi
+	Title colour	Cím színe
+	Title to the left or in the middle	Cím balra vagy középre
+	No Outline	Nincs körvonal
+	Line width	Vonalvastagság
+	Line Width	Vonalvastagság
+	Title Colour	Cím színe
+	Title Side	Cím oldala
+	Colour	Szín
+	Move	Mozgatás
+	Resize	Átméretezés
+	Column Width	Oszlopszélesség
+	Move Task	Feladat mozgatása
+	Task	Feladat
+	Finished Tasks	Kész feladatok
+	Stamps go on an element: click a picture, a note or a group.	A bélyegző elemre kerül: kattints egy képre, jegyzetre vagy csoportra.
+	Picked {color}. It is copied too.	Felvett szín: {color}. A vágólapra is került.
+	Draw	Rajzolás
+	Move Line End	Mozgatás
+	Stamp	Bélyegző
+	The board could not be read.	A táblát nem sikerült beolvasni.
+	Boards	Táblák
+	All files	Minden fájl
+	Saved {name}.	{name} mentve.
+	This board was saved somewhere else.	Ezt a táblát máshol mentették.
+	Save Mine as a Copy…	Az enyém mentése másolatként…
+	Reload, Losing Mine	Újratöltés, az enyém elvész
+	Reload	Újratöltés
+	Not Now	Most nem
+	Pictures and PDFs	Képek és PDF-ek
+	{name} could not be read.	Nem sikerült beolvasni: {name}.
+	{count} files could not be read.	{count} fájlt nem sikerült beolvasni.
+	This picture cannot be read.	Ez a kép nem olvasható.
+	Some pictures could not be written: {error}	Néhány képet nem sikerült kiírni: {error}
+	{count} pictures are in {name}.	{count} kép van itt: {name}.
+	Paste Picture	Kép beillesztése
+	Only links to the web and to mail addresses can be opened.	Csak webes és e-mail-címekre mutató hivatkozás nyitható meg.
+	This link is not a proper address.	Ez a hivatkozás nem érvényes cím.
+	It could not be opened: {error}	Nem sikerült megnyitni: {error}
+	The email could not be opened: {error}	Az e-mailt nem sikerült megnyitni: {error}
+	This email cannot be read.	Ez az e-mail nem olvasható.
+	The site refused with number {code}.	A webhely elutasította, száma: {code}.
+	The site could not be reached.	A webhely nem érhető el.
+	The site stopped answering.	A webhely nem válaszol tovább.
+	The PDF could not be read.	A PDF-et nem sikerült beolvasni.
+	This page has no picture to show.	Ezen az oldalon nincs megjeleníthető kép.
+	Link Preview	Hivatkozás előnézete
+	Not available on this computer.	Ezen a számítógépen nem érhető el.
+	Looking for music…	Zene keresése…
+	Open Spotify	A Spotify megnyitása
+	Hide Music Player	Zenelejátszó elrejtése
+	Nothing is playing.	Nem szól semmi.
+	Pause	Szünet
+	Play	Lejátszás
+	Next song	Következő szám
+	Previous song	Előző szám
+	Place in the song	Hely a számban
+	Say what the colours of this board mean.	Írd le, mit jelentenek a tábla színei.
+	Meaning	Jelentés
+	Remove	Eltávolítás
+	Add a Colour	Szín hozzáadása
+	This page is empty.	Ez az oldal üres.
+	See It	Mutatás
+	unknown	ismeretlen
+	Made: {date}	Létrehozva: {date}
+	Words changed: {date}	Szöveg módosítva: {date}
+	Opening {name}…	{name} megnyitása…
+	Drop pictures here, paste, or press T to write.	Húzz ide képeket, illessz be, vagy nyomj T-t az íráshoz.
+	Opened last	Legutóbb megnyitott
+	Wheel	Görgő
+	Click	Kattintás
+	Drag	Húzás
+	Zoom	Nagyítás
+	Move around	Mozgás a táblán
+	Middle button	Középső gomb
+	Move sideways	Mozgás oldalra
+	Choose more	Több kijelölése
+	Choose less	Kevesebb kijelölése
+	Snap to others	Igazítás a többihez
+	Out of a group	Kivétel a csoportból
+	Open a link	Hivatkozás megnyitása
+	About	Névjegy
+	Version {number}	{number} verzió
+	An infinite board for pictures and notes.	Végtelen tábla képeknek és jegyzeteknek.
+	Close	Bezárás
+	Move Layer	Réteg mozgatása
+	There is nothing to paste.	Nincs mit beilleszteni.
+	Paste Email	E-mail beillesztése
+	Paste Text	Szöveg beillesztése
+	Show as Card	Megjelenítés kártyaként
+	Show as Picture	Megjelenítés képként
+	Opacity	Átlátszatlanság
+	Outline	Körvonal
+	Turn the Page	Lapozás
+	Choose a note or a picture to pin.	Válassz egy jegyzetet vagy képet a kitűzéshez.
+	Pins	Kitűzöttek
+	Fold Pin	Kitűzött összecsukása
+	Unpin	Levétel
+	Move Pin	Kitűzött mozgatása
+	Open Pin	Kitűzött megnyitása
+	Pin	Kitűzés
+	Resize Pin	Kitűzött átméretezése
+	Use it	Használat
+	Not plugged in	Nincs csatlakoztatva
+	Not on this system yet	Ezen a rendszeren még nem érhető el
+	Found, but another program keeps it	Megvan, de másik program használja
+	Zoom by	Nagyítás módja
+	Pushing and pulling	Tolás és húzás
+	Lifting and pressing	Emelés és lenyomás
+	Speed of moving	Mozgás sebessége
+	Speed of zooming	Nagyítás sebessége
+	The other way round	Fordítva
+	Left and right	Balra és jobbra
+	Up and down	Fel és le
+	Save the changes?	Mented a változtatásokat?
+	"{name}" has changes that are not in its file yet.	"{name}" olyan változtatásokat tartalmaz, amelyek még nincsenek a fájlban.
+	Don't Save	Mentés nélkül
+	Saved somewhere else	Máshol mentették
+	"{name}" was saved by another computer or program since it was opened here. Replacing it loses what was done there.	"{name}" fájlt egy másik számítógép vagy program mentette, mióta itt megnyitottad. Ha lecseréled, elvész, amit ott csináltak.
+	Save as a Copy…	Mentés másolatként…
+	Replace It	Csere
+	Compact the file?	Kicsinyíted a fájlt?
+	Large pictures become JPEG files, a little less exact and much smaller. PDFs and transparent pictures stay as they are. The board is not saved until you save it, and this can be undone until then.	A nagy képekből JPEG-fájlok lesznek, kicsit pontatlanabbak és sokkal kisebbek. A PDF-ek és az átlátszó képek maradnak, ahogy vannak. A tábla csak akkor mentődik, ha elmented, és addig ez visszavonható.
+	Compact	Kicsinyítés
+	Delete the page?	Törlöd az oldalt?
+	"{page}" goes with everything on it. This cannot be undone.	"{page}" mindennel együtt eltűnik, ami rajta van. Ez nem vonható vissza.
+	Word Stamp	Szöveges bélyegző
+	Up to 10 letters.	Legfeljebb 10 betű.
+	Use It	Használat
+	Keep it in this board	Megőrzés ezen a táblán
+	The pictures are {size} MB smaller.	A képek {size} MB-tal kisebbek.
+	Nothing found.	Nincs találat.
+	Nothing found	Nothing found
+	{number} of {count}	{number} / {count}
+	{count} found	{count} találat
+	Previous (Shift+F3)	Előző (Shift+F3)
+	Next (F3)	Következő (F3)
+	Go Back	Vissza
+	Back to where you were before searching	Vissza oda, ahol a keresés előtt voltál
+	Close (Esc)	Bezárás (Esc)
+	Picture	Kép
+	Drawing	Rajz
+	Element	Elem
+kind	Group	Csoport
+	Settings	Beállítások
+	Language	Nyelv
+	Window	Ablak
+	Always on top	Mindig felül
+	Hide the menu	Menü elrejtése
+	Reading	Olvasás
+	Bold beginnings of words	Félkövér szókezdet
+	Pasted links	Beillesztett hivatkozások
+	Get the picture of the page	Az oldal képének letöltése
+	Show it	Megjelenítés
+	Background	Háttér
+	Grid	Rács
+	Snap to it	Igazítás hozzá
+	Made of	Ebből áll
+	Dots	Pontok
+	Lines	Vonalak
+	Distance	Távolság
+	Grid colour	Rács színe
+	New notes	Új jegyzetek
+	New lines	Új vonalak
+	Gap when arranging	Térköz elrendezéskor
+	Text in the Pins panel	Szöveg a kitűzöttek paneljén
+	Wheel towards you	Görgő magad felé
+	Comes closer	Közelebb hoz
+	Goes away	Távolabb visz
+	Zoom speed	Nagyítás sebessége
+	Click the keys of a command, then press the new ones. Del for none.	Kattints egy parancs billentyűire, majd nyomd le az újakat. Del: egyik sem.
+	Press the keys…	Nyomd le a billentyűket…
+	Usual	Alapértelmezett
+	{keys} was for "{name}", which has no keys now.	{keys} ehhez tartozott: "{name}", amelynek most nincs billentyűje.
+	Same as the computer	Mint a számítógépé
+	PNG picture	PNG-kép
+	SVG drawing	SVG-rajz
+	There is nothing to export on this page.	Ezen az oldalon nincs mit exportálni.
+	Exported {name}.	{name} exportálva.
+	It could not be written: {error}	Nem sikerült kiírni: {error}
+	Exporting…	Exportálás…
+	the graphics card could not draw it	a videokártya nem tudta kirajzolni
+	It could not be exported: {error}.	Nem sikerült exportálni: {error}.
+	there is no folder for it	nincs mappa a szótárnak
+	There is no folder for the dictionary.	Nincs mappa a szótárnak.
+	The dictionary could not be saved: {error}	A szótárt nem sikerült menteni: {error}
+	What came is not the dictionary, so it was not kept.	Ami érkezett, nem a szótár, ezért nem lett megőrizve.
+	The dictionaries could not be read.	A szótárakat nem sikerült beolvasni.
+	It could not be fetched.	Nem sikerült letölteni.
+	{name} is ready.	{name} kész.
+	Getting {name}…	{name} letöltése…
+	Spelling in {name} is not installed.	A helyesírás nincs telepítve ehhez: {name}.
+	Install ({size})	Telepítés ({size})
+	No suggestions	Nincs javaslat
+	Add to Dictionary	Hozzáadás a szótárhoz
+	The word could not be saved: {error}	A szót nem sikerült menteni: {error}
+	While writing a note	Jegyzet írása közben
+	Underline words that are not known	Ismeretlen szavak aláhúzása
+	Correct common slips	Gyakori elütések javítása
+	First language	Első nyelv
+	Second language	Második nyelv
+	None	Nincs
+	✔ Found on this computer	✔ Megtalálva ezen a számítógépen
+	Not found on this computer	Nem található ezen a számítógépen
+	Touch screen	Érintőképernyő
+	One finger	Egy ujj
+	Moves the board	Mozgatja a táblát
+	Works like the mouse	Úgy működik, mint az egér
+	Two fingers	Két ujj
+	Zoom as well as move	Nagyít és mozgat
+	With fingers too, not only the pen	Ujjal is, nem csak tollal
+	Buttons	Gombok
+	Larger, easier to touch	Nagyobbak, könnyebb eltalálni
+	Pen	Toll
+	Pressing harder	Erősebb nyomás
+	Draws thicker lines	Vastagabb vonalat rajzol
+	Button on the pen	Gomb a tollon
+	Opens the menu	Megnyitja a menüt
+	Nothing special	Semmi különös
+	Eraser of the pen	A toll radírja
+	Takes drawings away	Eltávolítja a rajzokat
+	Erase	Radírozás
+	Used before	Korábban használt
+	New Note	Jegyzet
+	Write	Írás
+	Text Colour	Szöveg színe
+	Everywhere	Mindenhol
+	Only Pinned	Csak a kitűzöttek
+	Not Pinned	Nem kitűzöttek
+	No Filter	Nincs szűrő
+	Emails	E-mailek
+	Any Stamp	Bármilyen bélyegző
+	Larger Text	Nagyobb
+	Smaller Text	Kisebb
+	Align	Igazítás
