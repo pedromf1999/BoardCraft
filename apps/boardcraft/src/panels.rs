@@ -20,7 +20,7 @@ use crate::language::{fill, tl};
 use crate::questions::After;
 use crate::search::{Search, name_of};
 use crate::theme::{self, ACCENT, FAINT, INK};
-use crate::widgets::{Picked, color_button, icon_button};
+use crate::widgets::{Picked, button_side, color_button, icon_button};
 
 const ROW: f32 = 24.0;
 
@@ -150,11 +150,15 @@ impl App {
                         Some((other, words)) if *other == at => words.clone(),
                         _ => entry.text.clone(),
                     };
-                    let width = ui.available_width() - 34.0;
-                    let field = egui::TextEdit::singleline(&mut words)
-                        .hint_text(tl("Meaning"))
-                        .desired_width(width);
-                    let field = ui.add(field);
+                    // A line that is wider than the panel would make it grow
+                    // with every frame.
+                    let close = button_side(ui) + ui.spacing().item_spacing.x;
+                    let room = vec2(
+                        (ui.available_width() - close).max(40.0),
+                        ui.spacing().interact_size.y,
+                    );
+                    let field = egui::TextEdit::singleline(&mut words).hint_text(tl("Meaning"));
+                    let field = ui.add_sized(room, field);
                     if field.has_focus() {
                         self.panels.legend_words = Some((at, words.clone()));
                     }
