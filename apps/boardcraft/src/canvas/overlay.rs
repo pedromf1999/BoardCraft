@@ -132,15 +132,6 @@ impl App {
                 .painter
                 .paint_line(painter, &points, line, has_arrow, &to_screen);
         }
-        if let Some(Drag::Task {
-            id,
-            line,
-            before: Some(before),
-            ..
-        }) = &self.drag
-        {
-            paint_task_place(painter, scene, *id, *line, *before, sight);
-        }
         if let Some(at) = response.hover_pos()
             && let Tool::Stamp { kind, words } = &self.tool
         {
@@ -156,19 +147,35 @@ impl App {
         }
     }
 
-    /// Six dots before the circle of a task, to drag it by.
+    /// Six dots before the circle of a task, to drag it by, and the line
+    /// where it would go. Those of the pins go over the panel, the others
+    /// under it.
     pub(super) fn paint_task_grip(
         &self,
         painter: &Painter,
         scene: &Scene,
         mouse: Option<Pos2>,
         sight: &Sight,
+        of_pins: bool,
     ) {
+        if let Some(Drag::Task {
+            id,
+            before: Some(before),
+            ..
+        }) = &self.drag
+            && self.is_in_panel(*id) == of_pins
+            && let Some(node) = self.node_now(scene, *id)
+        {
+            paint_task_place(painter, &node, *before, sight);
+        }
         if let Some((node, line)) = self.task_with_grip(scene, mouse) {
-            self.paint_dots(painter, &node, Some(line), mouse, sight);
+            if self.is_in_panel(node.id) == of_pins {
+                self.paint_dots(painter, &node, Some(line), mouse, sight);
+            }
         } else if self.touch.is_finger()
             && self.drag.is_none()
             && let &[id] = self.doc.editor.selection()
+            && self.is_in_panel(id) == of_pins
             && let Some(node) = self.node_now(scene, id)
         {
             // A finger is never over anything: all of them show.
@@ -365,21 +372,10 @@ impl App {
     }
 }
 
-fn paint_task_place(
-    painter: &Painter,
-    scene: &Scene,
-    id: i64,
-    line: usize,
-    before: usize,
-    sight: &Sight,
-) {
-    let Some(node) = scene.node(id) else {
-        return;
-    };
+fn paint_task_place(painter: &Painter, node: &Node, before: usize, sight: &Sight) {
     let Look::Note { body, shape, .. } = &*node.look else {
         return;
     };
-    let _ = line;
     let row = body.rows.iter().find(|row| row.line == before);
     let y = row.map_or_else(
         || {

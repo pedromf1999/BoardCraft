@@ -237,6 +237,16 @@ impl App {
         Some(node)
     }
 
+    pub fn is_in_panel(&self, id: i64) -> bool {
+        self.pins.places.iter().any(|place| place.id == id)
+    }
+
+    /// For what goes over the pins, only where they show.
+    pub fn pins_painter(&self, painter: &Painter) -> Option<Painter> {
+        let body = self.pins.body?;
+        Some(painter.with_clip_rect(body.intersect(painter.clip_rect())))
+    }
+
     fn pin_at(&self, at: Pos2) -> Option<&PinPlace> {
         let body = self.pins.body?;
         let places = self.pins.places.iter();

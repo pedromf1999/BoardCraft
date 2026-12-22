@@ -215,10 +215,13 @@ impl App {
         self.doc.painter.paint(&painter, &scene, &sight.camera);
         self.paint_overlay(&painter, &scene, &sight, &response);
         let hover = response.hover_pos();
-        self.paint_task_grip(&painter, &scene, hover, &sight);
         let mouse = ui.input(|input| input.pointer.latest_pos());
         let mouse = mouse.filter(|_| response.contains_pointer() || self.drag.is_some());
+        self.paint_task_grip(&painter, &scene, hover, &sight, false);
         self.paint_pins(&painter, &scene, mouse);
+        if let Some(painter) = self.pins_painter(&painter) {
+            self.paint_task_grip(&painter, &scene, hover, &sight, true);
+        }
         self.paint_writing(&ctx, &painter, &scene, &sight);
         self.paint_naming(&ctx, &painter, &scene, &sight);
         self.context_menu(&response);
