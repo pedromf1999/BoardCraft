@@ -372,6 +372,10 @@ impl App {
             self.with_writing(ctx, |typing| change(typing));
             return true;
         }
+        if self.naming.is_some() {
+            self.with_naming(ctx, |typing| change(typing));
+            return true;
+        }
         let notes = self.chosen_of("text");
         if notes.is_empty() {
             return false;
@@ -393,11 +397,17 @@ impl App {
         true
     }
 
+    /// What is being written: a note, a title or a caption.
+    pub fn typing_now(&self) -> Option<&Typing> {
+        let writing = self.writing.as_ref().map(|writing| &writing.typing);
+        writing.or_else(|| self.naming.as_ref().map(|naming| &naming.typing))
+    }
+
     /// The words that a command of the text menu would change, and what
     /// they are like.
     pub fn words_have(&self, has: impl Fn(&Typing) -> bool) -> bool {
-        if let Some(writing) = &self.writing {
-            return has(&writing.typing);
+        if let Some(typing) = self.typing_now() {
+            return has(typing);
         }
         let notes = self.chosen_of("text");
         !notes.is_empty()

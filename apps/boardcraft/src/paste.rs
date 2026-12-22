@@ -67,9 +67,7 @@ impl App {
     /// Copies the chosen words of what is being written. `false` without
     /// any.
     pub fn copy_words(&mut self) -> bool {
-        let writing = self.writing.as_ref().map(|writing| &writing.typing);
-        let typing = writing.or_else(|| self.chosen_in_name());
-        let Some(typing) = typing.filter(|typing| typing.has_selection()) else {
+        let Some(typing) = self.typing_now().filter(|typing| typing.has_selection()) else {
             return false;
         };
         let words = typing.selected_text();

@@ -214,3 +214,55 @@ fn a_place_in_a_long_title_is_the_same_letter_in_its_rows() {
         assert_eq!(band.words.place_at(middle), place);
     }
 }
+
+#[test]
+fn a_title_and_a_caption_show_the_looks_of_their_letters() {
+    use board_core::names;
+    use board_core::text::Align;
+
+    let mut note = item(
+        1,
+        "text",
+        0.0,
+        0.0,
+        json!({"text": "words", "title": "Tampa nova"}),
+    );
+    let pieces = |note: &Item| {
+        let scene = scene_of(vec![note.clone()]);
+        let band = scene.nodes[0].look.band().unwrap().clone();
+        let row = &band.words.rows[0];
+        let looks: Vec<_> = row
+            .pieces
+            .iter()
+            .map(|p| (p.text.clone(), p.font))
+            .collect();
+        (looks, row.highlights.len(), row.edges[0], band)
+    };
+    let (before, _, _, usual) = pieces(&note);
+    assert!(before.iter().all(|(_, font)| font.bold));
+
+    let mut text = names::name_of(&note);
+    text.lines_mut()[0].restyle(6, 10, &mut |look| {
+        look.set_bold(false);
+        look.italic = true;
+        look.background = Some(board_core::board::Color([200, 200, 0, 255]));
+    });
+    names::set_name(&mut note, &text);
+    let (after, highlights, _, styled) = pieces(&note);
+    let nova = after.iter().find(|(text, _)| text == "nova").unwrap().1;
+    assert!(nova.italic && !nova.bold && highlights == 1);
+    // The looks change nothing about the size.
+    assert_eq!(nova.em, before[0].1.em);
+    assert_eq!(styled.shape.rect.height(), usual.shape.rect.height());
+
+    note.set("text_width", Some(400.into()));
+    let left_of = |note: &mut Item, side: &str| {
+        note.set("title_align", Some(side.into()));
+        pieces(note).2
+    };
+    let left = left_of(&mut note, "left");
+    let center = left_of(&mut note, "center");
+    let right = left_of(&mut note, "right");
+    assert!(left < center && center < right);
+    assert_eq!(names::side_of(&note), Align::Right);
+}

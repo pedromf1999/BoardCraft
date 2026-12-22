@@ -64,6 +64,20 @@ separadas.
 Ao passar com o rato por uma tarefa, aparecem **seis pontos** antes do
 círculo. Arrasta-os para mudar a tarefa de lugar na lista.
 
+## Títulos e descrições
+
+Ao escrever o título de uma nota ou de um grupo, ou a descrição de uma
+imagem, aparece a barra do texto:
+
+- **Negrito, itálico, sublinhado, riscado, cor e realce** mudam as letras
+  escolhidas. Ao abrir, está tudo escolhido.
+- **O tamanho e o lado** mudam o título ou a descrição por inteiro.
+- As últimas cores são as da faixa e, num título, as da nota ou do grupo.
+
+Guarda-se com **Enter**. **Esc** deixa tudo como estava, cores incluídas.
+No Blackboard, as palavras, o tamanho e as cores da faixa são iguais, mas o
+negrito, o realce e os outros estilos das letras não aparecem.
+
 ## Caneta e toque
 
 - **Um dedo** move o quadro; se um elemento estiver escolhido, move-o. Um

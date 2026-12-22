@@ -10,6 +10,7 @@ use base64::engine::general_purpose::STANDARD as BASE64;
 use crate::board::{Board, Color, Item};
 use crate::geom::{Point, Rect, Transform};
 use crate::layout::{self, Font, Laid, Measure, Options};
+use crate::names;
 use crate::picture;
 use crate::text::{Align, Block, LINE_BREAK, Line, Look as Letters, Run, Size, Text};
 
@@ -602,13 +603,12 @@ impl<'a> Builder<'a> {
     }
 
     fn caption(&mut self, item: &Item, crop: &Rect) -> Option<Band> {
-        let text = item.text("caption");
-        if text.is_empty() && !self.is_open(item) {
+        if item.text("caption").is_empty() && !self.is_open(item) {
             return None;
         }
         let color = item.color("caption_color").unwrap_or(USUAL_BAND);
         let em = crop.width() * BAND_EM * band_scale(item);
-        let mut band = self.band(text, em, false, color, crop, false);
+        let mut band = self.band(item, em, color, crop);
         let height = band.shape.rect.height();
         let down = crop.bottom - band.shape.rect.top;
         band.shape.rect.top += down;
@@ -712,14 +712,8 @@ impl<'a> Builder<'a> {
         let width = set_width.unwrap_or_else(|| {
             let mut widest = body.width;
             if !title.is_empty() {
-                let font = Font {
-                    em: title_em,
-                    bold: true,
-                    italic: false,
-                };
-                let ends = self.measure.ends(title, font);
                 let around = title_em * 2.0 * BAND_PADDING - 2.0 * NOTE_MARGIN;
-                widest = widest.max(ends.last().copied().unwrap_or(0.0) + around);
+                widest = widest.max(self.title_width(item, title_em) + around);
             }
             widest + 2.0 * NOTE_MARGIN
         });
@@ -737,8 +731,7 @@ impl<'a> Builder<'a> {
         let shape = Rect::from_size(0.0, 0.0, width, body.height + 2.0 * NOTE_MARGIN);
         let title = (!title.is_empty() || self.is_open(item)).then(|| {
             let band_color = item.color("header_color").unwrap_or(color);
-            let left = item.text("title_align") == "left";
-            self.band(title, title_em, true, band_color, &shape, left)
+            self.band(item, title_em, band_color, &shape)
         });
         let whole = title.as_ref().map_or(shape, |b| shape.union(b.shape.rect));
         let radius = (0.06 * whole.width().min(whole.height())).clamp(8.0, 40.0);
@@ -771,8 +764,7 @@ impl<'a> Builder<'a> {
                 .color("header_color")
                 .unwrap_or_else(|| color.lighter(0.12));
             let em = body.width() * BAND_EM * band_scale(item);
-            let left = item.text("title_align") == "left";
-            self.band(title, em, true, band_color, &body, left)
+            self.band(item, em, band_color, &body)
         });
         let whole = title.as_ref().map_or(body, |b| body.union(b.shape.rect));
         let radius = 0.035 * body.width().min(body.height());
@@ -785,20 +777,28 @@ impl<'a> Builder<'a> {
         (look, whole)
     }
 
-    /// A band of words as wide as `body`, right above it.
-    fn band(
-        &mut self,
-        text: &str,
-        em: f64,
-        bold: bool,
-        color: Color,
-        body: &Rect,
-        left: bool,
-    ) -> Band {
+    /// How wide a title is when nothing breaks its line.
+    fn title_width(&mut self, item: &Item, em: f64) -> f64 {
+        let text = names::name_of(item);
+        if names::is_usual(&text, &item.kind) {
+            let font = Font {
+                em,
+                bold: true,
+                italic: false,
+            };
+            let ends = self.measure.ends(item.text("title"), font);
+            return ends.last().copied().unwrap_or(0.0);
+        }
+        name(self.measure, text, em, Color::WHITE, None, Align::Left).width
+    }
+
+    /// The title or caption of an element, in a band as wide as `body` and
+    /// right above it.
+    fn band(&mut self, item: &Item, em: f64, color: Color, body: &Rect) -> Band {
         let padding = em * BAND_PADDING / 2.0;
         let room = (body.width() - 2.0 * padding).max(em);
-        let align = if left { Align::Left } else { Align::Center };
-        let mut words = self.plain(text, em, bold, color.ink(), Some(room), align);
+        let (text, align) = (names::name_of(item), names::side_of(item));
+        let mut words = name(self.measure, text, em, color.ink(), Some(room), align);
         let height = words.height + 2.0 * padding;
         let rect = Rect::new(body.left, body.top - height, body.right, body.top);
         words.shift(Point::new(rect.left + padding, rect.top + padding));
@@ -873,7 +873,9 @@ pub fn text_of(item: &Item) -> Text {
 pub fn title_em(item: &Item) -> f64 {
     item.number("title_size")
         .filter(|size| *size > 0.0)
-        .map_or(12.0, |points| points * 96.0 / 72.0)
+        .unwrap_or(names::USUAL_TITLE)
+        * 96.0
+        / 72.0
 }
 
 fn icon(item: &Item, place: &Rect) -> Option<(Arc<[u8]>, Rect)> {
@@ -1016,6 +1018,27 @@ pub fn arrow(points: &[Point], width: f64) -> Option<(Vec<Point>, [Point; 3])> {
     Some((line, head))
 }
 
+/// A title or caption, with letters of one size.
+fn name(
+    measure: &mut dyn Measure,
+    mut text: Text,
+    em: f64,
+    color: Color,
+    wrap: Option<f64>,
+    align: Align,
+) -> Laid {
+    let size = Some(Size::Points(em * 0.75));
+    for line in text.lines_mut() {
+        for run in &mut line.runs {
+            run.look.size = size;
+        }
+        line.end.size = size;
+        line.margins = [0.0; 4];
+        line.align = align;
+    }
+    lay_out_band(measure, &text, color, wrap)
+}
+
 /// Words that all look the same.
 fn plain(
     measure: &mut dyn Measure,
@@ -1044,15 +1067,19 @@ fn plain(
     let text = Text {
         blocks: vec![Block::Line(line)],
     };
+    lay_out_band(measure, &text, color, wrap)
+}
+
+fn lay_out_band(measure: &mut dyn Measure, text: &Text, ink: Color, wrap: Option<f64>) -> Laid {
     let options = Options {
         wrap,
-        ink: color,
+        ink,
         tasks_numbered: false,
         shows_finished: false,
         margin: 0.0,
         whole_units: false,
     };
-    layout::lay_out(&text, &options, measure)
+    layout::lay_out(text, &options, measure)
 }
 
 /// The words of a word stamp, around the middle of the stamp.

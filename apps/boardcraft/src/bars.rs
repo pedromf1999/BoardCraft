@@ -888,7 +888,6 @@ impl App {
     /// The bar beside what is chosen, with what can be done to it.
     pub fn selection_bar(&mut self, ctx: &egui::Context) {
         if self.drag.is_some() && !matches!(self.drag, Some(crate::canvas::Drag::Pressed))
-            || self.naming.is_some()
             || !matches!(self.tool, Tool::Select | Tool::Draw(_))
             || self.question.is_some()
         {
@@ -905,10 +904,15 @@ impl App {
             place
         } else {
             let scene = self.doc.scene(ctx);
-            let Some(bounds) = scene.bounds_of_all(&chosen) else {
+            let place = match scene.bounds_of_all(&chosen) {
+                // Beside the words, which can be far from the other end.
+                Some(_) if self.naming.is_some() => self.naming_place(&scene, &sight),
+                Some(bounds) => Some(sight.rect(&bounds)),
+                None => None,
+            };
+            let Some(around) = place else {
                 return;
             };
-            let around = sight.rect(&bounds);
             if !around.intersects(self.canvas_area) {
                 return;
             }
@@ -965,7 +969,13 @@ impl App {
             self.chosen_of("group"),
             self.chosen_of("draw"),
         );
-        if self.writing.is_some() || notes.len() == chosen.len() {
+        if self.naming.is_some() {
+            self.look_buttons(ui, &mut run);
+            divider(ui);
+            self.side_buttons(ui, &mut run);
+            divider(ui);
+            self.name_colors(ui, chosen);
+        } else if self.writing.is_some() || notes.len() == chosen.len() {
             self.word_buttons(ui, &mut run);
         } else if pictures.len() == chosen.len() {
             if let Some((page, pages)) = self.chosen_pdf() {
@@ -1070,10 +1080,30 @@ impl App {
         }
     }
 
-    fn word_buttons(&mut self, ui: &mut Ui, run: &mut Option<Command>) {
+    /// The colours behind a title or caption while it is written, and of the
+    /// note or group it belongs to.
+    fn name_colors(&mut self, ui: &mut Ui, ids: &[i64]) {
+        let Some((key, now)) = self.naming_color() else {
+            return;
+        };
+        if key == "caption_color" {
+            self.element_color(ui, ids, key, tl("Caption colour"));
+            return;
+        }
+        let is_note = !self.chosen_of("text").is_empty();
+        self.title_color(ui, ids, now);
+        let hint = if is_note {
+            tl("Note colour")
+        } else {
+            tl("Group colour")
+        };
+        self.element_color(ui, ids, "box_color", hint);
+    }
+
+    /// How letters look: what a title or caption has in common with a note.
+    fn look_buttons(&mut self, ui: &mut Ui, run: &mut Option<Command>) {
         use board_core::text::Look;
         let ctx = ui.ctx().clone();
-        let ids = self.written_or_chosen();
         let states = [
             (
                 Icon::Bold,
@@ -1106,8 +1136,8 @@ impl App {
         let recent = self.offered_colors();
         let mut ink = None;
         let mut behind = None;
-        if let Some(writing) = &self.writing {
-            let look = writing.typing.look();
+        if let Some(typing) = self.typing_now() {
+            let look = typing.look();
             ink = look.color;
             behind = look.background;
         }
@@ -1134,16 +1164,27 @@ impl App {
             Some(Picked::None) => self.highlight_words(&ctx, None),
             None => {}
         }
-        divider(ui);
-        for (icon, command) in [
-            (Icon::AlignLeft, Command::AlignLeft),
-            (Icon::AlignCenter, Command::AlignCenter),
-            (Icon::AlignRight, Command::AlignRight),
+    }
+
+    fn side_buttons(&mut self, ui: &mut Ui, run: &mut Option<Command>) {
+        use board_core::text::Align;
+        let now = self.naming_side();
+        for (icon, command, side) in [
+            (Icon::AlignLeft, Command::AlignLeft, Align::Left),
+            (Icon::AlignCenter, Command::AlignCenter, Align::Center),
+            (Icon::AlignRight, Command::AlignRight, Align::Right),
         ] {
-            if icon_button(ui, icon, false, &self.hint(command)).clicked() {
+            if icon_button(ui, icon, now == Some(side), &self.hint(command)).clicked() {
                 *run = Some(command);
             }
         }
+    }
+
+    fn word_buttons(&mut self, ui: &mut Ui, run: &mut Option<Command>) {
+        let ids = self.written_or_chosen();
+        self.look_buttons(ui, run);
+        divider(ui);
+        self.side_buttons(ui, run);
         let lists = [
             (Icon::List, Command::List, ListKind::Dash),
             (Icon::Numbers, Command::NumberedList, ListKind::Number),
@@ -1248,17 +1289,8 @@ impl App {
             return;
         }
         let is_left = item.text("title_align") == "left";
-        let recent = self.offered_colors();
         let now = item.color("header_color");
-        let without = Some(tl("Like the Rest"));
-        let picked = color_button(ui, None, now, &recent, tl("Title colour"), without);
-        if let Some(picked) = picked {
-            let value = match picked {
-                Picked::Color(color) => color.to_json(),
-                Picked::None => serde_json::Value::Null,
-            };
-            self.set_live(ui, ids, "Title Colour", "header_color", value);
-        }
+        self.title_color(ui, ids, now);
         let icon = if is_left {
             Icon::AlignLeft
         } else {
@@ -1267,6 +1299,19 @@ impl App {
         if icon_button(ui, icon, false, tl("Title to the left or in the middle")).clicked() {
             let side = if is_left { "center" } else { "left" };
             self.set_on(ids, "Title Side", "title_align", side.into());
+        }
+    }
+
+    fn title_color(&mut self, ui: &mut Ui, ids: &[i64], now: Option<Color>) {
+        let recent = self.offered_colors();
+        let without = Some(tl("Like the Rest"));
+        let picked = color_button(ui, None, now, &recent, tl("Title colour"), without);
+        if let Some(picked) = picked {
+            let value = match picked {
+                Picked::Color(color) => color.to_json(),
+                Picked::None => serde_json::Value::Null,
+            };
+            self.set_live(ui, ids, "Title Colour", "header_color", value);
         }
     }
 
@@ -1282,6 +1327,8 @@ impl App {
     ) {
         if self.writing.is_some() {
             self.show_writing();
+        }
+        if self.writing.is_some() || self.naming.is_some() {
             self.set_on(ids, name, key, value);
             return;
         }
@@ -1324,6 +1371,10 @@ impl App {
 
     /// A colour from the board goes to everything chosen.
     pub fn color_chosen(&mut self, color: Color) {
+        if let Some((key, _)) = self.naming_color() {
+            self.dress_naming(key, color.to_json());
+            return;
+        }
         let ids = self.doc.editor.selection().to_vec();
         if ids.is_empty() {
             return;

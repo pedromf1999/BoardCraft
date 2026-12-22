@@ -172,7 +172,7 @@ impl Play {
                 let mut events = vec![first];
                 // As Windows does, a key that writes also tells its letter.
                 let name = keys.logical_key.symbol_or_name();
-                if name.chars().count() == 1 && !modifiers.command && !modifiers.alt {
+                if name.len() == 1 && !modifiers.command && !modifiers.alt {
                     let letter = if modifiers.shift {
                         name.to_owned()
                     } else {

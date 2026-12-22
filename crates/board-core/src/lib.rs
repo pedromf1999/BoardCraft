@@ -12,6 +12,7 @@ pub mod geom;
 pub mod hit;
 pub mod layout;
 pub mod mail;
+pub mod names;
 pub mod ops;
 pub mod picture;
 pub mod pins;

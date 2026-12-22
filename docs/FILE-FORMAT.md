@@ -180,6 +180,8 @@ The bytes are in `sqlar`, joined on `sqlar.item_id = items.id`.
 | `outline_width` | number | Width of the contour around the picture; 0 = none. |
 | `outline_color` | RGBA | |
 | `caption` | string | Words in a band under the picture (`""` = no band). |
+| `caption_html` | string | The caption with its looks; see 4.7. Only BoardCraft writes it. |
+| `caption_align` | `"left"`, `"right"` or `"center"` | Missing = centre. Only BoardCraft writes it. |
 | `caption_color` | RGBA | Background of the caption band. |
 | `band_scale` | float | Size factor of the caption text; only when ≠ 1. |
 | `page` | int | For a PDF: which page is shown, **0-based**; only when ≠ 0. |
@@ -222,7 +224,8 @@ keep the row.
 | `html` | string | The formatted text, as **Qt rich-text HTML** (see 4.2.1). |
 | `box_color` | RGBA | Note background. |
 | `title` | string | Title band text (`""` = no band). |
-| `title_align` | `"center"` or `"left"` | Anything else means centre. |
+| `title_html` | string | The title with its looks; see 4.7. Only BoardCraft writes it. |
+| `title_align` | `"center"` or `"left"` | Anything else means centre. BoardCraft also has `"right"`, which Blackboard shows in the centre. |
 | `header_color` | RGBA or null | Title band colour; null = derived from the box colour. |
 | `title_size` | float | Title text size, when the user changed it. |
 | `text_width` | float | Wrap width in local units. Missing = the note grows to fit its longest line. |
@@ -291,7 +294,7 @@ Recommended approach:
 | `box_color` | RGBA | The box behind the grouped elements. |
 | `locked` | bool | Locked: its contents cannot be moved separately. |
 | `created`, `modified` | string | Local time, `YYYY-MM-DDTHH:MM:SS`, no time zone. |
-| `title`, `title_align`, `header_color` | | As for notes: the band on top of the box. |
+| `title`, `title_html`, `title_align`, `header_color` | | As for notes: the band on top of the box. |
 | `band_scale` | float | Title size factor; only when ≠ 1. |
 
 - The group's box is **not stored**. It is the bounding box of its
@@ -339,6 +342,19 @@ board. Observed fields:
 - Blackboard's placeholder for something it could not load. It keeps its
   message in `data.text`.
 - Treat it like any unknown type: show it and keep it.
+
+### 4.7 `title_html` and `caption_html`
+
+`title` and `caption` stay plain words, so every reader understands them. When
+some of the letters do not look the usual way, BoardCraft also writes the words
+with their looks, in the HTML of 4.2.1.
+
+- They hold one paragraph, and no lists or tables.
+- Letters without `font-weight` are **not** bold. In a plain `title` all are.
+- They have no letter sizes. `title_size` and `band_scale` size all of it.
+- They count only while their words are the same as the plain ones. If another
+  program changed those, the looks are ignored.
+- When all letters look the usual way, the key is not written.
 
 ## 5. `blackboard_meta`
 

@@ -637,7 +637,7 @@ impl App {
         }
     }
 
-    /// Sets one thing about elements, while a note may be written.
+    /// Sets one thing about elements, while a note or a title may be written.
     pub fn set_on(
         &mut self,
         ids: &[i64],
@@ -645,6 +645,10 @@ impl App {
         key: &'static str,
         value: serde_json::Value,
     ) {
+        if self.naming.is_some() {
+            self.dress_naming(key, value);
+            return;
+        }
         self.doc.editor.change(name, |edit| {
             for id in ids {
                 edit.update(*id, |item| item.set(key, Some(value.clone())));
