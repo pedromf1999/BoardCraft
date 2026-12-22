@@ -156,8 +156,9 @@ pub struct Finished {
 pub struct Options {
     /// Breaks lines at this width. `None`: only at the text's own breaks.
     pub wrap: Option<f64>,
-    /// Of letters that do not say theirs.
-    pub ink: Color,
+    /// The colour behind the words. Letters that do not say their colour
+    /// are black or white, whichever reads better on what is behind them.
+    pub behind: Color,
     /// Tasks have their number beside them.
     pub tasks_numbered: bool,
     /// Finished tasks are shown under their band.
@@ -173,7 +174,7 @@ impl Default for Options {
     fn default() -> Self {
         Self {
             wrap: None,
-            ink: Color::WHITE,
+            behind: Color::BLACK,
             tasks_numbered: false,
             shows_finished: true,
             margin: 0.0,
@@ -191,6 +192,8 @@ struct Layouter<'a> {
     /// Room under the last line, which is shared with that over the next.
     below: f64,
     y: f64,
+    /// The colour behind the lines being laid out: a cell can have its own.
+    behind: Color,
     /// The size of a task's circle, and the room for its number.
     task_em: f64,
     number_room: f64,
@@ -207,6 +210,7 @@ pub fn lay_out(text: &Text, options: &Options, measure: &mut dyn Measure) -> Lai
         line: 0,
         below: 0.0,
         y: 0.0,
+        behind: options.behind,
         task_em: 12.0,
         number_room: 0.0,
         align: Align::Left,
@@ -316,6 +320,22 @@ impl Layouter<'_> {
 
     /// One paragraph, with its marker. `wrap` counts from `left`.
     fn line(&mut self, line: &Line, number: usize, left: f64, wrap: Option<f64>, more: bool) {
+        let around = self.behind;
+        if let Some(color) = line.background {
+            self.behind = color.over(around);
+        }
+        self.colored_line(line, number, left, wrap, more);
+        self.behind = around;
+    }
+
+    fn colored_line(
+        &mut self,
+        line: &Line,
+        number: usize,
+        left: f64,
+        wrap: Option<f64>,
+        more: bool,
+    ) {
         let [above, below, before, after] = line.margins;
         self.y += self.below.max(above);
         self.below = below;
@@ -356,7 +376,7 @@ impl Layouter<'_> {
         let Some(list) = line.list else {
             return;
         };
-        let color = marker_color(look, self.options.ink);
+        let color = marker_color(look, self.behind.ink());
         let font = Font {
             em,
             bold: look.is_bold(),
@@ -477,6 +497,12 @@ impl Layouter<'_> {
         }
     }
 
+    /// The colour of letters that do not say theirs.
+    fn ink_of(&self, look: &Look) -> Color {
+        let behind = look.highlight().map(|color| color.over(self.behind));
+        behind.unwrap_or(self.behind).ink()
+    }
+
     fn push_row(
         &mut self,
         start: usize,
@@ -520,7 +546,7 @@ impl Layouter<'_> {
                         font: letter.font,
                         at: Point::new(x, baseline - ASCENT * letter.font.em),
                         width: letter.width,
-                        color: look.color.unwrap_or(self.options.ink),
+                        color: look.color.unwrap_or_else(|| self.ink_of(look)),
                         underline: look.underline || link.is_some(),
                         strike: look.strike,
                         link,
@@ -584,10 +610,15 @@ impl Layouter<'_> {
                 }
                 .numbers();
                 let room = right - left - 2.0 * (BORDER + PADDING);
+                let around = self.behind;
+                if let Some(color) = cell.background {
+                    self.behind = color.over(around);
+                }
                 for (line, number) in cell.lines.iter().zip(numbers) {
                     self.line(line, number, left + BORDER + PADDING, Some(room), true);
                     self.line += 1;
                 }
+                self.behind = around;
                 self.y += std::mem::take(&mut self.below);
                 let below = cell.padding_below().unwrap_or(PADDING);
                 bottoms.push((cell.row + cell.row_span, self.y + below + BORDER));
@@ -617,7 +648,7 @@ impl Layouter<'_> {
         let (right, bottom) = (lefts[table.columns] + BORDER, tops[table.rows] + BORDER);
         let whole = Rect::new(0.0, top, right, bottom);
         self.laid.borders.extend(frame(whole));
-        self.laid.border_color = table.border_color().or(Some(self.options.ink));
+        self.laid.border_color = table.border_color().or(Some(self.behind.ink()));
         self.laid.width = self.laid.width.max(right);
         self.y = bottom;
     }

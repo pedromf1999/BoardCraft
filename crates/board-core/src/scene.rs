@@ -35,6 +35,8 @@ pub const CARD_BAND: f64 = 3.2;
 /// The website's icon, as a part of the picture's shorter side.
 const ICON_SIZE: f64 = 0.12;
 
+/// The colour of the board, which shows through what is not opaque.
+pub const BOARD: Color = Color([38, 38, 38, 255]);
 pub const USUAL_BAND: Color = Color([52, 52, 52, 255]);
 
 /// A page, ready to draw.
@@ -624,6 +626,7 @@ impl<'a> Builder<'a> {
         let width = height * item.number("link_card_band").unwrap_or(CARD_BAND).max(0.5);
         let rect = Rect::from_size(place.right, place.top, width, height);
         let color = item.color("caption_color").unwrap_or(USUAL_BAND);
+        let ink = color.over(BOARD).ink();
         let address = item.text("caption").trim();
         let shown = address
             .trim_start_matches("https://")
@@ -637,8 +640,8 @@ impl<'a> Builder<'a> {
         let room = width - 2.0 * margin;
         let title_em = CARD_TITLE_EM * height;
         let address_em = CARD_ADDRESS_EM * height;
-        let mut title = self.cut_words(title, title_em, true, color.ink(), room, 2);
-        let mut address = self.cut_words(shown, address_em, false, color.ink(), room, 1);
+        let mut title = self.cut_words(title, title_em, true, ink, room, 2);
+        let mut address = self.cut_words(shown, address_em, false, ink, room, 1);
         let gap = 0.05 * height;
         let top = rect.center().y - (title.height + gap + address.height) / 2.0;
         title.shift(Point::new(rect.left + margin, top));
@@ -699,7 +702,7 @@ impl<'a> Builder<'a> {
         let set_width = item.number("text_width").filter(|width| *width > 0.0);
         let options = Options {
             wrap: set_width.map(|width| (width - 2.0 * NOTE_MARGIN).max(1.0)),
-            ink: color.ink(),
+            behind: color.over(BOARD),
             tasks_numbered: item.flag("tasks_numbered"),
             shows_finished: item.data.get("tasks_collapsed") == Some(&false.into()),
             margin: NOTE_MARGIN,
@@ -789,7 +792,7 @@ impl<'a> Builder<'a> {
             let ends = self.measure.ends(item.text("title"), font);
             return ends.last().copied().unwrap_or(0.0);
         }
-        name(self.measure, text, em, Color::WHITE, None, Align::Left).width
+        name(self.measure, text, em, BOARD, None, Align::Left).width
     }
 
     /// The title or caption of an element, in a band as wide as `body` and
@@ -798,7 +801,7 @@ impl<'a> Builder<'a> {
         let padding = em * BAND_PADDING / 2.0;
         let room = (body.width() - 2.0 * padding).max(em);
         let (text, align) = (names::name_of(item), names::side_of(item));
-        let mut words = name(self.measure, text, em, color.ink(), Some(room), align);
+        let mut words = name(self.measure, text, em, color.over(BOARD), Some(room), align);
         let height = words.height + 2.0 * padding;
         let rect = Rect::new(body.left, body.top - height, body.right, body.top);
         words.shift(Point::new(rect.left + padding, rect.top + padding));
@@ -1023,7 +1026,7 @@ fn name(
     measure: &mut dyn Measure,
     mut text: Text,
     em: f64,
-    color: Color,
+    behind: Color,
     wrap: Option<f64>,
     align: Align,
 ) -> Laid {
@@ -1036,7 +1039,7 @@ fn name(
         line.margins = [0.0; 4];
         line.align = align;
     }
-    lay_out_band(measure, &text, color, wrap)
+    lay_out_band(measure, &text, behind, wrap)
 }
 
 /// Words that all look the same.
@@ -1070,10 +1073,10 @@ fn plain(
     lay_out_band(measure, &text, color, wrap)
 }
 
-fn lay_out_band(measure: &mut dyn Measure, text: &Text, ink: Color, wrap: Option<f64>) -> Laid {
+fn lay_out_band(measure: &mut dyn Measure, text: &Text, behind: Color, wrap: Option<f64>) -> Laid {
     let options = Options {
         wrap,
-        ink,
+        behind,
         tasks_numbered: false,
         shows_finished: false,
         margin: 0.0,

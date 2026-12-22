@@ -74,6 +74,9 @@ imagem, aparece a barra do texto:
 - **O tamanho e o lado** mudam o título ou a descrição por inteiro.
 - As últimas cores são as da faixa e, num título, as da nota ou do grupo.
 
+As letras ficam pretas ou brancas sozinhas, conforme a cor que têm atrás, a
+não ser que lhes escolhas uma cor.
+
 Guarda-se com **Enter**. **Esc** deixa tudo como estava, cores incluídas.
 No Blackboard, as palavras, o tamanho e as cores da faixa são iguais, mas o
 negrito, o realce e os outros estilos das letras não aparecem.

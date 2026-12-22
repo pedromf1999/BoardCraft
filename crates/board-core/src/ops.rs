@@ -9,7 +9,8 @@ use crate::blk::local_time;
 use crate::board::{Board, Color, Item};
 use crate::edit::Edit;
 use crate::geom::{Point, Rect, Transform};
-use crate::scene::{Look, Scene};
+use crate::scene::{self, BOARD, Look, Scene};
+use crate::text::Look as Letters;
 
 /// These elements without those whose group is among them too: a group
 /// speaks for its contents.
@@ -793,6 +794,42 @@ pub fn snap_to_boxes(moving: &Rect, others: &[Rect], reach: f64) -> (Point, Vec<
 }
 
 /// Marks an element whose words changed.
+/// The letters of a note that have to change when its box gets another
+/// colour: those in the black or white that went with the old one. Blackboard
+/// writes that colour as if it was chosen. `None` when both have the same.
+pub fn ink_to_free(item: &Item, color: Color) -> Option<Color> {
+    let old = item.color("box_color").unwrap_or(Color::BLACK);
+    let ink = |color: Color| color.over(BOARD).ink();
+    (item.kind == "text" && ink(old) != ink(color)).then(|| ink(old))
+}
+
+/// Gives the letters of this colour the one that suits what is behind them.
+pub fn free_ink(look: &mut Letters, ink: Color) {
+    if look.color == Some(ink) {
+        look.color = None;
+    }
+}
+
+/// Sets something of an element. The words of a note stay readable when its
+/// box gets another colour.
+pub fn set_value(item: &mut Item, key: &str, value: Value) {
+    let color = Color::from_json(&value).filter(|_| key == "box_color");
+    if let Some(ink) = color.and_then(|color| ink_to_free(item, color)) {
+        let old = scene::text_of(item);
+        let mut text = old.clone();
+        for line in text.lines_mut() {
+            for run in &mut line.runs {
+                free_ink(&mut run.look, ink);
+            }
+            free_ink(&mut line.end, ink);
+        }
+        if text != old {
+            item.set("html", Some(text.to_html().into()));
+        }
+    }
+    item.set(key, Some(value));
+}
+
 pub fn note_edited(item: &mut Item) {
     item.set("modified", Some(local_time().into()));
 }

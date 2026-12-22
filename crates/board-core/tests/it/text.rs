@@ -96,7 +96,7 @@ fn any_html_is_read_without_a_crash() {
 fn lay(text: &Text, wrap: Option<f64>) -> Laid {
     let options = Options {
         wrap,
-        ink: Color::WHITE,
+        behind: Color::BLACK,
         tasks_numbered: true,
         shows_finished: false,
         margin: 0.0,

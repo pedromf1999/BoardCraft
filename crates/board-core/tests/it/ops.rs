@@ -1,4 +1,4 @@
-use board_core::board::Board;
+use board_core::board::{Board, Color, Item};
 use board_core::clip::Clip;
 use board_core::edit::Editor;
 use board_core::geom::{Point, Rect, Transform};
@@ -308,4 +308,30 @@ fn a_box_near_another_touches_it_and_lines_up() {
     assert_eq!(lines.len(), 2);
     let far = Rect::from_size(200.0, 4.0, 50.0, 30.0);
     assert_eq!(ops::snap_to_boxes(&far, &[other], 10.0).0, Point::default());
+}
+
+#[test]
+fn a_note_stays_readable_when_its_box_changes() {
+    use board_core::scene::text_of;
+
+    // As Blackboard writes a note: its white looks as if it was chosen.
+    let html = "<p><span style=\" color:#ffffff;\">white </span>\
+                <span style=\" color:#c80000;\">red</span></p>";
+    let mut note = Item::new("text");
+    note.set("box_color", Some(Color::BLACK.to_json()));
+    note.set("html", Some(html.into()));
+    let colors = |note: &Item| -> Vec<Option<Color>> {
+        let text = text_of(note);
+        let runs = text.lines().flat_map(|line| &line.runs);
+        runs.map(|run| run.look.color).collect()
+    };
+    let red = Some(Color([200, 0, 0, 255]));
+
+    // As dark as before: nothing to do.
+    ops::set_value(&mut note, "box_color", Color([25, 91, 166, 255]).to_json());
+    assert_eq!(note.text("html"), html);
+    ops::set_value(&mut note, "box_color", Color([242, 98, 31, 255]).to_json());
+    assert_eq!(colors(&note), [None, red]);
+    ops::set_value(&mut note, "box_color", Color::BLACK.to_json());
+    assert_eq!(colors(&note), [None, red]);
 }

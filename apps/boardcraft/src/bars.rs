@@ -1334,7 +1334,7 @@ impl App {
         }
         self.doc.editor.live(name, |edit| {
             for id in ids {
-                edit.update(*id, |item| item.set(key, Some(value.clone())));
+                edit.update(*id, |item| ops::set_value(item, key, value.clone()));
             }
         });
         if !ui.input(|input| input.pointer.any_down()) {
@@ -1388,7 +1388,7 @@ impl App {
                         "pixmap" => "caption_color",
                         _ => return,
                     };
-                    item.set(key, Some(color.to_json()));
+                    ops::set_value(item, key, color.to_json());
                 });
             }
         });

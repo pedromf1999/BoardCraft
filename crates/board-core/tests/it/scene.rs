@@ -266,3 +266,46 @@ fn a_title_and_a_caption_show_the_looks_of_their_letters() {
     assert!(left < center && center < right);
     assert_eq!(names::side_of(&note), Align::Right);
 }
+
+#[test]
+fn titles_and_captions_are_readable_on_any_colour() {
+    use board_core::board::Color;
+    use board_core::names;
+
+    let ink = |item: &Item| {
+        let scene = scene_of(vec![item.clone()]);
+        scene.nodes[0].look.band().unwrap().words.rows[0].pieces[0].color
+    };
+    let mut note = item(
+        1,
+        "text",
+        0.0,
+        0.0,
+        json!({"text": "words", "title": "Tampa"}),
+    );
+    for (behind, expected) in [
+        ([255, 255, 255, 255], Color::BLACK),
+        ([242, 98, 31, 255], Color::BLACK),
+        ([85, 179, 59, 255], Color::BLACK),
+        ([0, 170, 0, 255], Color::BLACK),
+        ([196, 12, 46, 255], Color::WHITE),
+        ([25, 91, 166, 255], Color::WHITE),
+        ([0, 0, 0, 255], Color::WHITE),
+        // Almost clear: it is the dark board that is seen.
+        ([255, 255, 255, 30], Color::WHITE),
+    ] {
+        note.set("header_color", Some(json!(behind)));
+        assert_eq!(ink(&note), expected, "{behind:?}");
+    }
+
+    // Letters are on their highlight, unless they have their own colour.
+    note.set("header_color", Some(json!([0, 0, 0, 255])));
+    let mut text = names::name_of(&note);
+    text.lines_mut()[0].runs[0].look.background = Some(Color([255, 230, 60, 255]));
+    names::set_name(&mut note, &text);
+    assert_eq!(ink(&note), Color::BLACK);
+    let red = Color([200, 0, 0, 255]);
+    text.lines_mut()[0].runs[0].look.color = Some(red);
+    names::set_name(&mut note, &text);
+    assert_eq!(ink(&note), red);
+}

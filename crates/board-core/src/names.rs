@@ -54,7 +54,7 @@ pub fn usual_look(kind: &str) -> Look {
 }
 
 /// Everything about an element that can change while its name is written.
-pub fn keys_of(kind: &str) -> [&'static str; 6] {
+pub fn keys_of(kind: &str) -> [&'static str; 7] {
     [
         key_of(kind),
         styled_key_of(kind),
@@ -62,6 +62,8 @@ pub fn keys_of(kind: &str) -> [&'static str; 6] {
         color_key_of(kind),
         size_key_of(kind),
         "box_color",
+        // Letters can change with the colour of their box.
+        "html",
     ]
 }
 

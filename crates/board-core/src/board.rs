@@ -360,12 +360,41 @@ impl Color {
 
     /// Black or white, whichever reads better on this colour.
     pub fn ink(self) -> Self {
-        let [r, g, b, _] = self.0.map(f64::from);
-        if 0.299 * r + 0.587 * g + 0.114 * b > 150.0 {
+        if self.contrast(Self::BLACK) > self.contrast(Self::WHITE) {
             Self::BLACK
         } else {
             Self::WHITE
         }
+    }
+
+    /// How well one colour is seen on the other, from 1 to 21, as web pages
+    /// are judged (WCAG 2).
+    fn contrast(self, other: Self) -> f64 {
+        let (a, b) = (self.light(), other.light());
+        (a.max(b) + 0.05) / (a.min(b) + 0.05)
+    }
+
+    /// How much light it gives, from 0 to 1.
+    fn light(self) -> f64 {
+        let [r, g, b, _] = self.0.map(|part| {
+            let part = f64::from(part) / 255.0;
+            if part <= 0.04045 {
+                part / 12.92
+            } else {
+                ((part + 0.055) / 1.055).powf(2.4)
+            }
+        });
+        0.2126 * r + 0.7152 * g + 0.0722 * b
+    }
+
+    /// What is seen when it lies on another colour.
+    pub fn over(self, under: Self) -> Self {
+        let opacity = f64::from(self.0[3]) / 255.0;
+        let mix = |at: usize| {
+            let (top, below) = (f64::from(self.0[at]), f64::from(under.0[at]));
+            (below + (top - below) * opacity).round() as u8
+        };
+        Self([mix(0), mix(1), mix(2), under.0[3]])
     }
 
     /// Part of the way to white.

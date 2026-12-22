@@ -7,6 +7,7 @@ use std::sync::Arc;
 use board_core::board::{Color, Item};
 use board_core::geom::Transform;
 use board_core::names;
+use board_core::ops;
 use board_core::scene::{Look, Scene};
 use board_core::text::{Align, Text};
 use board_core::typing::{Move, Typing, one_line};
@@ -48,7 +49,7 @@ impl Naming {
     fn write(&self, item: &mut Item, words: &Text) {
         self.put_back(item);
         for (key, value) in &self.dress {
-            item.set(key, Some(value.clone()));
+            ops::set_value(item, key, value.clone());
         }
         names::set_name(item, words);
     }

@@ -649,9 +649,17 @@ impl App {
             self.dress_naming(key, value);
             return;
         }
+        let color = Color::from_json(&value).filter(|_| key == "box_color");
+        if let Some(writing) = &mut self.writing
+            && let Some(item) = self.doc.editor.board().item(writing.id)
+            && let Some(ink) = color.and_then(|color| ops::ink_to_free(item, color))
+        {
+            let free = |look: &mut _| ops::free_ink(look, ink);
+            writing.typing.restyle_all(free);
+        }
         self.doc.editor.change(name, |edit| {
             for id in ids {
-                edit.update(*id, |item| item.set(key, Some(value.clone())));
+                edit.update(*id, |item| ops::set_value(item, key, value.clone()));
             }
         });
     }
