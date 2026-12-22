@@ -102,7 +102,7 @@
 	Same Width	Misma anchura
 	Same Size	Mismo tamaño
 	Pick a Colour from the Board	Tomar un color del tablero
-	Connect to Claude…	Conectar con Claude…
+	Connect to AI…	Conectar con una IA…
 	Shortcuts	Atajos
 	About BoardCraft	Acerca de BoardCraft
 	File	Archivo
@@ -131,32 +131,29 @@
 	Turn	Girar
 	Reset	Restablecer
 	Make Equal	Igualar
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Falta la parte de BoardCraft con la que habla Claude. Vuelve a instalar BoardCraft.
 	my last board	mi último tablero
 	Give me an overview of {board}	Dame una visión general de {board}
 	What changed on {board} this month?	¿Qué ha cambiado en {board} este mes?
 	What is still to do on {board}?	¿Qué queda por hacer en {board}?
 	Describe the pictures in "{group}" on {board}	Describe las imágenes de "{group}" en {board}
 	Describe the pictures on {board}	Describe las imágenes de {board}
-	Connect to Claude	Conectar con Claude
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Pregunta a Claude por tus tableros: qué hay escrito y dónde, qué se hizo y cuándo, y qué muestran las imágenes.
-	Claude is not on this computer yet.	Claude aún no está en este ordenador.
-	Get the Claude app	Obtener la aplicación de Claude
-	Boards that Claude may read	Tableros que Claude puede leer
+	Connect to AI	Conectar con una IA
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	Pregunta a una IA por tus tableros: qué hay escrito y dónde, qué se hizo y cuándo, y qué muestran las imágenes.
+	AI apps with MCP	Aplicaciones de IA con MCP
+	Any other AI	Cualquier otra IA
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Copia todo lo escrito en este tablero y pégalo en la IA. Las imágenes no se incluyen.
+	Copy Board Text	Copiar texto del tablero
+	Copied. Paste it in the AI.	Copiado. Pégalo en la IA.
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Una aplicación de IA lee el archivo guardado, así que guarda primero. No puede cambiar un tablero. Lo que lee va a esa IA, como todo lo que escribes allí.
 	Choose…	Elegir…
 	No folder chosen	Ninguna carpeta elegida
 	All boards in this folder, and in the folders inside it.	Todos los tableros de esta carpeta y de las carpetas que contiene.
 	The board that is open is not in this folder.	El tablero abierto no está en esta carpeta.
-	Claude app	Aplicación de Claude
-	Not installed	No instalado
-	Not connected	No conectado
-	✔ Connected	✔ Conectado
-	Use This Folder	Usar esta carpeta
-	Connect	Conectar
-	Disconnect	Desconectar
-	Close Claude completely and open it again, so that it sees the boards.	Cierra Claude por completo y vuelve a abrirlo para que vea los tableros.
-	Then ask Claude, for example	Luego pregunta a Claude, por ejemplo
-	Copied. Paste it in Claude.	Copiado. Pégalo en Claude.
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Pega esto en los ajustes de la aplicación de IA, donde pone MCP. Después ciérrala del todo y vuelve a abrirla.
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Falta la parte de BoardCraft con la que habla la IA. Vuelve a instalar BoardCraft.
+	Copy Settings	Copiar ajustes
+	Copy Command	Copiar comando
+	Then ask, for example	Después pregunta, por ejemplo
 	Page {count}	Página {count}
 	Unlock Group	Desbloquear grupo
 	Open Recent	Abrir reciente
@@ -305,6 +302,7 @@
 	Not plugged in	No está conectado
 	Not on this system yet	Aún no disponible en este sistema
 	Found, but another program keeps it	Encontrado, pero otro programa lo tiene ocupado
+	✔ Connected	✔ Conectado
 	Zoom by	Zoom al
 	Pushing and pulling	Empujar y tirar
 	Lifting and pressing	Levantar y presionar

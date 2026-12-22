@@ -23,7 +23,7 @@ start and behave normally.
 | File | What it is |
 |---|---|
 | `docs/PLANO.md` | Phases, the order of work, and what the owner sees at the end of each. Start here. |
-| `CLAUDE.local.md` | On the owner's computer only: where the real board and the private files are. |
+| The owner's private notes | On the owner's computer only, not in the repository: where the real board and the private files are. |
 | `docs/DOCUMENTO-DE-DESIGN.md` **in the Blackboard repository** | Blackboard's design document, in Portuguese: every feature, how it behaves, why, and the traps already fallen into. **This is the specification.** It is not copied here. |
 | `docs/FILE-FORMAT.md` | The `.bcraft` and `.blk` format, the same inside, including the compatibility rules that have each cost data once. |
 | `docs/ARTCRAFT.md` | What the ecosystem expects: CLI/MCP, packaging, rules, crates. |
@@ -147,7 +147,7 @@ These are learned from Blackboard; the reasons are in the design document.
      the fix, and check that it does.
   4. Look at it in the real window, with screenshots.
   5. Commit, with the message written to a file: prose saying what changed
-     and why, ending with the Co-Authored-By line your harness gives.
+     and why. No co-author line: the owner wants no AI product named.
   6. **Start the app** so the owner can try it, without being asked.
   7. Report in Portuguese: what changed, what to look at, any numbers.
   8. Then **wait**.
@@ -163,7 +163,7 @@ These are learned from Blackboard; the reasons are in the design document.
 - **The owner's own work.**
   - The owner works in Blackboard every day. Never close or touch their
     running Blackboard, and never write to their real boards.
-  - Their real board is named in `CLAUDE.local.md`; without that file, ask.
+  - Their real board is named in the private notes; without them, ask.
     Copy it to a scratch folder and open the copy read-only.
   - Never touch the owner's clipboard or move the real mouse in tests.
   - A test window must never leave a "save changes?" dialog behind.

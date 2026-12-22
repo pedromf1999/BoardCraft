@@ -102,7 +102,7 @@
 	Same Width	Aynı Genişlik
 	Same Size	Aynı Boyut
 	Pick a Colour from the Board	Panodan Renk Al
-	Connect to Claude…	Claude’a Bağlan…
+	Connect to AI…	Yapay Zekâya Bağlan…
 	Shortcuts	Kısayollar
 	About BoardCraft	BoardCraft Hakkında
 	File	Dosya
@@ -131,32 +131,29 @@
 	Turn	Döndür
 	Reset	Sıfırla
 	Make Equal	Eşitle
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Claude’un konuştuğu BoardCraft parçası eksik. BoardCraft’ı yeniden yükleyin.
 	my last board	son panom
 	Give me an overview of {board}	Bana {board} hakkında genel bir bakış ver
 	What changed on {board} this month?	Bu ay {board} üzerinde ne değişti?
 	What is still to do on {board}?	{board} üzerinde yapılacak ne kaldı?
 	Describe the pictures in "{group}" on {board}	{board} üzerindeki "{group}" içindeki resimleri anlat
 	Describe the pictures on {board}	{board} üzerindeki resimleri anlat
-	Connect to Claude	Claude’a Bağlan
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Claude’a panolarınızı sorun: üzerlerinde ne, nerede yazıyor, ne zaman ne yapıldı ve resimlerde ne var.
-	Claude is not on this computer yet.	Claude henüz bu bilgisayarda yok.
-	Get the Claude app	Claude uygulamasını indir
-	Boards that Claude may read	Claude’un okuyabileceği panolar
+	Connect to AI	Yapay Zekâya Bağlan
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	Yapay zekâya panolarınızı sorun: üzerlerinde ne, nerede yazıyor, ne zaman ne yapıldı ve resimlerde ne var.
+	AI apps with MCP	MCP’li yapay zekâ uygulamaları
+	Any other AI	Diğer yapay zekâlar
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Bu panoda yazan her şeyi kopyalayıp yapay zekâya yapıştırın. Resimler dahil değildir.
+	Copy Board Text	Pano Metnini Kopyala
+	Copied. Paste it in the AI.	Kopyalandı. Yapay zekâya yapıştırın.
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Yapay zekâ uygulaması kayıtlı dosyayı okur, bu yüzden önce kaydedin. Panoyu değiştiremez. Okudukları, orada yazdığınız her şey gibi o yapay zekâya gider.
 	Choose…	Seç…
 	No folder chosen	Klasör seçilmedi
 	All boards in this folder, and in the folders inside it.	Bu klasördeki ve içindeki klasörlerdeki tüm panolar.
 	The board that is open is not in this folder.	Açık olan pano bu klasörde değil.
-	Claude app	Claude uygulaması
-	Not installed	Yüklü değil
-	Not connected	Bağlı değil
-	✔ Connected	✔ Bağlı
-	Use This Folder	Bu klasörü kullan
-	Connect	Bağlan
-	Disconnect	Bağlantıyı kes
-	Close Claude completely and open it again, so that it sees the boards.	Panoları görmesi için Claude’u tamamen kapatıp yeniden aç.
-	Then ask Claude, for example	Sonra Claude’a sor, örneğin
-	Copied. Paste it in Claude.	Kopyalandı. Claude’a yapıştır.
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Bunu yapay zekâ uygulamasının ayarlarında MCP yazan yere yapıştırın. Sonra uygulamayı tamamen kapatıp yeniden açın.
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Yapay zekânın konuştuğu BoardCraft parçası eksik. BoardCraft’ı yeniden yükleyin.
+	Copy Settings	Ayarları Kopyala
+	Copy Command	Komutu Kopyala
+	Then ask, for example	Sonra örneğin şunu sorun
 	Page {count}	Sayfa {count}
 	Unlock Group	Grubun Kilidini Aç
 	Open Recent	Son Kullanılanı Aç
@@ -305,6 +302,7 @@
 	Not plugged in	Takılı değil
 	Not on this system yet	Bu sistemde henüz yok
 	Found, but another program keeps it	Bulundu ama başka bir program kullanıyor
+	✔ Connected	✔ Bağlı
 	Zoom by	Yakınlaştırma yolu
 	Pushing and pulling	İtme ve çekme
 	Lifting and pressing	Kaldırma ve bastırma

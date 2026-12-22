@@ -114,7 +114,7 @@ using a crate.
 
 | Rule | What it says |
 |---|---|
-| 23 | "You MUST NOT copy another product's code, assets or wording, and MUST NOT read GPL, LGPL or AGPL source." It is a MUST, with no exceptions. BoardCraft follows it: see CLAUDE.md, "Origin and licence". |
+| 23 | "You MUST NOT copy another product's code, assets or wording, and MUST NOT read GPL, LGPL or AGPL source." It is a MUST, with no exceptions. BoardCraft follows it: see AGENTS.md, "Origin and licence". |
 | 24 | Every asset and fixture must be our own work, with its provenance recorded in the same change. |
 | 26 | A new dependency's licence must be on their `standards/licences.md` (list in §5.1). Check it before adding any crate. |
 | 22 | No other company's trademarked product or feature names for our features (`standards/naming.md`). Naming another program truthfully is allowed, so the feature is "Music Player" and its button that starts Spotify says "Open Spotify". No logos of others. |

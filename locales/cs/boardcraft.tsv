@@ -102,7 +102,7 @@
 	Same Width	Stejná šířka
 	Same Size	Stejná velikost
 	Pick a Colour from the Board	Nabrat barvu z nástěnky
-	Connect to Claude…	Připojit ke Claude…
+	Connect to AI…	Připojit k AI…
 	Shortcuts	Zkratky
 	About BoardCraft	O aplikaci BoardCraft
 	File	Soubor
@@ -131,32 +131,29 @@
 	Turn	Otočit
 	Reset	Obnovit
 	Make Equal	Sjednotit
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Chybí část BoardCraftu, se kterou Claude mluví. Nainstalujte BoardCraft znovu.
 	my last board	moje poslední nástěnka
 	Give me an overview of {board}	Dej mi přehled o nástěnce {board}
 	What changed on {board} this month?	Co se tento měsíc změnilo na nástěnce {board}?
 	What is still to do on {board}?	Co ještě zbývá udělat na nástěnce {board}?
 	Describe the pictures in "{group}" on {board}	Popiš obrázky v "{group}" na nástěnce {board}
 	Describe the pictures on {board}	Popiš obrázky na nástěnce {board}
-	Connect to Claude	Připojit ke Claude
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Ptejte se Claude na své nástěnky: co je na nich napsáno a kde, co se kdy dělalo a co je na obrázcích.
-	Claude is not on this computer yet.	Claude v tomto počítači ještě není.
-	Get the Claude app	Získat aplikaci Claude
-	Boards that Claude may read	Nástěnky, které smí Claude číst
+	Connect to AI	Připojit k AI
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	Ptejte se AI na své nástěnky: co je na nich napsáno a kde, co se kdy dělalo a co je na obrázcích.
+	AI apps with MCP	Aplikace AI s MCP
+	Any other AI	Jakákoli jiná AI
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Zkopírujte vše, co je na této nástěnce napsáno, a vložte to do AI. Obrázky se nepřenesou.
+	Copy Board Text	Kopírovat text nástěnky
+	Copied. Paste it in the AI.	Zkopírováno. Vložte to do AI.
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Aplikace AI čte uložený soubor, proto nejdřív uložte. Nástěnku měnit nemůže. Co přečte, jde do té AI jako vše, co tam napíšete.
 	Choose…	Vybrat…
 	No folder chosen	Není vybrána složka
 	All boards in this folder, and in the folders inside it.	Všechny nástěnky v této složce a ve složkách v ní.
 	The board that is open is not in this folder.	Otevřená nástěnka není v této složce.
-	Claude app	Aplikace Claude
-	Not installed	Není nainstalováno
-	Not connected	Není připojeno
-	✔ Connected	✔ Připojeno
-	Use This Folder	Použít tuto složku
-	Connect	Připojit
-	Disconnect	Odpojit
-	Close Claude completely and open it again, so that it sees the boards.	Claude úplně zavřete a znovu otevřete, aby nástěnky viděl.
-	Then ask Claude, for example	Potom se Claude zeptejte například
-	Copied. Paste it in Claude.	Zkopírováno. Vložte to do Claude.
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Vložte to do nastavení aplikace AI, kde je uvedeno MCP. Pak aplikaci úplně zavřete a znovu otevřete.
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Chybí část BoardCraftu, se kterou AI mluví. Nainstalujte BoardCraft znovu.
+	Copy Settings	Kopírovat nastavení
+	Copy Command	Kopírovat příkaz
+	Then ask, for example	Pak se zeptejte třeba
 	Page {count}	Stránka {count}
 	Unlock Group	Odemknout skupinu
 	Open Recent	Otevřít nedávné
@@ -305,6 +302,7 @@
 	Not plugged in	Není připojena
 	Not on this system yet	V tomto systému zatím není
 	Found, but another program keeps it	Nalezena, ale používá ji jiný program
+	✔ Connected	✔ Připojeno
 	Zoom by	Přibližovat
 	Pushing and pulling	Tlačením a tažením
 	Lifting and pressing	Zvedáním a stlačováním

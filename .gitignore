@@ -1,10 +1,7 @@
 /target/
-# Scratch notes, and Claude Code's own files.
+# Scratch notes, and what must not be published.
 /plan/
-/.claude/
-# What must not be published: see CLAUDE.local.md.
 /privado/
-CLAUDE.local.md
 # Real boards are private. Only the sample is part of the project.
 *.blk
 !/amostra/sample.blk

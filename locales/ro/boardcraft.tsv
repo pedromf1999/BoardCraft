@@ -102,7 +102,7 @@
 	Same Width	Aceeași lățime
 	Same Size	Aceeași dimensiune
 	Pick a Colour from the Board	Ia o culoare de pe tablă
-	Connect to Claude…	Conectează la Claude…
+	Connect to AI…	Conectează la o IA…
 	Shortcuts	Scurtături
 	About BoardCraft	Despre BoardCraft
 	File	Fișier
@@ -131,32 +131,29 @@
 	Turn	Rotire
 	Reset	Resetează
 	Make Equal	Uniformizare
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Lipsește partea din BoardCraft cu care vorbește Claude. Instalează din nou BoardCraft.
 	my last board	ultima mea tablă
 	Give me an overview of {board}	Fă-mi o prezentare generală a tablei {board}
 	What changed on {board} this month?	Ce s-a schimbat pe {board} luna aceasta?
 	What is still to do on {board}?	Ce a mai rămas de făcut pe {board}?
 	Describe the pictures in "{group}" on {board}	Descrie imaginile din "{group}" de pe {board}
 	Describe the pictures on {board}	Descrie imaginile de pe {board}
-	Connect to Claude	Conectează la Claude
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Întreabă-l pe Claude despre tablele tale: ce scrie pe ele și unde, ce s-a făcut și când și ce arată imaginile.
-	Claude is not on this computer yet.	Claude nu este încă pe acest computer.
-	Get the Claude app	Descarcă aplicația Claude
-	Boards that Claude may read	Table pe care Claude le poate citi
+	Connect to AI	Conectează la o IA
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	Întreabă o IA despre tablele tale: ce scrie pe ele și unde, ce s-a făcut și când și ce arată imaginile.
+	AI apps with MCP	Aplicații de IA cu MCP
+	Any other AI	Orice altă IA
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Copiază tot ce scrie pe această tablă și lipește în IA. Imaginile nu sunt incluse.
+	Copy Board Text	Copiază textul tablei
+	Copied. Paste it in the AI.	Copiat. Lipește în IA.
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	O aplicație de IA citește fișierul salvat, așa că salvează mai întâi. Nu poate modifica o tablă. Ce citește ajunge la acea IA, ca tot ce scrii acolo.
 	Choose…	Alege…
 	No folder chosen	Niciun dosar ales
 	All boards in this folder, and in the folders inside it.	Toate tablele din acest dosar și din dosarele din el.
 	The board that is open is not in this folder.	Tabla deschisă nu este în acest dosar.
-	Claude app	Aplicația Claude
-	Not installed	Neinstalat
-	Not connected	Neconectat
-	✔ Connected	✔ Conectat
-	Use This Folder	Folosește acest dosar
-	Connect	Conectează
-	Disconnect	Deconectează
-	Close Claude completely and open it again, so that it sees the boards.	Închide complet Claude și deschide-l din nou, ca să vadă tablele.
-	Then ask Claude, for example	Apoi întreabă-l pe Claude, de exemplu
-	Copied. Paste it in Claude.	Copiat. Lipește în Claude.
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Lipește asta în setările aplicației de IA, unde scrie MCP. Apoi închide complet aplicația și deschide-o din nou.
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Lipsește partea din BoardCraft cu care vorbește IA. Instalează din nou BoardCraft.
+	Copy Settings	Copiază setările
+	Copy Command	Copiază comanda
+	Then ask, for example	Apoi întreabă, de exemplu
 	Page {count}	Pagina {count}
 	Unlock Group	Deblochează grupul
 	Open Recent	Deschide recente
@@ -305,6 +302,7 @@
 	Not plugged in	Nu este conectat la computer
 	Not on this system yet	Încă indisponibil pe acest sistem
 	Found, but another program keeps it	Găsit, dar îl folosește alt program
+	✔ Connected	✔ Conectat
 	Zoom by	Zoom prin
 	Pushing and pulling	Împingere și tragere
 	Lifting and pressing	Ridicare și apăsare

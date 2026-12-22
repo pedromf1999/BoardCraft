@@ -102,7 +102,7 @@
 	Same Width	Одинаковая ширина
 	Same Size	Одинаковый размер
 	Pick a Colour from the Board	Взять цвет с доски
-	Connect to Claude…	Подключить к Claude…
+	Connect to AI…	Подключить к ИИ…
 	Shortcuts	Сочетания клавиш
 	About BoardCraft	О программе BoardCraft
 	File	Файл
@@ -131,32 +131,29 @@
 	Turn	Повернуть
 	Reset	Сбросить
 	Make Equal	Уравнять
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Нет части BoardCraft, с которой общается Claude. Установите BoardCraft заново.
 	my last board	моя последняя доска
 	Give me an overview of {board}	Дай мне обзор доски {board}
 	What changed on {board} this month?	Что изменилось на доске {board} в этом месяце?
 	What is still to do on {board}?	Что ещё нужно сделать на доске {board}?
 	Describe the pictures in "{group}" on {board}	Опиши изображения в "{group}" на доске {board}
 	Describe the pictures on {board}	Опиши изображения на доске {board}
-	Connect to Claude	Подключить к Claude
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Спрашивайте Claude о своих досках: что на них написано и где, что и когда сделано и что на изображениях.
-	Claude is not on this computer yet.	На этом компьютере ещё нет Claude.
-	Get the Claude app	Скачать приложение Claude
-	Boards that Claude may read	Доски, которые может читать Claude
+	Connect to AI	Подключить к ИИ
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	Спрашивайте ИИ о своих досках: что на них написано и где, что и когда сделано и что на изображениях.
+	AI apps with MCP	Приложения ИИ с MCP
+	Any other AI	Любой другой ИИ
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Скопируйте всё, что написано на этой доске, и вставьте в ИИ. Изображения не копируются.
+	Copy Board Text	Копировать текст доски
+	Copied. Paste it in the AI.	Скопировано. Вставьте в ИИ.
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Приложение ИИ читает сохранённый файл, поэтому сначала сохраните. Изменить доску оно не может. Прочитанное отправляется этому ИИ, как и всё, что вы там пишете.
 	Choose…	Выбрать…
 	No folder chosen	Папка не выбрана
 	All boards in this folder, and in the folders inside it.	Все доски в этой папке и во вложенных папках.
 	The board that is open is not in this folder.	Открытая доска не в этой папке.
-	Claude app	Приложение Claude
-	Not installed	Не установлено
-	Not connected	Не подключено
-	✔ Connected	✔ Подключено
-	Use This Folder	Использовать эту папку
-	Connect	Подключить
-	Disconnect	Отключить
-	Close Claude completely and open it again, so that it sees the boards.	Полностью закройте Claude и откройте снова, чтобы он увидел доски.
-	Then ask Claude, for example	Затем спросите Claude, например
-	Copied. Paste it in Claude.	Скопировано. Вставьте в Claude.
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Вставьте это в настройки приложения ИИ, туда, где указано MCP. Затем полностью закройте приложение и откройте его снова.
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Нет части BoardCraft, с которой общается ИИ. Установите BoardCraft заново.
+	Copy Settings	Копировать настройки
+	Copy Command	Копировать команду
+	Then ask, for example	Затем спросите, например
 	Page {count}	Страница {count}
 	Unlock Group	Разблокировать группу
 	Open Recent	Открыть недавние
@@ -305,6 +302,7 @@
 	Not plugged in	Не подключена
 	Not on this system yet	Пока недоступно в этой системе
 	Found, but another program keeps it	Найдена, но занята другой программой
+	✔ Connected	✔ Подключено
 	Zoom by	Масштаб меняет
 	Pushing and pulling	Толкать и тянуть
 	Lifting and pressing	Поднимать и нажимать

@@ -102,7 +102,7 @@
 	Same Width	समान चौड़ाई
 	Same Size	समान आकार
 	Pick a Colour from the Board	बोर्ड से रंग लें
-	Connect to Claude…	Claude से जोड़ें…
+	Connect to AI…	AI से जोड़ें…
 	Shortcuts	शॉर्टकट
 	About BoardCraft	BoardCraft के बारे में
 	File	फ़ाइल
@@ -131,32 +131,29 @@
 	Turn	घुमाएँ
 	Reset	रीसेट करें
 	Make Equal	बराबर करें
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	BoardCraft का वह हिस्सा नहीं मिला जिससे Claude बात करता है। BoardCraft फिर से इंस्टॉल करें।
 	my last board	मेरा पिछला बोर्ड
 	Give me an overview of {board}	मुझे {board} का सार बताओ
 	What changed on {board} this month?	इस महीने {board} पर क्या बदला?
 	What is still to do on {board}?	{board} पर क्या करना बाकी है?
 	Describe the pictures in "{group}" on {board}	{board} पर "{group}" के चित्रों का वर्णन करो
 	Describe the pictures on {board}	{board} के चित्रों का वर्णन करो
-	Connect to Claude	Claude से जोड़ें
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Claude से अपने बोर्ड के बारे में पूछें: उन पर क्या और कहाँ लिखा है, क्या कब किया गया, और चित्रों में क्या है।
-	Claude is not on this computer yet.	इस कंप्यूटर पर अभी Claude नहीं है।
-	Get the Claude app	Claude ऐप पाएँ
-	Boards that Claude may read	बोर्ड जिन्हें Claude पढ़ सकता है
+	Connect to AI	AI से जोड़ें
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	AI से अपने बोर्ड के बारे में पूछें: उन पर क्या और कहाँ लिखा है, क्या कब किया गया, और चित्रों में क्या है।
+	AI apps with MCP	MCP वाले AI ऐप
+	Any other AI	कोई भी दूसरा AI
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	इस बोर्ड पर लिखा सब कुछ कॉपी करें और AI में चिपकाएँ। चित्र साथ नहीं जाते।
+	Copy Board Text	बोर्ड का टेक्स्ट कॉपी करें
+	Copied. Paste it in the AI.	कॉपी हो गया। इसे AI में चिपकाएँ।
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	AI ऐप सहेजी गई फ़ाइल पढ़ता है, इसलिए पहले सहेजें। वह बोर्ड बदल नहीं सकता। वह जो पढ़ता है वह उस AI के पास जाता है, जैसे वहाँ लिखी हर बात।
 	Choose…	चुनें…
 	No folder chosen	कोई फ़ोल्डर नहीं चुना गया
 	All boards in this folder, and in the folders inside it.	इस फ़ोल्डर और इसके अंदर के फ़ोल्डरों के सभी बोर्ड।
 	The board that is open is not in this folder.	खुला हुआ बोर्ड इस फ़ोल्डर में नहीं है।
-	Claude app	Claude ऐप
-	Not installed	इंस्टॉल नहीं है
-	Not connected	जुड़ा नहीं है
-	✔ Connected	✔ जुड़ा है
-	Use This Folder	यह फ़ोल्डर इस्तेमाल करें
-	Connect	जोड़ें
-	Disconnect	अलग करें
-	Close Claude completely and open it again, so that it sees the boards.	Claude को पूरी तरह बंद करके फिर खोलें, ताकि उसे बोर्ड दिखें।
-	Then ask Claude, for example	फिर Claude से पूछें, जैसे
-	Copied. Paste it in Claude.	कॉपी हो गया। इसे Claude में चिपकाएँ।
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	इसे AI ऐप की सेटिंग में वहाँ चिपकाएँ जहाँ MCP लिखा है। फिर ऐप को पूरी तरह बंद करके दोबारा खोलें।
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	BoardCraft का वह हिस्सा नहीं मिला जिससे AI बात करता है। BoardCraft फिर से इंस्टॉल करें।
+	Copy Settings	सेटिंग कॉपी करें
+	Copy Command	कमांड कॉपी करें
+	Then ask, for example	फिर पूछें, उदाहरण के लिए
 	Page {count}	पृष्ठ {count}
 	Unlock Group	समूह अनलॉक करें
 	Open Recent	हाल के खोलें
@@ -305,6 +302,7 @@
 	Not plugged in	कंप्यूटर से जुड़ा नहीं है
 	Not on this system yet	इस सिस्टम पर अभी उपलब्ध नहीं
 	Found, but another program keeps it	मिला, पर कोई दूसरा प्रोग्राम इस्तेमाल कर रहा है
+	✔ Connected	✔ जुड़ा है
 	Zoom by	ज़ूम का तरीका
 	Pushing and pulling	धकेलना और खींचना
 	Lifting and pressing	उठाना और दबाना

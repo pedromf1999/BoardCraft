@@ -102,7 +102,7 @@
 	Same Width	幅を揃える
 	Same Size	サイズを揃える
 	Pick a Colour from the Board	ボードから色を取る
-	Connect to Claude…	Claude に接続…
+	Connect to AI…	AI に接続…
 	Shortcuts	ショートカット
 	About BoardCraft	BoardCraft について
 	File	ファイル
@@ -131,32 +131,29 @@
 	Turn	回転
 	Reset	リセット
 	Make Equal	揃える
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Claude とやり取りする BoardCraft の部品がありません。BoardCraft をもう一度インストールしてください。
 	my last board	最近のボード
 	Give me an overview of {board}	{board} の概要を教えて
 	What changed on {board} this month?	{board} で今月何が変わった？
 	What is still to do on {board}?	{board} に残っている作業は？
 	Describe the pictures in "{group}" on {board}	{board} の "{group}" にある画像を説明して
 	Describe the pictures on {board}	{board} の画像を説明して
-	Connect to Claude	Claude に接続
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	ボードについて Claude に質問できます。何がどこに書かれているか、いつ何をしたか、画像に何が写っているか。
-	Claude is not on this computer yet.	このコンピューターにはまだ Claude がありません。
-	Get the Claude app	Claude アプリを入手
-	Boards that Claude may read	Claude が読めるボード
+	Connect to AI	AI に接続
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	ボードについて AI に質問できます。何がどこに書かれているか、いつ何をしたか、画像に何が写っているか。
+	AI apps with MCP	MCP 対応の AI アプリ
+	Any other AI	その他の AI
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	このボードに書かれているすべてをコピーして AI に貼り付けます。画像は含まれません。
+	Copy Board Text	ボードのテキストをコピー
+	Copied. Paste it in the AI.	コピーしました。AI に貼り付けてください。
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	AI アプリは保存済みのファイルを読むので、先に保存してください。ボードを変更することはできません。読み取った内容は、そこに書く文章と同じようにその AI に送られます。
 	Choose…	選ぶ…
 	No folder chosen	フォルダーが選ばれていません
 	All boards in this folder, and in the folders inside it.	このフォルダーとその中のフォルダーにあるすべてのボード。
 	The board that is open is not in this folder.	開いているボードはこのフォルダーにありません。
-	Claude app	Claude アプリ
-	Not installed	未インストール
-	Not connected	未接続
-	✔ Connected	✔ 接続済み
-	Use This Folder	このフォルダーを使う
-	Connect	接続
-	Disconnect	接続を解除
-	Close Claude completely and open it again, so that it sees the boards.	Claude を完全に閉じて開き直すと、ボードが見えるようになります。
-	Then ask Claude, for example	それから Claude に聞いてみましょう。例えば
-	Copied. Paste it in Claude.	コピーしました。Claude に貼り付けてください。
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	これを AI アプリの設定の MCP の欄に貼り付けてください。その後、アプリを完全に終了して開き直してください。
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	AI とやり取りする BoardCraft の部品がありません。BoardCraft をもう一度インストールしてください。
+	Copy Settings	設定をコピー
+	Copy Command	コマンドをコピー
+	Then ask, for example	次に、たとえばこう質問します
 	Page {count}	ページ {count}
 	Unlock Group	グループのロックを解除
 	Open Recent	最近使ったファイルを開く
@@ -305,6 +302,7 @@
 	Not plugged in	接続されていません
 	Not on this system yet	このシステムではまだ使えません
 	Found, but another program keeps it	見つかりましたが、別のプログラムが使用中です
+	✔ Connected	✔ 接続済み
 	Zoom by	ズームの方法
 	Pushing and pulling	押すと引く
 	Lifting and pressing	持ち上げると押し下げる

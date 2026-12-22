@@ -102,7 +102,7 @@
 	Same Width	Cùng chiều rộng
 	Same Size	Cùng kích thước
 	Pick a Colour from the Board	Lấy màu từ bảng
-	Connect to Claude…	Kết nối với Claude…
+	Connect to AI…	Kết nối với AI…
 	Shortcuts	Phím tắt
 	About BoardCraft	Giới thiệu BoardCraft
 	File	Tệp
@@ -131,32 +131,29 @@
 	Turn	Xoay
 	Reset	Đặt lại
 	Make Equal	Làm bằng nhau
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Thiếu phần của BoardCraft mà Claude giao tiếp. Hãy cài đặt lại BoardCraft.
 	my last board	bảng gần nhất của tôi
 	Give me an overview of {board}	Cho tôi cái nhìn tổng quan về {board}
 	What changed on {board} this month?	Tháng này có gì thay đổi trên {board}?
 	What is still to do on {board}?	Còn việc gì phải làm trên {board}?
 	Describe the pictures in "{group}" on {board}	Mô tả các ảnh trong "{group}" trên {board}
 	Describe the pictures on {board}	Mô tả các ảnh trên {board}
-	Connect to Claude	Kết nối với Claude
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Hỏi Claude về các bảng của bạn: có gì được viết và ở đâu, việc gì đã làm khi nào, và hình ảnh cho thấy gì.
-	Claude is not on this computer yet.	Máy tính này chưa có Claude.
-	Get the Claude app	Tải ứng dụng Claude
-	Boards that Claude may read	Các bảng Claude được đọc
+	Connect to AI	Kết nối với AI
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	Hỏi AI về các bảng của bạn: có gì được viết và ở đâu, việc gì đã làm khi nào, và hình ảnh cho thấy gì.
+	AI apps with MCP	Ứng dụng AI có MCP
+	Any other AI	Bất kỳ AI nào khác
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Sao chép mọi thứ viết trên bảng này rồi dán vào AI. Hình ảnh không đi kèm.
+	Copy Board Text	Sao chép văn bản của bảng
+	Copied. Paste it in the AI.	Đã sao chép. Hãy dán vào AI.
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Ứng dụng AI đọc tệp đã lưu, vì vậy hãy lưu trước. Nó không thể thay đổi bảng. Những gì nó đọc sẽ được gửi đến AI đó, như mọi thứ bạn viết ở đó.
 	Choose…	Chọn…
 	No folder chosen	Chưa chọn thư mục
 	All boards in this folder, and in the folders inside it.	Mọi bảng trong thư mục này và các thư mục con.
 	The board that is open is not in this folder.	Bảng đang mở không nằm trong thư mục này.
-	Claude app	Ứng dụng Claude
-	Not installed	Chưa cài đặt
-	Not connected	Chưa kết nối
-	✔ Connected	✔ Đã kết nối
-	Use This Folder	Dùng thư mục này
-	Connect	Kết nối
-	Disconnect	Ngắt kết nối
-	Close Claude completely and open it again, so that it sees the boards.	Đóng hẳn Claude rồi mở lại để nó thấy các bảng.
-	Then ask Claude, for example	Sau đó hỏi Claude, ví dụ
-	Copied. Paste it in Claude.	Đã sao chép. Hãy dán vào Claude.
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Dán nội dung này vào phần cài đặt của ứng dụng AI, chỗ ghi MCP. Sau đó đóng hẳn ứng dụng rồi mở lại.
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Thiếu phần của BoardCraft mà AI giao tiếp. Hãy cài đặt lại BoardCraft.
+	Copy Settings	Sao chép cài đặt
+	Copy Command	Sao chép lệnh
+	Then ask, for example	Sau đó hãy hỏi, ví dụ
 	Page {count}	Trang {count}
 	Unlock Group	Mở khóa nhóm
 	Open Recent	Mở gần đây
@@ -305,6 +302,7 @@
 	Not plugged in	Chưa cắm vào máy
 	Not on this system yet	Chưa có trên hệ thống này
 	Found, but another program keeps it	Đã thấy, nhưng chương trình khác đang giữ
+	✔ Connected	✔ Đã kết nối
 	Zoom by	Thu phóng bằng cách
 	Pushing and pulling	Đẩy và kéo
 	Lifting and pressing	Nhấc và ấn

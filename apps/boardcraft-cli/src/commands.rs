@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 
 use board_core::blk::{self, SaveOptions};
 use board_core::board::{Board, Color, Item, Page};
-use board_core::connect::{self, Claude, State};
+use board_core::connect;
 use board_core::edit::Editor;
 use board_core::geom::{Point, Rect};
 use board_core::scene::Scene;
@@ -111,13 +111,12 @@ pub fn run(command: &str, words: &[String]) -> Done {
                 return Err(work(format!("there is no folder {}", folder.display())));
             }
             let program = connect::program().ok_or_else(|| work("this program is not found"))?;
-            Claude::here().connect(&program, &folder).map_err(work)?;
-            say(&connections())
-        }
-        "disconnect" => {
-            let [] = read(&[])?.plain([])?;
-            Claude::here().disconnect().map_err(work)?;
-            say(&connections())
+            let folder = std::path::absolute(folder).map_err(work)?;
+            say(&format!(
+                "{}\n\nOr as a command:\n{}\n",
+                connect::settings(&program, &folder),
+                connect::command(&program, &folder)
+            ))
         }
         "compact" => {
             let [board] = read(&[])?.plain(["BOARD"])?.map(PathBuf::from);
@@ -134,16 +133,6 @@ pub fn run(command: &str, words: &[String]) -> Done {
         }
         other => Err(usage(format!("unknown command \"{other}\""))),
     }
-}
-
-fn connections() -> String {
-    let claude = Claude::here();
-    let one = |name: &str, state: State| match state {
-        State::Absent => format!("{name}: not on this computer\n"),
-        State::Off => format!("{name}: not connected\n"),
-        State::On(folder) => format!("{name}: reads {}\n", folder.display()),
-    };
-    one("Claude app", claude.app()) + &one("Claude Code", claude.code())
 }
 
 fn convert(words: &Words) -> Done {

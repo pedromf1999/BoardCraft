@@ -102,7 +102,7 @@
 	Same Width	Sama laius
 	Same Size	Sama suurus
 	Pick a Colour from the Board	Võta tahvlilt värv
-	Connect to Claude…	Ühenda Claude’iga…
+	Connect to AI…	Ühenda AI-ga…
 	Shortcuts	Kiirklahvid
 	About BoardCraft	Teave: BoardCraft
 	File	Fail
@@ -131,32 +131,29 @@
 	Turn	Pööra
 	Reset	Lähtesta
 	Make Equal	Ühtlusta
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	BoardCrafti osa, millega Claude suhtleb, on puudu. Paigalda BoardCraft uuesti.
 	my last board	minu viimane tahvel
 	Give me an overview of {board}	Anna mulle ülevaade: {board}
 	What changed on {board} this month?	Mis on sel kuul muutunud: {board}?
 	What is still to do on {board}?	Mis on veel teha: {board}?
 	Describe the pictures in "{group}" on {board}	Kirjelda pilte rühmas "{group}": {board}
 	Describe the pictures on {board}	Kirjelda pilte: {board}
-	Connect to Claude	Ühenda Claude’iga
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Küsi Claude’ilt oma tahvlite kohta: mis neil kirjas on ja kus, mida millal tehti ja mida pildid näitavad.
-	Claude is not on this computer yet.	Claude’i pole veel selles arvutis.
-	Get the Claude app	Hangi Claude’i rakendus
-	Boards that Claude may read	Tahvlid, mida Claude tohib lugeda
+	Connect to AI	Ühenda AI-ga
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	Küsi AI-lt oma tahvlite kohta: mis neil kirjas on ja kus, mida millal tehti ja mida pildid näitavad.
+	AI apps with MCP	AI-rakendused, millel on MCP
+	Any other AI	Mis tahes muu AI
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Kopeeri kõik, mis sellel tahvlil kirjas on, ja kleebi see AI-sse. Pildid kaasa ei lähe.
+	Copy Board Text	Kopeeri tahvli tekst
+	Copied. Paste it in the AI.	Kopeeritud. Kleebi see AI-sse.
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	AI-rakendus loeb salvestatud faili, seega salvesta enne. Tahvlit muuta see ei saa. Mida see loeb, läheb sellele AI-le nagu kõik, mida sinna kirjutad.
 	Choose…	Vali…
 	No folder chosen	Kausta pole valitud
 	All boards in this folder, and in the folders inside it.	Kõik tahvlid selles kaustas ja selle alamkaustades.
 	The board that is open is not in this folder.	Avatud tahvel pole selles kaustas.
-	Claude app	Claude’i rakendus
-	Not installed	Pole paigaldatud
-	Not connected	Pole ühendatud
-	✔ Connected	✔ Ühendatud
-	Use This Folder	Kasuta seda kausta
-	Connect	Ühenda
-	Disconnect	Katkesta ühendus
-	Close Claude completely and open it again, so that it sees the boards.	Sulge Claude täielikult ja ava uuesti, et see tahvleid näeks.
-	Then ask Claude, for example	Seejärel küsi Claude’ilt näiteks
-	Copied. Paste it in Claude.	Kopeeritud. Kleebi see Claude’i.
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Kleebi see AI-rakenduse seadetesse, kus on kirjas MCP. Seejärel sulge rakendus täielikult ja ava uuesti.
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	BoardCrafti osa, millega AI suhtleb, on puudu. Paigalda BoardCraft uuesti.
+	Copy Settings	Kopeeri seaded
+	Copy Command	Kopeeri käsk
+	Then ask, for example	Seejärel küsi näiteks
 	Page {count}	Leht {count}
 	Unlock Group	Ava rühma lukk
 	Open Recent	Ava hiljutised
@@ -305,6 +302,7 @@
 	Not plugged in	Pole arvutiga ühendatud
 	Not on this system yet	Selles süsteemis veel puudub
 	Found, but another program keeps it	Leitud, kuid teine programm kasutab seda
+	✔ Connected	✔ Ühendatud
 	Zoom by	Suumimine
 	Pushing and pulling	Lükates ja tõmmates
 	Lifting and pressing	Tõstes ja vajutades

@@ -36,7 +36,7 @@ comes from, and when it was written if there is a date.";
 
 /// How many pictures are shown at once.
 const MOST_PICTURES: usize = 8;
-/// What they may weigh together. Claude takes no answer over a megabyte,
+/// What they may weigh together. Some AI apps take no answer over a megabyte,
 /// and as text a file is a third larger.
 const PICTURE_BYTES: usize = 680_000;
 

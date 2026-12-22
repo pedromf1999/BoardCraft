@@ -102,7 +102,7 @@
 	Same Width	Même largeur
 	Same Size	Même taille
 	Pick a Colour from the Board	Prélever une couleur du tableau
-	Connect to Claude…	Connecter à Claude…
+	Connect to AI…	Connecter à une IA…
 	Shortcuts	Raccourcis
 	About BoardCraft	À propos de BoardCraft
 	File	Fichier
@@ -131,32 +131,29 @@
 	Turn	Tourner
 	Reset	Réinitialiser
 	Make Equal	Égaliser
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	La partie de BoardCraft à laquelle Claude s’adresse est absente. Réinstallez BoardCraft.
 	my last board	mon dernier tableau
 	Give me an overview of {board}	Donne-moi une vue d’ensemble de {board}
 	What changed on {board} this month?	Qu’est-ce qui a changé dans {board} ce mois-ci ?
 	What is still to do on {board}?	Que reste-t-il à faire dans {board} ?
 	Describe the pictures in "{group}" on {board}	Décris les images de "{group}" dans {board}
 	Describe the pictures on {board}	Décris les images de {board}
-	Connect to Claude	Connecter à Claude
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Interrogez Claude sur vos tableaux : ce qui y est écrit et où, ce qui a été fait et quand, et ce que montrent les images.
-	Claude is not on this computer yet.	Claude n’est pas encore sur cet ordinateur.
-	Get the Claude app	Obtenir l’application Claude
-	Boards that Claude may read	Tableaux que Claude peut lire
+	Connect to AI	Connecter à une IA
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	Interrogez une IA sur vos tableaux : ce qui y est écrit et où, ce qui a été fait et quand, et ce que montrent les images.
+	AI apps with MCP	Applications d’IA avec MCP
+	Any other AI	Toute autre IA
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Copiez tout ce qui est écrit sur ce tableau et collez-le dans l’IA. Les images ne sont pas incluses.
+	Copy Board Text	Copier le texte du tableau
+	Copied. Paste it in the AI.	Copié. Collez-le dans l’IA.
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Une application d’IA lit le fichier enregistré : enregistrez d’abord. Elle ne peut pas modifier un tableau. Ce qu’elle lit est envoyé à cette IA, comme tout ce que vous y écrivez.
 	Choose…	Choisir…
 	No folder chosen	Aucun dossier choisi
 	All boards in this folder, and in the folders inside it.	Tous les tableaux de ce dossier et de ses sous-dossiers.
 	The board that is open is not in this folder.	Le tableau ouvert n’est pas dans ce dossier.
-	Claude app	Application Claude
-	Not installed	Non installé
-	Not connected	Non connecté
-	✔ Connected	✔ Connecté
-	Use This Folder	Utiliser ce dossier
-	Connect	Connecter
-	Disconnect	Déconnecter
-	Close Claude completely and open it again, so that it sees the boards.	Fermez complètement Claude puis rouvrez-le, pour qu’il voie les tableaux.
-	Then ask Claude, for example	Demandez ensuite à Claude, par exemple
-	Copied. Paste it in Claude.	Copié. Collez-le dans Claude.
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Collez ceci dans les réglages de l’application d’IA, là où il est écrit MCP. Fermez ensuite complètement l’application et rouvrez-la.
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	La partie de BoardCraft à laquelle l’IA s’adresse est absente. Réinstallez BoardCraft.
+	Copy Settings	Copier les réglages
+	Copy Command	Copier la commande
+	Then ask, for example	Demandez ensuite, par exemple
 	Page {count}	Page {count}
 	Unlock Group	Déverrouiller le groupe
 	Open Recent	Ouvrir un fichier récent
@@ -305,6 +302,7 @@
 	Not plugged in	Non branchée
 	Not on this system yet	Pas encore disponible sur ce système
 	Found, but another program keeps it	Trouvée, mais un autre programme l’utilise
+	✔ Connected	✔ Connecté
 	Zoom by	Zoomer en
 	Pushing and pulling	Poussant et tirant
 	Lifting and pressing	Soulevant et appuyant

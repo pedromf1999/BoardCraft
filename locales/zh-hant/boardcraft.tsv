@@ -102,7 +102,7 @@
 	Same Width	寬度相同
 	Same Size	大小相同
 	Pick a Colour from the Board	從畫板取色
-	Connect to Claude…	連接 Claude…
+	Connect to AI…	連接 AI…
 	Shortcuts	快速鍵
 	About BoardCraft	關於 BoardCraft
 	File	檔案
@@ -131,32 +131,29 @@
 	Turn	旋轉
 	Reset	重設
 	Make Equal	統一大小
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	缺少 BoardCraft 中與 Claude 溝通的部分。請重新安裝 BoardCraft。
 	my last board	我最近的畫板
 	Give me an overview of {board}	給我概述一下 {board}
 	What changed on {board} this month?	{board} 這個月有什麼變化？
 	What is still to do on {board}?	{board} 還有什麼要做？
 	Describe the pictures in "{group}" on {board}	描述 {board} 中 "{group}" 裡的圖片
 	Describe the pictures on {board}	描述 {board} 中的圖片
-	Connect to Claude	連接 Claude
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	向 Claude 詢問您的畫板：上面寫了什麼、寫在哪裡，何時做了什麼，以及圖片裡有什麼。
-	Claude is not on this computer yet.	這部電腦上還沒有 Claude。
-	Get the Claude app	取得 Claude 應用程式
-	Boards that Claude may read	Claude 可以讀取的畫板
+	Connect to AI	連接 AI
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	向 AI 詢問您的畫板：上面寫了什麼、寫在哪裡，何時做了什麼，以及圖片裡有什麼。
+	AI apps with MCP	支援 MCP 的 AI 應用程式
+	Any other AI	其他任何 AI
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	複製此畫板上的所有文字並貼到 AI 中。圖片不包含在內。
+	Copy Board Text	複製畫板文字
+	Copied. Paste it in the AI.	已複製。請貼到 AI 中。
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	AI 應用程式讀取的是已儲存的檔案，因此請先儲存。它無法更改畫板。它讀取的內容會傳送給該 AI，就像您在那裡寫的任何內容一樣。
 	Choose…	選擇…
 	No folder chosen	未選擇資料夾
 	All boards in this folder, and in the folders inside it.	此資料夾及其子資料夾中的所有畫板。
 	The board that is open is not in this folder.	目前開啟的畫板不在此資料夾中。
-	Claude app	Claude 應用程式
-	Not installed	未安裝
-	Not connected	未連接
-	✔ Connected	✔ 已連接
-	Use This Folder	使用此資料夾
-	Connect	連接
-	Disconnect	中斷連接
-	Close Claude completely and open it again, so that it sees the boards.	請完全關閉 Claude 再重新開啟，它才能看到畫板。
-	Then ask Claude, for example	然後可以問 Claude，例如
-	Copied. Paste it in Claude.	已複製。請貼到 Claude 中。
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	將此內容貼到 AI 應用程式設定中標有 MCP 的位置。然後完全關閉該應用程式並重新開啟。
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	缺少 BoardCraft 中與 AI 溝通的部分。請重新安裝 BoardCraft。
+	Copy Settings	複製設定
+	Copy Command	複製指令
+	Then ask, for example	然後提問，例如
 	Page {count}	第 {count} 頁
 	Unlock Group	解除鎖定群組
 	Open Recent	開啟最近的檔案
@@ -305,6 +302,7 @@
 	Not plugged in	未插入
 	Not on this system yet	此系統上暫時無法使用
 	Found, but another program keeps it	已找到，但被其他程式佔用
+	✔ Connected	✔ 已連接
 	Zoom by	縮放方式
 	Pushing and pulling	推和拉
 	Lifting and pressing	抬起和按下

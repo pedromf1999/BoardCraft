@@ -102,7 +102,7 @@
 	Same Width	Gleiche Breite
 	Same Size	Gleiche Größe
 	Pick a Colour from the Board	Farbe vom Board aufnehmen
-	Connect to Claude…	Mit Claude verbinden…
+	Connect to AI…	Mit KI verbinden…
 	Shortcuts	Tastenkürzel
 	About BoardCraft	Über BoardCraft
 	File	Datei
@@ -131,32 +131,29 @@
 	Turn	Drehen
 	Reset	Zurücksetzen
 	Make Equal	Angleichen
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Der Teil von BoardCraft, mit dem Claude spricht, fehlt. Installiere BoardCraft neu.
 	my last board	meinem letzten Board
 	Give me an overview of {board}	Gib mir einen Überblick über {board}
 	What changed on {board} this month?	Was hat sich diesen Monat auf {board} geändert?
 	What is still to do on {board}?	Was ist auf {board} noch zu tun?
 	Describe the pictures in "{group}" on {board}	Beschreibe die Bilder in "{group}" auf {board}
 	Describe the pictures on {board}	Beschreibe die Bilder auf {board}
-	Connect to Claude	Mit Claude verbinden
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Frag Claude nach deinen Boards: was darauf steht und wo, was wann gemacht wurde und was die Bilder zeigen.
-	Claude is not on this computer yet.	Claude ist noch nicht auf diesem Computer.
-	Get the Claude app	Claude-App holen
-	Boards that Claude may read	Boards, die Claude lesen darf
+	Connect to AI	Mit KI verbinden
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	Frag eine KI nach deinen Boards: was darauf steht und wo, was wann gemacht wurde und was die Bilder zeigen.
+	AI apps with MCP	KI-Apps mit MCP
+	Any other AI	Jede andere KI
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Kopiere alles, was auf diesem Board steht, und füge es in die KI ein. Die Bilder gehen nicht mit.
+	Copy Board Text	Text des Boards kopieren
+	Copied. Paste it in the AI.	Kopiert. Füge es in die KI ein.
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Eine KI-App liest die gespeicherte Datei, also speichere zuerst. Sie kann kein Board ändern. Was sie liest, geht an diese KI, wie alles, was du dort schreibst.
 	Choose…	Auswählen…
 	No folder chosen	Kein Ordner gewählt
 	All boards in this folder, and in the folders inside it.	Alle Boards in diesem Ordner und seinen Unterordnern.
 	The board that is open is not in this folder.	Das geöffnete Board liegt nicht in diesem Ordner.
-	Claude app	Claude-App
-	Not installed	Nicht installiert
-	Not connected	Nicht verbunden
-	✔ Connected	✔ Verbunden
-	Use This Folder	Diesen Ordner verwenden
-	Connect	Verbinden
-	Disconnect	Trennen
-	Close Claude completely and open it again, so that it sees the boards.	Schließe Claude vollständig und öffne es wieder, damit es die Boards sieht.
-	Then ask Claude, for example	Frage Claude dann zum Beispiel
-	Copied. Paste it in Claude.	Kopiert. Füge es in Claude ein.
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Füge dies in den Einstellungen der KI-App ein, wo MCP steht. Schließe die App dann ganz und öffne sie wieder.
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Der Teil von BoardCraft, mit dem die KI spricht, fehlt. Installiere BoardCraft neu.
+	Copy Settings	Einstellungen kopieren
+	Copy Command	Befehl kopieren
+	Then ask, for example	Dann frag zum Beispiel
 	Page {count}	Seite {count}
 	Unlock Group	Gruppe entsperren
 	Open Recent	Zuletzt geöffnet
@@ -305,6 +302,7 @@
 	Not plugged in	Nicht angeschlossen
 	Not on this system yet	Auf diesem System noch nicht verfügbar
 	Found, but another program keeps it	Gefunden, aber ein anderes Programm belegt sie
+	✔ Connected	✔ Verbunden
 	Zoom by	Zoomen durch
 	Pushing and pulling	Drücken und Ziehen
 	Lifting and pressing	Anheben und Niederdrücken

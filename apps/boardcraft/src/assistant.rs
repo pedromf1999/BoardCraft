@@ -1,111 +1,23 @@
-//! The window that lets Claude read the boards. What it does is in
-//! `board_core::connect`, which the command line shares.
+//! The window that lets an AI read the boards: any app that speaks the Model
+//! Context Protocol, or any other, which is given the words of one board.
 
 use std::path::{Path, PathBuf};
-use std::sync::mpsc::{Receiver, TryRecvError, channel};
-use std::thread;
 
-use board_core::connect::{self, Claude, State};
+use board_core::{connect, tell};
 use eframe::egui::{self, Align2, Color32, RichText, Ui, vec2};
 
 use crate::app::App;
 use crate::language::{fill, tl};
 use crate::theme::{ACCENT, FAINT};
 
-const GOOD: Color32 = Color32::from_rgb(111, 207, 125);
 const WARNING: Color32 = Color32::from_rgb(242, 201, 76);
 const WIDTH: f32 = 440.0;
-
-/// How Claude is on this computer.
-struct Known {
-    app: State,
-    code: State,
-}
-
-struct Answer {
-    known: Known,
-    error: Option<String>,
-}
 
 #[derive(Default)]
 pub struct Assistant {
     pub is_open: bool,
-    known: Option<Known>,
-    /// What was chosen here, before it is connected.
+    /// What was chosen here.
     folder: Option<PathBuf>,
-    /// Asking Claude takes a second or two, so another thread does it.
-    waiting: Option<Receiver<Answer>>,
-    error: Option<String>,
-    /// It was connected now, so the Claude app has not seen it yet.
-    is_new: bool,
-}
-
-enum Order {
-    Look,
-    Connect(PathBuf),
-    Disconnect,
-}
-
-impl Assistant {
-    fn send(&mut self, ctx: &egui::Context, order: Order, is_alone: bool) {
-        let (sender, receiver) = channel();
-        self.waiting = Some(receiver);
-        self.error = None;
-        let ctx = ctx.clone();
-        thread::spawn(move || {
-            // A test never sees the user's Claude.
-            let claude = if is_alone {
-                let folder = crate::settings::folder().unwrap_or_default();
-                Claude::in_home(&folder)
-            } else {
-                Claude::here()
-            };
-            let done = match order {
-                Order::Look => Ok(()),
-                Order::Connect(folder) => match connect::program() {
-                    Some(program) => claude.connect(&program, &folder),
-                    None => Err(tl("The part of BoardCraft that Claude talks to is \
-                                    missing. Install BoardCraft again.")
-                    .to_owned()),
-                },
-                Order::Disconnect => claude.disconnect(),
-            };
-            let known = Known {
-                app: claude.app(),
-                code: claude.code(),
-            };
-            // The window may be gone by now.
-            let _ = sender.send(Answer {
-                known,
-                error: done.err(),
-            });
-            ctx.request_repaint();
-        });
-    }
-
-    fn receive(&mut self) {
-        let Some(waiting) = &self.waiting else { return };
-        match waiting.try_recv() {
-            Ok(answer) => {
-                self.known = Some(answer.known);
-                self.error = answer.error;
-                self.waiting = None;
-            }
-            Err(TryRecvError::Disconnected) => self.waiting = None,
-            Err(TryRecvError::Empty) => {}
-        }
-    }
-
-    /// The folder that Claude reads now.
-    fn connected(&self) -> Option<&Path> {
-        let known = self.known.as_ref()?;
-        [&known.app, &known.code]
-            .into_iter()
-            .find_map(|state| match state {
-                State::On(folder) => Some(folder.as_path()),
-                _ => None,
-            })
-    }
 }
 
 /// Things to ask, about the open board when it has a name.
@@ -126,44 +38,50 @@ fn examples(board: Option<&str>, group: Option<&str>) -> Vec<String> {
     examples
 }
 
+fn heading(ui: &mut Ui, words: &str) {
+    ui.add_space(8.0);
+    ui.label(RichText::new(words).strong());
+}
+
+fn faint(words: &str) -> RichText {
+    RichText::new(words).small().color(FAINT)
+}
+
 impl App {
-    pub fn open_assistant(&mut self, ctx: &egui::Context) {
-        let assistant = &mut self.assistant;
-        assistant.is_open = !assistant.is_open;
-        if assistant.is_open && assistant.waiting.is_none() {
-            assistant.is_new = false;
-            assistant.folder = None;
-            assistant.send(ctx, Order::Look, self.is_alone);
-        }
+    pub fn open_assistant(&mut self) {
+        self.assistant.is_open = !self.assistant.is_open;
     }
 
     pub fn assistant_window(&mut self, ctx: &egui::Context) {
-        self.assistant.receive();
         if !self.assistant.is_open {
             return;
         }
         let mut is_open = true;
-        egui::Window::new(tl("Connect to Claude"))
+        egui::Window::new(tl("Connect to AI"))
             .open(&mut is_open)
             .collapsible(false)
             .resizable(false)
             .pivot(Align2::CENTER_CENTER)
             .default_pos(self.canvas_area.center())
             .show(ctx, |ui| {
-                ui.set_width(WIDTH);
-                ui.spacing_mut().item_spacing.y = 6.0;
-                self.assistant_fields(ui);
+                // In a low window it scrolls.
+                egui::ScrollArea::vertical()
+                    .max_height(self.canvas_area.height() - 90.0)
+                    .show(ui, |ui| {
+                        ui.set_width(WIDTH);
+                        ui.spacing_mut().item_spacing.y = 6.0;
+                        self.assistant_fields(ui);
+                    });
             });
         self.assistant.is_open &= is_open;
     }
 
-    /// The folder that is offered: what was chosen, what is connected, or
-    /// where the open board is, or the last one.
+    /// The folder that is offered: what was chosen, or where the open board
+    /// is, or the last one.
     fn assistant_folder(&self) -> Option<PathBuf> {
-        let chosen = self.assistant.folder.as_deref();
-        let chosen = chosen.or_else(|| self.assistant.connected());
         let last = self.settings.recent.first();
         let around = self.doc.path.as_ref().or(last);
+        let chosen = self.assistant.folder.as_deref();
         chosen
             .or_else(|| around.and_then(|board| board.parent()))
             .map(Path::to_owned)
@@ -171,27 +89,34 @@ impl App {
 
     fn assistant_fields(&mut self, ui: &mut Ui) {
         ui.label(tl(
-            "Ask Claude about your boards: what is written on them and where, what was done \
+            "Ask an AI about your boards: what is written on them and where, what was done \
              when, and what the pictures show.",
         ));
-        let Some(known) = &self.assistant.known else {
-            ui.spinner();
-            return;
-        };
-        let (app, code) = (known.app.clone(), known.code.clone());
-        if (&app, &code) == (&State::Absent, &State::Absent) {
-            ui.add_space(6.0);
-            ui.label(tl("Claude is not on this computer yet."));
-            ui.hyperlink_to(tl("Get the Claude app"), "https://claude.ai/download");
-            return;
+        heading(ui, tl("AI apps with MCP"));
+        self.assistant_connection(ui);
+        heading(ui, tl("Any other AI"));
+        ui.label(tl(
+            "Copy everything written on this board and paste it in the AI. The pictures do not \
+             go along.",
+        ));
+        if ui.button(tl("Copy Board Text")).clicked() {
+            let words = tell::read(self.doc.editor.board());
+            self.clipboard.set_text(&words);
+            self.say(tl("Copied. Paste it in the AI."));
         }
+        self.assistant_examples(ui);
+        ui.add_space(6.0);
+        ui.separator();
+        ui.label(faint(tl(
+            "An AI app reads the saved file, so save first. It cannot change a board. What it \
+             reads goes to that AI, like anything you write there.",
+        )));
+    }
+
+    fn assistant_connection(&mut self, ui: &mut Ui) {
         let folder = self.assistant_folder();
-        let is_waiting = self.assistant.waiting.is_some();
-        ui.add_space(8.0);
-        ui.label(RichText::new(tl("Boards that Claude may read")).strong());
         ui.horizontal(|ui| {
-            let choose = ui.add_enabled(!is_waiting, egui::Button::new(tl("Choose…")));
-            if choose.clicked() && !self.is_alone {
+            if ui.button(tl("Choose…")).clicked() && !self.is_alone {
                 let mut dialog = rfd::FileDialog::new();
                 if let Some(folder) = &folder {
                     dialog = dialog.set_directory(folder);
@@ -205,20 +130,17 @@ impl App {
                 None => tl("No folder chosen").to_owned(),
             };
             // The end says which folder it is, so the beginning gives way.
-            let label = egui::Label::new(&text).wrap_mode(egui::TextWrapMode::Truncate);
             let name = folder.as_ref().and_then(|folder| folder.file_name());
             let shown = match name {
-                Some(name) if text.chars().count() > 48 => egui::Label::new(format!(
-                    "…{}{}",
-                    std::path::MAIN_SEPARATOR,
-                    name.to_string_lossy()
-                ))
-                .wrap_mode(egui::TextWrapMode::Truncate),
-                _ => label,
+                Some(name) if text.chars().count() > 48 => {
+                    let name = name.to_string_lossy();
+                    format!("…{}{name}", std::path::MAIN_SEPARATOR)
+                }
+                _ => text.clone(),
             };
-            ui.add(shown).on_hover_text(text);
+            ui.add(egui::Label::new(shown).wrap_mode(egui::TextWrapMode::Truncate))
+                .on_hover_text(text);
         });
-        let faint = |text: &str| RichText::new(text).small().color(FAINT);
         ui.label(faint(tl(
             "All boards in this folder, and in the folders inside it.",
         )));
@@ -228,75 +150,35 @@ impl App {
             let words = tl("The board that is open is not in this folder.");
             ui.label(RichText::new(words).small().color(WARNING));
         }
-
-        ui.add_space(8.0);
-        egui::Grid::new("claude")
-            .num_columns(2)
-            .spacing(vec2(24.0, 6.0))
-            .show(ui, |ui| {
-                for (name, state) in [(tl("Claude app"), &app), ("Claude Code", &code)] {
-                    ui.label(name);
-                    match state {
-                        State::Absent => ui.label(RichText::new(tl("Not installed")).color(FAINT)),
-                        State::Off => ui.label(RichText::new(tl("Not connected")).color(FAINT)),
-                        State::On(_) => ui.label(RichText::new(tl("✔ Connected")).color(GOOD)),
-                    };
-                    ui.end_row();
-                }
-            });
-        ui.add_space(4.0);
-        let is_on = |state: &State| match (state, &folder) {
-            (State::Absent, _) => true,
-            (State::On(now), Some(folder)) => now == folder,
-            _ => false,
+        ui.label(tl(
+            "Paste this in the settings of the AI app, where it says MCP. Then close the app \
+             completely and open it again.",
+        ));
+        let Some(program) = connect::program() else {
+            let words = tl(
+                "The part of BoardCraft that the AI talks to is missing. Install BoardCraft \
+                 again.",
+            );
+            ui.label(RichText::new(words).color(WARNING));
+            return;
         };
-        let is_done = is_on(&app) && is_on(&code);
-        let is_connected = self.assistant.connected().is_some();
         ui.horizontal(|ui| {
-            if is_waiting {
-                ui.spinner();
-                return;
-            }
-            if !is_done {
-                let words = if is_connected && self.assistant.folder.is_some() {
-                    tl("Use This Folder")
-                } else {
-                    tl("Connect")
-                };
-                let button = egui::Button::new(words)
-                    .fill(ACCENT.gamma_multiply(0.6))
-                    .min_size(vec2(120.0, 30.0));
-                let clicked = ui.add_enabled(folder.is_some(), button).clicked();
-                if let Some(folder) = folder.clone().filter(|_| clicked) {
-                    self.assistant.is_new = true;
-                    let order = Order::Connect(folder);
-                    self.assistant.send(ui.ctx(), order, self.is_alone);
+            let folder = folder.unwrap_or_default();
+            let is_ready = !folder.as_os_str().is_empty();
+            let settings = egui::Button::new(tl("Copy Settings")).fill(ACCENT.gamma_multiply(0.6));
+            let command = egui::Button::new(tl("Copy Command"));
+            for (button, text) in [
+                (settings, connect::settings(&program, &folder)),
+                (command, connect::command(&program, &folder)),
+            ] {
+                let button = button.min_size(vec2(120.0, 30.0));
+                let button = ui.add_enabled(is_ready, button).on_hover_text(&text);
+                if button.clicked() {
+                    self.clipboard.set_text(&text);
+                    self.say(tl("Copied. Paste it in the AI."));
                 }
-            }
-            if is_connected && ui.button(tl("Disconnect")).clicked() {
-                self.assistant.is_new = false;
-                self.assistant.folder = None;
-                let order = Order::Disconnect;
-                self.assistant.send(ui.ctx(), order, self.is_alone);
             }
         });
-        if let Some(error) = &self.assistant.error {
-            ui.label(RichText::new(error).color(WARNING));
-        }
-        if is_done && is_connected {
-            if self.assistant.is_new {
-                let words =
-                    tl("Close Claude completely and open it again, so that it sees the boards.");
-                ui.label(RichText::new(words).color(WARNING));
-            }
-            self.assistant_examples(ui);
-        }
-        ui.add_space(6.0);
-        ui.separator();
-        ui.label(faint(
-            "Claude reads the saved file, so save first. It cannot change a board. What it \
-             reads goes to Claude, like anything you write there.",
-        ));
     }
 
     fn assistant_examples(&mut self, ui: &mut Ui) {
@@ -313,15 +195,14 @@ impl App {
                 .map(|item| item.text("title").trim());
             groups.find(|title| !title.is_empty()).map(str::to_owned)
         };
-        ui.add_space(8.0);
-        ui.label(RichText::new(tl("Then ask Claude, for example")).strong());
+        heading(ui, tl("Then ask, for example"));
         for example in examples(board.as_deref(), group.as_deref()) {
             let button = egui::Button::new(&example)
                 .wrap_mode(egui::TextWrapMode::Truncate)
                 .min_size(vec2(WIDTH, 26.0));
             if ui.add(button).on_hover_text(tl("Copy")).clicked() {
                 self.clipboard.set_text(&example);
-                self.say(tl("Copied. Paste it in Claude."));
+                self.say(tl("Copied. Paste it in the AI."));
             }
         }
     }

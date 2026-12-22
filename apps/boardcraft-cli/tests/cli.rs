@@ -135,7 +135,6 @@ fn mistakes_are_said_and_change_nothing() {
         (&["overview"], 2),
         (&["connect"], 2),
         (&["connect", "no folder"], 1),
-        (&["disconnect", "now"], 2),
         (&["mcp"], 2),
         (&["mcp", "--automation-read-root", "."], 2),
         (&["mcp", "--automation-write-root", "."], 2),

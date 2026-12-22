@@ -102,7 +102,7 @@
 	Same Width	Azonos szélesség
 	Same Size	Azonos méret
 	Pick a Colour from the Board	Szín felvétele a tábláról
-	Connect to Claude…	Kapcsolódás a Claude-hoz…
+	Connect to AI…	Kapcsolódás AI-hoz…
 	Shortcuts	Gyorsbillentyűk
 	About BoardCraft	A BoardCraft névjegye
 	File	Fájl
@@ -131,32 +131,29 @@
 	Turn	Forgatás
 	Reset	Visszaállít
 	Make Equal	Egyformára
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Hiányzik a BoardCraft azon része, amellyel Claude beszél. Telepítsd újra a BoardCraftot.
 	my last board	a legutóbbi táblám
 	Give me an overview of {board}	Adj áttekintést erről: {board}
 	What changed on {board} this month?	Mi változott ebben a hónapban itt: {board}?
 	What is still to do on {board}?	Mi van még hátra itt: {board}?
 	Describe the pictures in "{group}" on {board}	Írd le a képeket a "{group}" csoportban itt: {board}
 	Describe the pictures on {board}	Írd le a képeket itt: {board}
-	Connect to Claude	Kapcsolódás a Claude-hoz
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Kérdezd Claude-ot a tábláidról: mi van rájuk írva és hol, mi mikor készült, és mit mutatnak a képek.
-	Claude is not on this computer yet.	A Claude még nincs ezen a számítógépen.
-	Get the Claude app	A Claude alkalmazás letöltése
-	Boards that Claude may read	Táblák, amelyeket a Claude olvashat
+	Connect to AI	Kapcsolódás AI-hoz
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	Kérdezz egy AI-t a tábláidról: mi van rájuk írva és hol, mi mikor készült, és mit mutatnak a képek.
+	AI apps with MCP	AI-alkalmazások MCP-vel
+	Any other AI	Bármely más AI
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Másold ki mindazt, ami erre a táblára van írva, és illeszd be az AI-ba. A képek nem kerülnek bele.
+	Copy Board Text	Tábla szövegének másolása
+	Copied. Paste it in the AI.	Másolva. Illeszd be az AI-ba.
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Az AI-alkalmazás a mentett fájlt olvassa, ezért előbb ments. A táblát nem tudja módosítani. Amit elolvas, ahhoz az AI-hoz kerül, mint bármi, amit oda írsz.
 	Choose…	Választás…
 	No folder chosen	Nincs mappa kiválasztva
 	All boards in this folder, and in the folders inside it.	Minden tábla ebben a mappában és a benne lévő mappákban.
 	The board that is open is not in this folder.	A megnyitott tábla nincs ebben a mappában.
-	Claude app	Claude alkalmazás
-	Not installed	Nincs telepítve
-	Not connected	Nincs kapcsolódva
-	✔ Connected	✔ Kapcsolódva
-	Use This Folder	Ennek a mappának a használata
-	Connect	Kapcsolódás
-	Disconnect	Leválasztás
-	Close Claude completely and open it again, so that it sees the boards.	Zárd be teljesen a Claude-ot, majd nyisd meg újra, hogy lássa a táblákat.
-	Then ask Claude, for example	Ezután kérdezd a Claude-ot, például
-	Copied. Paste it in Claude.	Másolva. Illeszd be a Claude-ba.
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Illeszd be ezt az AI-alkalmazás beállításaiba, ahol az MCP szerepel. Utána zárd be teljesen az alkalmazást, és nyisd meg újra.
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Hiányzik a BoardCraft azon része, amellyel az AI beszél. Telepítsd újra a BoardCraftot.
+	Copy Settings	Beállítások másolása
+	Copy Command	Parancs másolása
+	Then ask, for example	Utána kérdezd például
 	Page {count}	{count}. oldal
 	Unlock Group	Csoport feloldása
 	Open Recent	Legutóbbiak megnyitása
@@ -305,6 +302,7 @@
 	Not plugged in	Nincs csatlakoztatva
 	Not on this system yet	Ezen a rendszeren még nem érhető el
 	Found, but another program keeps it	Megvan, de másik program használja
+	✔ Connected	✔ Kapcsolódva
 	Zoom by	Nagyítás módja
 	Pushing and pulling	Tolás és húzás
 	Lifting and pressing	Emelés és lenyomás

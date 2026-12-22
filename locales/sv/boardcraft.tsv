@@ -102,7 +102,7 @@
 	Same Width	Samma bredd
 	Same Size	Samma storlek
 	Pick a Colour from the Board	Hämta en färg från tavlan
-	Connect to Claude…	Anslut till Claude…
+	Connect to AI…	Anslut till AI…
 	Shortcuts	Kortkommandon
 	About BoardCraft	Om BoardCraft
 	File	Arkiv
@@ -131,32 +131,29 @@
 	Turn	Rotera
 	Reset	Återställ
 	Make Equal	Gör lika
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Den del av BoardCraft som Claude talar med saknas. Installera BoardCraft igen.
 	my last board	min senaste tavla
 	Give me an overview of {board}	Ge mig en översikt över {board}
 	What changed on {board} this month?	Vad har ändrats på {board} den här månaden?
 	What is still to do on {board}?	Vad återstår att göra på {board}?
 	Describe the pictures in "{group}" on {board}	Beskriv bilderna i "{group}" på {board}
 	Describe the pictures on {board}	Beskriv bilderna på {board}
-	Connect to Claude	Anslut till Claude
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Fråga Claude om dina tavlor: vad som står på dem och var, vad som gjordes när och vad bilderna visar.
-	Claude is not on this computer yet.	Claude finns inte på den här datorn än.
-	Get the Claude app	Hämta Claude-appen
-	Boards that Claude may read	Tavlor som Claude får läsa
+	Connect to AI	Anslut till AI
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	Fråga en AI om dina tavlor: vad som står på dem och var, vad som gjordes när och vad bilderna visar.
+	AI apps with MCP	AI-appar med MCP
+	Any other AI	Vilken annan AI som helst
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Kopiera allt som står på den här tavlan och klistra in det i AI:n. Bilderna följer inte med.
+	Copy Board Text	Kopiera tavlans text
+	Copied. Paste it in the AI.	Kopierat. Klistra in i AI:n.
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	En AI-app läser den sparade filen, så spara först. Den kan inte ändra en tavla. Det den läser går till den AI:n, som allt annat du skriver där.
 	Choose…	Välj…
 	No folder chosen	Ingen mapp vald
 	All boards in this folder, and in the folders inside it.	Alla tavlor i den här mappen och i mapparna i den.
 	The board that is open is not in this folder.	Den öppna tavlan ligger inte i den här mappen.
-	Claude app	Claude-appen
-	Not installed	Inte installerad
-	Not connected	Inte ansluten
-	✔ Connected	✔ Ansluten
-	Use This Folder	Använd den här mappen
-	Connect	Anslut
-	Disconnect	Koppla från
-	Close Claude completely and open it again, so that it sees the boards.	Stäng Claude helt och öppna det igen, så att det ser tavlorna.
-	Then ask Claude, for example	Fråga sedan Claude, till exempel
-	Copied. Paste it in Claude.	Kopierat. Klistra in det i Claude.
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Klistra in detta i AI-appens inställningar, där det står MCP. Stäng sedan appen helt och öppna den igen.
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Den del av BoardCraft som AI:n talar med saknas. Installera BoardCraft igen.
+	Copy Settings	Kopiera inställningar
+	Copy Command	Kopiera kommando
+	Then ask, for example	Fråga sedan till exempel
 	Page {count}	Sida {count}
 	Unlock Group	Lås upp grupp
 	Open Recent	Öppna senaste
@@ -305,6 +302,7 @@
 	Not plugged in	Inte ansluten till datorn
 	Not on this system yet	Finns inte på det här systemet än
 	Found, but another program keeps it	Hittad, men ett annat program använder den
+	✔ Connected	✔ Ansluten
 	Zoom by	Zooma genom att
 	Pushing and pulling	Trycka och dra
 	Lifting and pressing	Lyfta och trycka ned

@@ -160,16 +160,25 @@ O último faz um `quadro.bcraft` ao lado, ou o contrário se lhe deres um
 Os comandos que mudam um quadro (`add-note`, `add-picture`, `compact`)
 pedem que ele esteja fechado em todas as janelas.
 
-## Perguntar ao Claude
+## Perguntar a uma IA
 
-1. Carrega no **balão com a estrela**, no fim da barra de ferramentas, ou em
-   **Help → Connect to Claude**.
-2. Escolhe a pasta dos quadros e carrega em **Connect**. Liga a app do Claude
-   e o Claude Code deste computador.
-3. Fecha o Claude por completo e volta a abri-lo.
-4. Pergunta-lhe o que quiseres. O painel tem exemplos: um clique copia-os.
+O **balão com a estrela**, no fim da barra de ferramentas, ou **Help →
+Connect to AI**. Serve qualquer IA, de uma de duas maneiras.
 
-O que o Claude consegue ver:
+**Apps de IA com MCP.** O MCP é a forma comum de ligar um programa a uma IA,
+e muitas apps já a têm. Assim, a IA lê os quadros sozinha e vê as imagens.
+
+1. Escolhe a pasta dos quadros.
+2. Carrega em **Copy Settings** e cola nas definições da app de IA, onde diz
+   MCP. Se a app pedir antes um comando, usa **Copy Command**.
+3. Fecha a app de IA por completo e volta a abri-la.
+
+**Qualquer outra IA.** Carrega em **Copy Board Text** e cola na conversa. Vai
+tudo o que está escrito no quadro aberto, sem as imagens.
+
+Depois pergunta o que quiseres. O painel tem exemplos: um clique copia-os.
+
+O que uma app ligada por MCP consegue ver:
 
 - **O mapa do quadro:** páginas, grupos, quanto há em cada um, o que querem
   dizer as cores da legenda e em que meses se trabalhou.
@@ -180,10 +189,10 @@ O que o Claude consegue ver:
   vez, recortadas como no quadro, sem o que foi desenhado por cima.
 
 Só lê, e só dentro da pasta escolhida. Lê o ficheiro gravado, por isso grava
-primeiro. O que lê vai para o Claude, como o que lá escreves.
+primeiro. O que lê vai para essa IA, como o que lá escreves.
 
-**Disconnect**, no mesmo painel, desfaz a ligação. Pela linha de comandos é
-`boardcraft-cli connect PASTA` e `boardcraft-cli disconnect`.
+Para desfazer a ligação, apaga "boardcraft" nas definições da app de IA. Pela
+linha de comandos, `boardcraft-cli connect PASTA` mostra o que colar.
 
-Para instalar uma versão nova do BoardCraft, fecha antes o Claude: enquanto
-está ligado, tem o `boardcraft-cli.exe` aberto.
+Para instalar uma versão nova do BoardCraft, fecha antes a app de IA:
+enquanto está ligada, tem o `boardcraft-cli.exe` aberto.

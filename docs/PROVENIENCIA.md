@@ -18,7 +18,7 @@ Serve para mostrar, a quem perguntar (o ArtCraft, por exemplo), que o código
 
 | Data | Fonte | O que é | Notas |
 |---|---|---|---|
-| 2026-12-04 | Documento de design do Blackboard 18.5 (`docs/DOCUMENTO-DE-DESIGN.md` no repositório dele) | Escrito pelo autor com o Claude: o que o programa faz e porquê, sem código | Especificação do comportamento. Não vai neste repositório |
+| 2026-12-04 | Documento de design do Blackboard 18.5 (`docs/DOCUMENTO-DE-DESIGN.md` no repositório dele) | Escrito pelo autor com a ajuda de IA: o que o programa faz e porquê, sem código | Especificação do comportamento. Não vai neste repositório |
 | 2026-12-04 | `docs/FILE-FORMAT.md` | Formato `.blk`, descrito a partir de ficheiros reais e de experiências com o programa | Interoperabilidade |
 | 2026-12-04 | `amostra/sample.blk`, `sample-rows.json` | Quadro de exemplo gravado pelo Blackboard 18.5. As imagens são gradientes gerados para o efeito. | Ficheiros de teste |
 

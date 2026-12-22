@@ -600,7 +600,7 @@ impl App {
             Command::SameSize => self.make_equal(&scene, &chosen, Match::Size),
             Command::PickColor => self.tool = Tool::PickColor,
 
-            Command::Assistant => self.open_assistant(ctx),
+            Command::Assistant => self.open_assistant(),
             Command::Hints => self.panels.hints = !self.panels.hints,
             Command::About => self.panels.about = !self.panels.about,
             _ => {}

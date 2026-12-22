@@ -102,7 +102,7 @@
 	Same Width	Zelfde breedte
 	Same Size	Zelfde grootte
 	Pick a Colour from the Board	Kleur van het bord kiezen
-	Connect to Claude…	Verbinden met Claude…
+	Connect to AI…	Verbinden met AI…
 	Shortcuts	Sneltoetsen
 	About BoardCraft	Over BoardCraft
 	File	Bestand
@@ -131,32 +131,29 @@
 	Turn	Draaien
 	Reset	Opnieuw instellen
 	Make Equal	Gelijk maken
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Het deel van BoardCraft waarmee Claude praat, ontbreekt. Installeer BoardCraft opnieuw.
 	my last board	mijn laatste bord
 	Give me an overview of {board}	Geef me een overzicht van {board}
 	What changed on {board} this month?	Wat is er deze maand veranderd op {board}?
 	What is still to do on {board}?	Wat moet er nog gebeuren op {board}?
 	Describe the pictures in "{group}" on {board}	Beschrijf de afbeeldingen in "{group}" op {board}
 	Describe the pictures on {board}	Beschrijf de afbeeldingen op {board}
-	Connect to Claude	Verbinden met Claude
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Vraag Claude naar je borden: wat erop staat en waar, wat wanneer is gedaan en wat de afbeeldingen laten zien.
-	Claude is not on this computer yet.	Claude staat nog niet op deze computer.
-	Get the Claude app	De Claude-app downloaden
-	Boards that Claude may read	Borden die Claude mag lezen
+	Connect to AI	Verbinden met AI
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	Vraag een AI naar je borden: wat erop staat en waar, wat wanneer is gedaan en wat de afbeeldingen laten zien.
+	AI apps with MCP	AI-apps met MCP
+	Any other AI	Elke andere AI
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Kopieer alles wat op dit bord staat en plak het in de AI. De afbeeldingen gaan niet mee.
+	Copy Board Text	Tekst van het bord kopiëren
+	Copied. Paste it in the AI.	Gekopieerd. Plak het in de AI.
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Een AI-app leest het opgeslagen bestand, dus sla eerst op. Hij kan een bord niet wijzigen. Wat hij leest gaat naar die AI, net als alles wat je daar schrijft.
 	Choose…	Kiezen…
 	No folder chosen	Geen map gekozen
 	All boards in this folder, and in the folders inside it.	Alle borden in deze map en in de mappen daarin.
 	The board that is open is not in this folder.	Het geopende bord staat niet in deze map.
-	Claude app	Claude-app
-	Not installed	Niet geïnstalleerd
-	Not connected	Niet verbonden
-	✔ Connected	✔ Verbonden
-	Use This Folder	Deze map gebruiken
-	Connect	Verbinden
-	Disconnect	Verbinding verbreken
-	Close Claude completely and open it again, so that it sees the boards.	Sluit Claude helemaal af en open het opnieuw, zodat het de borden ziet.
-	Then ask Claude, for example	Vraag Claude dan bijvoorbeeld
-	Copied. Paste it in Claude.	Gekopieerd. Plak het in Claude.
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Plak dit in de instellingen van de AI-app, waar MCP staat. Sluit de app daarna helemaal en open hem opnieuw.
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Het deel van BoardCraft waarmee de AI praat, ontbreekt. Installeer BoardCraft opnieuw.
+	Copy Settings	Instellingen kopiëren
+	Copy Command	Opdracht kopiëren
+	Then ask, for example	Vraag daarna bijvoorbeeld
 	Page {count}	Pagina {count}
 	Unlock Group	Groep ontgrendelen
 	Open Recent	Recente openen
@@ -305,6 +302,7 @@
 	Not plugged in	Niet aangesloten
 	Not on this system yet	Nog niet beschikbaar op dit systeem
 	Found, but another program keeps it	Gevonden, maar een ander programma houdt hem bezet
+	✔ Connected	✔ Verbonden
 	Zoom by	Zoomen door
 	Pushing and pulling	Duwen en trekken
 	Lifting and pressing	Optillen en indrukken

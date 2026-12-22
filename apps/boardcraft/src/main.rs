@@ -107,7 +107,8 @@ impl Options {
                 Some(other) if other.starts_with("--") => {
                     return Err(format!("unknown option \"{other}\""));
                 }
-                _ => options.board = Some(word.into()),
+                // Whole, as it is kept among the recent boards and told to others.
+                _ => options.board = Some(std::path::absolute(&word).unwrap_or(word.into())),
             }
         }
         Ok(options)

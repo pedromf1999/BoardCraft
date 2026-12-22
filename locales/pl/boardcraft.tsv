@@ -102,7 +102,7 @@
 	Same Width	Ta sama szerokość
 	Same Size	Ten sam rozmiar
 	Pick a Colour from the Board	Pobierz kolor z tablicy
-	Connect to Claude…	Połącz z Claude…
+	Connect to AI…	Połącz z AI…
 	Shortcuts	Skróty
 	About BoardCraft	O programie BoardCraft
 	File	Plik
@@ -131,32 +131,29 @@
 	Turn	Obróć
 	Reset	Resetuj
 	Make Equal	Wyrównaj rozmiary
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Brakuje części BoardCraft, z którą rozmawia Claude. Zainstaluj BoardCraft ponownie.
 	my last board	mojej ostatniej tablicy
 	Give me an overview of {board}	Przedstaw mi w skrócie, co jest na {board}
 	What changed on {board} this month?	Co się zmieniło na {board} w tym miesiącu?
 	What is still to do on {board}?	Co zostało do zrobienia na {board}?
 	Describe the pictures in "{group}" on {board}	Opisz obrazy w "{group}" na {board}
 	Describe the pictures on {board}	Opisz obrazy na {board}
-	Connect to Claude	Połącz z Claude
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Pytaj Claude o swoje tablice: co jest na nich napisane i gdzie, co i kiedy zrobiono oraz co widać na obrazach.
-	Claude is not on this computer yet.	Na tym komputerze nie ma jeszcze Claude.
-	Get the Claude app	Pobierz aplikację Claude
-	Boards that Claude may read	Tablice, które Claude może czytać
+	Connect to AI	Połącz z AI
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	Pytaj AI o swoje tablice: co jest na nich napisane i gdzie, co i kiedy zrobiono oraz co widać na obrazach.
+	AI apps with MCP	Aplikacje AI z MCP
+	Any other AI	Każda inna AI
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Skopiuj wszystko, co jest napisane na tej tablicy, i wklej do AI. Obrazy nie są dołączane.
+	Copy Board Text	Kopiuj tekst tablicy
+	Copied. Paste it in the AI.	Skopiowano. Wklej do AI.
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Aplikacja AI czyta zapisany plik, więc najpierw zapisz. Nie może zmienić tablicy. To, co przeczyta, trafia do tej AI, tak jak wszystko, co tam piszesz.
 	Choose…	Wybierz…
 	No folder chosen	Nie wybrano folderu
 	All boards in this folder, and in the folders inside it.	Wszystkie tablice w tym folderze i jego podfolderach.
 	The board that is open is not in this folder.	Otwartej tablicy nie ma w tym folderze.
-	Claude app	Aplikacja Claude
-	Not installed	Nie zainstalowano
-	Not connected	Nie połączono
-	✔ Connected	✔ Połączono
-	Use This Folder	Użyj tego folderu
-	Connect	Połącz
-	Disconnect	Rozłącz
-	Close Claude completely and open it again, so that it sees the boards.	Zamknij Claude całkowicie i otwórz ponownie, aby zobaczył tablice.
-	Then ask Claude, for example	Potem zapytaj Claude, na przykład
-	Copied. Paste it in Claude.	Skopiowano. Wklej w Claude.
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Wklej to w ustawieniach aplikacji AI, tam gdzie jest MCP. Potem całkowicie zamknij aplikację i otwórz ją ponownie.
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Brakuje części BoardCraft, z którą rozmawia AI. Zainstaluj BoardCraft ponownie.
+	Copy Settings	Kopiuj ustawienia
+	Copy Command	Kopiuj polecenie
+	Then ask, for example	Potem zapytaj na przykład
 	Page {count}	Strona {count}
 	Unlock Group	Odblokuj grupę
 	Open Recent	Otwórz ostatnie
@@ -305,6 +302,7 @@
 	Not plugged in	Nie podłączono
 	Not on this system yet	Jeszcze niedostępne w tym systemie
 	Found, but another program keeps it	Znaleziono, ale zajmuje ją inny program
+	✔ Connected	✔ Połączono
 	Zoom by	Powiększanie przez
 	Pushing and pulling	Pchanie i ciągnięcie
 	Lifting and pressing	Unoszenie i naciskanie

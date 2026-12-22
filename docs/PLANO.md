@@ -51,7 +51,7 @@ Como se usa: `docs/COMO-USAR.md`.
   movimentos inventados.
 - Colar uma ligação verdadeira do Outlook, e ver se o assunto vem com ela.
 - Arrastar imagens de uma pasta: devem cair onde se largam.
-- Perguntar ao Claude sobre um quadro real, já ligado, na app e no Claude Code.
+- Perguntar a uma IA sobre um quadro real: por MCP, e com o texto colado.
 
 A ortografia (3.2 do documento de design) está feita, com o leitor do
 ArtCraft (`craft-proof`). O português abre em 40 ms e procurar erros na
@@ -86,14 +86,17 @@ foi a caneta ou um dedo, pergunta-se à parte segura do Windows
 As 30 línguas (`locales/`) usam o `craft-i18n` do ArtCraft, com o inglês como
 chave. Um teste confirma que todas têm as mesmas frases.
 
-O Claude liga-se num painel (Help → Connect to Claude, e na barra). O que
-faz está em `board_core::connect`, igual na linha de comandos. O autor pediu a
+Qualquer IA pode ler os quadros (Help → Connect to AI, e na barra). As apps
+com MCP levam uma ligação que se cola nas definições delas; às outras
+copia-se o texto do quadro. O autor decidiu a 22 de dezembro de 2026 que o
+programa não nomeia nenhuma IA, por isso não escreve nas definições de
+nenhuma. A ligação faz-se em `board_core::connect`, igual na linha de comandos. O autor pediu a
 22 de dezembro de 2026 que o servidor soubesse tudo sobre o projeto: além
 das quatro perguntas do Blackboard, tem o mapa do quadro (`board_overview`)
 e mostra as imagens (`see_pictures`). No quadro real o mapa leva 0,5 s, ler tudo
 0,3 s e 8 imagens 0,4 s. Só 10 elementos e os 110 grupos têm data nesse
 quadro; aos outros 784 não se inventa uma. O servidor continua a não mudar
-nada: escrever nos quadros as descrições que o Claude faz seria outro passo,
+nada: escrever nos quadros as descrições que a IA faz seria outro passo,
 a decidir com o autor.
 
 O caminho do texto escolhido foi o (c): as letras são desenhadas pelo egui,

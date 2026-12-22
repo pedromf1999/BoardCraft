@@ -102,7 +102,7 @@
 	Same Width	Ista širina
 	Same Size	Ista veličina
 	Pick a Colour from the Board	Uzmi boju s ploče
-	Connect to Claude…	Poveži s Claude…
+	Connect to AI…	Poveži s AI…
 	Shortcuts	Prečice
 	About BoardCraft	O programu BoardCraft
 	File	Datoteka
@@ -131,32 +131,29 @@
 	Turn	Okreni
 	Reset	Vrati na početno
 	Make Equal	Izjednači
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Nedostaje dio BoardCrafta s kojim Claude razgovara. Ponovo instalirajte BoardCraft.
 	my last board	moja posljednja ploča
 	Give me an overview of {board}	Daj mi pregled ploče {board}
 	What changed on {board} this month?	Šta se ovaj mjesec promijenilo na ploči {board}?
 	What is still to do on {board}?	Šta još treba uraditi na ploči {board}?
 	Describe the pictures in "{group}" on {board}	Opiši slike u "{group}" na ploči {board}
 	Describe the pictures on {board}	Opiši slike na ploči {board}
-	Connect to Claude	Poveži s Claude
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Pitajte Claude o svojim pločama: šta na njima piše i gdje, šta je kada urađeno i šta slike prikazuju.
-	Claude is not on this computer yet.	Claude još nije na ovom računaru.
-	Get the Claude app	Preuzmi aplikaciju Claude
-	Boards that Claude may read	Ploče koje Claude smije čitati
+	Connect to AI	Poveži s AI
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	Pitajte AI o svojim pločama: šta na njima piše i gdje, šta je kada urađeno i šta slike prikazuju.
+	AI apps with MCP	AI aplikacije s MCP-om
+	Any other AI	Bilo koji drugi AI
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Kopirajte sve što piše na ovoj ploči i zalijepite to u AI. Slike se ne prenose.
+	Copy Board Text	Kopiraj tekst ploče
+	Copied. Paste it in the AI.	Kopirano. Zalijepite u AI.
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	AI aplikacija čita sačuvanu datoteku, zato prvo sačuvajte. Ne može mijenjati ploču. Ono što pročita ide tom AI-ju, kao i sve što tamo pišete.
 	Choose…	Odaberi…
 	No folder chosen	Folder nije odabran
 	All boards in this folder, and in the folders inside it.	Sve ploče u ovom folderu i u folderima u njemu.
 	The board that is open is not in this folder.	Otvorena ploča nije u ovom folderu.
-	Claude app	Aplikacija Claude
-	Not installed	Nije instalirano
-	Not connected	Nije povezano
-	✔ Connected	✔ Povezano
-	Use This Folder	Koristi ovaj folder
-	Connect	Poveži
-	Disconnect	Prekini vezu
-	Close Claude completely and open it again, so that it sees the boards.	Potpuno zatvorite Claude i ponovo ga otvorite da vidi ploče.
-	Then ask Claude, for example	Zatim pitajte Claude, na primjer
-	Copied. Paste it in Claude.	Kopirano. Zalijepite u Claude.
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Zalijepite ovo u postavke AI aplikacije, gdje piše MCP. Zatim potpuno zatvorite aplikaciju i ponovo je otvorite.
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Nedostaje dio BoardCrafta s kojim AI razgovara. Ponovo instalirajte BoardCraft.
+	Copy Settings	Kopiraj postavke
+	Copy Command	Kopiraj naredbu
+	Then ask, for example	Zatim pitajte, na primjer
 	Page {count}	Stranica {count}
 	Unlock Group	Otključaj grupu
 	Open Recent	Otvori nedavno
@@ -305,6 +302,7 @@
 	Not plugged in	Nije priključen
 	Not on this system yet	Još nije dostupno na ovom sistemu
 	Found, but another program keeps it	Pronađen, ali ga koristi drugi program
+	✔ Connected	✔ Povezano
 	Zoom by	Zumiranje
 	Pushing and pulling	Guranjem i povlačenjem
 	Lifting and pressing	Podizanjem i pritiskanjem

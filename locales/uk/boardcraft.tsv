@@ -102,7 +102,7 @@
 	Same Width	Однакова ширина
 	Same Size	Однаковий розмір
 	Pick a Colour from the Board	Узяти колір із дошки
-	Connect to Claude…	Під’єднати до Claude…
+	Connect to AI…	Під’єднати до ШІ…
 	Shortcuts	Сполучення клавіш
 	About BoardCraft	Про BoardCraft
 	File	Файл
@@ -131,32 +131,29 @@
 	Turn	Повернути
 	Reset	Скинути
 	Make Equal	Зрівняти
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Немає частини BoardCraft, з якою спілкується Claude. Установіть BoardCraft знову.
 	my last board	моя остання дошка
 	Give me an overview of {board}	Дай мені огляд дошки {board}
 	What changed on {board} this month?	Що змінилося на дошці {board} цього місяця?
 	What is still to do on {board}?	Що ще треба зробити на дошці {board}?
 	Describe the pictures in "{group}" on {board}	Опиши зображення в "{group}" на дошці {board}
 	Describe the pictures on {board}	Опиши зображення на дошці {board}
-	Connect to Claude	Під’єднати до Claude
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Запитуйте Claude про свої дошки: що на них написано і де, що й коли зроблено та що на зображеннях.
-	Claude is not on this computer yet.	На цьому комп’ютері ще немає Claude.
-	Get the Claude app	Завантажити застосунок Claude
-	Boards that Claude may read	Дошки, які може читати Claude
+	Connect to AI	Під’єднати до ШІ
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	Запитуйте ШІ про свої дошки: що на них написано і де, що й коли зроблено та що на зображеннях.
+	AI apps with MCP	Застосунки ШІ з MCP
+	Any other AI	Будь-який інший ШІ
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Скопіюйте все, що написано на цій дошці, і вставте в ШІ. Зображення не копіюються.
+	Copy Board Text	Копіювати текст дошки
+	Copied. Paste it in the AI.	Скопійовано. Вставте в ШІ.
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Застосунок ШІ читає збережений файл, тому спершу збережіть. Змінити дошку він не може. Прочитане надходить до цього ШІ, як і все, що ви там пишете.
 	Choose…	Вибрати…
 	No folder chosen	Папку не вибрано
 	All boards in this folder, and in the folders inside it.	Усі дошки в цій папці та вкладених папках.
 	The board that is open is not in this folder.	Відкритої дошки немає в цій папці.
-	Claude app	Застосунок Claude
-	Not installed	Не встановлено
-	Not connected	Не під’єднано
-	✔ Connected	✔ Під’єднано
-	Use This Folder	Використати цю папку
-	Connect	Під’єднати
-	Disconnect	Від’єднати
-	Close Claude completely and open it again, so that it sees the boards.	Повністю закрийте Claude і відкрийте знову, щоб він побачив дошки.
-	Then ask Claude, for example	Потім запитайте Claude, наприклад
-	Copied. Paste it in Claude.	Скопійовано. Вставте в Claude.
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Вставте це в налаштування застосунку ШІ, де вказано MCP. Потім повністю закрийте застосунок і відкрийте його знову.
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Немає частини BoardCraft, з якою спілкується ШІ. Установіть BoardCraft знову.
+	Copy Settings	Копіювати налаштування
+	Copy Command	Копіювати команду
+	Then ask, for example	Потім запитайте, наприклад
 	Page {count}	Сторінка {count}
 	Unlock Group	Розблокувати групу
 	Open Recent	Відкрити нещодавні
@@ -305,6 +302,7 @@
 	Not plugged in	Не під’єднано
 	Not on this system yet	Поки недоступно в цій системі
 	Found, but another program keeps it	Знайдено, але її зайняла інша програма
+	✔ Connected	✔ Під’єднано
 	Zoom by	Масштаб змінює
 	Pushing and pulling	Штовхати й тягнути
 	Lifting and pressing	Піднімати й натискати

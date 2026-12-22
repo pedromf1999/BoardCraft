@@ -102,7 +102,7 @@
 	Same Width	Иста ширина
 	Same Size	Иста величина
 	Pick a Colour from the Board	Узми боју са табле
-	Connect to Claude…	Повежи са Claude…
+	Connect to AI…	Повежи са AI…
 	Shortcuts	Пречице
 	About BoardCraft	О програму BoardCraft
 	File	Фајл
@@ -131,32 +131,29 @@
 	Turn	Окрени
 	Reset	Врати
 	Make Equal	Изједначи
-	The part of BoardCraft that Claude talks to is missing. Install BoardCraft again.	Недостаје део BoardCraft-а са којим Claude разговара. Поново инсталирајте BoardCraft.
 	my last board	моја последња табла
 	Give me an overview of {board}	Дај ми преглед табле {board}
 	What changed on {board} this month?	Шта се овог месеца променило на табли {board}?
 	What is still to do on {board}?	Шта још треба урадити на табли {board}?
 	Describe the pictures in "{group}" on {board}	Опиши слике у "{group}" на табли {board}
 	Describe the pictures on {board}	Опиши слике на табли {board}
-	Connect to Claude	Повежи са Claude
-	Ask Claude about your boards: what is written on them and where, what was done when, and what the pictures show.	Питајте Claude о својим таблама: шта на њима пише и где, шта је када урађено и шта слике приказују.
-	Claude is not on this computer yet.	Claude још није на овом рачунару.
-	Get the Claude app	Преузми апликацију Claude
-	Boards that Claude may read	Табле које Claude сме да чита
+	Connect to AI	Повежи са AI
+	Ask an AI about your boards: what is written on them and where, what was done when, and what the pictures show.	Питајте AI о својим таблама: шта на њима пише и где, шта је када урађено и шта слике приказују.
+	AI apps with MCP	AI апликације са MCP
+	Any other AI	Било који други AI
+	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Копирајте све што пише на овој табли и налепите у AI. Слике се не преносе.
+	Copy Board Text	Копирај текст табле
+	Copied. Paste it in the AI.	Копирано. Налепите у AI.
+	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	AI апликација чита сачувану датотеку, зато прво сачувајте. Не може да мења таблу. Оно што прочита иде том AI, као и све што тамо пишете.
 	Choose…	Изабери…
 	No folder chosen	Фасцикла није изабрана
 	All boards in this folder, and in the folders inside it.	Све табле у овој фасцикли и у фасциклама у њој.
 	The board that is open is not in this folder.	Отворена табла није у овој фасцикли.
-	Claude app	Апликација Claude
-	Not installed	Није инсталирано
-	Not connected	Није повезано
-	✔ Connected	✔ Повезано
-	Use This Folder	Користи ову фасциклу
-	Connect	Повежи
-	Disconnect	Прекини везу
-	Close Claude completely and open it again, so that it sees the boards.	Потпуно затворите Claude и поново га отворите да види табле.
-	Then ask Claude, for example	Затим питајте Claude, на пример
-	Copied. Paste it in Claude.	Копирано. Налепите у Claude.
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Налепите ово у подешавања AI апликације, где пише MCP. Затим потпуно затворите апликацију и поново је отворите.
+	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Недостаје део BoardCraft-а са којим AI разговара. Поново инсталирајте BoardCraft.
+	Copy Settings	Копирај подешавања
+	Copy Command	Копирај наредбу
+	Then ask, for example	Затим питајте, на пример
 	Page {count}	Страница {count}
 	Unlock Group	Откључај групу
 	Open Recent	Отвори недавно
@@ -305,6 +302,7 @@
 	Not plugged in	Није прикључен
 	Not on this system yet	Још није доступно на овом систему
 	Found, but another program keeps it	Пронађен, али га користи други програм
+	✔ Connected	✔ Повезано
 	Zoom by	Зумирање
 	Pushing and pulling	Гурањем и повлачењем
 	Lifting and pressing	Подизањем и притискањем

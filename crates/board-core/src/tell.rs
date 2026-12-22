@@ -1,5 +1,5 @@
 //! A board told in words: what is written on it, where, and when. For the
-//! command line, and for Claude to answer questions about it.
+//! command line, and for an AI to answer questions about it.
 
 use std::collections::{BTreeMap, HashSet};
 use std::fmt::Write;
