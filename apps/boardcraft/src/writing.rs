@@ -654,7 +654,18 @@ pub fn paint_cursor(
             .to_vec()
     };
     let (from, to) = typing.selection();
-    let chosen = match typing.box_of_cells() {
+    let blocks = typing.box_of_cells();
+    // The cell that colours go to, when it is only one.
+    if let Some((block, at)) = typing.cell().filter(|_| blocks.is_none())
+        && let Some(cell) = laid
+            .cells
+            .iter()
+            .find(|cell| cell.block == block && cell.cell == at)
+    {
+        let line = egui::epaint::PathStroke::new(2.0, ACCENT);
+        painter.add(Shape::closed_line(place(&cell.rect), line));
+    }
+    let chosen = match blocks {
         Some((block, cells)) => {
             let is_in = |cell: &&board_core::layout::CellBox| {
                 cell.block == block && cells.contains(&cell.cell)

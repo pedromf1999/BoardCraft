@@ -477,6 +477,15 @@ impl App {
             _ => {}
         }
         self.menu_at = Some(mouse.on_board);
+        self.panels.cell_at = found.and_then(|found| {
+            let node = self.node_now(&scene, found.id)?;
+            let Look::Note { body, .. } = &*node.look else {
+                return None;
+            };
+            let at = node.to_board.inverse()?.apply(mouse.on_board);
+            let is_in_cell = body.cells.iter().any(|cell| holds(&cell.rect, at));
+            is_in_cell.then(|| (found.id, body.place_at(at)))
+        });
     }
 
     /// The box around the chosen elements.

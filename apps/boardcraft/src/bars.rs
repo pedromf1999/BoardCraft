@@ -255,9 +255,11 @@ impl App {
         }
         let ctx = response.ctx.clone();
         let mut run = None;
+        let mut in_cell = None;
         let shown = Popup::context_menu(response).show(|ui| {
             ui.set_min_width(230.0);
             let chosen = self.doc.editor.selection().len();
+            in_cell = self.cell_menu(ui);
             let mut lines: Vec<&[Command]> = Vec::new();
             if chosen > 0 {
                 lines.push(&[Command::Cut, Command::Copy, Command::Paste, Command::Delete]);
@@ -306,8 +308,11 @@ impl App {
         if let Some(command) = run {
             self.run(&ctx, command);
             self.menu_at = None;
+        } else if let Some(change) = in_cell {
+            self.change_cell(&ctx, change);
         } else if shown.is_none() && !response.secondary_clicked() {
             self.menu_at = None;
+            self.panels.cell_at = None;
         }
     }
 
@@ -759,7 +764,7 @@ impl App {
             color_button(ui, None, now, &recent, tl("Line colour"), None)
         {
             self.settings.line_color = color;
-            self.note_color_used(ui, color);
+            self.note_color_used(ui.ctx(), color);
         }
         let mut width = self.settings.line_width;
         if width_field(ui, &mut width) {
@@ -769,9 +774,9 @@ impl App {
     }
 
     /// Remembers a colour once the mouse lets go of the picker.
-    pub fn note_color_used(&mut self, ui: &Ui, color: Color) {
+    pub fn note_color_used(&mut self, ctx: &egui::Context, color: Color) {
         self.settings_changed = true;
-        if !ui.input(|input| input.pointer.any_down()) {
+        if !ctx.input(|input| input.pointer.any_down()) {
             self.settings.used_color(color);
         }
     }
@@ -1145,7 +1150,7 @@ impl App {
         match color_button(ui, Some(Icon::Ink), ink, &recent, tl("Text colour"), None) {
             Some(Picked::Color(color)) => {
                 self.color_words(&ctx, color);
-                self.note_color_used(ui, color);
+                self.note_color_used(ui.ctx(), color);
             }
             Some(Picked::None) | None => {}
         }
@@ -1160,7 +1165,7 @@ impl App {
         ) {
             Some(Picked::Color(color)) => {
                 self.highlight_words(&ctx, Some(color));
-                self.note_color_used(ui, color);
+                self.note_color_used(ui.ctx(), color);
             }
             Some(Picked::None) => self.highlight_words(&ctx, None),
             None => {}
@@ -1206,7 +1211,13 @@ impl App {
             *run = Some(Command::SpaceOut);
         }
         divider(ui);
-        self.element_color(ui, &ids, "box_color", tl("Note colour"));
+        // In a table the square colours the cells that are chosen. The note
+        // has it back when no cell is.
+        if self.is_in_cell() {
+            self.cell_color(ui);
+        } else {
+            self.element_color(ui, &ids, "box_color", tl("Note colour"));
+        }
         if ids.len() == 1 {
             if icon_button(ui, Icon::Title, false, &self.hint(Command::Title)).clicked() {
                 *run = Some(Command::Title);
@@ -1307,7 +1318,7 @@ impl App {
                 if key == "outline_color" {
                     self.show_outlines(ids);
                 }
-                self.note_color_used(ui, color);
+                self.note_color_used(ui.ctx(), color);
             }
             Some(Picked::None) => {
                 self.set_on(ids, "No Outline", "outline_width", 0.into());

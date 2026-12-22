@@ -270,6 +270,24 @@ fn a_column_is_chosen_as_in_a_spreadsheet() {
 }
 
 #[test]
+fn a_colour_goes_only_to_the_cell_with_the_cursor() {
+    let mut note = with_table();
+    let filled = |note: &Typing| -> Vec<Option<Color>> {
+        let cells = table(note).cells.iter();
+        cells.map(|cell| cell.background).collect()
+    };
+    note.put_cursor(place(3, 0), false);
+    note.color_cells(Some(GREY));
+    assert_eq!(filled(&note), [None, None, Some(GREY), None]);
+    // Selected letters inside it make no difference.
+    note.select(place(2, 0), place(2, 1));
+    note.color_cells(Some(GREY));
+    note.put_cursor(place(3, 1), false);
+    note.color_cells(None);
+    assert_eq!(filled(&note), [None, Some(GREY), None, None]);
+}
+
+#[test]
 fn rows_and_columns_change_places() {
     let mut note = with_table();
     assert!(!note.can_change_table(TableChange::MoveRowUp));

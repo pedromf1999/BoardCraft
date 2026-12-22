@@ -60,10 +60,15 @@ aparece no outro.
 
 O botão da tabela, na barra de ferramentas, pergunta o tamanho. **Alt+T** faz
 logo uma de 3 × 3. Com o cursor numa célula, a barra da nota ganha botões para
-juntar uma linha ou uma coluna e para a cor da célula. O resto está no botão
-da tabela dessa barra, ou no **botão direito** dentro da célula.
+juntar uma linha ou uma coluna. O resto está no botão da tabela dessa barra,
+ou no **botão direito** dentro da célula.
 
-- **Escolher células:** arrasta de uma para outra. Fica escolhido o retângulo
+- **Cor de uma célula:** clica nela até ter o contorno azul e usa o quadrado
+  de cor da barra. Ou, sem abrir a nota, **botão direito** na célula → **Cell
+  colour**.
+- **Cor da nota:** é o mesmo quadrado, quando nenhuma célula está escolhida.
+  **Esc** sai da tabela.
+- **Escolher várias células:** arrasta de uma para outra. Fica escolhido o retângulo
   entre as duas, como numa folha de cálculo. O menu também escolhe a linha, a
   coluna ou a tabela.
 - Cores, negrito, alinhamento, apagar e copiar aplicam-se a todas as células

@@ -4,7 +4,7 @@
 use board_core::board::Color;
 use board_core::geom::Point;
 use board_core::layout::{Laid, Place};
-use board_core::typing::{Cells, TableChange};
+use board_core::typing::{Cells, TableChange, Typing};
 use eframe::egui::{self, Color32, Popup, RichText, Sense, Stroke, StrokeKind, Ui, Vec2, vec2};
 
 use crate::app::App;
@@ -19,7 +19,7 @@ use crate::widgets::{Picked, color_button, color_menu, divider, icon_button};
 const MOST: (usize, usize) = (8, 8);
 
 /// What was chosen in the menu.
-enum Chosen {
+pub enum Chosen {
     Change(TableChange),
     Cells(Cells),
     CellColor(Option<Color>),
@@ -42,12 +42,11 @@ impl App {
         if writing.typing.cell().is_none() {
             return;
         }
-        let now = writing.typing.cell_color();
         let ctx = ui.ctx().clone();
         divider(ui);
         let button = icon_button(ui, Icon::Table, false, tl("Table"));
         let mut chosen = None;
-        Popup::menu(&button).show(|ui| chosen = self.table_menu(ui));
+        Popup::menu(&button).show(|ui| chosen = self.written_table_menu(ui));
         for (icon, change, name) in [
             (Icon::AddRow, TableChange::RowBelow, tl("Row Below")),
             (
@@ -60,24 +59,83 @@ impl App {
                 chosen = Some(Chosen::Change(change));
             }
         }
-        let recent = self.offered_colors();
-        let picked = color_button(
-            ui,
-            Some(Icon::CellColor),
-            now,
-            &recent,
-            tl("Cell colour"),
-            Some(tl("No Colour")),
-        );
-        if let Some(picked) = picked {
-            if let Picked::Color(color) = picked {
-                self.note_color_used(ui, color);
-            }
-            chosen = Some(Chosen::CellColor(color_of(picked)));
-        }
         if let Some(chosen) = chosen {
             self.change_the_table(&ctx, chosen);
         }
+    }
+
+    /// Whether the cursor is in a table.
+    pub fn is_in_cell(&self) -> bool {
+        let writing = self.writing.as_ref();
+        writing.is_some_and(|writing| writing.typing.cell().is_some())
+    }
+
+    /// The colour of the cell with the cursor, or of those selected.
+    pub fn cell_color(&mut self, ui: &mut Ui) {
+        let writing = self.writing.as_ref();
+        let now = writing.and_then(|writing| writing.typing.cell_color());
+        let recent = self.offered_colors();
+        let without = Some(tl("No Colour"));
+        let picked = color_button(ui, None, now, &recent, tl("Cell colour"), without);
+        if let Some(picked) = picked {
+            let ctx = ui.ctx().clone();
+            self.change_the_table(&ctx, Chosen::CellColor(color_of(picked)));
+        }
+    }
+
+    /// In the menu of a note that is only chosen: what goes for the cell
+    /// under the mouse.
+    pub fn cell_menu(&self, ui: &mut Ui) -> Option<Chosen> {
+        let (id, typing) = self.cell_under_menu()?;
+        let mut chosen = self.cell_color_menu(&typing, ui);
+        ui.menu_button(tl("Table"), |ui| {
+            if let Some(change) = self.table_menu(id, &typing, ui) {
+                chosen = Some(change);
+            }
+        });
+        ui.separator();
+        chosen
+    }
+
+    fn cell_under_menu(&self) -> Option<(i64, Typing)> {
+        let (id, place) = self.panels.cell_at?;
+        let is_chosen = self.doc.editor.selection() == [id];
+        let mut typing = self.words_of(id).filter(|_| is_chosen)?;
+        typing.put_cursor(place, false);
+        typing.table()?;
+        Some((id, typing))
+    }
+
+    /// Changes the table under the menu. A colour that is still being
+    /// chosen stays one step.
+    pub fn change_cell(&mut self, ctx: &egui::Context, chosen: Chosen) {
+        let Some((id, mut typing)) = self.cell_under_menu() else {
+            return;
+        };
+        let step = match chosen {
+            Chosen::CellColor(_) | Chosen::LineColor(_) => "Colour",
+            _ => "Write",
+        };
+        if let Chosen::CellColor(Some(color)) | Chosen::LineColor(Some(color)) = chosen {
+            self.note_color_used(ctx, color);
+        }
+        apply(&mut typing, chosen);
+        self.show_words(id, step, &typing);
+        if !ctx.input(|input| input.pointer.any_down()) {
+            self.doc.editor.finish();
+        }
+    }
+
+    fn cell_color_menu(&self, typing: &Typing, ui: &mut Ui) -> Option<Chosen> {
+        let recent = self.offered_colors();
+        let mut chosen = None;
+        ui.menu_button(tl("Cell colour"), |ui| {
+            let now = typing.cell_color();
+            if let Some(picked) = color_menu(ui, now, &recent, Some(tl("No Colour"))) {
+                chosen = Some(Chosen::CellColor(color_of(picked)));
+            }
+        });
+        chosen
     }
 
     /// The menu of the right button in a cell.
@@ -88,7 +146,7 @@ impl App {
         let mut chosen = None;
         let shown = Popup::context_menu(response).show(|ui| {
             ui.set_min_width(200.0);
-            chosen = self.table_menu(ui);
+            chosen = self.written_table_menu(ui);
         });
         if let Some(chosen) = chosen {
             self.change_the_table(&response.ctx, chosen);
@@ -116,8 +174,26 @@ impl App {
         true
     }
 
-    fn table_menu(&self, ui: &mut Ui) -> Option<Chosen> {
-        let typing = &self.writing.as_ref()?.typing;
+    fn written_table_menu(&self, ui: &mut Ui) -> Option<Chosen> {
+        let writing = self.writing.as_ref()?;
+        let mut chosen = None;
+        for (cells, name) in [
+            (Cells::Row, tl("Select Row")),
+            (Cells::Column, tl("Select Column")),
+            (Cells::All, tl("Select Table")),
+        ] {
+            if ui.button(name).clicked() {
+                chosen = Some(Chosen::Cells(cells));
+                ui.close();
+            }
+        }
+        ui.separator();
+        let color = self.cell_color_menu(&writing.typing, ui);
+        let change = self.table_menu(writing.id, &writing.typing, ui);
+        chosen.or(color).or(change)
+    }
+
+    fn table_menu(&self, id: i64, typing: &Typing, ui: &mut Ui) -> Option<Chosen> {
         let table = typing.table()?;
         let mut chosen = None;
         let changes =
@@ -130,24 +206,7 @@ impl App {
                     }
                 }
             };
-        for (cells, name) in [
-            (Cells::Row, tl("Select Row")),
-            (Cells::Column, tl("Select Column")),
-            (Cells::All, tl("Select Table")),
-        ] {
-            if ui.button(name).clicked() {
-                chosen = Some(Chosen::Cells(cells));
-                ui.close();
-            }
-        }
-        ui.separator();
         let recent = self.offered_colors();
-        ui.menu_button(tl("Cell colour"), |ui| {
-            let now = typing.cell_color();
-            if let Some(picked) = color_menu(ui, now, &recent, Some(tl("No Colour"))) {
-                chosen = Some(Chosen::CellColor(color_of(picked)));
-            }
-        });
         ui.menu_button(tl("Border colour"), |ui| {
             let now = table.border_color();
             if let Some(picked) = color_menu(ui, now, &recent, Some(tl("No Borders"))) {
@@ -160,7 +219,7 @@ impl App {
             &[
                 (TableChange::Head, tl("Heading Row")),
                 (
-                    TableChange::Stripes(self.stripe_color()),
+                    TableChange::Stripes(self.stripe_color(id)),
                     tl("Striped Rows"),
                 ),
             ],
@@ -213,18 +272,15 @@ impl App {
     }
 
     fn change_the_table(&mut self, ctx: &egui::Context, chosen: Chosen) {
-        self.with_writing(ctx, |typing| match chosen {
-            Chosen::Change(change) => typing.change_table(change),
-            Chosen::Cells(cells) => typing.select_cells(cells),
-            Chosen::CellColor(color) => typing.color_cells(color),
-            Chosen::LineColor(color) => typing.color_lines(color),
-        });
+        if let Chosen::CellColor(Some(color)) | Chosen::LineColor(Some(color)) = chosen {
+            self.note_color_used(ctx, color);
+        }
+        self.with_writing(ctx, |typing| apply(typing, chosen));
     }
 
     /// A little lighter or darker than the note.
-    fn stripe_color(&self) -> Color {
-        let item = self.writing.as_ref();
-        let item = item.and_then(|writing| self.doc.editor.board().item(writing.id));
+    fn stripe_color(&self, id: i64) -> Color {
+        let item = self.doc.editor.board().item(id);
         let color = item.and_then(|item| item.color("box_color"));
         let behind = color.unwrap_or(Color::BLACK).over(board_core::scene::BOARD);
         let Color([r, g, b, _]) = behind.ink();
@@ -241,6 +297,15 @@ impl App {
             self.finish_naming();
             self.insert_table(&ctx, rows, columns);
         }
+    }
+}
+
+fn apply(typing: &mut Typing, chosen: Chosen) {
+    match chosen {
+        Chosen::Change(change) => typing.change_table(change),
+        Chosen::Cells(cells) => typing.select_cells(cells),
+        Chosen::CellColor(color) => typing.color_cells(color),
+        Chosen::LineColor(color) => typing.color_lines(color),
     }
 }
 

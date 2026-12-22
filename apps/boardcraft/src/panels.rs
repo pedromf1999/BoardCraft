@@ -35,6 +35,8 @@ pub struct Panels {
     pub legend: bool,
     /// Whether the right button was pressed in a cell being written.
     pub table_menu: bool,
+    /// The cell under the right button, in a note that is only chosen.
+    pub cell_at: Option<(i64, board_core::layout::Place)>,
     /// Dragging the board moves the window.
     pub moves_window: bool,
     /// A paste came as an event, so the key going up is not another one.
@@ -73,6 +75,7 @@ impl Default for Panels {
             layers: false,
             legend: false,
             table_menu: false,
+            cell_at: None,
             moves_window: false,
             has_pasted: false,
             last_words: String::new(),
