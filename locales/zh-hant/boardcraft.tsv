@@ -67,6 +67,7 @@
 	Show Link as Text	以文字顯示連結
 	Next Page of the PDF	PDF 下一頁
 	Previous Page of the PDF	PDF 上一頁
+	Edit Text	編輯文字
 	Bold	粗體
 	Italic	斜體
 	Underline	底線
@@ -116,7 +117,7 @@
 	General	一般
 	Board	畫板
 	Elements	元素
-	Spelling	拼字
+	Language	語言
 	Mouse	滑鼠
 	Pen and Touch	筆與觸控
 	3D Mouse	3D 滑鼠
@@ -181,29 +182,18 @@
 	Caption colour	說明文字顏色
 	Outline colour	外框顏色
 	Group colour	群組顏色
+	Note colour	便條顏色
 	Text colour	文字顏色
 	No Highlight	無醒目提示
 	Highlight	醒目提示
-	Note colour	便條顏色
-	Row Above	上方插入列
-	Row Below	下方插入列
-	Column to the Left	左側插入欄
-	Column to the Right	右側插入欄
-	Delete Row	刪除列
-	Delete Column	刪除欄
-	Join Cells	合併儲存格
-	Split Cell	分割儲存格
-	Heading Row	標題列
-	Delete Table	刪除表格
-	Cell colour	儲存格顏色
+	Title to the left or in the middle	標題靠左或置中
 	Like the Rest	與其他相同
 	Title colour	標題顏色
-	Title to the left or in the middle	標題靠左或置中
 	No Outline	無外框
 	Line width	線條粗細
 	Line Width	線寬
-	Title Colour	標題顏色
 	Title Side	標題所在邊
+	Title Colour	標題顏色
 	Colour	顏色
 	Move	移動
 	Resize	調整大小
@@ -263,7 +253,7 @@
 	Made: {date}	建立：{date}
 	Words changed: {date}	文字修改：{date}
 	Opening {name}…	正在開啟 {name}…
-	Drop pictures here, paste, or press T to write.	將圖片拖到這裡、貼上，或按 T 開始書寫。
+	Drop pictures here, paste, or press Ctrl+T to write.	將圖片拖到這裡、貼上，或按 Ctrl+T 開始書寫。
 	Opened last	最近開啟
 	Wheel	滾輪
 	Click	按一下
@@ -342,7 +332,6 @@
 	Element	元素
 kind	Group	群組
 	Settings	設定
-	Language	語言
 	Window	視窗
 	Always on top	永遠在最上層
 	Hide the menu	隱藏選單
@@ -351,6 +340,8 @@ kind	Group	群組
 	Pasted links	貼上的連結
 	Get the picture of the page	取得網頁圖片
 	Show it	顯示
+	Menus and buttons	選單和按鈕
+	Spelling	拼字
 	Background	背景
 	Grid	格線
 	Snap to it	貼齊格線
@@ -393,12 +384,34 @@ kind	Group	群組
 	No suggestions	沒有建議
 	Add to Dictionary	加入字典
 	The word could not be saved: {error}	無法儲存該字詞：{error}
+	First language	第一語言
+	Second language	第二語言
 	While writing a note	書寫便條時
 	Underline words that are not known	為不認識的字詞加底線
 	Correct common slips	更正常見的輸入錯誤
-	First language	第一語言
-	Second language	第二語言
 	None	無
+	Row Below	下方插入列
+	Column to the Right	右側插入欄
+	Cell colour	儲存格顏色
+	Select Row	選取列
+	Select Column	選取欄
+	Select Table	選取表格
+	Border colour	框線顏色
+	No Borders	無框線
+	Heading Row	標題列
+	Striped Rows	條紋列
+	Row Above	上方插入列
+	Column to the Left	左側插入欄
+	Move Row Up	上移列
+	Move Row Down	下移列
+	Move Column Left	左移欄
+	Move Column Right	右移欄
+	Columns of the Same Width	欄寬相同
+	Join Cells	合併儲存格
+	Split Cell	分割儲存格
+	Delete Row	刪除列
+	Delete Column	刪除欄
+	Delete Table	刪除表格
 	✔ Found on this computer	✔ 已在這部電腦上找到
 	Not found on this computer	未在這部電腦上找到
 	Touch screen	觸控螢幕

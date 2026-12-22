@@ -102,7 +102,7 @@ commands! {
     MoveWindow, "view.move_window", "Move the Window", View 3, [CTRL + M];
 
     InsertPictures, "insert.pictures", "Pictures or PDF…", Insert 0, [CTRL + I];
-    InsertNote, "insert.note", "Note", Insert 0, [NONE + T, CTRL + T];
+    InsertNote, "insert.note", "Note", Insert 0, [CTRL + T];
     InsertTasks, "insert.tasks", "Task List", Insert 0, [CTRL_SHIFT + T];
     InsertTable, "insert.table", "Table", Insert 0, [ALT + T];
     Sketch, "insert.sketch", "Sketch", Insert 1, [];
@@ -129,6 +129,7 @@ commands! {
     NextPdfPage, "images.next_page", "Next Page of the PDF", Images 3, [];
     PreviousPdfPage, "images.previous_page", "Previous Page of the PDF", Images 3, [];
 
+    EditText, "text.edit", "Edit Text", Text 9, [NONE + T];
     Bold, "text.bold", "Bold", Text 0, [CTRL + B];
     Italic, "text.italic", "Italic", Text 0, [];
     Underline, "text.underline", "Underline", Text 0, [CTRL + U];

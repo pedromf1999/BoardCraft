@@ -47,6 +47,8 @@ pub enum Tool {
         words: String,
     },
     PickColor,
+    /// The next click writes in the words that are there.
+    Text,
 }
 
 impl Tool {
@@ -222,6 +224,7 @@ impl App {
         if let Some(painter) = self.pins_painter(&painter) {
             self.paint_task_grip(&painter, &scene, hover, &sight, true);
         }
+        self.paint_text_tool(&painter, &scene, hover, &sight);
         self.paint_writing(&ctx, &painter, &scene, &sight);
         self.paint_naming(&ctx, &painter, &scene, &sight);
         self.context_menu(&response);
@@ -996,6 +999,10 @@ impl App {
                 self.pick_color(ctx, mouse.at);
                 return;
             }
+            Tool::Text => {
+                self.edit_text_at(ctx, mouse, sight);
+                return;
+            }
             Tool::Draw(_) => return,
             Tool::Select => {}
         }
@@ -1062,6 +1069,40 @@ impl App {
                 }
             }
             _ => {}
+        }
+    }
+
+    /// What a click with the text tool would write in: an element, and
+    /// whether in its title or caption.
+    pub(crate) fn text_under(
+        &self,
+        scene: &Scene,
+        at: Point,
+        sight: &Sight,
+    ) -> Option<(i64, bool)> {
+        let Hit { id, part } = self.hit_at(scene, at, sight)?;
+        let item = self.doc.editor.board().item(id)?;
+        match (item.kind.as_str(), part) {
+            ("text", Part::Body) => Some((id, false)),
+            ("pixmap", _) if item.flag("link_card") => None,
+            ("text" | "group", Part::Band) | ("pixmap", _) => Some((id, true)),
+            _ => None,
+        }
+    }
+
+    /// One click of the text tool. Beside words it waits for the next one.
+    fn edit_text_at(&mut self, ctx: &egui::Context, mouse: &Mouse, sight: &Sight) {
+        let scene = self.doc.scene(ctx);
+        let Some((id, is_name)) = self.text_under(&scene, mouse.on_board, sight) else {
+            return;
+        };
+        self.tool = Tool::Select;
+        if is_name {
+            self.start_naming(ctx, id);
+            self.put_cursor_in_name(ctx, mouse.on_board);
+        } else {
+            self.start_writing(ctx, id);
+            self.put_cursor_at(ctx, mouse.on_board);
         }
     }
 
@@ -1281,6 +1322,7 @@ impl App {
         match &self.tool {
             Tool::Draw(_) | Tool::PickColor => return CursorIcon::Crosshair,
             Tool::Stamp { .. } => return CursorIcon::None,
+            Tool::Text => return CursorIcon::Text,
             Tool::Select => {}
         }
         if self.cropping.is_some() {

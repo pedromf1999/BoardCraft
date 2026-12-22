@@ -67,6 +67,7 @@
 	Show Link as Text	Mostra il link come testo
 	Next Page of the PDF	Pagina successiva del PDF
 	Previous Page of the PDF	Pagina precedente del PDF
+	Edit Text	Modifica testo
 	Bold	Grassetto
 	Italic	Corsivo
 	Underline	Sottolineato
@@ -116,7 +117,7 @@
 	General	Generale
 	Board	Lavagna
 	Elements	Elementi
-	Spelling	Ortografia
+	Language	Lingua
 	Mouse	Mouse
 	Pen and Touch	Penna e tocco
 	3D Mouse	Mouse 3D
@@ -181,29 +182,18 @@
 	Caption colour	Colore della didascalia
 	Outline colour	Colore del contorno
 	Group colour	Colore del gruppo
+	Note colour	Colore della nota
 	Text colour	Colore del testo
 	No Highlight	Nessuna evidenziazione
 	Highlight	Evidenziazione
-	Note colour	Colore della nota
-	Row Above	Riga sopra
-	Row Below	Riga sotto
-	Column to the Left	Colonna a sinistra
-	Column to the Right	Colonna a destra
-	Delete Row	Elimina riga
-	Delete Column	Elimina colonna
-	Join Cells	Unisci celle
-	Split Cell	Dividi cella
-	Heading Row	Riga di intestazione
-	Delete Table	Elimina tabella
-	Cell colour	Colore della cella
+	Title to the left or in the middle	Titolo a sinistra o al centro
 	Like the Rest	Come il resto
 	Title colour	Colore del titolo
-	Title to the left or in the middle	Titolo a sinistra o al centro
 	No Outline	Nessun contorno
 	Line width	Spessore della linea
 	Line Width	Spessore della linea
-	Title Colour	Colore del titolo
 	Title Side	Lato del titolo
+	Title Colour	Colore del titolo
 	Colour	Colore
 	Move	Sposta
 	Resize	Ridimensiona
@@ -263,7 +253,7 @@
 	Made: {date}	Creato: {date}
 	Words changed: {date}	Testo modificato: {date}
 	Opening {name}…	Apertura di {name}…
-	Drop pictures here, paste, or press T to write.	Trascina qui delle immagini, incolla o premi T per scrivere.
+	Drop pictures here, paste, or press Ctrl+T to write.	Trascina qui delle immagini, incolla o premi Ctrl+T per scrivere.
 	Opened last	Aperti di recente
 	Wheel	Rotellina
 	Click	Clic
@@ -342,7 +332,6 @@
 	Element	Elemento
 kind	Group	Gruppo
 	Settings	Impostazioni
-	Language	Lingua
 	Window	Finestra
 	Always on top	Sempre in primo piano
 	Hide the menu	Nascondi il menu
@@ -351,6 +340,8 @@ kind	Group	Gruppo
 	Pasted links	Link incollati
 	Get the picture of the page	Prendi l’immagine della pagina
 	Show it	Mostra
+	Menus and buttons	Menu e pulsanti
+	Spelling	Ortografia
 	Background	Sfondo
 	Grid	Griglia
 	Snap to it	Aggancia alla griglia
@@ -393,12 +384,34 @@ kind	Group	Gruppo
 	No suggestions	Nessun suggerimento
 	Add to Dictionary	Aggiungi al dizionario
 	The word could not be saved: {error}	Impossibile salvare la parola: {error}
+	First language	Prima lingua
+	Second language	Seconda lingua
 	While writing a note	Mentre scrivi una nota
 	Underline words that are not known	Sottolinea le parole sconosciute
 	Correct common slips	Correggi gli errori comuni
-	First language	Prima lingua
-	Second language	Seconda lingua
 	None	Nessuno
+	Row Below	Riga sotto
+	Column to the Right	Colonna a destra
+	Cell colour	Colore della cella
+	Select Row	Seleziona riga
+	Select Column	Seleziona colonna
+	Select Table	Seleziona tabella
+	Border colour	Colore dei bordi
+	No Borders	Nessun bordo
+	Heading Row	Riga di intestazione
+	Striped Rows	Righe a strisce
+	Row Above	Riga sopra
+	Column to the Left	Colonna a sinistra
+	Move Row Up	Sposta riga in su
+	Move Row Down	Sposta riga in giù
+	Move Column Left	Sposta colonna a sinistra
+	Move Column Right	Sposta colonna a destra
+	Columns of the Same Width	Colonne della stessa larghezza
+	Join Cells	Unisci celle
+	Split Cell	Dividi cella
+	Delete Row	Elimina riga
+	Delete Column	Elimina colonna
+	Delete Table	Elimina tabella
 	✔ Found on this computer	✔ Trovato su questo computer
 	Not found on this computer	Non trovato su questo computer
 	Touch screen	Schermo tattile

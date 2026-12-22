@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 
 use board_core::board::{Color, Item};
-use board_core::geom::Transform;
+use board_core::geom::{Point, Transform};
 use board_core::names;
 use board_core::ops;
 use board_core::scene::{Look, Scene};
@@ -15,7 +15,7 @@ use eframe::egui::{self, Event, ImeEvent, Key, Modifiers, Painter};
 use serde_json::Value;
 
 use crate::app::App;
-use crate::canvas::{Mouse, Unit};
+use crate::canvas::{Mouse, Unit, holds};
 use crate::commands::Command;
 use crate::sight::Sight;
 use crate::writing::{drag_over_words, ink_on, paint_cursor, press_words, way_to_go};
@@ -421,6 +421,22 @@ impl App {
             self.drag = Some(drag);
         }
         true
+    }
+
+    /// Puts the cursor among the words, if the place is on them. An empty
+    /// name that was just opened may be somewhere else.
+    pub fn put_cursor_in_name(&mut self, ctx: &egui::Context, at: Point) {
+        let scene = self.doc.scene(ctx);
+        let Some((to_board, look)) = self.name_now(&scene) else {
+            return;
+        };
+        if let Some(band) = look.band()
+            && let Some(at) = to_board.inverse().map(|inside| inside.apply(at))
+            && holds(&band.shape.rect, at)
+            && let Some(naming) = &mut self.naming
+        {
+            naming.typing.put_cursor(band.words.place_at(at), false);
+        }
     }
 
     /// Whether the mouse is on the title or caption being written.

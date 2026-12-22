@@ -67,6 +67,7 @@
 	Show Link as Text	링크를 텍스트로 표시
 	Next Page of the PDF	PDF 다음 페이지
 	Previous Page of the PDF	PDF 이전 페이지
+	Edit Text	텍스트 편집
 	Bold	굵게
 	Italic	기울임꼴
 	Underline	밑줄
@@ -116,7 +117,7 @@
 	General	일반
 	Board	보드
 	Elements	요소
-	Spelling	맞춤법
+	Language	언어
 	Mouse	마우스
 	Pen and Touch	펜과 터치
 	3D Mouse	3D 마우스
@@ -181,29 +182,18 @@
 	Caption colour	설명 색
 	Outline colour	윤곽선 색
 	Group colour	그룹 색
+	Note colour	메모 색
 	Text colour	글자 색
 	No Highlight	강조 없음
 	Highlight	강조
-	Note colour	메모 색
-	Row Above	위에 행
-	Row Below	아래에 행
-	Column to the Left	왼쪽에 열
-	Column to the Right	오른쪽에 열
-	Delete Row	행 삭제
-	Delete Column	열 삭제
-	Join Cells	셀 병합
-	Split Cell	셀 나누기
-	Heading Row	머리글 행
-	Delete Table	표 삭제
-	Cell colour	셀 색
+	Title to the left or in the middle	제목을 왼쪽 또는 가운데에
 	Like the Rest	나머지와 같게
 	Title colour	제목 색
-	Title to the left or in the middle	제목을 왼쪽 또는 가운데에
 	No Outline	윤곽선 없음
 	Line width	선 굵기
 	Line Width	선 굵기
-	Title Colour	제목 색
 	Title Side	제목 위치
+	Title Colour	제목 색
 	Colour	색
 	Move	이동
 	Resize	크기 조정
@@ -263,7 +253,7 @@
 	Made: {date}	만든 날짜: {date}
 	Words changed: {date}	글 변경: {date}
 	Opening {name}…	{name} 여는 중…
-	Drop pictures here, paste, or press T to write.	여기에 이미지를 놓거나, 붙여 넣거나, T를 눌러 쓰세요.
+	Drop pictures here, paste, or press Ctrl+T to write.	여기에 이미지를 놓거나, 붙여 넣거나, Ctrl+T를 눌러 쓰세요.
 	Opened last	최근에 연 항목
 	Wheel	휠
 	Click	클릭
@@ -342,7 +332,6 @@
 	Element	요소
 kind	Group	그룹
 	Settings	설정
-	Language	언어
 	Window	창
 	Always on top	항상 위에
 	Hide the menu	메뉴 숨기기
@@ -351,6 +340,8 @@ kind	Group	그룹
 	Pasted links	붙여 넣은 링크
 	Get the picture of the page	페이지의 이미지 가져오기
 	Show it	표시
+	Menus and buttons	메뉴와 버튼
+	Spelling	맞춤법
 	Background	배경
 	Grid	격자
 	Snap to it	격자에 맞추기
@@ -393,12 +384,34 @@ kind	Group	그룹
 	No suggestions	제안 없음
 	Add to Dictionary	사전에 추가
 	The word could not be saved: {error}	단어를 저장하지 못했습니다: {error}
+	First language	첫 번째 언어
+	Second language	두 번째 언어
 	While writing a note	메모를 쓸 때
 	Underline words that are not known	모르는 단어에 밑줄 긋기
 	Correct common slips	흔한 오타 고치기
-	First language	첫 번째 언어
-	Second language	두 번째 언어
 	None	없음
+	Row Below	아래에 행
+	Column to the Right	오른쪽에 열
+	Cell colour	셀 색
+	Select Row	행 선택
+	Select Column	열 선택
+	Select Table	표 선택
+	Border colour	테두리 색
+	No Borders	테두리 없음
+	Heading Row	머리글 행
+	Striped Rows	줄무늬 행
+	Row Above	위에 행
+	Column to the Left	왼쪽에 열
+	Move Row Up	행을 위로 이동
+	Move Row Down	행을 아래로 이동
+	Move Column Left	열을 왼쪽으로 이동
+	Move Column Right	열을 오른쪽으로 이동
+	Columns of the Same Width	열 너비 같게
+	Join Cells	셀 병합
+	Split Cell	셀 나누기
+	Delete Row	행 삭제
+	Delete Column	열 삭제
+	Delete Table	표 삭제
 	✔ Found on this computer	✔ 이 컴퓨터에서 찾음
 	Not found on this computer	이 컴퓨터에서 찾지 못함
 	Touch screen	터치스크린

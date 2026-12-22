@@ -451,6 +451,7 @@ impl App {
     /// The right button on an underlined word of the note being written.
     pub fn press_right_in_writing(&mut self, ctx: &egui::Context, at: Point) {
         self.spelling.menu = None;
+        self.panels.table_menu = false;
         self.find_marks();
         let Some(id) = self.writing.as_ref().map(|writing| writing.id) else {
             return;
@@ -462,7 +463,11 @@ impl App {
         let Some(look) = self.node_now(&scene, id).map(|node| node.look) else {
             return;
         };
-        let (Look::Note { body, .. }, Some(writing)) = (&*look, &self.writing) else {
+        let Look::Note { body, .. } = &*look else {
+            return;
+        };
+        self.panels.table_menu = self.choose_cell_at(body, at);
+        let Some(writing) = &self.writing else {
             return;
         };
         let marks = writing.marks.iter().flatten();
@@ -487,6 +492,7 @@ impl App {
     /// Better words for the one that was clicked.
     pub fn spelling_menu(&mut self, response: &egui::Response) {
         let Some(menu) = &self.spelling.menu else {
+            self.table_context_menu(response);
             return;
         };
         let (mut chosen, mut add) = (None, false);
@@ -540,6 +546,14 @@ impl App {
     }
 
     pub fn spelling_fields(&mut self, ui: &mut Ui) {
+        for (at, name) in [tl("First language"), tl("Second language")]
+            .into_iter()
+            .enumerate()
+        {
+            ui.label(name);
+            ui.horizontal(|ui| self.language_field(ui, at));
+            ui.end_row();
+        }
         let settings = &mut self.settings;
         ui.label(tl("While writing a note"));
         ui.checkbox(
@@ -550,14 +564,6 @@ impl App {
         ui.label("");
         ui.checkbox(&mut settings.corrects_slips, tl("Correct common slips"));
         ui.end_row();
-        for (at, name) in [tl("First language"), tl("Second language")]
-            .into_iter()
-            .enumerate()
-        {
-            ui.label(name);
-            ui.horizontal(|ui| self.language_field(ui, at));
-            ui.end_row();
-        }
     }
 
     fn language_field(&mut self, ui: &mut Ui, at: usize) {

@@ -67,6 +67,7 @@
 	Show Link as Text	Zobrazit odkaz jako text
 	Next Page of the PDF	Další stránka PDF
 	Previous Page of the PDF	Předchozí stránka PDF
+	Edit Text	Upravit text
 	Bold	Tučné
 	Italic	Kurzíva
 	Underline	Podtržené
@@ -116,7 +117,7 @@
 	General	Obecné
 	Board	Nástěnka
 	Elements	Prvky
-	Spelling	Pravopis
+	Language	Jazyk
 	Mouse	Myš
 	Pen and Touch	Pero a dotyk
 	3D Mouse	3D myš
@@ -181,29 +182,18 @@
 	Caption colour	Barva popisku
 	Outline colour	Barva obrysu
 	Group colour	Barva skupiny
+	Note colour	Barva poznámky
 	Text colour	Barva textu
 	No Highlight	Bez zvýraznění
 	Highlight	Zvýraznění
-	Note colour	Barva poznámky
-	Row Above	Řádek nad
-	Row Below	Řádek pod
-	Column to the Left	Sloupec vlevo
-	Column to the Right	Sloupec vpravo
-	Delete Row	Odstranit řádek
-	Delete Column	Odstranit sloupec
-	Join Cells	Sloučit buňky
-	Split Cell	Rozdělit buňku
-	Heading Row	Řádek záhlaví
-	Delete Table	Odstranit tabulku
-	Cell colour	Barva buňky
+	Title to the left or in the middle	Název vlevo nebo uprostřed
 	Like the Rest	Jako zbytek
 	Title colour	Barva názvu
-	Title to the left or in the middle	Název vlevo nebo uprostřed
 	No Outline	Bez obrysu
 	Line width	Tloušťka čáry
 	Line Width	Tloušťka čáry
-	Title Colour	Barva názvu
 	Title Side	Strana názvu
+	Title Colour	Barva názvu
 	Colour	Barva
 	Move	Přesunout
 	Resize	Změnit velikost
@@ -263,7 +253,7 @@
 	Made: {date}	Vytvořeno: {date}
 	Words changed: {date}	Text změněn: {date}
 	Opening {name}…	Otevírá se {name}…
-	Drop pictures here, paste, or press T to write.	Přetáhněte sem obrázky, vložte je nebo stiskněte T a pište.
+	Drop pictures here, paste, or press Ctrl+T to write.	Přetáhněte sem obrázky, vložte je nebo stiskněte Ctrl+T a pište.
 	Opened last	Naposledy otevřené
 	Wheel	Kolečko
 	Click	Kliknutí
@@ -342,7 +332,6 @@
 	Element	Prvek
 kind	Group	Skupina
 	Settings	Nastavení
-	Language	Jazyk
 	Window	Okno
 	Always on top	Vždy navrchu
 	Hide the menu	Skrýt nabídku
@@ -351,6 +340,8 @@ kind	Group	Skupina
 	Pasted links	Vložené odkazy
 	Get the picture of the page	Načíst obrázek stránky
 	Show it	Zobrazit
+	Menus and buttons	Nabídky a tlačítka
+	Spelling	Pravopis
 	Background	Pozadí
 	Grid	Mřížka
 	Snap to it	Přichytávat k ní
@@ -393,12 +384,34 @@ kind	Group	Skupina
 	No suggestions	Žádné návrhy
 	Add to Dictionary	Přidat do slovníku
 	The word could not be saved: {error}	Slovo se nepodařilo uložit: {error}
+	First language	První jazyk
+	Second language	Druhý jazyk
 	While writing a note	Při psaní poznámky
 	Underline words that are not known	Podtrhávat neznámá slova
 	Correct common slips	Opravovat běžné překlepy
-	First language	První jazyk
-	Second language	Druhý jazyk
 	None	Žádný
+	Row Below	Řádek pod
+	Column to the Right	Sloupec vpravo
+	Cell colour	Barva buňky
+	Select Row	Vybrat řádek
+	Select Column	Vybrat sloupec
+	Select Table	Vybrat tabulku
+	Border colour	Barva ohraničení
+	No Borders	Bez ohraničení
+	Heading Row	Řádek záhlaví
+	Striped Rows	Pruhované řádky
+	Row Above	Řádek nad
+	Column to the Left	Sloupec vlevo
+	Move Row Up	Přesunout řádek nahoru
+	Move Row Down	Přesunout řádek dolů
+	Move Column Left	Přesunout sloupec doleva
+	Move Column Right	Přesunout sloupec doprava
+	Columns of the Same Width	Stejně široké sloupce
+	Join Cells	Sloučit buňky
+	Split Cell	Rozdělit buňku
+	Delete Row	Odstranit řádek
+	Delete Column	Odstranit sloupec
+	Delete Table	Odstranit tabulku
 	✔ Found on this computer	✔ Nalezeno v tomto počítači
 	Not found on this computer	V tomto počítači nenalezeno
 	Touch screen	Dotyková obrazovka

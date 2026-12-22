@@ -505,13 +505,16 @@ impl App {
             }
 
             Command::InsertPictures => self.choose_pictures(ctx),
-            Command::InsertNote => {
-                // On a picture this writes its caption.
-                match (&chosen[..], &self.chosen_of("pixmap")[..]) {
-                    (&[id], &[_]) => self.start_naming(ctx, id),
-                    _ => self.new_note(ctx, |_| {}),
-                }
+            Command::EditText => {
+                self.finish_naming();
+                self.finish_writing(ctx);
+                self.panels.bars.strip = None;
+                self.tool = match self.tool {
+                    Tool::Text => Tool::Select,
+                    _ => Tool::Text,
+                };
             }
+            Command::InsertNote => self.new_note(ctx, |_| {}),
             Command::InsertTasks => self.new_note(ctx, |typing| {
                 typing.toggle_list(ListKind::Task { is_done: false });
             }),

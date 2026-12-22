@@ -67,6 +67,7 @@
 	Show Link as Text	Afficher le lien en texte
 	Next Page of the PDF	Page suivante du PDF
 	Previous Page of the PDF	Page précédente du PDF
+	Edit Text	Modifier le texte
 	Bold	Gras
 	Italic	Italique
 	Underline	Soulignement
@@ -116,7 +117,7 @@
 	General	Général
 	Board	Tableau
 	Elements	Éléments
-	Spelling	Orthographe
+	Language	Langue
 	Mouse	Souris
 	Pen and Touch	Stylet et tactile
 	3D Mouse	Souris 3D
@@ -181,29 +182,18 @@
 	Caption colour	Couleur de la légende
 	Outline colour	Couleur du contour
 	Group colour	Couleur du groupe
+	Note colour	Couleur de la note
 	Text colour	Couleur du texte
 	No Highlight	Aucun surlignage
 	Highlight	Surlignage
-	Note colour	Couleur de la note
-	Row Above	Ligne au-dessus
-	Row Below	Ligne au-dessous
-	Column to the Left	Colonne à gauche
-	Column to the Right	Colonne à droite
-	Delete Row	Supprimer la ligne
-	Delete Column	Supprimer la colonne
-	Join Cells	Fusionner les cellules
-	Split Cell	Fractionner la cellule
-	Heading Row	Ligne d’en-tête
-	Delete Table	Supprimer le tableau
-	Cell colour	Couleur de la cellule
+	Title to the left or in the middle	Titre à gauche ou au centre
 	Like the Rest	Comme le reste
 	Title colour	Couleur du titre
-	Title to the left or in the middle	Titre à gauche ou au centre
 	No Outline	Aucun contour
 	Line width	Épaisseur de la ligne
 	Line Width	Épaisseur de la ligne
-	Title Colour	Couleur du titre
 	Title Side	Côté du titre
+	Title Colour	Couleur du titre
 	Colour	Couleur
 	Move	Déplacer
 	Resize	Redimensionner
@@ -263,7 +253,7 @@
 	Made: {date}	Créé : {date}
 	Words changed: {date}	Texte modifié : {date}
 	Opening {name}…	Ouverture de {name}…
-	Drop pictures here, paste, or press T to write.	Déposez des images ici, collez, ou appuyez sur T pour écrire.
+	Drop pictures here, paste, or press Ctrl+T to write.	Déposez des images ici, collez, ou appuyez sur Ctrl+T pour écrire.
 	Opened last	Ouverts récemment
 	Wheel	Molette
 	Click	Clic
@@ -342,7 +332,6 @@
 	Element	Élément
 kind	Group	Groupe
 	Settings	Réglages
-	Language	Langue
 	Window	Fenêtre
 	Always on top	Toujours au premier plan
 	Hide the menu	Masquer le menu
@@ -351,6 +340,8 @@ kind	Group	Groupe
 	Pasted links	Liens collés
 	Get the picture of the page	Récupérer l’image de la page
 	Show it	Afficher
+	Menus and buttons	Menus et boutons
+	Spelling	Orthographe
 	Background	Arrière-plan
 	Grid	Grille
 	Snap to it	S’aligner dessus
@@ -393,12 +384,34 @@ kind	Group	Groupe
 	No suggestions	Aucune suggestion
 	Add to Dictionary	Ajouter au dictionnaire
 	The word could not be saved: {error}	Impossible d’enregistrer le mot : {error}
+	First language	Première langue
+	Second language	Deuxième langue
 	While writing a note	Pendant l’écriture d’une note
 	Underline words that are not known	Souligner les mots inconnus
 	Correct common slips	Corriger les fautes courantes
-	First language	Première langue
-	Second language	Deuxième langue
 	None	Aucun
+	Row Below	Ligne au-dessous
+	Column to the Right	Colonne à droite
+	Cell colour	Couleur de la cellule
+	Select Row	Sélectionner la ligne
+	Select Column	Sélectionner la colonne
+	Select Table	Sélectionner le tableau
+	Border colour	Couleur des bordures
+	No Borders	Sans bordures
+	Heading Row	Ligne d’en-tête
+	Striped Rows	Lignes à bandes
+	Row Above	Ligne au-dessus
+	Column to the Left	Colonne à gauche
+	Move Row Up	Déplacer la ligne vers le haut
+	Move Row Down	Déplacer la ligne vers le bas
+	Move Column Left	Déplacer la colonne vers la gauche
+	Move Column Right	Déplacer la colonne vers la droite
+	Columns of the Same Width	Colonnes de même largeur
+	Join Cells	Fusionner les cellules
+	Split Cell	Fractionner la cellule
+	Delete Row	Supprimer la ligne
+	Delete Column	Supprimer la colonne
+	Delete Table	Supprimer le tableau
 	✔ Found on this computer	✔ Trouvé sur cet ordinateur
 	Not found on this computer	Introuvable sur cet ordinateur
 	Touch screen	Écran tactile

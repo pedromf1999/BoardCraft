@@ -67,6 +67,7 @@
 	Show Link as Text	Hiện liên kết dạng chữ
 	Next Page of the PDF	Trang sau của PDF
 	Previous Page of the PDF	Trang trước của PDF
+	Edit Text	Sửa văn bản
 	Bold	Đậm
 	Italic	Nghiêng
 	Underline	Gạch chân
@@ -116,7 +117,7 @@
 	General	Chung
 	Board	Bảng
 	Elements	Phần tử
-	Spelling	Chính tả
+	Language	Ngôn ngữ
 	Mouse	Chuột
 	Pen and Touch	Bút và cảm ứng
 	3D Mouse	Chuột 3D
@@ -181,29 +182,18 @@
 	Caption colour	Màu chú thích
 	Outline colour	Màu viền
 	Group colour	Màu nhóm
+	Note colour	Màu ghi chú
 	Text colour	Màu chữ
 	No Highlight	Không tô nền
 	Highlight	Tô nền
-	Note colour	Màu ghi chú
-	Row Above	Hàng phía trên
-	Row Below	Hàng phía dưới
-	Column to the Left	Cột bên trái
-	Column to the Right	Cột bên phải
-	Delete Row	Xóa hàng
-	Delete Column	Xóa cột
-	Join Cells	Gộp ô
-	Split Cell	Tách ô
-	Heading Row	Hàng tiêu đề
-	Delete Table	Xóa bảng
-	Cell colour	Màu ô
+	Title to the left or in the middle	Tiêu đề bên trái hoặc ở giữa
 	Like the Rest	Giống phần còn lại
 	Title colour	Màu tiêu đề
-	Title to the left or in the middle	Tiêu đề bên trái hoặc ở giữa
 	No Outline	Không có viền
 	Line width	Độ dày đường
 	Line Width	Độ dày đường
-	Title Colour	Màu tiêu đề
 	Title Side	Phía của tiêu đề
+	Title Colour	Màu tiêu đề
 	Colour	Màu
 	Move	Di chuyển
 	Resize	Đổi kích thước
@@ -263,7 +253,7 @@
 	Made: {date}	Tạo: {date}
 	Words changed: {date}	Sửa chữ: {date}
 	Opening {name}…	Đang mở {name}…
-	Drop pictures here, paste, or press T to write.	Thả ảnh vào đây, dán, hoặc nhấn T để viết.
+	Drop pictures here, paste, or press Ctrl+T to write.	Thả ảnh vào đây, dán, hoặc nhấn Ctrl+T để viết.
 	Opened last	Mở gần đây
 	Wheel	Con lăn
 	Click	Bấm
@@ -342,7 +332,6 @@
 	Element	Phần tử
 kind	Group	Nhóm
 	Settings	Cài đặt
-	Language	Ngôn ngữ
 	Window	Cửa sổ
 	Always on top	Luôn ở trên cùng
 	Hide the menu	Ẩn menu
@@ -351,6 +340,8 @@ kind	Group	Nhóm
 	Pasted links	Liên kết đã dán
 	Get the picture of the page	Lấy ảnh của trang
 	Show it	Hiển thị
+	Menus and buttons	Menu và nút
+	Spelling	Chính tả
 	Background	Nền
 	Grid	Lưới
 	Snap to it	Bám vào lưới
@@ -393,12 +384,34 @@ kind	Group	Nhóm
 	No suggestions	Không có gợi ý
 	Add to Dictionary	Thêm vào từ điển
 	The word could not be saved: {error}	Không lưu được từ: {error}
+	First language	Ngôn ngữ thứ nhất
+	Second language	Ngôn ngữ thứ hai
 	While writing a note	Khi viết ghi chú
 	Underline words that are not known	Gạch chân từ lạ
 	Correct common slips	Sửa lỗi gõ thường gặp
-	First language	Ngôn ngữ thứ nhất
-	Second language	Ngôn ngữ thứ hai
 	None	Không có
+	Row Below	Hàng phía dưới
+	Column to the Right	Cột bên phải
+	Cell colour	Màu ô
+	Select Row	Chọn hàng
+	Select Column	Chọn cột
+	Select Table	Chọn bảng
+	Border colour	Màu đường kẻ
+	No Borders	Không có đường kẻ
+	Heading Row	Hàng tiêu đề
+	Striped Rows	Hàng kẻ sọc
+	Row Above	Hàng phía trên
+	Column to the Left	Cột bên trái
+	Move Row Up	Chuyển hàng lên
+	Move Row Down	Chuyển hàng xuống
+	Move Column Left	Chuyển cột sang trái
+	Move Column Right	Chuyển cột sang phải
+	Columns of the Same Width	Các cột rộng bằng nhau
+	Join Cells	Gộp ô
+	Split Cell	Tách ô
+	Delete Row	Xóa hàng
+	Delete Column	Xóa cột
+	Delete Table	Xóa bảng
 	✔ Found on this computer	✔ Có trên máy tính này
 	Not found on this computer	Không có trên máy tính này
 	Touch screen	Màn hình cảm ứng

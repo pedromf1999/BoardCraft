@@ -67,6 +67,7 @@
 	Show Link as Text	リンクを文字で表示
 	Next Page of the PDF	PDF の次のページ
 	Previous Page of the PDF	PDF の前のページ
+	Edit Text	テキストを編集
 	Bold	太字
 	Italic	斜体
 	Underline	下線
@@ -116,7 +117,7 @@
 	General	一般
 	Board	ボード
 	Elements	要素
-	Spelling	スペルチェック
+	Language	言語
 	Mouse	マウス
 	Pen and Touch	ペンとタッチ
 	3D Mouse	3D マウス
@@ -181,29 +182,18 @@
 	Caption colour	説明文の色
 	Outline colour	輪郭の色
 	Group colour	グループの色
+	Note colour	メモの色
 	Text colour	文字の色
 	No Highlight	強調なし
 	Highlight	蛍光ペン
-	Note colour	メモの色
-	Row Above	上に行
-	Row Below	下に行
-	Column to the Left	左に列
-	Column to the Right	右に列
-	Delete Row	行を削除
-	Delete Column	列を削除
-	Join Cells	セルを結合
-	Split Cell	セルを分割
-	Heading Row	見出し行
-	Delete Table	テーブルを削除
-	Cell colour	セルの色
+	Title to the left or in the middle	タイトルを左か中央に
 	Like the Rest	ほかと同じ
 	Title colour	タイトルの色
-	Title to the left or in the middle	タイトルを左か中央に
 	No Outline	輪郭なし
 	Line width	線の太さ
 	Line Width	線の太さ
-	Title Colour	タイトルの色
 	Title Side	タイトルの側
+	Title Colour	タイトルの色
 	Colour	色
 	Move	移動
 	Resize	サイズ変更
@@ -263,7 +253,7 @@
 	Made: {date}	作成: {date}
 	Words changed: {date}	文字の変更: {date}
 	Opening {name}…	{name} を開いています…
-	Drop pictures here, paste, or press T to write.	ここに画像をドロップするか、貼り付けるか、T を押して書きます。
+	Drop pictures here, paste, or press Ctrl+T to write.	ここに画像をドロップするか、貼り付けるか、Ctrl+T を押して書きます。
 	Opened last	最近開いたもの
 	Wheel	ホイール
 	Click	クリック
@@ -342,7 +332,6 @@
 	Element	要素
 kind	Group	グループ
 	Settings	設定
-	Language	言語
 	Window	ウィンドウ
 	Always on top	常に手前に表示
 	Hide the menu	メニューを隠す
@@ -351,6 +340,8 @@ kind	Group	グループ
 	Pasted links	貼り付けたリンク
 	Get the picture of the page	ページの画像を取得する
 	Show it	表示
+	Menus and buttons	メニューとボタン
+	Spelling	スペルチェック
 	Background	背景
 	Grid	グリッド
 	Snap to it	グリッドに合わせる
@@ -393,12 +384,34 @@ kind	Group	グループ
 	No suggestions	候補なし
 	Add to Dictionary	辞書に追加
 	The word could not be saved: {error}	単語を保存できませんでした: {error}
+	First language	第 1 言語
+	Second language	第 2 言語
 	While writing a note	メモを書くとき
 	Underline words that are not known	知らない単語に下線を引く
 	Correct common slips	よくある打ち間違いを直す
-	First language	第 1 言語
-	Second language	第 2 言語
 	None	なし
+	Row Below	下に行
+	Column to the Right	右に列
+	Cell colour	セルの色
+	Select Row	行を選択
+	Select Column	列を選択
+	Select Table	テーブルを選択
+	Border colour	罫線の色
+	No Borders	罫線なし
+	Heading Row	見出し行
+	Striped Rows	縞模様の行
+	Row Above	上に行
+	Column to the Left	左に列
+	Move Row Up	行を上へ移動
+	Move Row Down	行を下へ移動
+	Move Column Left	列を左へ移動
+	Move Column Right	列を右へ移動
+	Columns of the Same Width	列の幅を揃える
+	Join Cells	セルを結合
+	Split Cell	セルを分割
+	Delete Row	行を削除
+	Delete Column	列を削除
+	Delete Table	テーブルを削除
 	✔ Found on this computer	✔ このコンピューターで見つかりました
 	Not found on this computer	このコンピューターでは見つかりません
 	Touch screen	タッチスクリーン

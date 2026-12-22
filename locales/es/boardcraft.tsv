@@ -67,6 +67,7 @@
 	Show Link as Text	Mostrar enlace como texto
 	Next Page of the PDF	Página siguiente del PDF
 	Previous Page of the PDF	Página anterior del PDF
+	Edit Text	Editar texto
 	Bold	Negrita
 	Italic	Cursiva
 	Underline	Subrayado
@@ -116,7 +117,7 @@
 	General	General
 	Board	Tablero
 	Elements	Elementos
-	Spelling	Ortografía
+	Language	Idioma
 	Mouse	Ratón
 	Pen and Touch	Lápiz y táctil
 	3D Mouse	Ratón 3D
@@ -181,29 +182,18 @@
 	Caption colour	Color de la descripción
 	Outline colour	Color del contorno
 	Group colour	Color del grupo
+	Note colour	Color de la nota
 	Text colour	Color del texto
 	No Highlight	Sin resaltado
 	Highlight	Resaltado
-	Note colour	Color de la nota
-	Row Above	Fila encima
-	Row Below	Fila debajo
-	Column to the Left	Columna a la izquierda
-	Column to the Right	Columna a la derecha
-	Delete Row	Eliminar fila
-	Delete Column	Eliminar columna
-	Join Cells	Unir celdas
-	Split Cell	Dividir celda
-	Heading Row	Fila de encabezado
-	Delete Table	Eliminar tabla
-	Cell colour	Color de la celda
+	Title to the left or in the middle	Título a la izquierda o en el centro
 	Like the Rest	Como el resto
 	Title colour	Color del título
-	Title to the left or in the middle	Título a la izquierda o en el centro
 	No Outline	Sin contorno
 	Line width	Grosor de la línea
 	Line Width	Grosor de la línea
-	Title Colour	Color del título
 	Title Side	Lado del título
+	Title Colour	Color del título
 	Colour	Color
 	Move	Mover
 	Resize	Cambiar tamaño
@@ -263,7 +253,7 @@
 	Made: {date}	Creado: {date}
 	Words changed: {date}	Texto modificado: {date}
 	Opening {name}…	Abriendo {name}…
-	Drop pictures here, paste, or press T to write.	Suelta imágenes aquí, pega o pulsa T para escribir.
+	Drop pictures here, paste, or press Ctrl+T to write.	Suelta imágenes aquí, pega o pulsa Ctrl+T para escribir.
 	Opened last	Abiertos recientemente
 	Wheel	Rueda
 	Click	Clic
@@ -342,7 +332,6 @@
 	Element	Elemento
 kind	Group	Grupo
 	Settings	Ajustes
-	Language	Idioma
 	Window	Ventana
 	Always on top	Siempre visible
 	Hide the menu	Ocultar el menú
@@ -351,6 +340,8 @@ kind	Group	Grupo
 	Pasted links	Enlaces pegados
 	Get the picture of the page	Obtener la imagen de la página
 	Show it	Mostrar
+	Menus and buttons	Menús y botones
+	Spelling	Ortografía
 	Background	Fondo
 	Grid	Cuadrícula
 	Snap to it	Ajustar a ella
@@ -393,12 +384,34 @@ kind	Group	Grupo
 	No suggestions	Sin sugerencias
 	Add to Dictionary	Añadir al diccionario
 	The word could not be saved: {error}	No se pudo guardar la palabra: {error}
+	First language	Primer idioma
+	Second language	Segundo idioma
 	While writing a note	Al escribir una nota
 	Underline words that are not known	Subrayar palabras desconocidas
 	Correct common slips	Corregir errores comunes
-	First language	Primer idioma
-	Second language	Segundo idioma
 	None	Ninguno
+	Row Below	Fila debajo
+	Column to the Right	Columna a la derecha
+	Cell colour	Color de la celda
+	Select Row	Seleccionar fila
+	Select Column	Seleccionar columna
+	Select Table	Seleccionar tabla
+	Border colour	Color de los bordes
+	No Borders	Sin bordes
+	Heading Row	Fila de encabezado
+	Striped Rows	Filas con bandas
+	Row Above	Fila encima
+	Column to the Left	Columna a la izquierda
+	Move Row Up	Mover fila hacia arriba
+	Move Row Down	Mover fila hacia abajo
+	Move Column Left	Mover columna a la izquierda
+	Move Column Right	Mover columna a la derecha
+	Columns of the Same Width	Columnas del mismo ancho
+	Join Cells	Unir celdas
+	Split Cell	Dividir celda
+	Delete Row	Eliminar fila
+	Delete Column	Eliminar columna
+	Delete Table	Eliminar tabla
 	✔ Found on this computer	✔ Encontrado en este ordenador
 	Not found on this computer	No encontrado en este ordenador
 	Touch screen	Pantalla táctil

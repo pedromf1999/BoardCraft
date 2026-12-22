@@ -67,6 +67,7 @@
 	Show Link as Text	以文字显示链接
 	Next Page of the PDF	PDF 下一页
 	Previous Page of the PDF	PDF 上一页
+	Edit Text	编辑文字
 	Bold	粗体
 	Italic	斜体
 	Underline	下划线
@@ -116,7 +117,7 @@
 	General	常规
 	Board	画板
 	Elements	元素
-	Spelling	拼写
+	Language	语言
 	Mouse	鼠标
 	Pen and Touch	笔和触控
 	3D Mouse	3D 鼠标
@@ -181,29 +182,18 @@
 	Caption colour	说明文字颜色
 	Outline colour	轮廓颜色
 	Group colour	组颜色
+	Note colour	便笺颜色
 	Text colour	文字颜色
 	No Highlight	无突出显示
 	Highlight	突出显示
-	Note colour	便笺颜色
-	Row Above	上方插入行
-	Row Below	下方插入行
-	Column to the Left	左侧插入列
-	Column to the Right	右侧插入列
-	Delete Row	删除行
-	Delete Column	删除列
-	Join Cells	合并单元格
-	Split Cell	拆分单元格
-	Heading Row	标题行
-	Delete Table	删除表格
-	Cell colour	单元格颜色
+	Title to the left or in the middle	标题居左或居中
 	Like the Rest	与其他相同
 	Title colour	标题颜色
-	Title to the left or in the middle	标题居左或居中
 	No Outline	无轮廓
 	Line width	线条粗细
 	Line Width	线宽
-	Title Colour	标题颜色
 	Title Side	标题所在边
+	Title Colour	标题颜色
 	Colour	颜色
 	Move	移动
 	Resize	调整大小
@@ -263,7 +253,7 @@
 	Made: {date}	创建：{date}
 	Words changed: {date}	文字修改：{date}
 	Opening {name}…	正在打开 {name}…
-	Drop pictures here, paste, or press T to write.	将图片拖到这里、粘贴，或按 T 开始书写。
+	Drop pictures here, paste, or press Ctrl+T to write.	将图片拖到这里、粘贴，或按 Ctrl+T 开始书写。
 	Opened last	最近打开
 	Wheel	滚轮
 	Click	单击
@@ -342,7 +332,6 @@
 	Element	元素
 kind	Group	组
 	Settings	设置
-	Language	语言
 	Window	窗口
 	Always on top	始终置顶
 	Hide the menu	隐藏菜单
@@ -351,6 +340,8 @@ kind	Group	组
 	Pasted links	粘贴的链接
 	Get the picture of the page	获取网页图片
 	Show it	显示
+	Menus and buttons	菜单和按钮
+	Spelling	拼写
 	Background	背景
 	Grid	网格
 	Snap to it	对齐网格
@@ -393,12 +384,34 @@ kind	Group	组
 	No suggestions	没有建议
 	Add to Dictionary	添加到词典
 	The word could not be saved: {error}	无法保存该词：{error}
+	First language	第一语言
+	Second language	第二语言
 	While writing a note	书写便笺时
 	Underline words that are not known	给不认识的词加下划线
 	Correct common slips	更正常见的输入错误
-	First language	第一语言
-	Second language	第二语言
 	None	无
+	Row Below	下方插入行
+	Column to the Right	右侧插入列
+	Cell colour	单元格颜色
+	Select Row	选择行
+	Select Column	选择列
+	Select Table	选择表格
+	Border colour	边框颜色
+	No Borders	无边框
+	Heading Row	标题行
+	Striped Rows	条纹行
+	Row Above	上方插入行
+	Column to the Left	左侧插入列
+	Move Row Up	上移行
+	Move Row Down	下移行
+	Move Column Left	左移列
+	Move Column Right	右移列
+	Columns of the Same Width	列宽相同
+	Join Cells	合并单元格
+	Split Cell	拆分单元格
+	Delete Row	删除行
+	Delete Column	删除列
+	Delete Table	删除表格
 	✔ Found on this computer	✔ 已在这台电脑上找到
 	Not found on this computer	未在这台电脑上找到
 	Touch screen	触摸屏

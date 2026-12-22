@@ -67,6 +67,7 @@
 	Show Link as Text	Näita linki tekstina
 	Next Page of the PDF	PDF-i järgmine leht
 	Previous Page of the PDF	PDF-i eelmine leht
+	Edit Text	Muuda teksti
 	Bold	Paks
 	Italic	Kursiiv
 	Underline	Allajoon
@@ -116,7 +117,7 @@
 	General	Üldine
 	Board	Tahvel
 	Elements	Elemendid
-	Spelling	Õigekiri
+	Language	Keel
 	Mouse	Hiir
 	Pen and Touch	Pliiats ja puude
 	3D Mouse	3D-hiir
@@ -181,29 +182,18 @@
 	Caption colour	Pildiallkirja värv
 	Outline colour	Kontuuri värv
 	Group colour	Rühma värv
+	Note colour	Märkme värv
 	Text colour	Teksti värv
 	No Highlight	Esiletõstuta
 	Highlight	Esiletõst
-	Note colour	Märkme värv
-	Row Above	Rida üles
-	Row Below	Rida alla
-	Column to the Left	Veerg vasakule
-	Column to the Right	Veerg paremale
-	Delete Row	Kustuta rida
-	Delete Column	Kustuta veerg
-	Join Cells	Ühenda lahtrid
-	Split Cell	Poolita lahter
-	Heading Row	Päiserida
-	Delete Table	Kustuta tabel
-	Cell colour	Lahtri värv
+	Title to the left or in the middle	Pealkiri vasakul või keskel
 	Like the Rest	Nagu ülejäänud
 	Title colour	Pealkirja värv
-	Title to the left or in the middle	Pealkiri vasakul või keskel
 	No Outline	Kontuurita
 	Line width	Joone paksus
 	Line Width	Joone paksus
-	Title Colour	Pealkirja värv
 	Title Side	Pealkirja külg
+	Title Colour	Pealkirja värv
 	Colour	Värv
 	Move	Liiguta
 	Resize	Muuda suurust
@@ -263,7 +253,7 @@
 	Made: {date}	Loodud: {date}
 	Words changed: {date}	Teksti muudetud: {date}
 	Opening {name}…	Avamine: {name}…
-	Drop pictures here, paste, or press T to write.	Lohista pildid siia, kleebi või vajuta kirjutamiseks T.
+	Drop pictures here, paste, or press Ctrl+T to write.	Lohista pildid siia, kleebi või vajuta kirjutamiseks Ctrl+T.
 	Opened last	Viimati avatud
 	Wheel	Ratas
 	Click	Klõps
@@ -342,7 +332,6 @@
 	Element	Element
 kind	Group	Rühm
 	Settings	Sätted
-	Language	Keel
 	Window	Aken
 	Always on top	Alati pealmine
 	Hide the menu	Peida menüü
@@ -351,6 +340,8 @@ kind	Group	Rühm
 	Pasted links	Kleebitud lingid
 	Get the picture of the page	Too lehe pilt
 	Show it	Näitamine
+	Menus and buttons	Menüüd ja nupud
+	Spelling	Õigekiri
 	Background	Taust
 	Grid	Ruudustik
 	Snap to it	Joonda sellega
@@ -393,12 +384,34 @@ kind	Group	Rühm
 	No suggestions	Soovitusi pole
 	Add to Dictionary	Lisa sõnastikku
 	The word could not be saved: {error}	Sõna ei saanud salvestada: {error}
+	First language	Esimene keel
+	Second language	Teine keel
 	While writing a note	Märkme kirjutamisel
 	Underline words that are not known	Kriipsuta tundmatud sõnad alla
 	Correct common slips	Paranda tavalised vead
-	First language	Esimene keel
-	Second language	Teine keel
 	None	Puudub
+	Row Below	Rida alla
+	Column to the Right	Veerg paremale
+	Cell colour	Lahtri värv
+	Select Row	Vali rida
+	Select Column	Vali veerg
+	Select Table	Vali tabel
+	Border colour	Ääriste värv
+	No Borders	Ääristeta
+	Heading Row	Päiserida
+	Striped Rows	Triibulised read
+	Row Above	Rida üles
+	Column to the Left	Veerg vasakule
+	Move Row Up	Liiguta rida üles
+	Move Row Down	Liiguta rida alla
+	Move Column Left	Liiguta veergu vasakule
+	Move Column Right	Liiguta veergu paremale
+	Columns of the Same Width	Ühelaiused veerud
+	Join Cells	Ühenda lahtrid
+	Split Cell	Poolita lahter
+	Delete Row	Kustuta rida
+	Delete Column	Kustuta veerg
+	Delete Table	Kustuta tabel
 	✔ Found on this computer	✔ Leitud selles arvutis
 	Not found on this computer	Selles arvutis ei leitud
 	Touch screen	Puuteekraan

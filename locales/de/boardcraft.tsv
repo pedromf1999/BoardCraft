@@ -67,6 +67,7 @@
 	Show Link as Text	Link als Text zeigen
 	Next Page of the PDF	Nächste Seite des PDF
 	Previous Page of the PDF	Vorherige Seite des PDF
+	Edit Text	Text bearbeiten
 	Bold	Fett
 	Italic	Kursiv
 	Underline	Unterstrichen
@@ -116,7 +117,7 @@
 	General	Allgemein
 	Board	Board
 	Elements	Elemente
-	Spelling	Rechtschreibung
+	Language	Sprache
 	Mouse	Maus
 	Pen and Touch	Stift und Touch
 	3D Mouse	3D-Maus
@@ -181,29 +182,18 @@
 	Caption colour	Farbe der Beschriftung
 	Outline colour	Konturfarbe
 	Group colour	Gruppenfarbe
+	Note colour	Notizfarbe
 	Text colour	Textfarbe
 	No Highlight	Keine Hervorhebung
 	Highlight	Hervorhebung
-	Note colour	Notizfarbe
-	Row Above	Zeile darüber
-	Row Below	Zeile darunter
-	Column to the Left	Spalte links
-	Column to the Right	Spalte rechts
-	Delete Row	Zeile löschen
-	Delete Column	Spalte löschen
-	Join Cells	Zellen verbinden
-	Split Cell	Zelle teilen
-	Heading Row	Kopfzeile
-	Delete Table	Tabelle löschen
-	Cell colour	Zellenfarbe
+	Title to the left or in the middle	Titel links oder in der Mitte
 	Like the Rest	Wie der Rest
 	Title colour	Titelfarbe
-	Title to the left or in the middle	Titel links oder in der Mitte
 	No Outline	Keine Kontur
 	Line width	Linienstärke
 	Line Width	Linienstärke
-	Title Colour	Titelfarbe
 	Title Side	Titelseite
+	Title Colour	Titelfarbe
 	Colour	Farbe
 	Move	Verschieben
 	Resize	Größe ändern
@@ -263,7 +253,7 @@
 	Made: {date}	Erstellt: {date}
 	Words changed: {date}	Text geändert: {date}
 	Opening {name}…	{name} wird geöffnet…
-	Drop pictures here, paste, or press T to write.	Lege Bilder hier ab, füge etwas ein oder drücke T zum Schreiben.
+	Drop pictures here, paste, or press Ctrl+T to write.	Lege Bilder hier ab, füge etwas ein oder drücke Ctrl+T zum Schreiben.
 	Opened last	Zuletzt geöffnet
 	Wheel	Mausrad
 	Click	Klick
@@ -342,7 +332,6 @@
 	Element	Element
 kind	Group	Gruppe
 	Settings	Einstellungen
-	Language	Sprache
 	Window	Fenster
 	Always on top	Immer im Vordergrund
 	Hide the menu	Menü ausblenden
@@ -351,6 +340,8 @@ kind	Group	Gruppe
 	Pasted links	Eingefügte Links
 	Get the picture of the page	Bild der Seite holen
 	Show it	Anzeigen
+	Menus and buttons	Menüs und Schaltflächen
+	Spelling	Rechtschreibung
 	Background	Hintergrund
 	Grid	Raster
 	Snap to it	Daran ausrichten
@@ -393,12 +384,34 @@ kind	Group	Gruppe
 	No suggestions	Keine Vorschläge
 	Add to Dictionary	Zum Wörterbuch hinzufügen
 	The word could not be saved: {error}	Das Wort konnte nicht gespeichert werden: {error}
+	First language	Erste Sprache
+	Second language	Zweite Sprache
 	While writing a note	Beim Schreiben einer Notiz
 	Underline words that are not known	Unbekannte Wörter unterstreichen
 	Correct common slips	Häufige Tippfehler korrigieren
-	First language	Erste Sprache
-	Second language	Zweite Sprache
 	None	Keine
+	Row Below	Zeile darunter
+	Column to the Right	Spalte rechts
+	Cell colour	Zellenfarbe
+	Select Row	Zeile auswählen
+	Select Column	Spalte auswählen
+	Select Table	Tabelle auswählen
+	Border colour	Rahmenfarbe
+	No Borders	Keine Rahmen
+	Heading Row	Kopfzeile
+	Striped Rows	Gestreifte Zeilen
+	Row Above	Zeile darüber
+	Column to the Left	Spalte links
+	Move Row Up	Zeile nach oben verschieben
+	Move Row Down	Zeile nach unten verschieben
+	Move Column Left	Spalte nach links verschieben
+	Move Column Right	Spalte nach rechts verschieben
+	Columns of the Same Width	Gleich breite Spalten
+	Join Cells	Zellen verbinden
+	Split Cell	Zelle teilen
+	Delete Row	Zeile löschen
+	Delete Column	Spalte löschen
+	Delete Table	Tabelle löschen
 	✔ Found on this computer	✔ An diesem Computer gefunden
 	Not found on this computer	An diesem Computer nicht gefunden
 	Touch screen	Touchscreen

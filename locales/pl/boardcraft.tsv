@@ -67,6 +67,7 @@
 	Show Link as Text	Pokaż link jako tekst
 	Next Page of the PDF	Następna strona PDF
 	Previous Page of the PDF	Poprzednia strona PDF
+	Edit Text	Edytuj tekst
 	Bold	Pogrubienie
 	Italic	Kursywa
 	Underline	Podkreślenie
@@ -116,7 +117,7 @@
 	General	Ogólne
 	Board	Tablica
 	Elements	Elementy
-	Spelling	Pisownia
+	Language	Język
 	Mouse	Mysz
 	Pen and Touch	Pióro i dotyk
 	3D Mouse	Mysz 3D
@@ -181,29 +182,18 @@
 	Caption colour	Kolor podpisu
 	Outline colour	Kolor konturu
 	Group colour	Kolor grupy
+	Note colour	Kolor notatki
 	Text colour	Kolor tekstu
 	No Highlight	Bez wyróżnienia
 	Highlight	Wyróżnienie
-	Note colour	Kolor notatki
-	Row Above	Wiersz powyżej
-	Row Below	Wiersz poniżej
-	Column to the Left	Kolumna po lewej
-	Column to the Right	Kolumna po prawej
-	Delete Row	Usuń wiersz
-	Delete Column	Usuń kolumnę
-	Join Cells	Scal komórki
-	Split Cell	Podziel komórkę
-	Heading Row	Wiersz nagłówka
-	Delete Table	Usuń tabelę
-	Cell colour	Kolor komórki
+	Title to the left or in the middle	Tytuł z lewej lub na środku
 	Like the Rest	Jak reszta
 	Title colour	Kolor tytułu
-	Title to the left or in the middle	Tytuł z lewej lub na środku
 	No Outline	Brak konturu
 	Line width	Grubość linii
 	Line Width	Grubość linii
-	Title Colour	Kolor tytułu
 	Title Side	Strona tytułu
+	Title Colour	Kolor tytułu
 	Colour	Kolor
 	Move	Przesuń
 	Resize	Zmień rozmiar
@@ -263,7 +253,7 @@
 	Made: {date}	Utworzono: {date}
 	Words changed: {date}	Tekst zmieniono: {date}
 	Opening {name}…	Otwieranie {name}…
-	Drop pictures here, paste, or press T to write.	Upuść tu obrazy, wklej lub naciśnij T, aby pisać.
+	Drop pictures here, paste, or press Ctrl+T to write.	Upuść tu obrazy, wklej lub naciśnij Ctrl+T, aby pisać.
 	Opened last	Ostatnio otwarte
 	Wheel	Kółko
 	Click	Kliknięcie
@@ -342,7 +332,6 @@
 	Element	Element
 kind	Group	Grupa
 	Settings	Ustawienia
-	Language	Język
 	Window	Okno
 	Always on top	Zawsze na wierzchu
 	Hide the menu	Ukryj menu
@@ -351,6 +340,8 @@ kind	Group	Grupa
 	Pasted links	Wklejone linki
 	Get the picture of the page	Pobieraj obraz strony
 	Show it	Pokaż
+	Menus and buttons	Menu i przyciski
+	Spelling	Pisownia
 	Background	Tło
 	Grid	Siatka
 	Snap to it	Przyciągaj do niej
@@ -393,12 +384,34 @@ kind	Group	Grupa
 	No suggestions	Brak sugestii
 	Add to Dictionary	Dodaj do słownika
 	The word could not be saved: {error}	Nie udało się zapisać słowa: {error}
+	First language	Pierwszy język
+	Second language	Drugi język
 	While writing a note	Podczas pisania notatki
 	Underline words that are not known	Podkreślaj nieznane słowa
 	Correct common slips	Poprawiaj częste pomyłki
-	First language	Pierwszy język
-	Second language	Drugi język
 	None	Brak
+	Row Below	Wiersz poniżej
+	Column to the Right	Kolumna po prawej
+	Cell colour	Kolor komórki
+	Select Row	Zaznacz wiersz
+	Select Column	Zaznacz kolumnę
+	Select Table	Zaznacz tabelę
+	Border colour	Kolor krawędzi
+	No Borders	Bez krawędzi
+	Heading Row	Wiersz nagłówka
+	Striped Rows	Wiersze w paski
+	Row Above	Wiersz powyżej
+	Column to the Left	Kolumna po lewej
+	Move Row Up	Przesuń wiersz w górę
+	Move Row Down	Przesuń wiersz w dół
+	Move Column Left	Przesuń kolumnę w lewo
+	Move Column Right	Przesuń kolumnę w prawo
+	Columns of the Same Width	Kolumny równej szerokości
+	Join Cells	Scal komórki
+	Split Cell	Podziel komórkę
+	Delete Row	Usuń wiersz
+	Delete Column	Usuń kolumnę
+	Delete Table	Usuń tabelę
 	✔ Found on this computer	✔ Znaleziono na tym komputerze
 	Not found on this computer	Nie znaleziono na tym komputerze
 	Touch screen	Ekran dotykowy

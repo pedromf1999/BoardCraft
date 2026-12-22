@@ -67,6 +67,7 @@
 	Show Link as Text	Mostrar link como texto
 	Next Page of the PDF	Próxima página do PDF
 	Previous Page of the PDF	Página anterior do PDF
+	Edit Text	Editar texto
 	Bold	Negrito
 	Italic	Itálico
 	Underline	Sublinhado
@@ -116,7 +117,7 @@
 	General	Geral
 	Board	Quadro
 	Elements	Elementos
-	Spelling	Ortografia
+	Language	Idioma
 	Mouse	Mouse
 	Pen and Touch	Caneta e toque
 	3D Mouse	Mouse 3D
@@ -181,29 +182,18 @@
 	Caption colour	Cor da legenda
 	Outline colour	Cor do contorno
 	Group colour	Cor do grupo
+	Note colour	Cor da nota
 	Text colour	Cor do texto
 	No Highlight	Sem realce
 	Highlight	Destaque
-	Note colour	Cor da nota
-	Row Above	Linha acima
-	Row Below	Linha abaixo
-	Column to the Left	Coluna à esquerda
-	Column to the Right	Coluna à direita
-	Delete Row	Excluir linha
-	Delete Column	Excluir coluna
-	Join Cells	Unir células
-	Split Cell	Dividir célula
-	Heading Row	Linha de cabeçalho
-	Delete Table	Excluir tabela
-	Cell colour	Cor da célula
+	Title to the left or in the middle	Título à esquerda ou no centro
 	Like the Rest	Como o resto
 	Title colour	Cor do título
-	Title to the left or in the middle	Título à esquerda ou no centro
 	No Outline	Sem contorno
 	Line width	Espessura da linha
 	Line Width	Espessura da linha
-	Title Colour	Cor do título
 	Title Side	Lado do título
+	Title Colour	Cor do título
 	Colour	Cor
 	Move	Mover
 	Resize	Redimensionar
@@ -263,7 +253,7 @@
 	Made: {date}	Criado: {date}
 	Words changed: {date}	Texto alterado: {date}
 	Opening {name}…	Abrindo {name}…
-	Drop pictures here, paste, or press T to write.	Solte imagens aqui, cole ou pressione T para escrever.
+	Drop pictures here, paste, or press Ctrl+T to write.	Solte imagens aqui, cole ou pressione Ctrl+T para escrever.
 	Opened last	Abertos recentemente
 	Wheel	Roda
 	Click	Clique
@@ -342,7 +332,6 @@
 	Element	Elemento
 kind	Group	Grupo
 	Settings	Configurações
-	Language	Idioma
 	Window	Janela
 	Always on top	Sempre visível
 	Hide the menu	Ocultar o menu
@@ -351,6 +340,8 @@ kind	Group	Grupo
 	Pasted links	Links colados
 	Get the picture of the page	Buscar a imagem da página
 	Show it	Mostrar
+	Menus and buttons	Menus e botões
+	Spelling	Ortografia
 	Background	Fundo
 	Grid	Grade
 	Snap to it	Encaixar nela
@@ -393,12 +384,34 @@ kind	Group	Grupo
 	No suggestions	Sem sugestões
 	Add to Dictionary	Adicionar ao dicionário
 	The word could not be saved: {error}	Não foi possível salvar a palavra: {error}
+	First language	Primeiro idioma
+	Second language	Segundo idioma
 	While writing a note	Ao escrever uma nota
 	Underline words that are not known	Sublinhar palavras desconhecidas
 	Correct common slips	Corrigir erros comuns
-	First language	Primeiro idioma
-	Second language	Segundo idioma
 	None	Nenhum
+	Row Below	Linha abaixo
+	Column to the Right	Coluna à direita
+	Cell colour	Cor da célula
+	Select Row	Selecionar linha
+	Select Column	Selecionar coluna
+	Select Table	Selecionar tabela
+	Border colour	Cor das bordas
+	No Borders	Sem bordas
+	Heading Row	Linha de cabeçalho
+	Striped Rows	Linhas listradas
+	Row Above	Linha acima
+	Column to the Left	Coluna à esquerda
+	Move Row Up	Mover linha para cima
+	Move Row Down	Mover linha para baixo
+	Move Column Left	Mover coluna para a esquerda
+	Move Column Right	Mover coluna para a direita
+	Columns of the Same Width	Colunas da mesma largura
+	Join Cells	Unir células
+	Split Cell	Dividir célula
+	Delete Row	Excluir linha
+	Delete Column	Excluir coluna
+	Delete Table	Excluir tabela
 	✔ Found on this computer	✔ Encontrado neste computador
 	Not found on this computer	Não encontrado neste computador
 	Touch screen	Tela sensível ao toque

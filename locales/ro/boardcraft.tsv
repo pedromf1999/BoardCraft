@@ -67,6 +67,7 @@
 	Show Link as Text	Arată linkul ca text
 	Next Page of the PDF	Pagina următoare din PDF
 	Previous Page of the PDF	Pagina anterioară din PDF
+	Edit Text	Editează textul
 	Bold	Aldin
 	Italic	Cursiv
 	Underline	Subliniere
@@ -116,7 +117,7 @@
 	General	General
 	Board	Tablă
 	Elements	Elemente
-	Spelling	Ortografie
+	Language	Limbă
 	Mouse	Mouse
 	Pen and Touch	Stilou și atingere
 	3D Mouse	Mouse 3D
@@ -181,29 +182,18 @@
 	Caption colour	Culoarea descrierii
 	Outline colour	Culoarea conturului
 	Group colour	Culoarea grupului
+	Note colour	Culoarea notei
 	Text colour	Culoarea textului
 	No Highlight	Fără evidențiere
 	Highlight	Evidențiere
-	Note colour	Culoarea notei
-	Row Above	Rând deasupra
-	Row Below	Rând dedesubt
-	Column to the Left	Coloană la stânga
-	Column to the Right	Coloană la dreapta
-	Delete Row	Șterge rândul
-	Delete Column	Șterge coloana
-	Join Cells	Îmbină celulele
-	Split Cell	Împarte celula
-	Heading Row	Rând de antet
-	Delete Table	Ștergere tabel
-	Cell colour	Culoarea celulei
+	Title to the left or in the middle	Titlu la stânga sau în mijloc
 	Like the Rest	Ca restul
 	Title colour	Culoarea titlului
-	Title to the left or in the middle	Titlu la stânga sau în mijloc
 	No Outline	Fără contur
 	Line width	Grosimea liniei
 	Line Width	Grosimea liniei
-	Title Colour	Culoarea titlului
 	Title Side	Partea titlului
+	Title Colour	Culoarea titlului
 	Colour	Culoare
 	Move	Mută
 	Resize	Redimensionează
@@ -263,7 +253,7 @@
 	Made: {date}	Creat: {date}
 	Words changed: {date}	Text modificat: {date}
 	Opening {name}…	Se deschide {name}…
-	Drop pictures here, paste, or press T to write.	Trage imagini aici, lipește sau apasă T ca să scrii.
+	Drop pictures here, paste, or press Ctrl+T to write.	Trage imagini aici, lipește sau apasă Ctrl+T ca să scrii.
 	Opened last	Deschise recent
 	Wheel	Rotiță
 	Click	Clic
@@ -342,7 +332,6 @@
 	Element	Element
 kind	Group	Grup
 	Settings	Setări
-	Language	Limbă
 	Window	Fereastră
 	Always on top	Mereu deasupra
 	Hide the menu	Ascunde meniul
@@ -351,6 +340,8 @@ kind	Group	Grup
 	Pasted links	Linkuri lipite
 	Get the picture of the page	Preia imaginea paginii
 	Show it	Arată
+	Menus and buttons	Meniuri și butoane
+	Spelling	Ortografie
 	Background	Fundal
 	Grid	Grilă
 	Snap to it	Aliniază la ea
@@ -393,12 +384,34 @@ kind	Group	Grup
 	No suggestions	Nicio sugestie
 	Add to Dictionary	Adăugare în dicționar
 	The word could not be saved: {error}	Cuvântul nu a putut fi salvat: {error}
+	First language	Prima limbă
+	Second language	A doua limbă
 	While writing a note	Când scrii o notă
 	Underline words that are not known	Subliniază cuvintele necunoscute
 	Correct common slips	Corectează greșelile frecvente
-	First language	Prima limbă
-	Second language	A doua limbă
 	None	Niciunul
+	Row Below	Rând dedesubt
+	Column to the Right	Coloană la dreapta
+	Cell colour	Culoarea celulei
+	Select Row	Selectează rândul
+	Select Column	Selectează coloana
+	Select Table	Selectează tabelul
+	Border colour	Culoarea chenarelor
+	No Borders	Fără chenare
+	Heading Row	Rând de antet
+	Striped Rows	Rânduri în dungi
+	Row Above	Rând deasupra
+	Column to the Left	Coloană la stânga
+	Move Row Up	Mută rândul în sus
+	Move Row Down	Mută rândul în jos
+	Move Column Left	Mută coloana la stânga
+	Move Column Right	Mută coloana la dreapta
+	Columns of the Same Width	Coloane de aceeași lățime
+	Join Cells	Îmbină celulele
+	Split Cell	Împarte celula
+	Delete Row	Șterge rândul
+	Delete Column	Șterge coloana
+	Delete Table	Ștergere tabel
 	✔ Found on this computer	✔ Găsit pe acest computer
 	Not found on this computer	Negăsit pe acest computer
 	Touch screen	Ecran tactil

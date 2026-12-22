@@ -46,18 +46,45 @@ aparece no outro.
 - O **íman** da barra (ou **Shift+G**) encaixa na grelha o que moves ou
   redimensionas. O botão ao lado mostra a grelha.
 - **File → Settings** tem tudo o resto, em separadores: geral, quadro,
-  elementos, ortografia, rato, caneta e toque, rato 3D e atalhos.
+  elementos, línguas, rato, caneta e toque, rato 3D e atalhos.
 
-## Língua
+## Escrever
 
-O BoardCraft fala a língua do computador. Para escolher outra: **File →
-Settings → General → Language**. Há 30, e a mudança é imediata. Este guia usa
-os nomes em inglês.
+- **T** transforma o cursor na ferramenta de texto. Um clique numa nota, num
+  título, numa imagem ou na descrição dela põe o cursor nesse sítio. **T**
+  outra vez, ou **Esc**, larga a ferramenta.
+- **Ctrl+T** cria uma nota.
+- O duplo clique continua a abrir o texto sem ferramenta nenhuma.
+
+## Tabelas
+
+O botão da tabela, na barra de ferramentas, pergunta o tamanho. **Alt+T** faz
+logo uma de 3 × 3. Com o cursor numa célula, a barra da nota ganha botões para
+juntar uma linha ou uma coluna e para a cor da célula. O resto está no botão
+da tabela dessa barra, ou no **botão direito** dentro da célula.
+
+- **Escolher células:** arrasta de uma para outra. Fica escolhido o retângulo
+  entre as duas, como numa folha de cálculo. O menu também escolhe a linha, a
+  coluna ou a tabela.
+- Cores, negrito, alinhamento, apagar e copiar aplicam-se a todas as células
+  escolhidas.
+- **Border colour** muda a cor das linhas da tabela, ou esconde-as.
+- **Heading Row** e **Striped Rows** dão um cabeçalho e riscas.
+- **Move** troca a linha ou a coluna com a do lado. Não atravessa o cabeçalho
+  nem células unidas.
+
+## Línguas
+
+A língua dos menus e as da ortografia são escolhas separadas, ambas em **File
+→ Settings → Language**. Podes ter o programa em inglês e escrever em
+português, com o inglês como segunda língua.
+
+O BoardCraft começa na língua do computador. Há 30, e a mudança é imediata.
+Este guia usa os nomes em inglês.
 
 As traduções foram feitas com a ajuda de IA e ainda não foram revistas por
 quem fala cada língua. Se vires um erro, diz: cada uma é um ficheiro de texto
-em `locales/`. A língua do programa e as da ortografia são escolhas
-separadas.
+em `locales/`.
 
 ## Listas de tarefas
 
@@ -148,7 +175,7 @@ correções, e o aviso volta quando abrires o programa outra vez.
 - Os erros comuns ("nao", "teh") corrigem-se ao acabar a palavra. **Ctrl+Z**
   logo a seguir devolve o que escreveste.
 - As duas línguas e os dois interruptores estão em **File → Settings →
-  Spelling**.
+  Language**.
 
 ## Linha de comandos
 

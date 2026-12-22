@@ -6,7 +6,7 @@ use board_core::layout::{Laid, Place};
 use board_core::ops;
 use board_core::scene::{Look, Scene};
 use board_core::text::{Align, ListKind, Table, Text};
-use board_core::typing::{Move, TableChange, Typing, grow};
+use board_core::typing::{Move, Typing, grow};
 use eframe::egui::{
     self, Color32, Event, ImeEvent, Key, Modifiers, Painter, Pos2, Response, Shape, Stroke, vec2,
 };
@@ -355,6 +355,8 @@ impl App {
                     }
                 });
             }
+            // It only closes a menu that is open.
+            Key::Escape if egui::Popup::is_any_open(ctx) => {}
             Key::Escape => self.finish_writing(ctx),
             _ => {}
         }
@@ -496,10 +498,6 @@ impl App {
         } else {
             self.new_note(ctx, |typing| typing.insert_table(table));
         }
-    }
-
-    pub fn change_table(&mut self, ctx: &egui::Context, change: TableChange) {
-        self.with_writing(ctx, |typing| typing.change_table(change));
     }
 
     /// The selection and the cursor of the note being written.
@@ -656,7 +654,20 @@ pub fn paint_cursor(
             .to_vec()
     };
     let (from, to) = typing.selection();
-    for rect in laid.between(from, to) {
+    let chosen = match typing.box_of_cells() {
+        Some((block, cells)) => {
+            let is_in = |cell: &&board_core::layout::CellBox| {
+                cell.block == block && cells.contains(&cell.cell)
+            };
+            laid.cells
+                .iter()
+                .filter(is_in)
+                .map(|cell| cell.rect)
+                .collect()
+        }
+        None => laid.between(from, to),
+    };
+    for rect in chosen {
         painter.add(Shape::convex_polygon(
             place(&rect),
             ACCENT.gamma_multiply(0.35),

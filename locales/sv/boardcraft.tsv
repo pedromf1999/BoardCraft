@@ -67,6 +67,7 @@
 	Show Link as Text	Visa länk som text
 	Next Page of the PDF	Nästa sida i PDF-filen
 	Previous Page of the PDF	Föregående sida i PDF-filen
+	Edit Text	Redigera text
 	Bold	Fet
 	Italic	Kursiv
 	Underline	Understruken
@@ -116,7 +117,7 @@
 	General	Allmänt
 	Board	Tavla
 	Elements	Element
-	Spelling	Stavning
+	Language	Språk
 	Mouse	Mus
 	Pen and Touch	Penna och pekskärm
 	3D Mouse	3D-mus
@@ -181,29 +182,18 @@
 	Caption colour	Bildtextens färg
 	Outline colour	Konturfärg
 	Group colour	Gruppfärg
+	Note colour	Anteckningens färg
 	Text colour	Textfärg
 	No Highlight	Ingen överstrykning
 	Highlight	Överstrykning
-	Note colour	Anteckningens färg
-	Row Above	Rad ovanför
-	Row Below	Rad nedanför
-	Column to the Left	Kolumn till vänster
-	Column to the Right	Kolumn till höger
-	Delete Row	Ta bort rad
-	Delete Column	Ta bort kolumn
-	Join Cells	Slå ihop celler
-	Split Cell	Dela cell
-	Heading Row	Rubrikrad
-	Delete Table	Ta bort tabell
-	Cell colour	Cellfärg
+	Title to the left or in the middle	Titel till vänster eller i mitten
 	Like the Rest	Som resten
 	Title colour	Titelfärg
-	Title to the left or in the middle	Titel till vänster eller i mitten
 	No Outline	Ingen kontur
 	Line width	Linjetjocklek
 	Line Width	Linjebredd
-	Title Colour	Titelfärg
 	Title Side	Titelns sida
+	Title Colour	Titelfärg
 	Colour	Färg
 	Move	Flytta
 	Resize	Ändra storlek
@@ -263,7 +253,7 @@
 	Made: {date}	Skapad: {date}
 	Words changed: {date}	Text ändrad: {date}
 	Opening {name}…	Öppnar {name}…
-	Drop pictures here, paste, or press T to write.	Släpp bilder här, klistra in eller tryck på T för att skriva.
+	Drop pictures here, paste, or press Ctrl+T to write.	Släpp bilder här, klistra in eller tryck på Ctrl+T för att skriva.
 	Opened last	Senast öppnade
 	Wheel	Hjul
 	Click	Klick
@@ -342,7 +332,6 @@
 	Element	Element
 kind	Group	Grupp
 	Settings	Inställningar
-	Language	Språk
 	Window	Fönster
 	Always on top	Alltid överst
 	Hide the menu	Dölj menyn
@@ -351,6 +340,8 @@ kind	Group	Grupp
 	Pasted links	Inklistrade länkar
 	Get the picture of the page	Hämta sidans bild
 	Show it	Visa
+	Menus and buttons	Menyer och knappar
+	Spelling	Stavning
 	Background	Bakgrund
 	Grid	Rutnät
 	Snap to it	Fäst mot det
@@ -393,12 +384,34 @@ kind	Group	Grupp
 	No suggestions	Inga förslag
 	Add to Dictionary	Lägg till i ordlistan
 	The word could not be saved: {error}	Ordet kunde inte sparas: {error}
+	First language	Första språket
+	Second language	Andra språket
 	While writing a note	När du skriver en anteckning
 	Underline words that are not known	Stryk under okända ord
 	Correct common slips	Rätta vanliga slarvfel
-	First language	Första språket
-	Second language	Andra språket
 	None	Ingen
+	Row Below	Rad nedanför
+	Column to the Right	Kolumn till höger
+	Cell colour	Cellfärg
+	Select Row	Markera rad
+	Select Column	Markera kolumn
+	Select Table	Markera tabell
+	Border colour	Kantfärg
+	No Borders	Inga kanter
+	Heading Row	Rubrikrad
+	Striped Rows	Randiga rader
+	Row Above	Rad ovanför
+	Column to the Left	Kolumn till vänster
+	Move Row Up	Flytta rad uppåt
+	Move Row Down	Flytta rad nedåt
+	Move Column Left	Flytta kolumn åt vänster
+	Move Column Right	Flytta kolumn åt höger
+	Columns of the Same Width	Lika breda kolumner
+	Join Cells	Slå ihop celler
+	Split Cell	Dela cell
+	Delete Row	Ta bort rad
+	Delete Column	Ta bort kolumn
+	Delete Table	Ta bort tabell
 	✔ Found on this computer	✔ Hittad på den här datorn
 	Not found on this computer	Hittades inte på den här datorn
 	Touch screen	Pekskärm

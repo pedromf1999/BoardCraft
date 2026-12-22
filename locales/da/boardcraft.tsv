@@ -67,6 +67,7 @@
 	Show Link as Text	Vis link som tekst
 	Next Page of the PDF	Næste side i PDF-filen
 	Previous Page of the PDF	Forrige side i PDF-filen
+	Edit Text	Rediger tekst
 	Bold	Fed
 	Italic	Kursiv
 	Underline	Understreget
@@ -116,7 +117,7 @@
 	General	Generelt
 	Board	Tavle
 	Elements	Elementer
-	Spelling	Stavekontrol
+	Language	Sprog
 	Mouse	Mus
 	Pen and Touch	Pen og berøring
 	3D Mouse	3D-mus
@@ -181,29 +182,18 @@
 	Caption colour	Billedtekstens farve
 	Outline colour	Omridsfarve
 	Group colour	Gruppefarve
+	Note colour	Notefarve
 	Text colour	Tekstfarve
 	No Highlight	Ingen fremhævning
 	Highlight	Fremhævning
-	Note colour	Notefarve
-	Row Above	Række over
-	Row Below	Række under
-	Column to the Left	Kolonne til venstre
-	Column to the Right	Kolonne til højre
-	Delete Row	Slet række
-	Delete Column	Slet kolonne
-	Join Cells	Flet celler
-	Split Cell	Opdel celle
-	Heading Row	Overskriftsrække
-	Delete Table	Slet tabel
-	Cell colour	Cellefarve
+	Title to the left or in the middle	Titel til venstre eller i midten
 	Like the Rest	Som resten
 	Title colour	Titelfarve
-	Title to the left or in the middle	Titel til venstre eller i midten
 	No Outline	Intet omrids
 	Line width	Linjetykkelse
 	Line Width	Linjetykkelse
-	Title Colour	Titelfarve
 	Title Side	Titlens side
+	Title Colour	Titelfarve
 	Colour	Farve
 	Move	Flyt
 	Resize	Ændr størrelse
@@ -263,7 +253,7 @@
 	Made: {date}	Oprettet: {date}
 	Words changed: {date}	Tekst ændret: {date}
 	Opening {name}…	Åbner {name}…
-	Drop pictures here, paste, or press T to write.	Slip billeder her, sæt ind, eller tryk på T for at skrive.
+	Drop pictures here, paste, or press Ctrl+T to write.	Slip billeder her, sæt ind, eller tryk på Ctrl+T for at skrive.
 	Opened last	Senest åbnet
 	Wheel	Hjul
 	Click	Klik
@@ -342,7 +332,6 @@
 	Element	Element
 kind	Group	Gruppe
 	Settings	Indstillinger
-	Language	Sprog
 	Window	Vindue
 	Always on top	Altid øverst
 	Hide the menu	Skjul menuen
@@ -351,6 +340,8 @@ kind	Group	Gruppe
 	Pasted links	Indsatte links
 	Get the picture of the page	Hent sidens billede
 	Show it	Vis
+	Menus and buttons	Menuer og knapper
+	Spelling	Stavekontrol
 	Background	Baggrund
 	Grid	Gitter
 	Snap to it	Fastgør til det
@@ -393,12 +384,34 @@ kind	Group	Gruppe
 	No suggestions	Ingen forslag
 	Add to Dictionary	Føj til ordbog
 	The word could not be saved: {error}	Ordet kunne ikke gemmes: {error}
+	First language	Første sprog
+	Second language	Andet sprog
 	While writing a note	Mens du skriver en note
 	Underline words that are not known	Understreg ukendte ord
 	Correct common slips	Ret almindelige slåfejl
-	First language	Første sprog
-	Second language	Andet sprog
 	None	Ingen
+	Row Below	Række under
+	Column to the Right	Kolonne til højre
+	Cell colour	Cellefarve
+	Select Row	Markér række
+	Select Column	Markér kolonne
+	Select Table	Markér tabel
+	Border colour	Kantfarve
+	No Borders	Ingen kanter
+	Heading Row	Overskriftsrække
+	Striped Rows	Stribede rækker
+	Row Above	Række over
+	Column to the Left	Kolonne til venstre
+	Move Row Up	Flyt række op
+	Move Row Down	Flyt række ned
+	Move Column Left	Flyt kolonne til venstre
+	Move Column Right	Flyt kolonne til højre
+	Columns of the Same Width	Lige brede kolonner
+	Join Cells	Flet celler
+	Split Cell	Opdel celle
+	Delete Row	Slet række
+	Delete Column	Slet kolonne
+	Delete Table	Slet tabel
 	✔ Found on this computer	✔ Fundet på denne computer
 	Not found on this computer	Ikke fundet på denne computer
 	Touch screen	Berøringsskærm

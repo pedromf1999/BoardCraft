@@ -67,6 +67,7 @@
 	Show Link as Text	Показать ссылку текстом
 	Next Page of the PDF	Следующая страница PDF
 	Previous Page of the PDF	Предыдущая страница PDF
+	Edit Text	Изменить текст
 	Bold	Полужирный
 	Italic	Курсив
 	Underline	Подчёркнутый
@@ -116,7 +117,7 @@
 	General	Общие
 	Board	Доска
 	Elements	Элементы
-	Spelling	Орфография
+	Language	Язык
 	Mouse	Мышь
 	Pen and Touch	Перо и касания
 	3D Mouse	3D-мышь
@@ -181,29 +182,18 @@
 	Caption colour	Цвет подписи
 	Outline colour	Цвет контура
 	Group colour	Цвет группы
+	Note colour	Цвет заметки
 	Text colour	Цвет текста
 	No Highlight	Без выделения цветом
 	Highlight	Выделение цветом
-	Note colour	Цвет заметки
-	Row Above	Строка выше
-	Row Below	Строка ниже
-	Column to the Left	Столбец слева
-	Column to the Right	Столбец справа
-	Delete Row	Удалить строку
-	Delete Column	Удалить столбец
-	Join Cells	Объединить ячейки
-	Split Cell	Разделить ячейку
-	Heading Row	Строка заголовка
-	Delete Table	Удалить таблицу
-	Cell colour	Цвет ячейки
+	Title to the left or in the middle	Заголовок слева или по центру
 	Like the Rest	Как остальные
 	Title colour	Цвет заголовка
-	Title to the left or in the middle	Заголовок слева или по центру
 	No Outline	Нет контура
 	Line width	Толщина линии
 	Line Width	Толщина линии
-	Title Colour	Цвет заголовка
 	Title Side	Сторона заголовка
+	Title Colour	Цвет заголовка
 	Colour	Цвет
 	Move	Переместить
 	Resize	Изменить размер
@@ -263,7 +253,7 @@
 	Made: {date}	Создано: {date}
 	Words changed: {date}	Текст изменён: {date}
 	Opening {name}…	Открывается {name}…
-	Drop pictures here, paste, or press T to write.	Перетащите сюда изображения, вставьте или нажмите T, чтобы писать.
+	Drop pictures here, paste, or press Ctrl+T to write.	Перетащите сюда изображения, вставьте или нажмите Ctrl+T, чтобы писать.
 	Opened last	Недавно открытые
 	Wheel	Колесо
 	Click	Щелчок
@@ -342,7 +332,6 @@
 	Element	Элемент
 kind	Group	Группа
 	Settings	Настройки
-	Language	Язык
 	Window	Окно
 	Always on top	Поверх всех окон
 	Hide the menu	Скрыть меню
@@ -351,6 +340,8 @@ kind	Group	Группа
 	Pasted links	Вставленные ссылки
 	Get the picture of the page	Загружать изображение страницы
 	Show it	Показывать
+	Menus and buttons	Меню и кнопки
+	Spelling	Орфография
 	Background	Фон
 	Grid	Сетка
 	Snap to it	Привязка к ней
@@ -393,12 +384,34 @@ kind	Group	Группа
 	No suggestions	Нет вариантов
 	Add to Dictionary	Добавить в словарь
 	The word could not be saved: {error}	Не удалось сохранить слово: {error}
+	First language	Первый язык
+	Second language	Второй язык
 	While writing a note	При вводе заметки
 	Underline words that are not known	Подчёркивать незнакомые слова
 	Correct common slips	Исправлять частые опечатки
-	First language	Первый язык
-	Second language	Второй язык
 	None	Нет
+	Row Below	Строка ниже
+	Column to the Right	Столбец справа
+	Cell colour	Цвет ячейки
+	Select Row	Выделить строку
+	Select Column	Выделить столбец
+	Select Table	Выделить таблицу
+	Border colour	Цвет границ
+	No Borders	Без границ
+	Heading Row	Строка заголовка
+	Striped Rows	Строки полосами
+	Row Above	Строка выше
+	Column to the Left	Столбец слева
+	Move Row Up	Переместить строку вверх
+	Move Row Down	Переместить строку вниз
+	Move Column Left	Переместить столбец влево
+	Move Column Right	Переместить столбец вправо
+	Columns of the Same Width	Столбцы одинаковой ширины
+	Join Cells	Объединить ячейки
+	Split Cell	Разделить ячейку
+	Delete Row	Удалить строку
+	Delete Column	Удалить столбец
+	Delete Table	Удалить таблицу
 	✔ Found on this computer	✔ Есть на этом компьютере
 	Not found on this computer	Нет на этом компьютере
 	Touch screen	Сенсорный экран

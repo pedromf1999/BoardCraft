@@ -4,7 +4,6 @@ use board_core::board::Color;
 use board_core::ops;
 use board_core::stamps::STAMP_KINDS;
 use board_core::text::ListKind;
-use board_core::typing::TableChange;
 use eframe::egui::{
     self, Area, Color32, Id, MenuBar, Order, Popup, Pos2, Rect, RichText, Sense, Ui, Vec2, pos2,
     vec2,
@@ -153,6 +152,7 @@ impl App {
             Command::Reading => settings.reading,
             Command::Layers => self.panels.layers,
             Command::Legend => self.panels.legend,
+            Command::EditText => self.tool == Tool::Text,
             Command::Music => settings.music,
             Command::Assistant => self.assistant.is_open,
             Command::OnTop => settings.always_on_top,
@@ -524,17 +524,18 @@ impl App {
             self.panels.bars.strip = None;
             self.last_stamp = None;
         }
+        self.icon_buttons(ui, &mut run, &[(Icon::EditText, Command::EditText)]);
         divider(ui);
         for (icon, command) in [
             (Icon::Picture, Command::InsertPictures),
             (Icon::Note, Command::InsertNote),
             (Icon::Tasks, Command::InsertTasks),
-            (Icon::Table, Command::InsertTable),
         ] {
             if icon_button(ui, icon, false, &self.hint(command)).clicked() {
                 run = Some(command);
             }
         }
+        self.new_table_button(ui);
         let is_drawing = matches!(self.tool, Tool::Draw(_));
         if icon_button(ui, Icon::Draw, is_drawing, tl("Draw lines and shapes")).clicked() {
             self.finish_writing(&ctx);
@@ -598,7 +599,7 @@ impl App {
     }
 
     /// `Crop (Shift+C)`
-    fn hint(&self, command: Command) -> String {
+    pub fn hint(&self, command: Command) -> String {
         let name = tl(entry(command).name).trim_end_matches('…');
         match self.shortcuts.text(command) {
             keys if keys.is_empty() => name.to_owned(),
@@ -768,7 +769,7 @@ impl App {
     }
 
     /// Remembers a colour once the mouse lets go of the picker.
-    fn note_color_used(&mut self, ui: &Ui, color: Color) {
+    pub fn note_color_used(&mut self, ui: &Ui, color: Color) {
         self.settings_changed = true;
         if !ui.input(|input| input.pointer.any_down()) {
             self.settings.used_color(color);
@@ -1220,61 +1221,7 @@ impl App {
         {
             *run = Some(Command::LinkPreview);
         }
-        self.table_button(ui);
-    }
-
-    fn table_button(&mut self, ui: &mut Ui) {
-        let Some(writing) = &self.writing else {
-            return;
-        };
-        if writing.typing.cell().is_none() {
-            return;
-        }
-        let changes = [
-            (TableChange::RowAbove, tl("Row Above")),
-            (TableChange::RowBelow, tl("Row Below")),
-            (TableChange::ColumnLeft, tl("Column to the Left")),
-            (TableChange::ColumnRight, tl("Column to the Right")),
-            (TableChange::DeleteRow, tl("Delete Row")),
-            (TableChange::DeleteColumn, tl("Delete Column")),
-            (TableChange::Join, tl("Join Cells")),
-            (TableChange::Split, tl("Split Cell")),
-            (TableChange::Head, tl("Heading Row")),
-            (TableChange::DeleteTable, tl("Delete Table")),
-        ];
-        let can: Vec<bool> = changes
-            .iter()
-            .map(|(change, _)| writing.typing.can_change_table(*change))
-            .collect();
-        let ctx = ui.ctx().clone();
-        let button = icon_button(ui, Icon::Table, true, tl("Table"));
-        Popup::menu(&button).show(|ui| {
-            for (at, ((change, name), can)) in changes.into_iter().zip(can).enumerate() {
-                if [4, 6, 8, 9].contains(&at) {
-                    ui.separator();
-                }
-                if ui.add_enabled(can, egui::Button::new(name)).clicked() {
-                    self.change_table(&ctx, change);
-                }
-            }
-        });
-        let recent = self.offered_colors();
-        let without = Some(tl("No Colour"));
-        let picked = color_button(
-            ui,
-            Some(Icon::Highlight),
-            None,
-            &recent,
-            tl("Cell colour"),
-            without,
-        );
-        if let Some(picked) = picked {
-            let color = match picked {
-                Picked::Color(color) => Some(color),
-                Picked::None => None,
-            };
-            self.with_writing(&ctx, |typing| typing.color_cells(color));
-        }
+        self.table_buttons(ui);
     }
 
     /// The colour and side of a title, once there is one.

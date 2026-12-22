@@ -33,6 +33,8 @@ pub struct Panels {
     pub about: bool,
     pub layers: bool,
     pub legend: bool,
+    /// Whether the right button was pressed in a cell being written.
+    pub table_menu: bool,
     /// Dragging the board moves the window.
     pub moves_window: bool,
     /// A paste came as an event, so the key going up is not another one.
@@ -70,6 +72,7 @@ impl Default for Panels {
             about: false,
             layers: false,
             legend: false,
+            table_menu: false,
             moves_window: false,
             has_pasted: false,
             last_words: String::new(),
@@ -488,8 +491,10 @@ impl App {
                         ui.set_width(420.0);
                         ui.label(RichText::new(board_core::APP_NAME).size(26.0).strong());
                         ui.label(
-                            RichText::new(tl("Drop pictures here, paste, or press T to write."))
-                                .color(FAINT),
+                            RichText::new(tl(
+                                "Drop pictures here, paste, or press Ctrl+T to write.",
+                            ))
+                            .color(FAINT),
                         );
                         ui.add_space(12.0);
                         ui.horizontal(|ui| {
@@ -540,6 +545,7 @@ impl App {
             Command::SeeAll,
             Command::SeeSelection,
             Command::Find,
+            Command::EditText,
             Command::InsertNote,
             Command::InsertTasks,
             Command::InsertTable,

@@ -67,6 +67,7 @@
 	Show Link as Text	Pokaži povezavo kot besedilo
 	Next Page of the PDF	Naslednja stran PDF-ja
 	Previous Page of the PDF	Prejšnja stran PDF-ja
+	Edit Text	Uredi besedilo
 	Bold	Krepko
 	Italic	Ležeče
 	Underline	Podčrtaj
@@ -116,7 +117,7 @@
 	General	Splošno
 	Board	Tabla
 	Elements	Elementi
-	Spelling	Črkovanje
+	Language	Jezik
 	Mouse	Miška
 	Pen and Touch	Pisalo in dotik
 	3D Mouse	3D-miška
@@ -181,29 +182,18 @@
 	Caption colour	Barva napisa
 	Outline colour	Barva obrisa
 	Group colour	Barva skupine
+	Note colour	Barva opombe
 	Text colour	Barva besedila
 	No Highlight	Brez poudarka
 	Highlight	Poudarek
-	Note colour	Barva opombe
-	Row Above	Vrstica zgoraj
-	Row Below	Vrstica spodaj
-	Column to the Left	Stolpec levo
-	Column to the Right	Stolpec desno
-	Delete Row	Izbriši vrstico
-	Delete Column	Izbriši stolpec
-	Join Cells	Združi celice
-	Split Cell	Razdeli celico
-	Heading Row	Naslovna vrstica
-	Delete Table	Izbriši tabelo
-	Cell colour	Barva celice
+	Title to the left or in the middle	Naslov levo ali na sredini
 	Like the Rest	Kot ostalo
 	Title colour	Barva naslova
-	Title to the left or in the middle	Naslov levo ali na sredini
 	No Outline	Brez obrisa
 	Line width	Debelina črte
 	Line Width	Debelina črte
-	Title Colour	Barva naslova
 	Title Side	Stran naslova
+	Title Colour	Barva naslova
 	Colour	Barva
 	Move	Premakni
 	Resize	Spremeni velikost
@@ -263,7 +253,7 @@
 	Made: {date}	Ustvarjeno: {date}
 	Words changed: {date}	Besedilo spremenjeno: {date}
 	Opening {name}…	Odpiranje {name}…
-	Drop pictures here, paste, or press T to write.	Spustite slike sem, prilepite ali pritisnite T za pisanje.
+	Drop pictures here, paste, or press Ctrl+T to write.	Spustite slike sem, prilepite ali pritisnite Ctrl+T za pisanje.
 	Opened last	Nazadnje odprto
 	Wheel	Kolesce
 	Click	Klik
@@ -342,7 +332,6 @@
 	Element	Element
 kind	Group	Skupina
 	Settings	Nastavitve
-	Language	Jezik
 	Window	Okno
 	Always on top	Vedno na vrhu
 	Hide the menu	Skrij meni
@@ -351,6 +340,8 @@ kind	Group	Skupina
 	Pasted links	Prilepljene povezave
 	Get the picture of the page	Pridobi sliko strani
 	Show it	Pokaži
+	Menus and buttons	Meniji in gumbi
+	Spelling	Črkovanje
 	Background	Ozadje
 	Grid	Mreža
 	Snap to it	Pripni nanjo
@@ -393,12 +384,34 @@ kind	Group	Skupina
 	No suggestions	Ni predlogov
 	Add to Dictionary	Dodaj v slovar
 	The word could not be saved: {error}	Besede ni bilo mogoče shraniti: {error}
+	First language	Prvi jezik
+	Second language	Drugi jezik
 	While writing a note	Med pisanjem opombe
 	Underline words that are not known	Podčrtaj neznane besede
 	Correct common slips	Popravi pogoste napake
-	First language	Prvi jezik
-	Second language	Drugi jezik
 	None	Brez
+	Row Below	Vrstica spodaj
+	Column to the Right	Stolpec desno
+	Cell colour	Barva celice
+	Select Row	Izberi vrstico
+	Select Column	Izberi stolpec
+	Select Table	Izberi tabelo
+	Border colour	Barva obrob
+	No Borders	Brez obrob
+	Heading Row	Naslovna vrstica
+	Striped Rows	Črtaste vrstice
+	Row Above	Vrstica zgoraj
+	Column to the Left	Stolpec levo
+	Move Row Up	Premakni vrstico gor
+	Move Row Down	Premakni vrstico dol
+	Move Column Left	Premakni stolpec levo
+	Move Column Right	Premakni stolpec desno
+	Columns of the Same Width	Enako široki stolpci
+	Join Cells	Združi celice
+	Split Cell	Razdeli celico
+	Delete Row	Izbriši vrstico
+	Delete Column	Izbriši stolpec
+	Delete Table	Izbriši tabelo
 	✔ Found on this computer	✔ Najdeno v tem računalniku
 	Not found on this computer	Ni najdeno v tem računalniku
 	Touch screen	Zaslon na dotik

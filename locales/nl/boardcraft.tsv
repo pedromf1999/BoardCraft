@@ -67,6 +67,7 @@
 	Show Link as Text	Link als tekst tonen
 	Next Page of the PDF	Volgende pagina van de PDF
 	Previous Page of the PDF	Vorige pagina van de PDF
+	Edit Text	Tekst bewerken
 	Bold	Vet
 	Italic	Cursief
 	Underline	Onderstrepen
@@ -116,7 +117,7 @@
 	General	Algemeen
 	Board	Bord
 	Elements	Elementen
-	Spelling	Spelling
+	Language	Taal
 	Mouse	Muis
 	Pen and Touch	Pen en aanraking
 	3D Mouse	3D-muis
@@ -181,29 +182,18 @@
 	Caption colour	Kleur van het bijschrift
 	Outline colour	Omtrekkleur
 	Group colour	Groepskleur
+	Note colour	Notitiekleur
 	Text colour	Tekstkleur
 	No Highlight	Geen markering
 	Highlight	Markering
-	Note colour	Notitiekleur
-	Row Above	Rij erboven
-	Row Below	Rij eronder
-	Column to the Left	Kolom links
-	Column to the Right	Kolom rechts
-	Delete Row	Rij verwijderen
-	Delete Column	Kolom verwijderen
-	Join Cells	Cellen samenvoegen
-	Split Cell	Cel splitsen
-	Heading Row	Koprij
-	Delete Table	Tabel verwijderen
-	Cell colour	Celkleur
+	Title to the left or in the middle	Titel links of in het midden
 	Like the Rest	Zoals de rest
 	Title colour	Titelkleur
-	Title to the left or in the middle	Titel links of in het midden
 	No Outline	Geen omtrek
 	Line width	Lijndikte
 	Line Width	Lijndikte
-	Title Colour	Titelkleur
 	Title Side	Kant van de titel
+	Title Colour	Titelkleur
 	Colour	Kleur
 	Move	Verplaatsen
 	Resize	Grootte wijzigen
@@ -263,7 +253,7 @@
 	Made: {date}	Gemaakt: {date}
 	Words changed: {date}	Tekst gewijzigd: {date}
 	Opening {name}…	{name} openen…
-	Drop pictures here, paste, or press T to write.	Zet hier afbeeldingen neer, plak, of druk op T om te schrijven.
+	Drop pictures here, paste, or press Ctrl+T to write.	Zet hier afbeeldingen neer, plak, of druk op Ctrl+T om te schrijven.
 	Opened last	Laatst geopend
 	Wheel	Wiel
 	Click	Klik
@@ -342,7 +332,6 @@
 	Element	Element
 kind	Group	Groep
 	Settings	Instellingen
-	Language	Taal
 	Window	Venster
 	Always on top	Altijd bovenop
 	Hide the menu	Menu verbergen
@@ -351,6 +340,8 @@ kind	Group	Groep
 	Pasted links	Geplakte links
 	Get the picture of the page	De afbeelding van de pagina ophalen
 	Show it	Tonen
+	Menus and buttons	Menu’s en knoppen
+	Spelling	Spelling
 	Background	Achtergrond
 	Grid	Raster
 	Snap to it	Erop uitlijnen
@@ -393,12 +384,34 @@ kind	Group	Groep
 	No suggestions	Geen suggesties
 	Add to Dictionary	Aan woordenboek toevoegen
 	The word could not be saved: {error}	Het woord kon niet worden opgeslagen: {error}
+	First language	Eerste taal
+	Second language	Tweede taal
 	While writing a note	Tijdens het schrijven van een notitie
 	Underline words that are not known	Onbekende woorden onderstrepen
 	Correct common slips	Veelgemaakte typefouten verbeteren
-	First language	Eerste taal
-	Second language	Tweede taal
 	None	Geen
+	Row Below	Rij eronder
+	Column to the Right	Kolom rechts
+	Cell colour	Celkleur
+	Select Row	Rij selecteren
+	Select Column	Kolom selecteren
+	Select Table	Tabel selecteren
+	Border colour	Randkleur
+	No Borders	Geen randen
+	Heading Row	Koprij
+	Striped Rows	Gestreepte rijen
+	Row Above	Rij erboven
+	Column to the Left	Kolom links
+	Move Row Up	Rij omhoog verplaatsen
+	Move Row Down	Rij omlaag verplaatsen
+	Move Column Left	Kolom naar links verplaatsen
+	Move Column Right	Kolom naar rechts verplaatsen
+	Columns of the Same Width	Even brede kolommen
+	Join Cells	Cellen samenvoegen
+	Split Cell	Cel splitsen
+	Delete Row	Rij verwijderen
+	Delete Column	Kolom verwijderen
+	Delete Table	Tabel verwijderen
 	✔ Found on this computer	✔ Gevonden op deze computer
 	Not found on this computer	Niet gevonden op deze computer
 	Touch screen	Aanraakscherm

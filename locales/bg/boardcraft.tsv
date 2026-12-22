@@ -67,6 +67,7 @@
 	Show Link as Text	Връзката като текст
 	Next Page of the PDF	Следваща страница на PDF
 	Previous Page of the PDF	Предишна страница на PDF
+	Edit Text	Редактиране на текст
 	Bold	Получер
 	Italic	Курсив
 	Underline	Подчертаване
@@ -116,7 +117,7 @@
 	General	Общи
 	Board	Дъска
 	Elements	Елементи
-	Spelling	Правопис
+	Language	Език
 	Mouse	Мишка
 	Pen and Touch	Писалка и докосване
 	3D Mouse	3D мишка
@@ -181,29 +182,18 @@
 	Caption colour	Цвят на надписа
 	Outline colour	Цвят на контура
 	Group colour	Цвят на групата
+	Note colour	Цвят на бележката
 	Text colour	Цвят на текста
 	No Highlight	Без открояване
 	Highlight	Открояване
-	Note colour	Цвят на бележката
-	Row Above	Ред отгоре
-	Row Below	Ред отдолу
-	Column to the Left	Колона отляво
-	Column to the Right	Колона отдясно
-	Delete Row	Изтриване на реда
-	Delete Column	Изтриване на колоната
-	Join Cells	Сливане на клетки
-	Split Cell	Разделяне на клетка
-	Heading Row	Заглавен ред
-	Delete Table	Изтриване на таблица
-	Cell colour	Цвят на клетката
+	Title to the left or in the middle	Заглавие отляво или в средата
 	Like the Rest	Като останалите
 	Title colour	Цвят на заглавието
-	Title to the left or in the middle	Заглавие отляво или в средата
 	No Outline	Без контур
 	Line width	Дебелина на линията
 	Line Width	Дебелина на линията
-	Title Colour	Цвят на заглавието
 	Title Side	Страна на заглавието
+	Title Colour	Цвят на заглавието
 	Colour	Цвят
 	Move	Преместване
 	Resize	Промяна на размера
@@ -263,7 +253,7 @@
 	Made: {date}	Създадено: {date}
 	Words changed: {date}	Текстът е променен: {date}
 	Opening {name}…	Отваряне на {name}…
-	Drop pictures here, paste, or press T to write.	Пуснете изображения тук, поставете или натиснете T, за да пишете.
+	Drop pictures here, paste, or press Ctrl+T to write.	Пуснете изображения тук, поставете или натиснете Ctrl+T, за да пишете.
 	Opened last	Последно отворени
 	Wheel	Колелце
 	Click	Щракване
@@ -342,7 +332,6 @@
 	Element	Елемент
 kind	Group	Група
 	Settings	Настройки
-	Language	Език
 	Window	Прозорец
 	Always on top	Винаги най-отгоре
 	Hide the menu	Скриване на менюто
@@ -351,6 +340,8 @@ kind	Group	Група
 	Pasted links	Поставени връзки
 	Get the picture of the page	Вземане на изображението на страницата
 	Show it	Показване
+	Menus and buttons	Менюта и бутони
+	Spelling	Правопис
 	Background	Фон
 	Grid	Мрежа
 	Snap to it	Прилепване към нея
@@ -393,12 +384,34 @@ kind	Group	Група
 	No suggestions	Няма предложения
 	Add to Dictionary	Добавяне в речника
 	The word could not be saved: {error}	Думата не можа да бъде запазена: {error}
+	First language	Първи език
+	Second language	Втори език
 	While writing a note	При писане на бележка
 	Underline words that are not known	Подчертаване на непознати думи
 	Correct common slips	Поправяне на чести грешки
-	First language	Първи език
-	Second language	Втори език
 	None	Няма
+	Row Below	Ред отдолу
+	Column to the Right	Колона отдясно
+	Cell colour	Цвят на клетката
+	Select Row	Избиране на реда
+	Select Column	Избиране на колоната
+	Select Table	Избиране на таблицата
+	Border colour	Цвят на рамките
+	No Borders	Без рамки
+	Heading Row	Заглавен ред
+	Striped Rows	Редове на ивици
+	Row Above	Ред отгоре
+	Column to the Left	Колона отляво
+	Move Row Up	Преместване на реда нагоре
+	Move Row Down	Преместване на реда надолу
+	Move Column Left	Преместване на колоната наляво
+	Move Column Right	Преместване на колоната надясно
+	Columns of the Same Width	Колони с еднаква ширина
+	Join Cells	Сливане на клетки
+	Split Cell	Разделяне на клетка
+	Delete Row	Изтриване на реда
+	Delete Column	Изтриване на колоната
+	Delete Table	Изтриване на таблица
 	✔ Found on this computer	✔ Намерено на този компютър
 	Not found on this computer	Не е намерено на този компютър
 	Touch screen	Сензорен екран

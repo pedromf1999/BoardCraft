@@ -67,6 +67,7 @@
 	Show Link as Text	Hivatkozás szövegként
 	Next Page of the PDF	A PDF következő oldala
 	Previous Page of the PDF	A PDF előző oldala
+	Edit Text	Szöveg szerkesztése
 	Bold	Félkövér
 	Italic	Dőlt
 	Underline	Aláhúzott
@@ -116,7 +117,7 @@
 	General	Általános
 	Board	Tábla
 	Elements	Elemek
-	Spelling	Helyesírás
+	Language	Nyelv
 	Mouse	Egér
 	Pen and Touch	Toll és érintés
 	3D Mouse	3D egér
@@ -181,29 +182,18 @@
 	Caption colour	Felirat színe
 	Outline colour	Körvonal színe
 	Group colour	Csoport színe
+	Note colour	Jegyzet színe
 	Text colour	Szöveg színe
 	No Highlight	Nincs kiemelés
 	Highlight	Kiemelés
-	Note colour	Jegyzet színe
-	Row Above	Sor fölé
-	Row Below	Sor alá
-	Column to the Left	Oszlop balra
-	Column to the Right	Oszlop jobbra
-	Delete Row	Sor törlése
-	Delete Column	Oszlop törlése
-	Join Cells	Cellák egyesítése
-	Split Cell	Cella felosztása
-	Heading Row	Fejlécsor
-	Delete Table	Táblázat törlése
-	Cell colour	Cella színe
+	Title to the left or in the middle	Cím balra vagy középre
 	Like the Rest	Mint a többi
 	Title colour	Cím színe
-	Title to the left or in the middle	Cím balra vagy középre
 	No Outline	Nincs körvonal
 	Line width	Vonalvastagság
 	Line Width	Vonalvastagság
-	Title Colour	Cím színe
 	Title Side	Cím oldala
+	Title Colour	Cím színe
 	Colour	Szín
 	Move	Mozgatás
 	Resize	Átméretezés
@@ -263,7 +253,7 @@
 	Made: {date}	Létrehozva: {date}
 	Words changed: {date}	Szöveg módosítva: {date}
 	Opening {name}…	{name} megnyitása…
-	Drop pictures here, paste, or press T to write.	Húzz ide képeket, illessz be, vagy nyomj T-t az íráshoz.
+	Drop pictures here, paste, or press Ctrl+T to write.	Húzz ide képeket, illessz be, vagy nyomj Ctrl+T-t az íráshoz.
 	Opened last	Legutóbb megnyitott
 	Wheel	Görgő
 	Click	Kattintás
@@ -342,7 +332,6 @@
 	Element	Elem
 kind	Group	Csoport
 	Settings	Beállítások
-	Language	Nyelv
 	Window	Ablak
 	Always on top	Mindig felül
 	Hide the menu	Menü elrejtése
@@ -351,6 +340,8 @@ kind	Group	Csoport
 	Pasted links	Beillesztett hivatkozások
 	Get the picture of the page	Az oldal képének letöltése
 	Show it	Megjelenítés
+	Menus and buttons	Menük és gombok
+	Spelling	Helyesírás
 	Background	Háttér
 	Grid	Rács
 	Snap to it	Igazítás hozzá
@@ -393,12 +384,34 @@ kind	Group	Csoport
 	No suggestions	Nincs javaslat
 	Add to Dictionary	Hozzáadás a szótárhoz
 	The word could not be saved: {error}	A szót nem sikerült menteni: {error}
+	First language	Első nyelv
+	Second language	Második nyelv
 	While writing a note	Jegyzet írása közben
 	Underline words that are not known	Ismeretlen szavak aláhúzása
 	Correct common slips	Gyakori elütések javítása
-	First language	Első nyelv
-	Second language	Második nyelv
 	None	Nincs
+	Row Below	Sor alá
+	Column to the Right	Oszlop jobbra
+	Cell colour	Cella színe
+	Select Row	Sor kijelölése
+	Select Column	Oszlop kijelölése
+	Select Table	Táblázat kijelölése
+	Border colour	Szegélyek színe
+	No Borders	Nincs szegély
+	Heading Row	Fejlécsor
+	Striped Rows	Csíkos sorok
+	Row Above	Sor fölé
+	Column to the Left	Oszlop balra
+	Move Row Up	Sor mozgatása felfelé
+	Move Row Down	Sor mozgatása lefelé
+	Move Column Left	Oszlop mozgatása balra
+	Move Column Right	Oszlop mozgatása jobbra
+	Columns of the Same Width	Azonos szélességű oszlopok
+	Join Cells	Cellák egyesítése
+	Split Cell	Cella felosztása
+	Delete Row	Sor törlése
+	Delete Column	Oszlop törlése
+	Delete Table	Táblázat törlése
 	✔ Found on this computer	✔ Megtalálva ezen a számítógépen
 	Not found on this computer	Nem található ezen a számítógépen
 	Touch screen	Érintőképernyő

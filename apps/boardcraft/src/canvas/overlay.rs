@@ -9,13 +9,14 @@ use board_core::scene::{Look, Node, Scene};
 use eframe::egui::epaint::PathStroke;
 use eframe::egui::{
     Color32, CornerRadius, Mesh, Painter, Pos2, Rect as Area, Response, Shape, Stroke, StrokeKind,
-    pos2, vec2,
+    Vec2, pos2, vec2,
 };
 
 use super::{Drag, Tool};
 use crate::app::App;
+use crate::icons::{self, Icon};
 use crate::sight::Sight;
-use crate::theme::ACCENT;
+use crate::theme::{ACCENT, FAINT, PANEL};
 
 const HANDLE: f32 = 4.5;
 /// Lines of the grid are between these many points apart.
@@ -145,6 +146,36 @@ impl App {
                 .painter
                 .paint_stamp(painter, kind, words.as_ref(), &to_screen);
         }
+    }
+
+    /// Around the words a click would write in, and the tool beside the
+    /// mouse.
+    pub(super) fn paint_text_tool(
+        &self,
+        painter: &Painter,
+        scene: &Scene,
+        mouse: Option<Pos2>,
+        sight: &Sight,
+    ) {
+        let Some(mouse) = mouse.filter(|_| self.tool == Tool::Text) else {
+            return;
+        };
+        let under = self.text_under(scene, sight.board(mouse), sight);
+        if let Some((id, is_name)) = under
+            && let Some(node) = self.node_now(scene, id)
+        {
+            let band = node.look.band().filter(|_| is_name);
+            let rect = band.map(|band| band.shape.rect).or(node.look.body());
+            if let Some(rect) = rect {
+                let around = outline(&node.to_board, &rect, sight);
+                let line = PathStroke::new(1.5, ACCENT);
+                painter.add(Shape::closed_line(around, line));
+            }
+        }
+        let place = Area::from_min_size(mouse + vec2(7.0, 5.0), Vec2::splat(20.0));
+        painter.rect_filled(place, 5.0, PANEL.gamma_multiply(0.9));
+        let color = if under.is_some() { ACCENT } else { FAINT };
+        icons::draw(Icon::EditText, painter, place.shrink(2.0), color);
     }
 
     /// Six dots before the circle of a task, to drag it by, and the line

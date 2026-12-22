@@ -67,6 +67,7 @@
 	Show Link as Text	Prikaži poveznicu kao tekst
 	Next Page of the PDF	Sljedeća stranica PDF-a
 	Previous Page of the PDF	Prethodna stranica PDF-a
+	Edit Text	Uredi tekst
 	Bold	Podebljano
 	Italic	Kurziv
 	Underline	Podcrtano
@@ -116,7 +117,7 @@
 	General	Općenito
 	Board	Ploča
 	Elements	Elementi
-	Spelling	Pravopis
+	Language	Jezik
 	Mouse	Miš
 	Pen and Touch	Olovka i dodir
 	3D Mouse	3D miš
@@ -181,29 +182,18 @@
 	Caption colour	Boja opisa
 	Outline colour	Boja obrisa
 	Group colour	Boja grupe
+	Note colour	Boja bilješke
 	Text colour	Boja teksta
 	No Highlight	Bez isticanja
 	Highlight	Isticanje
-	Note colour	Boja bilješke
-	Row Above	Redak iznad
-	Row Below	Redak ispod
-	Column to the Left	Stupac lijevo
-	Column to the Right	Stupac desno
-	Delete Row	Izbriši redak
-	Delete Column	Izbriši stupac
-	Join Cells	Spoji ćelije
-	Split Cell	Podijeli ćeliju
-	Heading Row	Redak zaglavlja
-	Delete Table	Izbriši tablicu
-	Cell colour	Boja ćelije
+	Title to the left or in the middle	Naslov lijevo ili u sredini
 	Like the Rest	Kao ostalo
 	Title colour	Boja naslova
-	Title to the left or in the middle	Naslov lijevo ili u sredini
 	No Outline	Bez obrisa
 	Line width	Debljina linije
 	Line Width	Debljina linije
-	Title Colour	Boja naslova
 	Title Side	Strana naslova
+	Title Colour	Boja naslova
 	Colour	Boja
 	Move	Pomakni
 	Resize	Promijeni veličinu
@@ -263,7 +253,7 @@
 	Made: {date}	Stvoreno: {date}
 	Words changed: {date}	Tekst promijenjen: {date}
 	Opening {name}…	Otvara se {name}…
-	Drop pictures here, paste, or press T to write.	Ispustite slike ovdje, zalijepite ili pritisnite T za pisanje.
+	Drop pictures here, paste, or press Ctrl+T to write.	Ispustite slike ovdje, zalijepite ili pritisnite Ctrl+T za pisanje.
 	Opened last	Zadnje otvoreno
 	Wheel	Kotačić
 	Click	Klik
@@ -342,7 +332,6 @@
 	Element	Element
 kind	Group	Grupa
 	Settings	Postavke
-	Language	Jezik
 	Window	Prozor
 	Always on top	Uvijek na vrhu
 	Hide the menu	Sakrij izbornik
@@ -351,6 +340,8 @@ kind	Group	Grupa
 	Pasted links	Zalijepljene poveznice
 	Get the picture of the page	Dohvati sliku stranice
 	Show it	Prikaži
+	Menus and buttons	Izbornici i gumbi
+	Spelling	Pravopis
 	Background	Pozadina
 	Grid	Mreža
 	Snap to it	Privuci na nju
@@ -393,12 +384,34 @@ kind	Group	Grupa
 	No suggestions	Nema prijedloga
 	Add to Dictionary	Dodaj u rječnik
 	The word could not be saved: {error}	Riječ nije bilo moguće spremiti: {error}
+	First language	Prvi jezik
+	Second language	Drugi jezik
 	While writing a note	Tijekom pisanja bilješke
 	Underline words that are not known	Podcrtaj nepoznate riječi
 	Correct common slips	Ispravi česte pogreške
-	First language	Prvi jezik
-	Second language	Drugi jezik
 	None	Nema
+	Row Below	Redak ispod
+	Column to the Right	Stupac desno
+	Cell colour	Boja ćelije
+	Select Row	Odaberi redak
+	Select Column	Odaberi stupac
+	Select Table	Odaberi tablicu
+	Border colour	Boja rubova
+	No Borders	Bez rubova
+	Heading Row	Redak zaglavlja
+	Striped Rows	Prugasti redci
+	Row Above	Redak iznad
+	Column to the Left	Stupac lijevo
+	Move Row Up	Pomakni redak gore
+	Move Row Down	Pomakni redak dolje
+	Move Column Left	Pomakni stupac lijevo
+	Move Column Right	Pomakni stupac desno
+	Columns of the Same Width	Stupci iste širine
+	Join Cells	Spoji ćelije
+	Split Cell	Podijeli ćeliju
+	Delete Row	Izbriši redak
+	Delete Column	Izbriši stupac
+	Delete Table	Izbriši tablicu
 	✔ Found on this computer	✔ Pronađeno na ovom računalu
 	Not found on this computer	Nije pronađeno na ovom računalu
 	Touch screen	Dodirni zaslon

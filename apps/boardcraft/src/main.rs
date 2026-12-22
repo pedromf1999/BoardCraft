@@ -32,6 +32,7 @@ mod settings_window;
 mod sight;
 mod snapshot;
 mod spelling;
+mod tables;
 mod theme;
 mod touch;
 mod widgets;

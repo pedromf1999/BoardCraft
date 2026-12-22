@@ -67,6 +67,7 @@
 	Show Link as Text	लिंक पाठ के रूप में दिखाएँ
 	Next Page of the PDF	PDF का अगला पृष्ठ
 	Previous Page of the PDF	PDF का पिछला पृष्ठ
+	Edit Text	पाठ संपादित करें
 	Bold	बोल्ड
 	Italic	इटैलिक
 	Underline	अधोरेखन
@@ -116,7 +117,7 @@
 	General	सामान्य
 	Board	बोर्ड
 	Elements	तत्व
-	Spelling	वर्तनी
+	Language	भाषा
 	Mouse	माउस
 	Pen and Touch	पेन और स्पर्श
 	3D Mouse	3D माउस
@@ -181,29 +182,18 @@
 	Caption colour	विवरण का रंग
 	Outline colour	रूपरेखा का रंग
 	Group colour	समूह का रंग
+	Note colour	नोट का रंग
 	Text colour	पाठ का रंग
 	No Highlight	कोई हाइलाइट नहीं
 	Highlight	हाइलाइट
-	Note colour	नोट का रंग
-	Row Above	ऊपर पंक्ति
-	Row Below	नीचे पंक्ति
-	Column to the Left	बाएँ स्तंभ
-	Column to the Right	दाएँ स्तंभ
-	Delete Row	पंक्ति हटाएँ
-	Delete Column	स्तंभ हटाएँ
-	Join Cells	सेल मिलाएँ
-	Split Cell	सेल बाँटें
-	Heading Row	शीर्ष पंक्ति
-	Delete Table	तालिका हटाएँ
-	Cell colour	सेल का रंग
+	Title to the left or in the middle	शीर्षक बाएँ या बीच में
 	Like the Rest	बाकी जैसा
 	Title colour	शीर्षक का रंग
-	Title to the left or in the middle	शीर्षक बाएँ या बीच में
 	No Outline	कोई रूपरेखा नहीं
 	Line width	रेखा की मोटाई
 	Line Width	रेखा की मोटाई
-	Title Colour	शीर्षक का रंग
 	Title Side	शीर्षक की ओर
+	Title Colour	शीर्षक का रंग
 	Colour	रंग
 	Move	खिसकाएँ
 	Resize	आकार बदलें
@@ -263,7 +253,7 @@
 	Made: {date}	बनाया गया: {date}
 	Words changed: {date}	पाठ बदला गया: {date}
 	Opening {name}…	{name} खुल रहा है…
-	Drop pictures here, paste, or press T to write.	चित्र यहाँ छोड़ें, चिपकाएँ, या लिखने के लिए T दबाएँ।
+	Drop pictures here, paste, or press Ctrl+T to write.	चित्र यहाँ छोड़ें, चिपकाएँ, या लिखने के लिए Ctrl+T दबाएँ।
 	Opened last	हाल में खोले गए
 	Wheel	व्हील
 	Click	क्लिक
@@ -342,7 +332,6 @@
 	Element	तत्व
 kind	Group	समूह
 	Settings	सेटिंग्स
-	Language	भाषा
 	Window	विंडो
 	Always on top	हमेशा सबसे ऊपर
 	Hide the menu	मेन्यू छिपाएँ
@@ -351,6 +340,8 @@ kind	Group	समूह
 	Pasted links	चिपकाए गए लिंक
 	Get the picture of the page	पृष्ठ का चित्र लाएँ
 	Show it	दिखाएँ
+	Menus and buttons	मेनू और बटन
+	Spelling	वर्तनी
 	Background	पृष्ठभूमि
 	Grid	ग्रिड
 	Snap to it	उससे मिलाएँ
@@ -393,12 +384,34 @@ kind	Group	समूह
 	No suggestions	कोई सुझाव नहीं
 	Add to Dictionary	शब्दकोश में जोड़ें
 	The word could not be saved: {error}	शब्द सहेजा नहीं जा सका: {error}
+	First language	पहली भाषा
+	Second language	दूसरी भाषा
 	While writing a note	नोट लिखते समय
 	Underline words that are not known	अनजान शब्दों को रेखांकित करें
 	Correct common slips	आम ग़लतियाँ सुधारें
-	First language	पहली भाषा
-	Second language	दूसरी भाषा
 	None	कोई नहीं
+	Row Below	नीचे पंक्ति
+	Column to the Right	दाएँ स्तंभ
+	Cell colour	सेल का रंग
+	Select Row	पंक्ति चुनें
+	Select Column	स्तंभ चुनें
+	Select Table	तालिका चुनें
+	Border colour	किनारों का रंग
+	No Borders	कोई किनारा नहीं
+	Heading Row	शीर्ष पंक्ति
+	Striped Rows	धारीदार पंक्तियाँ
+	Row Above	ऊपर पंक्ति
+	Column to the Left	बाएँ स्तंभ
+	Move Row Up	पंक्ति ऊपर खिसकाएँ
+	Move Row Down	पंक्ति नीचे खिसकाएँ
+	Move Column Left	स्तंभ बाएँ खिसकाएँ
+	Move Column Right	स्तंभ दाएँ खिसकाएँ
+	Columns of the Same Width	समान चौड़ाई के स्तंभ
+	Join Cells	सेल मिलाएँ
+	Split Cell	सेल बाँटें
+	Delete Row	पंक्ति हटाएँ
+	Delete Column	स्तंभ हटाएँ
+	Delete Table	तालिका हटाएँ
 	✔ Found on this computer	✔ इस कंप्यूटर पर मिला
 	Not found on this computer	इस कंप्यूटर पर नहीं मिला
 	Touch screen	टचस्क्रीन

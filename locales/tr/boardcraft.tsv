@@ -67,6 +67,7 @@
 	Show Link as Text	Bağlantıyı Metin Olarak Göster
 	Next Page of the PDF	PDF’in Sonraki Sayfası
 	Previous Page of the PDF	PDF’in Önceki Sayfası
+	Edit Text	Metni düzenle
 	Bold	Kalın
 	Italic	İtalik
 	Underline	Altı Çizili
@@ -116,7 +117,7 @@
 	General	Genel
 	Board	Pano
 	Elements	Öğeler
-	Spelling	Yazım
+	Language	Dil
 	Mouse	Fare
 	Pen and Touch	Kalem ve Dokunma
 	3D Mouse	3B fare
@@ -181,29 +182,18 @@
 	Caption colour	Açıklama rengi
 	Outline colour	Çerçeve rengi
 	Group colour	Grup rengi
+	Note colour	Not rengi
 	Text colour	Metin rengi
 	No Highlight	Vurgu yok
 	Highlight	Vurgula
-	Note colour	Not rengi
-	Row Above	Üste satır
-	Row Below	Alta satır
-	Column to the Left	Sola sütun
-	Column to the Right	Sağa sütun
-	Delete Row	Satırı sil
-	Delete Column	Sütunu sil
-	Join Cells	Hücreleri birleştir
-	Split Cell	Hücreyi böl
-	Heading Row	Başlık satırı
-	Delete Table	Tabloyu Sil
-	Cell colour	Hücre rengi
+	Title to the left or in the middle	Başlık solda veya ortada
 	Like the Rest	Diğerleri gibi
 	Title colour	Başlık rengi
-	Title to the left or in the middle	Başlık solda veya ortada
 	No Outline	Çerçeve yok
 	Line width	Çizgi kalınlığı
 	Line Width	Çizgi kalınlığı
-	Title Colour	Başlık rengi
 	Title Side	Başlığın yanı
+	Title Colour	Başlık rengi
 	Colour	Renk
 	Move	Taşı
 	Resize	Yeniden boyutlandır
@@ -263,7 +253,7 @@
 	Made: {date}	Oluşturuldu: {date}
 	Words changed: {date}	Metin değişti: {date}
 	Opening {name}…	{name} açılıyor…
-	Drop pictures here, paste, or press T to write.	Resimleri buraya bırak, yapıştır veya yazmak için T’ye bas.
+	Drop pictures here, paste, or press Ctrl+T to write.	Resimleri buraya bırak, yapıştır veya yazmak için Ctrl+T’ye bas.
 	Opened last	Son açılanlar
 	Wheel	Tekerlek
 	Click	Tıklama
@@ -342,7 +332,6 @@
 	Element	Öğe
 kind	Group	Grup
 	Settings	Ayarlar
-	Language	Dil
 	Window	Pencere
 	Always on top	Her Zaman Üstte
 	Hide the menu	Menüyü Gizle
@@ -351,6 +340,8 @@ kind	Group	Grup
 	Pasted links	Yapıştırılan bağlantılar
 	Get the picture of the page	Sayfanın resmini getir
 	Show it	Göster
+	Menus and buttons	Menüler ve düğmeler
+	Spelling	Yazım
 	Background	Arka plan
 	Grid	Izgara
 	Snap to it	Ona yapış
@@ -393,12 +384,34 @@ kind	Group	Grup
 	No suggestions	Öneri yok
 	Add to Dictionary	Sözlüğe Ekle
 	The word could not be saved: {error}	Sözcük kaydedilemedi: {error}
+	First language	Birinci dil
+	Second language	İkinci dil
 	While writing a note	Not yazarken
 	Underline words that are not known	Bilinmeyen sözcüklerin altını çiz
 	Correct common slips	Sık yapılan hataları düzelt
-	First language	Birinci dil
-	Second language	İkinci dil
 	None	Hiçbiri
+	Row Below	Alta satır
+	Column to the Right	Sağa sütun
+	Cell colour	Hücre rengi
+	Select Row	Satırı seç
+	Select Column	Sütunu seç
+	Select Table	Tabloyu seç
+	Border colour	Kenarlık rengi
+	No Borders	Kenarlık yok
+	Heading Row	Başlık satırı
+	Striped Rows	Çizgili satırlar
+	Row Above	Üste satır
+	Column to the Left	Sola sütun
+	Move Row Up	Satırı yukarı taşı
+	Move Row Down	Satırı aşağı taşı
+	Move Column Left	Sütunu sola taşı
+	Move Column Right	Sütunu sağa taşı
+	Columns of the Same Width	Eşit genişlikte sütunlar
+	Join Cells	Hücreleri birleştir
+	Split Cell	Hücreyi böl
+	Delete Row	Satırı sil
+	Delete Column	Sütunu sil
+	Delete Table	Tabloyu Sil
 	✔ Found on this computer	✔ Bu bilgisayarda bulundu
 	Not found on this computer	Bu bilgisayarda bulunamadı
 	Touch screen	Dokunmatik ekran

@@ -67,6 +67,7 @@
 	Show Link as Text	Показати посилання текстом
 	Next Page of the PDF	Наступна сторінка PDF
 	Previous Page of the PDF	Попередня сторінка PDF
+	Edit Text	Редагувати текст
 	Bold	Напівжирний
 	Italic	Курсив
 	Underline	Підкреслення
@@ -116,7 +117,7 @@
 	General	Загальні
 	Board	Дошка
 	Elements	Елементи
-	Spelling	Орфографія
+	Language	Мова
 	Mouse	Миша
 	Pen and Touch	Перо й дотики
 	3D Mouse	3D-миша
@@ -181,29 +182,18 @@
 	Caption colour	Колір підпису
 	Outline colour	Колір контуру
 	Group colour	Колір групи
+	Note colour	Колір нотатки
 	Text colour	Колір тексту
 	No Highlight	Без виділення кольором
 	Highlight	Виділення кольором
-	Note colour	Колір нотатки
-	Row Above	Рядок вище
-	Row Below	Рядок нижче
-	Column to the Left	Стовпець ліворуч
-	Column to the Right	Стовпець праворуч
-	Delete Row	Видалити рядок
-	Delete Column	Видалити стовпець
-	Join Cells	Об’єднати клітинки
-	Split Cell	Розділити клітинку
-	Heading Row	Рядок заголовка
-	Delete Table	Видалити таблицю
-	Cell colour	Колір клітинки
+	Title to the left or in the middle	Заголовок ліворуч або по центру
 	Like the Rest	Як решта
 	Title colour	Колір заголовка
-	Title to the left or in the middle	Заголовок ліворуч або по центру
 	No Outline	Без контуру
 	Line width	Товщина лінії
 	Line Width	Товщина лінії
-	Title Colour	Колір заголовка
 	Title Side	Бік заголовка
+	Title Colour	Колір заголовка
 	Colour	Колір
 	Move	Перемістити
 	Resize	Змінити розмір
@@ -263,7 +253,7 @@
 	Made: {date}	Створено: {date}
 	Words changed: {date}	Текст змінено: {date}
 	Opening {name}…	Відкривається {name}…
-	Drop pictures here, paste, or press T to write.	Перетягніть сюди зображення, вставте або натисніть T, щоб писати.
+	Drop pictures here, paste, or press Ctrl+T to write.	Перетягніть сюди зображення, вставте або натисніть Ctrl+T, щоб писати.
 	Opened last	Нещодавно відкриті
 	Wheel	Коліщатко
 	Click	Клацання
@@ -342,7 +332,6 @@
 	Element	Елемент
 kind	Group	Група
 	Settings	Налаштування
-	Language	Мова
 	Window	Вікно
 	Always on top	Поверх усіх вікон
 	Hide the menu	Сховати меню
@@ -351,6 +340,8 @@ kind	Group	Група
 	Pasted links	Вставлені посилання
 	Get the picture of the page	Завантажувати зображення сторінки
 	Show it	Показувати
+	Menus and buttons	Меню та кнопки
+	Spelling	Орфографія
 	Background	Тло
 	Grid	Сітка
 	Snap to it	Прив’язка до неї
@@ -393,12 +384,34 @@ kind	Group	Група
 	No suggestions	Немає пропозицій
 	Add to Dictionary	Додати до словника
 	The word could not be saved: {error}	Не вдалося зберегти слово: {error}
+	First language	Перша мова
+	Second language	Друга мова
 	While writing a note	Під час написання нотатки
 	Underline words that are not known	Підкреслювати невідомі слова
 	Correct common slips	Виправляти часті помилки
-	First language	Перша мова
-	Second language	Друга мова
 	None	Немає
+	Row Below	Рядок нижче
+	Column to the Right	Стовпець праворуч
+	Cell colour	Колір клітинки
+	Select Row	Вибрати рядок
+	Select Column	Вибрати стовпець
+	Select Table	Вибрати таблицю
+	Border colour	Колір меж
+	No Borders	Без меж
+	Heading Row	Рядок заголовка
+	Striped Rows	Смугасті рядки
+	Row Above	Рядок вище
+	Column to the Left	Стовпець ліворуч
+	Move Row Up	Перемістити рядок угору
+	Move Row Down	Перемістити рядок униз
+	Move Column Left	Перемістити стовпець ліворуч
+	Move Column Right	Перемістити стовпець праворуч
+	Columns of the Same Width	Стовпці однакової ширини
+	Join Cells	Об’єднати клітинки
+	Split Cell	Розділити клітинку
+	Delete Row	Видалити рядок
+	Delete Column	Видалити стовпець
+	Delete Table	Видалити таблицю
 	✔ Found on this computer	✔ Є на цьому комп’ютері
 	Not found on this computer	Немає на цьому комп’ютері
 	Touch screen	Сенсорний екран

@@ -19,7 +19,7 @@ pub enum Tab {
     General,
     Board,
     Elements,
-    Spelling,
+    Language,
     Mouse,
     Touch,
     Puck,
@@ -31,7 +31,7 @@ impl Tab {
         (Self::General, "General"),
         (Self::Board, "Board"),
         (Self::Elements, "Elements"),
-        (Self::Spelling, "Spelling"),
+        (Self::Language, "Language"),
         (Self::Mouse, "Mouse"),
         (Self::Touch, "Pen and Touch"),
         (Self::Puck, "3D Mouse"),
@@ -104,7 +104,7 @@ impl App {
             Tab::General => self.general_fields(ui),
             Tab::Board => self.board_fields(ui),
             Tab::Elements => self.element_fields(ui),
-            Tab::Spelling => fields(ui, "spelling", |ui| self.spelling_fields(ui)),
+            Tab::Language => self.language_fields(ui),
             Tab::Mouse => self.mouse_fields(ui),
             Tab::Touch => fields(ui, "touch", |ui| self.touch_fields(ui)),
             Tab::Puck => fields(ui, "puck", |ui| self.puck_fields(ui)),
@@ -127,17 +127,7 @@ impl App {
 
     fn general_fields(&mut self, ui: &mut Ui) {
         let (mut on_top, mut hide_menu) = (self.settings.always_on_top, self.settings.hide_menu);
-        let mut language = self.settings.language.clone();
         fields(ui, "general", |ui| {
-            ui.label(tl("Language"));
-            if language_choice(ui, &mut language) && !self.panels.has_every_letter {
-                // Each language is written in itself.
-                let mut letters = vec![language::spoken()];
-                letters.extend(["zh-hans", "ko", "hi"]);
-                board_render::install_fonts(ui.ctx(), &letters);
-                self.panels.has_every_letter = true;
-            }
-            ui.end_row();
             ui.label(tl("Window"));
             ui.checkbox(&mut on_top, tl("Always on top"));
             ui.end_row();
@@ -156,16 +146,43 @@ impl App {
             ui.checkbox(&mut self.settings.music, tl("Show it"));
             ui.end_row();
         });
-        if language != self.settings.language {
-            self.settings.language = language;
-            self.speak(ui.ctx());
-        }
         if on_top != self.settings.always_on_top {
             self.run(ui.ctx(), Command::OnTop);
         }
         if hide_menu != self.settings.hide_menu {
             self.run(ui.ctx(), Command::HideMenu);
         }
+    }
+
+    /// The language of the program and those of the notes, which have
+    /// nothing to do with each other.
+    fn language_fields(&mut self, ui: &mut Ui) {
+        let mut language = self.settings.language.clone();
+        ui.label(RichText::new(tl("Menus and buttons")).strong());
+        ui.add_space(6.0);
+        fields(ui, "language", |ui| {
+            ui.label(tl("Language"));
+            if language_choice(ui, &mut language) && !self.panels.has_every_letter {
+                // Each language is written in itself.
+                let mut letters = vec![language::spoken()];
+                letters.extend(["zh-hans", "ko", "hi"]);
+                board_render::install_fonts(ui.ctx(), &letters);
+                self.panels.has_every_letter = true;
+            }
+            ui.end_row();
+        });
+        if language != self.settings.language {
+            self.settings.language = language;
+            self.speak(ui.ctx());
+        }
+        ui.add_space(12.0);
+        ui.separator();
+        ui.add_space(6.0);
+        ui.label(RichText::new(tl("Spelling")).strong());
+        let words = "The languages you write in. They do not change with the menus.";
+        ui.label(RichText::new(tl(words)).color(FAINT));
+        ui.add_space(6.0);
+        fields(ui, "spelling", |ui| self.spelling_fields(ui));
     }
 
     /// Speaks the language that was chosen, from the next frame on.
