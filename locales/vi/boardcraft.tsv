@@ -332,6 +332,10 @@
 	Element	Phần tử
 kind	Group	Nhóm
 	Settings	Cài đặt
+	Reset…	Đặt lại…
+	Your boards and the words you added stay as they are.	Các bảng và những từ bạn đã thêm vẫn giữ nguyên.
+	Only This Page	Chỉ trang này
+	All Settings	Tất cả cài đặt
 	Window	Cửa sổ
 	Always on top	Luôn ở trên cùng
 	Hide the menu	Ẩn menu
@@ -342,6 +346,7 @@ kind	Group	Nhóm
 	Show it	Hiển thị
 	Menus and buttons	Menu và nút
 	Spelling	Chính tả
+	The languages you write in. They do not change with the menus.	Ngôn ngữ bạn dùng để viết. Chúng không thay đổi theo menu.
 	Background	Nền
 	Grid	Lưới
 	Snap to it	Bám vào lưới

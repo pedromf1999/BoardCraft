@@ -332,6 +332,10 @@
 	Element	Element
 kind	Group	Grupa
 	Settings	Postavke
+	Reset…	Vrati na početno…
+	Your boards and the words you added stay as they are.	Vaše ploče i riječi koje ste dodali ostaju kakve jesu.
+	Only This Page	Samo ovu stranicu
+	All Settings	Sve postavke
 	Window	Prozor
 	Always on top	Uvijek na vrhu
 	Hide the menu	Sakrij meni
@@ -342,6 +346,7 @@ kind	Group	Grupa
 	Show it	Prikaži
 	Menus and buttons	Meniji i dugmad
 	Spelling	Pravopis
+	The languages you write in. They do not change with the menus.	Jezici na kojima pišete. Ne mijenjaju se s menijima.
 	Background	Pozadina
 	Grid	Mreža
 	Snap to it	Privuci na nju

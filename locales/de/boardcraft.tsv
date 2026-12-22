@@ -332,6 +332,10 @@
 	Element	Element
 kind	Group	Gruppe
 	Settings	Einstellungen
+	Reset…	Zurücksetzen…
+	Your boards and the words you added stay as they are.	Deine Boards und die Wörter, die du hinzugefügt hast, bleiben, wie sie sind.
+	Only This Page	Nur diese Seite
+	All Settings	Alle Einstellungen
 	Window	Fenster
 	Always on top	Immer im Vordergrund
 	Hide the menu	Menü ausblenden
@@ -342,6 +346,7 @@ kind	Group	Gruppe
 	Show it	Anzeigen
 	Menus and buttons	Menüs und Schaltflächen
 	Spelling	Rechtschreibung
+	The languages you write in. They do not change with the menus.	Die Sprachen, in denen du schreibst. Sie ändern sich nicht mit den Menüs.
 	Background	Hintergrund
 	Grid	Raster
 	Snap to it	Daran ausrichten

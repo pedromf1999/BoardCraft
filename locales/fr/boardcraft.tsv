@@ -332,6 +332,10 @@
 	Element	Élément
 kind	Group	Groupe
 	Settings	Réglages
+	Reset…	Réinitialiser…
+	Your boards and the words you added stay as they are.	Vos tableaux et les mots que vous avez ajoutés restent tels quels.
+	Only This Page	Seulement cette page
+	All Settings	Tous les réglages
 	Window	Fenêtre
 	Always on top	Toujours au premier plan
 	Hide the menu	Masquer le menu
@@ -342,6 +346,7 @@ kind	Group	Groupe
 	Show it	Afficher
 	Menus and buttons	Menus et boutons
 	Spelling	Orthographe
+	The languages you write in. They do not change with the menus.	Les langues dans lesquelles vous écrivez. Elles ne changent pas avec les menus.
 	Background	Arrière-plan
 	Grid	Grille
 	Snap to it	S’aligner dessus

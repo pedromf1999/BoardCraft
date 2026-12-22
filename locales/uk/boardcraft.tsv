@@ -332,6 +332,10 @@
 	Element	Елемент
 kind	Group	Група
 	Settings	Налаштування
+	Reset…	Скинути…
+	Your boards and the words you added stay as they are.	Ваші дошки та додані слова залишаться як є.
+	Only This Page	Лише цю сторінку
+	All Settings	Усі налаштування
 	Window	Вікно
 	Always on top	Поверх усіх вікон
 	Hide the menu	Сховати меню
@@ -342,6 +346,7 @@ kind	Group	Група
 	Show it	Показувати
 	Menus and buttons	Меню та кнопки
 	Spelling	Орфографія
+	The languages you write in. They do not change with the menus.	Мови, якими ви пишете. Вони не змінюються разом із меню.
 	Background	Тло
 	Grid	Сітка
 	Snap to it	Прив’язка до неї

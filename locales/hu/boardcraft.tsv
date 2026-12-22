@@ -332,6 +332,10 @@
 	Element	Elem
 kind	Group	Csoport
 	Settings	Beállítások
+	Reset…	Visszaállítás…
+	Your boards and the words you added stay as they are.	A tábláid és a hozzáadott szavaid megmaradnak.
+	Only This Page	Csak ezt az oldalt
+	All Settings	Minden beállítást
 	Window	Ablak
 	Always on top	Mindig felül
 	Hide the menu	Menü elrejtése
@@ -342,6 +346,7 @@ kind	Group	Csoport
 	Show it	Megjelenítés
 	Menus and buttons	Menük és gombok
 	Spelling	Helyesírás
+	The languages you write in. They do not change with the menus.	A nyelvek, amelyeken írsz. Nem változnak a menükkel.
 	Background	Háttér
 	Grid	Rács
 	Snap to it	Igazítás hozzá

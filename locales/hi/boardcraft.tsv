@@ -332,6 +332,10 @@
 	Element	तत्व
 kind	Group	समूह
 	Settings	सेटिंग्स
+	Reset…	रीसेट करें…
+	Your boards and the words you added stay as they are.	आपके बोर्ड और जोड़े गए शब्द जैसे हैं वैसे ही रहेंगे।
+	Only This Page	केवल यह पृष्ठ
+	All Settings	सभी सेटिंग्स
 	Window	विंडो
 	Always on top	हमेशा सबसे ऊपर
 	Hide the menu	मेन्यू छिपाएँ
@@ -342,6 +346,7 @@ kind	Group	समूह
 	Show it	दिखाएँ
 	Menus and buttons	मेनू और बटन
 	Spelling	वर्तनी
+	The languages you write in. They do not change with the menus.	वे भाषाएँ जिनमें आप लिखते हैं। ये मेनू के साथ नहीं बदलतीं।
 	Background	पृष्ठभूमि
 	Grid	ग्रिड
 	Snap to it	उससे मिलाएँ

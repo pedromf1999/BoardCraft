@@ -332,6 +332,10 @@
 	Element	Prvek
 kind	Group	Skupina
 	Settings	Nastavení
+	Reset…	Obnovit výchozí…
+	Your boards and the words you added stay as they are.	Vaše nástěnky a slova, která jste přidali, zůstanou beze změny.
+	Only This Page	Jen tuto stránku
+	All Settings	Všechna nastavení
 	Window	Okno
 	Always on top	Vždy navrchu
 	Hide the menu	Skrýt nabídku
@@ -342,6 +346,7 @@ kind	Group	Skupina
 	Show it	Zobrazit
 	Menus and buttons	Nabídky a tlačítka
 	Spelling	Pravopis
+	The languages you write in. They do not change with the menus.	Jazyky, ve kterých píšete. S nabídkami se nemění.
 	Background	Pozadí
 	Grid	Mřížka
 	Snap to it	Přichytávat k ní

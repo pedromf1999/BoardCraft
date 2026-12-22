@@ -332,6 +332,10 @@
 	Element	要素
 kind	Group	グループ
 	Settings	設定
+	Reset…	リセット…
+	Your boards and the words you added stay as they are.	ボードと追加した単語はそのまま残ります。
+	Only This Page	このページのみ
+	All Settings	すべての設定
 	Window	ウィンドウ
 	Always on top	常に手前に表示
 	Hide the menu	メニューを隠す
@@ -342,6 +346,7 @@ kind	Group	グループ
 	Show it	表示
 	Menus and buttons	メニューとボタン
 	Spelling	スペルチェック
+	The languages you write in. They do not change with the menus.	文章を書くときの言語です。メニューの言語を変えても変わりません。
 	Background	背景
 	Grid	グリッド
 	Snap to it	グリッドに合わせる

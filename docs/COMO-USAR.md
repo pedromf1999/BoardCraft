@@ -48,6 +48,13 @@ aparece no outro.
 - **File → Settings** tem tudo o resto, em separadores: geral, quadro,
   elementos, línguas, rato, caneta e toque, rato 3D e atalhos.
 
+As definições ficam guardadas em `%APPDATA%\BoardCraft`, fora da pasta do
+programa. Instalar uma versão nova por cima não lhes mexe.
+
+Para voltar ao início: **File → Settings → Reset…**, e escolhe só aquela
+página ou tudo. Os quadros, a lista dos recentes e as palavras que juntaste
+ao dicionário ficam.
+
 ## Escrever
 
 - **T** transforma o cursor na ferramenta de texto. Um clique numa nota, num

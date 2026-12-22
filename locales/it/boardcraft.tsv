@@ -332,6 +332,10 @@
 	Element	Elemento
 kind	Group	Gruppo
 	Settings	Impostazioni
+	Reset…	Ripristina…
+	Your boards and the words you added stay as they are.	Le tue lavagne e le parole che hai aggiunto restano come sono.
+	Only This Page	Solo questa pagina
+	All Settings	Tutte le impostazioni
 	Window	Finestra
 	Always on top	Sempre in primo piano
 	Hide the menu	Nascondi il menu
@@ -342,6 +346,7 @@ kind	Group	Gruppo
 	Show it	Mostra
 	Menus and buttons	Menu e pulsanti
 	Spelling	Ortografia
+	The languages you write in. They do not change with the menus.	Le lingue in cui scrivi. Non cambiano con i menu.
 	Background	Sfondo
 	Grid	Griglia
 	Snap to it	Aggancia alla griglia

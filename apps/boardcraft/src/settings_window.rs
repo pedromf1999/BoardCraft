@@ -96,6 +96,52 @@ impl App {
                 self.panels.new_keys = None;
             }
         }
+        ui.with_layout(egui::Layout::bottom_up(egui::Align::Min), |ui| {
+            let button = egui::Button::new(tl("Reset…")).min_size(vec2(LIST_WIDTH, 30.0));
+            let button = ui.add(button);
+            // What to reset is asked, so one wrong click changes nothing.
+            egui::Popup::menu(&button).show(|ui| {
+                ui.set_max_width(260.0);
+                let words = tl("Your boards and the words you added stay as they are.");
+                ui.label(RichText::new(words).color(FAINT));
+                ui.add_space(4.0);
+                if ui.button(tl("Only This Page")).clicked() {
+                    self.reset_settings(ui.ctx(), Some(self.panels.settings_tab));
+                }
+                if ui.button(tl("All Settings")).clicked() {
+                    self.reset_settings(ui.ctx(), None);
+                }
+            });
+        });
+    }
+
+    fn reset_settings(&mut self, ctx: &egui::Context, only: Option<Tab>) {
+        let before = self.settings.clone();
+        self.settings.reset(only);
+        self.panels.new_keys = None;
+        self.use_shortcuts();
+        if self.settings.language != before.language {
+            self.speak(ctx);
+        }
+        // These two do more than change a setting.
+        for (is_other, command) in [
+            (
+                self.settings.always_on_top != before.always_on_top,
+                Command::OnTop,
+            ),
+            (
+                self.settings.hide_menu != before.hide_menu,
+                Command::HideMenu,
+            ),
+        ] {
+            if is_other {
+                match command {
+                    Command::OnTop => self.settings.always_on_top = before.always_on_top,
+                    _ => self.settings.hide_menu = before.hide_menu,
+                }
+                self.run(ctx, command);
+            }
+        }
     }
 
     fn tab_fields(&mut self, ui: &mut Ui, tab: Tab) {
@@ -179,8 +225,8 @@ impl App {
         ui.separator();
         ui.add_space(6.0);
         ui.label(RichText::new(tl("Spelling")).strong());
-        let words = "The languages you write in. They do not change with the menus.";
-        ui.label(RichText::new(tl(words)).color(FAINT));
+        let words = tl("The languages you write in. They do not change with the menus.");
+        ui.label(RichText::new(words).color(FAINT));
         ui.add_space(6.0);
         fields(ui, "spelling", |ui| self.spelling_fields(ui));
     }

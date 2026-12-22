@@ -332,6 +332,10 @@
 	Element	Element
 kind	Group	Rühm
 	Settings	Sätted
+	Reset…	Lähtesta…
+	Your boards and the words you added stay as they are.	Sinu tahvlid ja lisatud sõnad jäävad alles.
+	Only This Page	Ainult see leht
+	All Settings	Kõik sätted
 	Window	Aken
 	Always on top	Alati pealmine
 	Hide the menu	Peida menüü
@@ -342,6 +346,7 @@ kind	Group	Rühm
 	Show it	Näitamine
 	Menus and buttons	Menüüd ja nupud
 	Spelling	Õigekiri
+	The languages you write in. They do not change with the menus.	Keeled, milles sa kirjutad. Need ei muutu koos menüüdega.
 	Background	Taust
 	Grid	Ruudustik
 	Snap to it	Joonda sellega

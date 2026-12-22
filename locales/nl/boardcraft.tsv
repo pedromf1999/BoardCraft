@@ -332,6 +332,10 @@
 	Element	Element
 kind	Group	Groep
 	Settings	Instellingen
+	Reset…	Herstellen…
+	Your boards and the words you added stay as they are.	Je borden en de woorden die je hebt toegevoegd, blijven zoals ze zijn.
+	Only This Page	Alleen deze pagina
+	All Settings	Alle instellingen
 	Window	Venster
 	Always on top	Altijd bovenop
 	Hide the menu	Menu verbergen
@@ -342,6 +346,7 @@ kind	Group	Groep
 	Show it	Tonen
 	Menus and buttons	Menu’s en knoppen
 	Spelling	Spelling
+	The languages you write in. They do not change with the menus.	De talen waarin je schrijft. Ze veranderen niet mee met de menu’s.
 	Background	Achtergrond
 	Grid	Raster
 	Snap to it	Erop uitlijnen

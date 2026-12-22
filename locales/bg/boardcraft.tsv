@@ -332,6 +332,10 @@
 	Element	Елемент
 kind	Group	Група
 	Settings	Настройки
+	Reset…	Нулиране…
+	Your boards and the words you added stay as they are.	Вашите дъски и думите, които сте добавили, остават както са.
+	Only This Page	Само тази страница
+	All Settings	Всички настройки
 	Window	Прозорец
 	Always on top	Винаги най-отгоре
 	Hide the menu	Скриване на менюто
@@ -342,6 +346,7 @@ kind	Group	Група
 	Show it	Показване
 	Menus and buttons	Менюта и бутони
 	Spelling	Правопис
+	The languages you write in. They do not change with the menus.	Езиците, на които пишете. Те не се променят с менютата.
 	Background	Фон
 	Grid	Мрежа
 	Snap to it	Прилепване към нея

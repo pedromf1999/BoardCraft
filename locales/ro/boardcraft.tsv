@@ -332,6 +332,10 @@
 	Element	Element
 kind	Group	Grup
 	Settings	Setări
+	Reset…	Resetează…
+	Your boards and the words you added stay as they are.	Tablele tale și cuvintele adăugate rămân așa cum sunt.
+	Only This Page	Doar această pagină
+	All Settings	Toate setările
 	Window	Fereastră
 	Always on top	Mereu deasupra
 	Hide the menu	Ascunde meniul
@@ -342,6 +346,7 @@ kind	Group	Grup
 	Show it	Arată
 	Menus and buttons	Meniuri și butoane
 	Spelling	Ortografie
+	The languages you write in. They do not change with the menus.	Limbile în care scrii. Nu se schimbă odată cu meniurile.
 	Background	Fundal
 	Grid	Grilă
 	Snap to it	Aliniază la ea

@@ -332,6 +332,10 @@
 	Element	元素
 kind	Group	组
 	Settings	设置
+	Reset…	重置…
+	Your boards and the words you added stay as they are.	您的画板和添加的单词保持不变。
+	Only This Page	仅此页面
+	All Settings	所有设置
 	Window	窗口
 	Always on top	始终置顶
 	Hide the menu	隐藏菜单
@@ -342,6 +346,7 @@ kind	Group	组
 	Show it	显示
 	Menus and buttons	菜单和按钮
 	Spelling	拼写
+	The languages you write in. They do not change with the menus.	您书写时使用的语言，不会随菜单语言改变。
 	Background	背景
 	Grid	网格
 	Snap to it	对齐网格

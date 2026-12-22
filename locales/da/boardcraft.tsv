@@ -332,6 +332,10 @@
 	Element	Element
 kind	Group	Gruppe
 	Settings	Indstillinger
+	Reset…	Nulstil…
+	Your boards and the words you added stay as they are.	Dine tavler og de ord, du har tilføjet, forbliver, som de er.
+	Only This Page	Kun denne side
+	All Settings	Alle indstillinger
 	Window	Vindue
 	Always on top	Altid øverst
 	Hide the menu	Skjul menuen
@@ -342,6 +346,7 @@ kind	Group	Gruppe
 	Show it	Vis
 	Menus and buttons	Menuer og knapper
 	Spelling	Stavekontrol
+	The languages you write in. They do not change with the menus.	De sprog, du skriver på. De ændres ikke sammen med menuerne.
 	Background	Baggrund
 	Grid	Gitter
 	Snap to it	Fastgør til det

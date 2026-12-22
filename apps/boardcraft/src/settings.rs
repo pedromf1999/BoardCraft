@@ -7,6 +7,8 @@ use board_core::board::Color;
 use board_core::spelling::language;
 use serde_json::{Map, Value, json};
 
+use crate::settings_window::Tab;
+
 const RECENT_BOARDS: usize = 12;
 
 #[derive(Clone, Debug, PartialEq)]
@@ -352,6 +354,47 @@ impl Settings {
         std::fs::rename(new, file)
     }
 
+    /// All as in a new installation, or only what is on one page of the
+    /// window. Lists that grew with use are not settings, and stay.
+    pub fn reset(&mut self, only: Option<Tab>) {
+        let mut new = Self::default();
+        let Some(tab) = only else {
+            new.recent = std::mem::take(&mut self.recent);
+            new.recent_colors = std::mem::take(&mut self.recent_colors);
+            new.extra = std::mem::take(&mut self.extra);
+            new.file = self.file.take();
+            *self = new;
+            return;
+        };
+        macro_rules! take {
+            ($($field:ident),*) => {{ $( self.$field = new.$field; )* }};
+        }
+        match tab {
+            Tab::General => take!(always_on_top, hide_menu, reading, link_previews, music),
+            Tab::Board => take!(canvas, grid, snap_to_grid, grid_dots, grid_size, grid_color),
+            Tab::Elements => take!(note_color, line_color, gap, pin_points),
+            Tab::Language => take!(language, languages, spelling, corrects_slips),
+            Tab::Mouse => take!(wheel_pulls, wheel_speed),
+            Tab::Touch => take!(
+                finger_moves,
+                fingers_zoom,
+                fingers_draw,
+                large_buttons,
+                pen_pressure,
+                pen_button,
+                pen_erases
+            ),
+            Tab::Puck => take!(
+                puck,
+                puck_move_speed,
+                puck_zoom_speed,
+                puck_lift_zooms,
+                puck_inverted
+            ),
+            Tab::Shortcuts => take!(shortcuts),
+        }
+    }
+
     pub fn opened(&mut self, path: &Path) {
         self.recent.retain(|other| other != path);
         self.recent.insert(0, path.to_owned());
@@ -388,6 +431,43 @@ mod tests {
         settings.opened(Path::new("a.blk"));
         settings.extra.insert("newer".to_owned(), json!([1]));
         assert_eq!(Settings::from_map(settings.to_map()), settings);
+    }
+
+    #[test]
+    fn a_reset_leaves_what_grew_with_use() {
+        let mut settings = Settings {
+            language: "en".to_owned(),
+            grid: false,
+            wheel_speed: 9.0,
+            puck_inverted: [true; 3],
+            bar_upright: true,
+            pen_erases: false,
+            shortcuts: vec![("save".to_owned(), "Ctrl+K".to_owned())],
+            ..Settings::default()
+        };
+        settings.opened(Path::new("a.bcraft"));
+        settings.used_color(Color([1, 2, 3, 255]));
+        settings.extra.insert("newer".to_owned(), json!([1]));
+
+        let mut one = settings.clone();
+        one.reset(Some(Tab::Board));
+        let with_grid = Settings {
+            grid: true,
+            ..settings.clone()
+        };
+        assert_eq!(one, with_grid);
+
+        // Page by page, all that has a page is as it was at first.
+        for (tab, _) in Tab::ALL {
+            one.reset(Some(tab));
+        }
+        assert!(one.bar_upright);
+        one.bar_upright = false;
+        settings.reset(None);
+        assert_eq!(one, settings);
+        assert_eq!(settings.recent.len(), 1);
+        assert_eq!(settings.recent_colors.len(), 1);
+        assert_eq!(settings.extra.len(), 1);
     }
 
     #[test]

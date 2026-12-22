@@ -332,6 +332,10 @@
 	Element	Element
 kind	Group	Grupp
 	Settings	Inställningar
+	Reset…	Återställ…
+	Your boards and the words you added stay as they are.	Dina tavlor och orden du har lagt till förblir som de är.
+	Only This Page	Bara den här sidan
+	All Settings	Alla inställningar
 	Window	Fönster
 	Always on top	Alltid överst
 	Hide the menu	Dölj menyn
@@ -342,6 +346,7 @@ kind	Group	Grupp
 	Show it	Visa
 	Menus and buttons	Menyer och knappar
 	Spelling	Stavning
+	The languages you write in. They do not change with the menus.	Språken du skriver på. De ändras inte med menyerna.
 	Background	Bakgrund
 	Grid	Rutnät
 	Snap to it	Fäst mot det

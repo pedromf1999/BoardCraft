@@ -332,6 +332,10 @@
 	Element	Elemento
 kind	Group	Grupo
 	Settings	Definições
+	Reset…	Repor…
+	Your boards and the words you added stay as they are.	Os teus quadros e as palavras que juntaste ficam como estão.
+	Only This Page	Só esta página
+	All Settings	Todas as definições
 	Window	Janela
 	Always on top	Sempre visível
 	Hide the menu	Esconder o menu
@@ -342,6 +346,7 @@ kind	Group	Grupo
 	Show it	Mostrar
 	Menus and buttons	Menus e botões
 	Spelling	Ortografia
+	The languages you write in. They do not change with the menus.	As línguas em que escreves. Não mudam com os menus.
 	Background	Fundo
 	Grid	Grelha
 	Snap to it	Encaixar nela

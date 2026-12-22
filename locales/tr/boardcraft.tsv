@@ -332,6 +332,10 @@
 	Element	Öğe
 kind	Group	Grup
 	Settings	Ayarlar
+	Reset…	Sıfırla…
+	Your boards and the words you added stay as they are.	Panoların ve eklediğin sözcükler olduğu gibi kalır.
+	Only This Page	Yalnızca bu sayfa
+	All Settings	Tüm ayarlar
 	Window	Pencere
 	Always on top	Her Zaman Üstte
 	Hide the menu	Menüyü Gizle
@@ -342,6 +346,7 @@ kind	Group	Grup
 	Show it	Göster
 	Menus and buttons	Menüler ve düğmeler
 	Spelling	Yazım
+	The languages you write in. They do not change with the menus.	Yazdığın diller. Menülerle birlikte değişmezler.
 	Background	Arka plan
 	Grid	Izgara
 	Snap to it	Ona yapış
