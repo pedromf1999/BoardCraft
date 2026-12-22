@@ -571,6 +571,7 @@ impl App {
         for (icon, command) in [
             (Icon::Grid, Command::Grid),
             (Icon::Snap, Command::SnapToGrid),
+            (Icon::Reading, Command::Reading),
             (Icon::Search, Command::Find),
             (Icon::Layers, Command::Layers),
             (Icon::Legend, Command::Legend),

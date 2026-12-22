@@ -44,7 +44,10 @@ aparece no outro.
 - A barra de ferramentas arrasta-se pela pega; a barra do elemento aparece
   ao escolhê-lo; o botão direito tem o resto.
 - O **íman** da barra (ou **Shift+G**) encaixa na grelha o que moves ou
-  redimensionas. O botão ao lado mostra a grelha.
+  redimensionas. O botão à esquerda mostra a grelha.
+- **Fast Reading**, o botão à direita do íman (ou **Ctrl+Shift+B**), põe a
+  negrito o início de cada palavra das notas, para as leres mais depressa.
+  Só muda o que vês: o quadro fica igual.
 - **File → Settings** tem tudo o resto, em separadores: geral, quadro,
   elementos, línguas, rato, caneta e toque, rato 3D e atalhos.
 

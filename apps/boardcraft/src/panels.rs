@@ -563,6 +563,7 @@ impl App {
             Command::ToTop,
             Command::ToBottom,
             Command::SnapToGrid,
+            Command::Reading,
             Command::Layers,
             Command::Legend,
             Command::Music,
