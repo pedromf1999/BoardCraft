@@ -187,18 +187,20 @@ impl Editor {
     }
 
     /// Makes the change of `live` a step of undo, if it changed anything.
-    pub fn finish(&mut self) {
+    /// Returns whether it did.
+    pub fn finish(&mut self) -> bool {
         let Some(mut step) = self.live.take() else {
-            return;
+            return false;
         };
         if step.before.is_empty() {
-            return;
+            return false;
         }
         step.serial = self.next_serial;
         self.next_serial += 1;
         let history = self.histories.entry(self.page_id()).or_default();
         history.undone.clear();
         history.done.push(step);
+        true
     }
 
     /// Joins the last two steps, when they are one to the person who made

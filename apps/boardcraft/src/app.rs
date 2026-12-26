@@ -384,6 +384,13 @@ impl App {
                     self.paste_in_writing(ctx);
                     return;
                 }
+                Command::Title => {
+                    let id = self.writing.as_ref().map(|writing| writing.id);
+                    if let Some(id) = id {
+                        self.start_naming(ctx, id);
+                    }
+                    return;
+                }
                 Command::InsertTasks => {
                     self.run_on_words(ctx, Command::Tasks);
                     return;

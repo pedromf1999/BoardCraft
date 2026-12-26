@@ -160,6 +160,23 @@ impl App {
         }
     }
 
+    /// The title of the note being written is next. Without words, the note
+    /// stays for it, and this says whether it was just made.
+    pub fn leave_words_for_title(&mut self, id: i64) -> Option<bool> {
+        self.notice_finished_writing();
+        let is_empty = |writing: &Writing| writing.typing.text().to_plain().trim().is_empty();
+        let writing = self
+            .writing
+            .take_if(|writing| writing.id == id && is_empty(writing))?;
+        let is_new = writing.is_new;
+        // An empty table or list of tasks is part of making the note.
+        if self.doc.editor.finish() && is_new {
+            self.doc.editor.join_last_two();
+        }
+        let item = self.doc.editor.board().item(id)?;
+        item.text("title").is_empty().then_some(is_new)
+    }
+
     /// A press while a note is written: in the note it puts the cursor.
     /// `false` when it was elsewhere.
     pub fn press_in_writing(

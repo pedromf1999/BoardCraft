@@ -5,6 +5,7 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 
 use board_core::board::{Color, Item};
+use board_core::edit::Editor;
 use board_core::geom::{Point, Transform};
 use board_core::names;
 use board_core::ops;
@@ -42,6 +43,9 @@ pub struct Naming {
     follow: bool,
     /// The keys came here, so when they go elsewhere it is finished.
     had_keys: bool,
+    /// The note has no words of its own yet, so without a title it goes
+    /// away: whether it was just made.
+    starts_note: Option<bool>,
 }
 
 impl Naming {
@@ -114,6 +118,7 @@ impl App {
     /// writing.
     pub fn start_naming(&mut self, ctx: &egui::Context, id: i64) {
         self.finish_naming();
+        let starts_note = self.leave_words_for_title(id);
         self.finish_writing(ctx);
         let Some(item) = self.doc.editor.board().item(id) else {
             return;
@@ -144,6 +149,7 @@ impl App {
             moved: ctx.input(|input| input.time),
             follow: true,
             had_keys: false,
+            starts_note,
         });
         ctx.request_repaint();
     }
@@ -154,15 +160,32 @@ impl App {
             return;
         };
         let words = names::trimmed(naming.typing.text());
+        if naming.starts_note.is_some() && words.to_plain().is_empty() {
+            self.drop_note_of(&naming);
+            return;
+        }
         self.doc.editor.live("Title", |edit| {
             edit.update(naming.id, |item| naming.write(item, &words));
         });
-        self.doc.editor.finish();
+        if self.doc.editor.finish() && naming.starts_note == Some(true) {
+            self.doc.editor.join_last_two();
+        }
+    }
+
+    /// Neither a title nor words: there is no such note.
+    fn drop_note_of(&mut self, naming: &Naming) {
+        let is_new = naming.starts_note == Some(true);
+        let scene = self.doc.drawn();
+        drop_note(&mut self.doc.editor, &scene, naming.id, is_new);
     }
 
     /// Everything goes back to how it was.
     fn cancel_naming(&mut self) {
         if let Some(naming) = self.stop_naming() {
+            if naming.starts_note.is_some() {
+                self.drop_note_of(&naming);
+                return;
+            }
             self.doc.editor.cancel();
             // Saving meanwhile may have made a step of some of it.
             self.doc.editor.change("Title", |edit| {
@@ -365,7 +388,15 @@ impl App {
             return;
         }
         match key {
-            Key::Enter => self.finish_naming(),
+            Key::Enter => {
+                let note = self.naming.as_ref().filter(|n| n.starts_note.is_some());
+                let note = note.map(|naming| naming.id);
+                self.finish_naming();
+                // From the title of a new note to its words.
+                if let Some(id) = note.filter(|id| self.doc.editor.board().item(*id).is_some()) {
+                    self.start_writing(ctx, id);
+                }
+            }
             Key::Escape => self.cancel_naming(),
             Key::Backspace => {
                 self.with_naming(ctx, |typing| typing.erase_before(word));
@@ -505,9 +536,52 @@ impl App {
     }
 }
 
+/// Takes away a note that got neither a title nor words. One that was just
+/// made leaves no step of undo.
+fn drop_note(editor: &mut Editor, scene: &Scene, id: i64, is_new: bool) {
+    editor.cancel();
+    let item = editor.board().item(id);
+    // Saving meanwhile may have made a step of a title.
+    let is_as_made = item.is_some_and(|item| item.text("title").is_empty());
+    if is_new && is_as_made {
+        editor.forget_last();
+    } else {
+        editor.change("Write", |edit| ops::delete(edit, scene, &[id]));
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_note_without_a_title_or_words_goes_away() {
+        let titled = |edit: &mut board_core::edit::Edit<'_>, id: i64, title: &str| {
+            edit.update(id, |item| item.set("title", Some(title.into())));
+        };
+        let scene = Scene::default();
+        let mut editor = Editor::new(board_core::board::Board::default());
+        let new = |editor: &mut Editor| {
+            editor.change("New Note", |edit| edit.add(ops::new_note(Color::BLACK)))
+        };
+        // A title that was begun and not kept.
+        let id = new(&mut editor);
+        editor.live("Title", |edit| titled(edit, id, "Tam"));
+        drop_note(&mut editor, &scene, id, true);
+        assert!(editor.board().item(id).is_none());
+        assert_eq!(editor.next_steps(), (None, None));
+        // The board was saved in the middle of it.
+        let id = new(&mut editor);
+        editor.change("Title", |edit| titled(edit, id, "Tam"));
+        drop_note(&mut editor, &scene, id, true);
+        assert!(editor.board().item(id).is_none());
+        // One that was there before comes back.
+        let id = new(&mut editor);
+        drop_note(&mut editor, &scene, id, false);
+        assert!(editor.board().item(id).is_none());
+        editor.undo();
+        assert!(editor.board().item(id).is_some());
+    }
 
     fn naming(item: &Item) -> Naming {
         let keys = names::keys_of(&item.kind);
@@ -524,6 +598,7 @@ mod tests {
             moved: 0.0,
             follow: false,
             had_keys: true,
+            starts_note: None,
         }
     }
 

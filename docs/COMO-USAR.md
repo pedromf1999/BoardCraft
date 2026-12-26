@@ -199,6 +199,10 @@ imagem, aparece a barra do texto:
 As letras ficam pretas ou brancas sozinhas, conforme a cor que têm atrás, a
 não ser que lhes escolhas uma cor.
 
+Uma nota nova pode começar pelo título: carrega no botão do título, escreve-o
+e carrega em **Enter** para passar ao texto. Se não escreveres nem título nem
+texto, a nota desaparece.
+
 Guarda-se com **Enter**. **Esc** deixa tudo como estava, cores incluídas.
 No Blackboard, as palavras, o tamanho e as cores da faixa são iguais, mas o
 negrito, o realce e os outros estilos das letras não aparecem.

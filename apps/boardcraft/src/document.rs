@@ -91,6 +91,11 @@ impl Document {
         self.scene.clone()
     }
 
+    /// The same, to hold on to while the board changes.
+    pub fn drawn(&self) -> Arc<Scene> {
+        self.scene.clone()
+    }
+
     /// The page as it was last drawn.
     pub fn last_scene(&self) -> &Scene {
         &self.scene
