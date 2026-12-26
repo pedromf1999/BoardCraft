@@ -17,7 +17,7 @@ use crate::icons::{self, Icon};
 use crate::language::tl;
 use crate::search::name_of;
 use crate::sight::Sight;
-use crate::theme::{ACCENT, EDGE, FAINT, INK, PANEL};
+use crate::theme;
 
 const HEAD: f32 = 26.0;
 const MARGIN: f32 = 8.0;
@@ -601,14 +601,20 @@ impl App {
         painter.rect(
             panel,
             radius,
-            PANEL.gamma_multiply(0.96),
-            Stroke::new(1.0, EDGE),
+            theme::panel().gamma_multiply(0.96),
+            Stroke::new(1.0, theme::edge()),
             StrokeKind::Inside,
         );
         let head = Area::from_min_size(panel.min, vec2(panel.width(), HEAD));
         let font = FontId::proportional(12.5);
         let left = head.left_center() + vec2(10.0, 0.0);
-        painter.text(left, Align2::LEFT_CENTER, tl("Pins"), font.clone(), INK);
+        painter.text(
+            left,
+            Align2::LEFT_CENTER,
+            tl("Pins"),
+            font.clone(),
+            theme::ink(),
+        );
         let button = Area::from_center_size(
             head.right_center() - vec2(HEAD / 2.0, 0.0),
             Vec2::splat(18.0),
@@ -623,7 +629,11 @@ impl App {
             icon,
             painter,
             button,
-            if is_over { Color32::WHITE } else { FAINT },
+            if is_over {
+                theme::strong()
+            } else {
+                theme::faint()
+            },
         );
         let Some(body) = self.pins.body else {
             return;
@@ -647,7 +657,7 @@ impl App {
                 continue;
             };
             if held.is_some_and(|(id, _)| id == place.id) {
-                clipped.rect_filled(place.area, 6.0, Color32::from_white_alpha(12));
+                clipped.rect_filled(place.area, 6.0, theme::tint(12));
                 continue;
             }
             if !place.area.intersects(inside) {
@@ -658,7 +668,7 @@ impl App {
                 place.area.contains(mouse) && inside.contains(mouse) && self.drag.is_none()
             });
             if chosen.contains(&place.id) {
-                let line = Stroke::new(1.5, ACCENT);
+                let line = Stroke::new(1.5, theme::accent());
                 clipped.rect_stroke(place.area, 6.0, line, StrokeKind::Outside);
             }
             // They would be over the title being written.
@@ -672,7 +682,7 @@ impl App {
                 for (area, icon) in Self::buttons(place, Some(node)).into_iter().zip(icons) {
                     let is_over = mouse.is_some_and(|mouse| area.contains(mouse));
                     let fill = if is_over {
-                        ACCENT
+                        theme::accent()
                     } else {
                         Color32::from_black_alpha(170)
                     };
@@ -682,7 +692,7 @@ impl App {
             }
         }
         if let Some(bar) = self.scroll_bar() {
-            painter.rect_filled(bar, 2.0, Color32::from_white_alpha(70));
+            painter.rect_filled(bar, 2.0, theme::tint(70));
         }
         // The one in the hand is over everything, wherever it is.
         if let (Some((id, grab)), Some(mouse)) = (held, mouse)
@@ -691,7 +701,7 @@ impl App {
         {
             let by = mouse - grab - place.area.min;
             self.paint_pin(painter, node, place, painter.clip_rect().center(), by);
-            let line = Stroke::new(1.5, ACCENT);
+            let line = Stroke::new(1.5, theme::accent());
             painter.rect_stroke(place.area.translate(by), 6.0, line, StrokeKind::Outside);
         }
     }
@@ -704,9 +714,16 @@ impl App {
         middle: Pos2,
         by: Vec2,
     ) {
+        let area = place.area.translate(by);
         if let Some(mut to_window) = place.to_window {
             to_window.x0 += f64::from(by.x - middle.x);
             to_window.y0 += f64::from(by.y - middle.y);
+            // A clear one is made to be read on the board, not on the panel.
+            let item = self.doc.editor.board().item(node.id);
+            let color = item.and_then(|item| item.color("box_color"));
+            if color.is_some_and(|color| color.0[3] < 255) {
+                painter.rect_filled(area, 6.0, color32(self.settings.canvas));
+            }
             self.doc.painter.paint_node(painter, node, &to_window);
             return;
         }
@@ -716,7 +733,7 @@ impl App {
             keys.iter().find_map(|key| item.color(key))
         });
         let color = color.unwrap_or(board_core::scene::USUAL_BAND);
-        let area = place.area.translate(by);
+
         painter.rect_filled(area, 6.0, color32(color));
         let name = name_of(board, place.id);
         let font = FontId::proportional(13.0);

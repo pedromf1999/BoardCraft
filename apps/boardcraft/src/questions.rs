@@ -8,6 +8,7 @@ use eframe::egui::{self, Id, Key, Modal};
 use crate::app::App;
 use crate::canvas::Tool;
 use crate::language::{fill, tl};
+use crate::theme;
 
 pub enum Question {
     SaveFirst(After),
@@ -157,7 +158,7 @@ impl App {
                     for (at, words) in answers.iter().enumerate().rev() {
                         let mut button = egui::Button::new(*words);
                         if at == 0 {
-                            button = button.fill(crate::theme::ACCENT.gamma_multiply(0.6));
+                            button = button.fill(theme::accent().gamma_multiply(0.6));
                         }
                         if ui.add(button).clicked() {
                             answer = Some(at);

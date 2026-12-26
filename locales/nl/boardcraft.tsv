@@ -254,6 +254,7 @@
 	Next song	Volgend nummer
 	Previous song	Vorig nummer
 	Place in the song	Plek in het nummer
+	Write	Schrijven
 	Say what the colours of this board mean.	Zeg wat de kleuren van dit bord betekenen.
 	Meaning	Betekenis
 	Add a Colour	Kleur toevoegen
@@ -357,17 +358,23 @@ kind	Group	Groep
 	Show it	Tonen
 	New versions	Nieuwe versies
 	Look for one every day	Elke dag zoeken
+	Theme	Thema
+	Dark	Donker
+	Light	Licht
+	Custom	Aangepast
+	Panels	Panelen
+	Highlights	Accenten
+	Background	Achtergrond
+	Grid colour	Rasterkleur
 	Menus and buttons	Menu’s en knoppen
 	Spelling	Spelling
 	The languages you write in. They do not change with the menus.	De talen waarin je schrijft. Ze veranderen niet mee met de menu’s.
-	Background	Achtergrond
 	Grid	Raster
 	Snap to it	Erop uitlijnen
 	Made of	Gemaakt van
 	Dots	Punten
 	Lines	Lijnen
 	Distance	Afstand
-	Grid colour	Rasterkleur
 	New notes	Nieuwe notities
 	New lines	Nieuwe lijnen
 	Gap when arranging	Ruimte bij het schikken
@@ -466,7 +473,6 @@ kind	Group	Groep
 	BoardCraft is now version {version}.	BoardCraft is nu versie {version}.
 	The update was not installed. BoardCraft is as it was.	De update is niet geïnstalleerd. BoardCraft is zoals het was.
 	New Note	Notitie
-	Write	Schrijven
 	Text Colour	Tekstkleur
 	Everywhere	Overal
 	Only Pinned	Alleen vastgemaakt

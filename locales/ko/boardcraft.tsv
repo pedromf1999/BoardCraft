@@ -254,6 +254,7 @@
 	Next song	다음 곡
 	Previous song	이전 곡
 	Place in the song	곡에서의 위치
+	Write	쓰기
 	Say what the colours of this board mean.	이 보드의 색이 무엇을 뜻하는지 적으세요.
 	Meaning	뜻
 	Add a Colour	색 추가
@@ -357,17 +358,23 @@ kind	Group	그룹
 	Show it	표시
 	New versions	새 버전
 	Look for one every day	매일 찾기
+	Theme	테마
+	Dark	어둡게
+	Light	밝게
+	Custom	사용자 지정
+	Panels	패널
+	Highlights	강조
+	Background	배경
+	Grid colour	격자 색
 	Menus and buttons	메뉴와 버튼
 	Spelling	맞춤법
 	The languages you write in. They do not change with the menus.	글을 쓸 때 사용하는 언어입니다. 메뉴 언어와 함께 바뀌지 않습니다.
-	Background	배경
 	Grid	격자
 	Snap to it	격자에 맞추기
 	Made of	모양
 	Dots	점
 	Lines	선
 	Distance	간격
-	Grid colour	격자 색
 	New notes	새 메모
 	New lines	새 선
 	Gap when arranging	배치 간격
@@ -466,7 +473,6 @@ kind	Group	그룹
 	BoardCraft is now version {version}.	이제 BoardCraft 버전은 {version}입니다.
 	The update was not installed. BoardCraft is as it was.	업데이트가 설치되지 않았습니다. BoardCraft는 이전 그대로입니다.
 	New Note	메모
-	Write	쓰기
 	Text Colour	글자 색
 	Everywhere	모든 곳
 	Only Pinned	고정된 것만

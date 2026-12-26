@@ -254,6 +254,7 @@
 	Next song	Melodia următoare
 	Previous song	Melodia anterioară
 	Place in the song	Locul din melodie
+	Write	Scriere
 	Say what the colours of this board mean.	Spune ce înseamnă culorile acestei table.
 	Meaning	Semnificație
 	Add a Colour	Adaugă o culoare
@@ -357,17 +358,23 @@ kind	Group	Grup
 	Show it	Arată
 	New versions	Versiuni noi
 	Look for one every day	Caută în fiecare zi
+	Theme	Temă
+	Dark	Întunecată
+	Light	Luminoasă
+	Custom	Personalizată
+	Panels	Panouri
+	Highlights	Evidențieri
+	Background	Fundal
+	Grid colour	Culoarea grilei
 	Menus and buttons	Meniuri și butoane
 	Spelling	Ortografie
 	The languages you write in. They do not change with the menus.	Limbile în care scrii. Nu se schimbă odată cu meniurile.
-	Background	Fundal
 	Grid	Grilă
 	Snap to it	Aliniază la ea
 	Made of	Făcută din
 	Dots	Puncte
 	Lines	Linii
 	Distance	Distanță
-	Grid colour	Culoarea grilei
 	New notes	Note noi
 	New lines	Linii noi
 	Gap when arranging	Spațiu la aranjare
@@ -466,7 +473,6 @@ kind	Group	Grup
 	BoardCraft is now version {version}.	BoardCraft este acum la versiunea {version}.
 	The update was not installed. BoardCraft is as it was.	Actualizarea nu a fost instalată. BoardCraft este la fel ca înainte.
 	New Note	Notă
-	Write	Scriere
 	Text Colour	Culoarea textului
 	Everywhere	Peste tot
 	Only Pinned	Doar fixate

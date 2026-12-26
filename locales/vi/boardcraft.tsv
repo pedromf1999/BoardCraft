@@ -254,6 +254,7 @@
 	Next song	Bài sau
 	Previous song	Bài trước
 	Place in the song	Vị trí trong bài
+	Write	Viết
 	Say what the colours of this board mean.	Hãy ghi ý nghĩa các màu của bảng này.
 	Meaning	Ý nghĩa
 	Add a Colour	Thêm màu
@@ -357,17 +358,23 @@ kind	Group	Nhóm
 	Show it	Hiển thị
 	New versions	Phiên bản mới
 	Look for one every day	Tìm mỗi ngày
+	Theme	Giao diện
+	Dark	Tối
+	Light	Sáng
+	Custom	Tùy chỉnh
+	Panels	Bảng điều khiển
+	Highlights	Điểm nhấn
+	Background	Nền
+	Grid colour	Màu lưới
 	Menus and buttons	Menu và nút
 	Spelling	Chính tả
 	The languages you write in. They do not change with the menus.	Ngôn ngữ bạn dùng để viết. Chúng không thay đổi theo menu.
-	Background	Nền
 	Grid	Lưới
 	Snap to it	Bám vào lưới
 	Made of	Tạo bằng
 	Dots	Chấm
 	Lines	Đường
 	Distance	Khoảng cách
-	Grid colour	Màu lưới
 	New notes	Ghi chú mới
 	New lines	Đường mới
 	Gap when arranging	Khoảng trống khi xếp
@@ -466,7 +473,6 @@ kind	Group	Nhóm
 	BoardCraft is now version {version}.	BoardCraft hiện là phiên bản {version}.
 	The update was not installed. BoardCraft is as it was.	Bản cập nhật chưa được cài đặt. BoardCraft vẫn như cũ.
 	New Note	Ghi chú
-	Write	Viết
 	Text Colour	Màu chữ
 	Everywhere	Mọi nơi
 	Only Pinned	Chỉ mục đã ghim

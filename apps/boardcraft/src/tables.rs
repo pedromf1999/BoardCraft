@@ -5,14 +5,14 @@ use board_core::board::Color;
 use board_core::geom::Point;
 use board_core::layout::{Laid, Place};
 use board_core::typing::{Cells, TableChange, Typing};
-use eframe::egui::{self, Color32, Popup, RichText, Sense, Stroke, StrokeKind, Ui, Vec2, vec2};
+use eframe::egui::{self, Popup, RichText, Sense, Stroke, StrokeKind, Ui, Vec2, vec2};
 
 use crate::app::App;
 use crate::canvas::holds;
 use crate::commands::Command;
 use crate::icons::Icon;
 use crate::language::tl;
-use crate::theme::{ACCENT, FAINT};
+use crate::theme;
 use crate::widgets::{Picked, color_button, color_menu, divider, icon_button};
 
 /// The largest table the menu of sizes offers.
@@ -258,9 +258,10 @@ impl App {
 
     /// A little lighter or darker than the note.
     fn stripe_color(&self, id: i64) -> Color {
-        let item = self.doc.editor.board().item(id);
-        let color = item.and_then(|item| item.color("box_color"));
-        let behind = color.unwrap_or(Color::BLACK).over(board_core::scene::BOARD);
+        let board = self.doc.editor.board();
+        let color = board.item(id).and_then(|item| item.color("box_color"));
+        let behind = board_core::scene::behind(board, id, self.settings.canvas);
+        let behind = color.unwrap_or(Color::BLACK).over(behind);
         let Color([r, g, b, _]) = behind.ink();
         Color([r, g, b, 38]).over(behind)
     }
@@ -304,16 +305,16 @@ fn table_sizes(ui: &mut Ui) -> Option<(usize, usize)> {
             let square = egui::Rect::from_min_size(corner, Vec2::splat(step)).shrink(2.0);
             let is_in = row < rows && column < columns;
             let fill = if is_in {
-                ACCENT.gamma_multiply(0.6)
+                theme::accent().gamma_multiply(0.6)
             } else {
-                Color32::from_white_alpha(12)
+                theme::tint(12)
             };
             let line = Stroke::new(
                 1.0,
                 if is_in {
-                    ACCENT
+                    theme::accent()
                 } else {
-                    Color32::from_gray(90)
+                    theme::shade(0.28)
                 },
             );
             ui.painter()
@@ -323,7 +324,7 @@ fn table_sizes(ui: &mut Ui) -> Option<(usize, usize)> {
     let words = under.map_or(tl("Table").to_owned(), |(rows, columns)| {
         format!("{columns} × {rows}")
     });
-    ui.label(RichText::new(words).color(FAINT));
+    ui.label(RichText::new(words).color(theme::faint()));
     if response.clicked() {
         ui.close();
         return under;

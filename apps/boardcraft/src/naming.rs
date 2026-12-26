@@ -545,7 +545,11 @@ impl App {
             &band.words,
             &naming.typing,
             naming.moved,
-            ink_on(band.shape.color),
+            ink_on(band.shape.color.over(board_core::scene::behind(
+                self.doc.editor.board(),
+                naming.id,
+                self.settings.canvas,
+            ))),
         );
         if std::mem::take(&mut naming.follow) {
             let id = naming.id;

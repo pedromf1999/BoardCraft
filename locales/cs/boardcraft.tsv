@@ -254,6 +254,7 @@
 	Next song	Další skladba
 	Previous song	Předchozí skladba
 	Place in the song	Místo ve skladbě
+	Write	Psát
 	Say what the colours of this board mean.	Napište, co znamenají barvy této nástěnky.
 	Meaning	Význam
 	Add a Colour	Přidat barvu
@@ -357,17 +358,23 @@ kind	Group	Skupina
 	Show it	Zobrazit
 	New versions	Nové verze
 	Look for one every day	Hledat každý den
+	Theme	Motiv
+	Dark	Tmavý
+	Light	Světlý
+	Custom	Vlastní
+	Panels	Panely
+	Highlights	Zvýraznění
+	Background	Pozadí
+	Grid colour	Barva mřížky
 	Menus and buttons	Nabídky a tlačítka
 	Spelling	Pravopis
 	The languages you write in. They do not change with the menus.	Jazyky, ve kterých píšete. S nabídkami se nemění.
-	Background	Pozadí
 	Grid	Mřížka
 	Snap to it	Přichytávat k ní
 	Made of	Tvořena z
 	Dots	Tečky
 	Lines	Čáry
 	Distance	Vzdálenost
-	Grid colour	Barva mřížky
 	New notes	Nové poznámky
 	New lines	Nové čáry
 	Gap when arranging	Mezera při uspořádání
@@ -466,7 +473,6 @@ kind	Group	Skupina
 	BoardCraft is now version {version}.	BoardCraft je nyní ve verzi {version}.
 	The update was not installed. BoardCraft is as it was.	Aktualizace se nenainstalovala. BoardCraft zůstal, jak byl.
 	New Note	Poznámka
-	Write	Psát
 	Text Colour	Barva textu
 	Everywhere	Všude
 	Only Pinned	Jen připnuté

@@ -10,7 +10,7 @@ use crate::board::{Board, Color, Item};
 use crate::edit::Edit;
 use crate::geom::{Point, Rect, Transform};
 use crate::scene::{self, BOARD, Look, Scene};
-use crate::text::Look as Letters;
+use crate::text::{Look as Letters, Text};
 
 /// These elements without those whose group is among them too: a group
 /// speaks for its contents.
@@ -810,6 +810,15 @@ pub fn free_ink(look: &mut Letters, ink: Color) {
     }
 }
 
+pub fn free_ink_in(text: &mut Text, ink: Color) {
+    for line in text.lines_mut() {
+        for run in &mut line.runs {
+            free_ink(&mut run.look, ink);
+        }
+        free_ink(&mut line.end, ink);
+    }
+}
+
 /// Sets something of an element. The words of a note stay readable when its
 /// box gets another colour.
 pub fn set_value(item: &mut Item, key: &str, value: Value) {
@@ -817,12 +826,7 @@ pub fn set_value(item: &mut Item, key: &str, value: Value) {
     if let Some(ink) = color.and_then(|color| ink_to_free(item, color)) {
         let old = scene::text_of(item);
         let mut text = old.clone();
-        for line in text.lines_mut() {
-            for run in &mut line.runs {
-                free_ink(&mut run.look, ink);
-            }
-            free_ink(&mut line.end, ink);
-        }
+        free_ink_in(&mut text, ink);
         if text != old {
             item.set("html", Some(text.to_html().into()));
         }

@@ -254,6 +254,7 @@
 	Next song	अगला गाना
 	Previous song	पिछला गाना
 	Place in the song	गाने में स्थान
+	Write	लिखें
 	Say what the colours of this board mean.	बताएँ कि इस बोर्ड के रंगों का क्या अर्थ है।
 	Meaning	अर्थ
 	Add a Colour	रंग जोड़ें
@@ -357,17 +358,23 @@ kind	Group	समूह
 	Show it	दिखाएँ
 	New versions	नए संस्करण
 	Look for one every day	हर दिन खोजें
+	Theme	थीम
+	Dark	गहरी
+	Light	हल्की
+	Custom	अपनी पसंद की
+	Panels	पैनल
+	Highlights	हाइलाइट
+	Background	पृष्ठभूमि
+	Grid colour	ग्रिड का रंग
 	Menus and buttons	मेनू और बटन
 	Spelling	वर्तनी
 	The languages you write in. They do not change with the menus.	वे भाषाएँ जिनमें आप लिखते हैं। ये मेनू के साथ नहीं बदलतीं।
-	Background	पृष्ठभूमि
 	Grid	ग्रिड
 	Snap to it	उससे मिलाएँ
 	Made of	किससे बना
 	Dots	बिंदु
 	Lines	रेखाएँ
 	Distance	दूरी
-	Grid colour	ग्रिड का रंग
 	New notes	नए नोट
 	New lines	नई रेखाएँ
 	Gap when arranging	सजाते समय जगह
@@ -466,7 +473,6 @@ kind	Group	समूह
 	BoardCraft is now version {version}.	BoardCraft अब संस्करण {version} है।
 	The update was not installed. BoardCraft is as it was.	अपडेट इंस्टॉल नहीं हुआ। BoardCraft पहले जैसा ही है।
 	New Note	नोट
-	Write	लिखें
 	Text Colour	पाठ का रंग
 	Everywhere	हर जगह
 	Only Pinned	केवल पिन किए हुए

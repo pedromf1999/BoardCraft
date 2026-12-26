@@ -8,8 +8,8 @@ use std::thread;
 
 use board_core::blk;
 use eframe::egui::{
-    self, Color32, ColorImage, Context, FontId, Rect, RichText, Sense, Stroke, StrokeKind,
-    TextureHandle, TextureOptions, Ui, Vec2, vec2,
+    self, ColorImage, Context, FontId, Rect, RichText, Sense, Stroke, StrokeKind, TextureHandle,
+    TextureOptions, Ui, Vec2, vec2,
 };
 
 use crate::app::App;
@@ -17,7 +17,7 @@ use crate::canvas::color32;
 use crate::document::file_name;
 use crate::icons::{self, Icon};
 use crate::language::tl;
-use crate::theme::{ACCENT, EDGE, FAINT, INK};
+use crate::theme;
 
 /// The width of the welcome with two boards beside each other or none.
 const NARROW: f32 = 420.0;
@@ -99,7 +99,7 @@ impl App {
         let (columns, width) = columns(self.settings.recent.len(), room.x);
         let card = (width - GAP * (columns - 1) as f32) / columns as f32;
         let mut chosen = None;
-        ui.label(RichText::new(tl("Opened last")).color(FAINT));
+        ui.label(RichText::new(tl("Opened last")).color(theme::faint()));
         ui.add_space(4.0);
         egui::ScrollArea::vertical()
             .max_height(room.y)
@@ -137,25 +137,29 @@ impl App {
                 .paint_at(ui, Rect::from_center_size(place.center(), size));
         } else {
             let middle = Rect::from_center_size(place.center(), Vec2::splat(28.0));
-            icons::draw(Icon::Picture, painter, middle, EDGE);
+            icons::draw(Icon::Picture, painter, middle, theme::edge());
         }
         let is_marked = response.hovered() || response.has_focus();
         let edge = if is_marked {
-            Stroke::new(2.0, ACCENT)
+            Stroke::new(2.0, theme::accent())
         } else {
-            Stroke::new(1.0, EDGE)
+            Stroke::new(1.0, theme::edge())
         };
         painter.rect_stroke(place, 6.0, edge, StrokeKind::Inside);
 
         let mut words = egui::text::LayoutJob::simple_singleline(
             name.clone(),
             FontId::proportional(13.0),
-            if is_marked { Color32::WHITE } else { INK },
+            if is_marked {
+                theme::strong()
+            } else {
+                theme::ink()
+            },
         );
         words.wrap = egui::text::TextWrapping::truncate_at_width(width);
         let words = painter.layout_job(words);
         let top = place.bottom() + (NAME - words.size().y) / 2.0 + 1.0;
-        painter.galley(egui::pos2(place.left() + 1.0, top), words, INK);
+        painter.galley(egui::pos2(place.left() + 1.0, top), words, theme::ink());
 
         let folder = path.parent().unwrap_or(path).to_string_lossy();
         let response = response.on_hover_text(format!("{name}\n{folder}"));

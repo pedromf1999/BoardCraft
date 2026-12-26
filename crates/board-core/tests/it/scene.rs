@@ -1,6 +1,6 @@
-use board_core::board::Item;
+use board_core::board::{Color, Item};
 use board_core::geom::{Point, Rect};
-use board_core::scene::{Look, Node, Scene};
+use board_core::scene::{Look, Looks, Node, Scene, behind};
 use serde_json::{Value, json};
 
 use crate::{EvenLetters, board_of, sample};
@@ -269,7 +269,6 @@ fn a_title_and_a_caption_show_the_looks_of_their_letters() {
 
 #[test]
 fn titles_and_captions_are_readable_on_any_colour() {
-    use board_core::board::Color;
     use board_core::names;
 
     let ink = |item: &Item| {
@@ -308,4 +307,48 @@ fn titles_and_captions_are_readable_on_any_colour() {
     text.lines_mut()[0].runs[0].look.color = Some(red);
     names::set_name(&mut note, &text);
     assert_eq!(ink(&note), red);
+}
+
+#[test]
+fn letters_of_a_clear_note_go_with_what_is_behind_it() {
+    let white = r#"<p><span style="color:#ffffff;">words</span></p>"#;
+    let clear = |id, parent: Value| {
+        let data = json!({
+            "text": "words", "html": white, "box_color": [0, 0, 0, 0], "parent_group": parent,
+        });
+        item(id, "text", 0.0, 0.0, data)
+    };
+    let group = |id, color: Value| item(id, "group", 0.0, 0.0, json!({"box_color": color}));
+    let board = board_of(vec![
+        clear(1, Value::Null),
+        group(2, json!([30, 30, 30, 255])),
+        clear(3, json!(2)),
+        group(4, json!([250, 250, 250, 255])),
+        clear(5, json!(4)),
+    ]);
+    let mut looks = Looks::default();
+    for (canvas, expected) in [
+        (
+            Color([38, 38, 38, 255]),
+            [Color::WHITE, Color::WHITE, Color::BLACK],
+        ),
+        (
+            Color([235, 236, 238, 255]),
+            [Color::BLACK, Color::WHITE, Color::BLACK],
+        ),
+        (
+            Color([38, 38, 38, 255]),
+            [Color::WHITE, Color::WHITE, Color::BLACK],
+        ),
+    ] {
+        looks.board = Some(canvas);
+        let scene = Scene::build(&board, 1, &mut EvenLetters, &mut looks);
+        for (id, expected) in [1, 3, 5].into_iter().zip(expected) {
+            let Look::Note { body, .. } = &*node(&scene, id).look else {
+                panic!("a note")
+            };
+            assert_eq!(body.rows[0].pieces[0].color, expected, "{id} on {canvas:?}");
+            assert_eq!(behind(&board, id, canvas).ink(), expected);
+        }
+    }
 }

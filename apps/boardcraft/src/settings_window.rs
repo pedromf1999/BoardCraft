@@ -7,7 +7,8 @@ use eframe::egui::{self, Align2, Key, RichText, Ui, vec2};
 use crate::app::App;
 use crate::commands::{COMMANDS, Command, Menu, Shortcuts, entry, write_keys};
 use crate::language::{self, fill, tl};
-use crate::theme::{EDGE, FAINT};
+use crate::settings::Theme;
+use crate::theme;
 use crate::widgets::{Picked, color_button};
 
 const SIZE: egui::Vec2 = vec2(700.0, 440.0);
@@ -73,7 +74,7 @@ impl App {
                         self.tab_list(ui);
                     });
                     let (line, _) = ui.allocate_exact_size(vec2(9.0, size.y), egui::Sense::hover());
-                    let edge = egui::Stroke::new(1.0, EDGE);
+                    let edge = egui::Stroke::new(1.0, theme::edge());
                     ui.painter().vline(line.center().x, line.y_range(), edge);
                     let tab = self.panels.settings_tab;
                     egui::ScrollArea::vertical()
@@ -103,7 +104,7 @@ impl App {
             egui::Popup::menu(&button).show(|ui| {
                 ui.set_max_width(260.0);
                 let words = tl("Your boards and the words you added stay as they are.");
-                ui.label(RichText::new(words).color(FAINT));
+                ui.label(RichText::new(words).color(theme::faint()));
                 ui.add_space(4.0);
                 if ui.button(tl("Only This Page")).clicked() {
                     self.reset_settings(ui.ctx(), Some(self.panels.settings_tab));
@@ -174,6 +175,7 @@ impl App {
     fn general_fields(&mut self, ui: &mut Ui) {
         let (mut on_top, mut hide_menu) = (self.settings.always_on_top, self.settings.hide_menu);
         fields(ui, "general", |ui| {
+            self.theme_fields(ui);
             ui.label(tl("Size of buttons and menus"));
             size_choice(ui, &mut self.settings.interface_size);
             ui.end_row();
@@ -212,6 +214,35 @@ impl App {
         }
     }
 
+    fn theme_fields(&mut self, ui: &mut Ui) {
+        let mut theme = self.settings.theme;
+        ui.label(tl("Theme"));
+        ui.horizontal(|ui| {
+            for (choice, name) in
+                Theme::ALL
+                    .into_iter()
+                    .zip([tl("Dark"), tl("Light"), tl("Custom")])
+            {
+                ui.radio_value(&mut theme, choice, name);
+            }
+        });
+        ui.end_row();
+        self.settings.use_theme(theme);
+        if theme == Theme::Custom {
+            self.color_field(ui, tl("Panels"), |app| {
+                &mut app.settings.custom_colors_mut()[0]
+            });
+            self.color_field(ui, tl("Text"), |app| {
+                &mut app.settings.custom_colors_mut()[1]
+            });
+            self.color_field(ui, tl("Highlights"), |app| {
+                &mut app.settings.custom_colors_mut()[2]
+            });
+            self.color_field(ui, tl("Background"), |app| &mut app.settings.canvas);
+            self.color_field(ui, tl("Grid colour"), |app| &mut app.settings.grid_color);
+        }
+    }
+
     /// The language of the program and those of the notes, which have
     /// nothing to do with each other.
     fn language_fields(&mut self, ui: &mut Ui) {
@@ -238,7 +269,7 @@ impl App {
         ui.add_space(6.0);
         ui.label(RichText::new(tl("Spelling")).strong());
         let words = tl("The languages you write in. They do not change with the menus.");
-        ui.label(RichText::new(words).color(FAINT));
+        ui.label(RichText::new(words).color(theme::faint()));
         ui.add_space(6.0);
         fields(ui, "spelling", |ui| self.spelling_fields(ui));
     }
@@ -311,7 +342,7 @@ impl App {
             RichText::new(tl(
                 "Click the keys of a command, then press the new ones. Del for none.",
             ))
-            .color(FAINT),
+            .color(theme::faint()),
         );
         self.take_new_keys(ui.ctx());
         for (menu, name) in Menu::ALL {

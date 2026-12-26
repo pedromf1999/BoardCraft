@@ -254,6 +254,7 @@
 	Next song	Música seguinte
 	Previous song	Música anterior
 	Place in the song	Posição na música
+	Write	Escrever
 	Say what the colours of this board mean.	Diz o que significam as cores deste quadro.
 	Meaning	Significado
 	Add a Colour	Adicionar uma cor
@@ -357,17 +358,23 @@ kind	Group	Grupo
 	Show it	Mostrar
 	New versions	Versões novas
 	Look for one every day	Procurar todos os dias
+	Theme	Tema
+	Dark	Escuro
+	Light	Claro
+	Custom	Personalizado
+	Panels	Painéis
+	Highlights	Destaques
+	Background	Fundo
+	Grid colour	Cor da grelha
 	Menus and buttons	Menus e botões
 	Spelling	Ortografia
 	The languages you write in. They do not change with the menus.	As línguas em que escreves. Não mudam com os menus.
-	Background	Fundo
 	Grid	Grelha
 	Snap to it	Encaixar nela
 	Made of	Feita de
 	Dots	Pontos
 	Lines	Linhas
 	Distance	Distância
-	Grid colour	Cor da grelha
 	New notes	Notas novas
 	New lines	Linhas novas
 	Gap when arranging	Espaço ao arrumar
@@ -466,7 +473,6 @@ kind	Group	Grupo
 	BoardCraft is now version {version}.	O BoardCraft está agora na versão {version}.
 	The update was not installed. BoardCraft is as it was.	A atualização não foi instalada. O BoardCraft está como estava.
 	New Note	Nota
-	Write	Escrever
 	Text Colour	Cor do texto
 	Everywhere	Em todo o lado
 	Only Pinned	Só fixados

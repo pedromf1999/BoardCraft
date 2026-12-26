@@ -5,13 +5,12 @@ use std::path::{Path, PathBuf};
 
 use board_core::connect::apps::{self, AiApp, Connection};
 use board_core::{connect, tell};
-use eframe::egui::{self, Align, Align2, Color32, Layout, RichText, Ui, vec2};
+use eframe::egui::{self, Align, Align2, Layout, RichText, Ui, vec2};
 
 use crate::app::App;
 use crate::language::{fill, tl};
-use crate::theme::{ACCENT, FAINT};
+use crate::theme;
 
-const WARNING: Color32 = Color32::from_rgb(242, 201, 76);
 const WIDTH: f32 = 440.0;
 
 #[derive(Default)]
@@ -55,7 +54,7 @@ fn heading(ui: &mut Ui, words: &str) {
 }
 
 fn faint(words: &str) -> RichText {
-    RichText::new(words).small().color(FAINT)
+    RichText::new(words).small().color(theme::faint())
 }
 
 impl App {
@@ -179,14 +178,14 @@ impl App {
             && !board.starts_with(folder)
         {
             let words = tl("The board that is open is not in this folder.");
-            ui.label(RichText::new(words).small().color(WARNING));
+            ui.label(RichText::new(words).small().color(theme::warning()));
         }
         let Some(program) = connect::program() else {
             let words = tl(
                 "The part of BoardCraft that the AI talks to is missing. Install BoardCraft \
                  again.",
             );
-            ui.label(RichText::new(words).color(WARNING));
+            ui.label(RichText::new(words).color(theme::warning()));
             return;
         };
         let folder = folder.unwrap_or_default();
@@ -204,7 +203,8 @@ impl App {
         ));
         ui.horizontal(|ui| {
             let is_ready = !folder.as_os_str().is_empty();
-            let settings = egui::Button::new(tl("Copy Settings")).fill(ACCENT.gamma_multiply(0.6));
+            let settings =
+                egui::Button::new(tl("Copy Settings")).fill(theme::accent().gamma_multiply(0.6));
             let command = egui::Button::new(tl("Copy Command"));
             for (button, text) in [
                 (settings, connect::settings(&program, &folder)),
@@ -244,7 +244,7 @@ impl App {
                 let button = |ui: &mut Ui, words, is_main: bool| {
                     let mut button = egui::Button::new(words).min_size(vec2(92.0, 26.0));
                     if is_main {
-                        button = button.fill(ACCENT.gamma_multiply(0.6));
+                        button = button.fill(theme::accent().gamma_multiply(0.6));
                     }
                     // The hover names the app: several buttons say the same.
                     ui.add_enabled(!is_main || has_folder, button)
@@ -281,7 +281,7 @@ impl App {
                 "Now close {app} completely and open it again.",
                 &[("app", app)],
             );
-            ui.label(RichText::new(words).color(WARNING));
+            ui.label(RichText::new(words).color(theme::warning()));
         }
         ui.label(faint(tl(
             "Before each change, a copy of the settings of the app is kept beside them.",

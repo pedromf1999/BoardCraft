@@ -19,7 +19,7 @@ use serde_json::Value;
 use crate::app::App;
 use crate::language::{fill, tl};
 use crate::questions::After;
-use crate::theme::{self, ACCENT, FAINT};
+use crate::theme;
 
 const LATEST: &str = "https://api.github.com/repos/pedromf1999/BoardCraft/releases/latest";
 const RELEASES: &str = "https://github.com/pedromf1999/BoardCraft/releases";
@@ -347,12 +347,12 @@ impl App {
 
     fn update_fields(&mut self, ui: &mut egui::Ui) {
         ui.set_max_width(520.0_f32.min(self.canvas_area.width() - 60.0));
-        let main = |words: &str| egui::Button::new(words).fill(ACCENT.gamma_multiply(0.6));
+        let main = |words: &str| egui::Button::new(words).fill(theme::accent().gamma_multiply(0.6));
         match &self.updates.stage {
             Stage::Nothing | Stage::Looking { .. } => {
                 ui.label(tl("Look for new versions of BoardCraft once a day?"));
                 let words = tl("It asks GitHub, and tells nothing about you or your boards.");
-                ui.label(RichText::new(words).small().color(FAINT));
+                ui.label(RichText::new(words).small().color(theme::faint()));
                 ui.horizontal(|ui| {
                     let yes = ui.add(main(tl("Yes"))).clicked();
                     if yes || ui.button(tl("No")).clicked() {
@@ -367,7 +367,7 @@ impl App {
                 let words = fill("BoardCraft {version} is out.", &[("version", &version)]);
                 ui.label(RichText::new(words).strong());
                 if !release.about.is_empty() {
-                    ui.label(RichText::new(&release.about).color(FAINT));
+                    ui.label(RichText::new(&release.about).color(theme::faint()));
                 }
                 let installer = release.installer.clone();
                 let installer = installer.filter(|_| is_installed() || pretended().is_some());

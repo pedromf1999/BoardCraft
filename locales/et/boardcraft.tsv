@@ -254,6 +254,7 @@
 	Next song	Järgmine lugu
 	Previous song	Eelmine lugu
 	Place in the song	Koht loos
+	Write	Kirjuta
 	Say what the colours of this board mean.	Kirjuta, mida selle tahvli värvid tähendavad.
 	Meaning	Tähendus
 	Add a Colour	Lisa värv
@@ -357,17 +358,23 @@ kind	Group	Rühm
 	Show it	Näitamine
 	New versions	Uued versioonid
 	Look for one every day	Otsi iga päev
+	Theme	Teema
+	Dark	Tume
+	Light	Hele
+	Custom	Kohandatud
+	Panels	Paneelid
+	Highlights	Esiletõstud
+	Background	Taust
+	Grid colour	Ruudustiku värv
 	Menus and buttons	Menüüd ja nupud
 	Spelling	Õigekiri
 	The languages you write in. They do not change with the menus.	Keeled, milles sa kirjutad. Need ei muutu koos menüüdega.
-	Background	Taust
 	Grid	Ruudustik
 	Snap to it	Joonda sellega
 	Made of	Koosneb
 	Dots	Punktid
 	Lines	Jooned
 	Distance	Vahemaa
-	Grid colour	Ruudustiku värv
 	New notes	Uued märkmed
 	New lines	Uued jooned
 	Gap when arranging	Vahe paigutamisel
@@ -466,7 +473,6 @@ kind	Group	Rühm
 	BoardCraft is now version {version}.	BoardCraft on nüüd versioon {version}.
 	The update was not installed. BoardCraft is as it was.	Uuendust ei paigaldatud. BoardCraft on endine.
 	New Note	Märge
-	Write	Kirjuta
 	Text Colour	Teksti värv
 	Everywhere	Kõikjal
 	Only Pinned	Ainult kinnitatud

@@ -16,7 +16,7 @@ use crate::canvas::{Drag, Unit, holds, write_words};
 use crate::commands::Command;
 use crate::sight::Sight;
 use crate::spelling::{Mark, ends_word};
-use crate::theme::ACCENT;
+use crate::theme;
 
 /// A note being written.
 pub struct Writing {
@@ -575,7 +575,7 @@ impl App {
         let Look::Note { body, .. } = &*node.look else {
             return;
         };
-        let ink = caret_color(self.doc.editor.board(), id);
+        let ink = caret_color(self.doc.editor.board(), id, self.settings.canvas);
         let cursor = paint_cursor(
             ctx,
             painter,
@@ -716,7 +716,7 @@ pub fn paint_cursor(
             .iter()
             .find(|cell| cell.block == block && cell.cell == at)
     {
-        let line = egui::epaint::PathStroke::new(2.0, ACCENT);
+        let line = egui::epaint::PathStroke::new(2.0, theme::accent());
         painter.add(Shape::closed_line(place(&cell.rect), line));
     }
     let chosen = match blocks {
@@ -735,7 +735,7 @@ pub fn paint_cursor(
     for rect in chosen {
         painter.add(Shape::convex_polygon(
             place(&rect),
-            ACCENT.gamma_multiply(0.35),
+            theme::accent().gamma_multiply(0.35),
             Stroke::NONE,
         ));
     }
@@ -768,11 +768,12 @@ pub fn ink_on(color: Color) -> Color32 {
 }
 
 /// The same on a note, which may be almost clear.
-fn caret_color(board: &board_core::board::Board, id: i64) -> Color32 {
+fn caret_color(board: &board_core::board::Board, id: i64, canvas: Color) -> Color32 {
     let color = board.item(id).and_then(|item| item.color("box_color"));
-    let color = color.filter(|color| color.0[3] > 60);
-    color.map_or(Color32::WHITE, ink_on)
+    let behind = board_core::scene::behind(board, id, canvas);
+    ink_on(color.unwrap_or(Color::BLACK).over(behind))
 }
+
 /// The right button asks for a menu about what is chosen. Elsewhere it is
 /// about the place that was clicked, so the cursor goes there.
 pub fn put_cursor_for_menu(typing: &mut Typing, words: &Laid, at: Point) {

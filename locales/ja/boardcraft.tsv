@@ -254,6 +254,7 @@
 	Next song	次の曲
 	Previous song	前の曲
 	Place in the song	曲の中の位置
+	Write	書く
 	Say what the colours of this board mean.	このボードの色の意味を書いてください。
 	Meaning	意味
 	Add a Colour	色を追加
@@ -357,17 +358,23 @@ kind	Group	グループ
 	Show it	表示
 	New versions	新しいバージョン
 	Look for one every day	毎日探す
+	Theme	テーマ
+	Dark	ダーク
+	Light	ライト
+	Custom	カスタム
+	Panels	パネル
+	Highlights	強調
+	Background	背景
+	Grid colour	グリッドの色
 	Menus and buttons	メニューとボタン
 	Spelling	スペルチェック
 	The languages you write in. They do not change with the menus.	文章を書くときの言語です。メニューの言語を変えても変わりません。
-	Background	背景
 	Grid	グリッド
 	Snap to it	グリッドに合わせる
 	Made of	種類
 	Dots	点
 	Lines	線
 	Distance	間隔
-	Grid colour	グリッドの色
 	New notes	新しいメモ
 	New lines	新しい線
 	Gap when arranging	並べるときの間隔
@@ -466,7 +473,6 @@ kind	Group	グループ
 	BoardCraft is now version {version}.	BoardCraft はバージョン {version} になりました。
 	The update was not installed. BoardCraft is as it was.	アップデートはインストールされませんでした。BoardCraft は元のままです。
 	New Note	メモ
-	Write	書く
 	Text Colour	文字の色
 	Everywhere	すべて
 	Only Pinned	ピン留めのみ

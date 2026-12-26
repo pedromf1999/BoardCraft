@@ -116,6 +116,20 @@ Para voltar ao início: **File → Settings → Reset…**, e escolhe só aquela
 página ou tudo. Os quadros, a lista dos recentes e as palavras que juntaste
 ao dicionário ficam.
 
+## Tema claro, escuro ou teu
+
+Em **File → Settings → General**, escolhe **Dark**, **Light** ou **Custom**.
+Muda logo, sem fechar o programa.
+
+- **Custom** começa igual ao tema que estavas a usar. Mudas a cor dos painéis,
+  do texto, dos destaques, do fundo do quadro e da grelha.
+- **Cada tema guarda o seu fundo e a sua grelha.** Se mudares para o claro e
+  voltares, o teu fundo escuro está como o deixaste.
+- **Os quadros não mudam.** O tema é deste computador e não vai no ficheiro. As
+  letras das notas sem fundo passam a preto ou branco, para se lerem.
+- Se as cores do texto e dos painéis forem quase iguais, o programa usa preto
+  ou branco no texto.
+
 ## Camadas e legenda
 
 As duas estão no mesmo painel, à direita: as camadas em cima e a legenda em

@@ -8,7 +8,7 @@ use eframe::egui::{self, RichText, Ui};
 use crate::app::App;
 use crate::language::tl;
 use crate::settings::Settings;
-use crate::theme::FAINT;
+use crate::theme;
 
 /// A hand on the cap is never quite still.
 const STILL: f64 = 0.05;
@@ -101,7 +101,7 @@ impl App {
                 Some(Status::Ready(name)) if name.is_empty() => tl("✔ Connected").to_owned(),
                 Some(Status::Ready(name)) => format!("✔ {name}"),
             };
-            ui.label(RichText::new(words).color(FAINT));
+            ui.label(RichText::new(words).color(theme::faint()));
         });
         ui.end_row();
         if !settings.puck {

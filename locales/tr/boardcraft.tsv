@@ -254,6 +254,7 @@
 	Next song	Sonraki şarkı
 	Previous song	Önceki şarkı
 	Place in the song	Şarkıdaki yer
+	Write	Yaz
 	Say what the colours of this board mean.	Bu panodaki renklerin ne anlama geldiğini yaz.
 	Meaning	Anlam
 	Add a Colour	Renk ekle
@@ -357,17 +358,23 @@ kind	Group	Grup
 	Show it	Göster
 	New versions	Yeni sürümler
 	Look for one every day	Her gün ara
+	Theme	Tema
+	Dark	Koyu
+	Light	Açık
+	Custom	Özel
+	Panels	Paneller
+	Highlights	Vurgular
+	Background	Arka plan
+	Grid colour	Izgara rengi
 	Menus and buttons	Menüler ve düğmeler
 	Spelling	Yazım
 	The languages you write in. They do not change with the menus.	Yazdığın diller. Menülerle birlikte değişmezler.
-	Background	Arka plan
 	Grid	Izgara
 	Snap to it	Ona yapış
 	Made of	Neden yapılı
 	Dots	Noktalar
 	Lines	Çizgiler
 	Distance	Aralık
-	Grid colour	Izgara rengi
 	New notes	Yeni notlar
 	New lines	Yeni çizgiler
 	Gap when arranging	Dizerken boşluk
@@ -466,7 +473,6 @@ kind	Group	Grup
 	BoardCraft is now version {version}.	BoardCraft artık {version} sürümünde.
 	The update was not installed. BoardCraft is as it was.	Güncelleme kurulmadı. BoardCraft olduğu gibi kaldı.
 	New Note	Not
-	Write	Yaz
 	Text Colour	Metin rengi
 	Everywhere	Her yerde
 	Only Pinned	Yalnızca iğneliler

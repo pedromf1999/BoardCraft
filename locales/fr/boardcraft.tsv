@@ -254,6 +254,7 @@
 	Next song	Morceau suivant
 	Previous song	Morceau précédent
 	Place in the song	Position dans le morceau
+	Write	Écrire
 	Say what the colours of this board mean.	Indiquez ce que signifient les couleurs de ce tableau.
 	Meaning	Signification
 	Add a Colour	Ajouter une couleur
@@ -357,17 +358,23 @@ kind	Group	Groupe
 	Show it	Afficher
 	New versions	Nouvelles versions
 	Look for one every day	Chercher chaque jour
+	Theme	Thème
+	Dark	Sombre
+	Light	Clair
+	Custom	Personnalisé
+	Panels	Panneaux
+	Highlights	Accents
+	Background	Arrière-plan
+	Grid colour	Couleur de la grille
 	Menus and buttons	Menus et boutons
 	Spelling	Orthographe
 	The languages you write in. They do not change with the menus.	Les langues dans lesquelles vous écrivez. Elles ne changent pas avec les menus.
-	Background	Arrière-plan
 	Grid	Grille
 	Snap to it	S’aligner dessus
 	Made of	Faite de
 	Dots	Points
 	Lines	Lignes
 	Distance	Distance
-	Grid colour	Couleur de la grille
 	New notes	Nouvelles notes
 	New lines	Nouvelles lignes
 	Gap when arranging	Écart lors du rangement
@@ -466,7 +473,6 @@ kind	Group	Groupe
 	BoardCraft is now version {version}.	BoardCraft est maintenant en version {version}.
 	The update was not installed. BoardCraft is as it was.	La mise à jour n'a pas été installée. BoardCraft est resté tel quel.
 	New Note	Note
-	Write	Écrire
 	Text Colour	Couleur du texte
 	Everywhere	Partout
 	Only Pinned	Épinglés seulement

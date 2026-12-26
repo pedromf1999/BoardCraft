@@ -21,7 +21,7 @@ use crate::play::Play;
 use crate::questions::{After, Question};
 use crate::settings::Settings;
 use crate::sight::Sight;
-use crate::theme;
+use crate::theme::{self, Theme};
 use crate::window_picture::WindowPicture;
 use crate::writing::Writing;
 
@@ -81,6 +81,7 @@ pub struct App {
     pub puck: crate::puck::Mouse,
     pub touch: crate::touch::Touch,
     shows_large: bool,
+    shown_theme: Option<Theme>,
     shown_title: String,
     pub assistant: crate::assistant::Assistant,
     pub updates: crate::updates::Updates,
@@ -164,6 +165,7 @@ impl App {
             puck: crate::puck::Mouse::default(),
             touch: crate::touch::Touch::default(),
             shows_large: false,
+            shown_theme: None,
             shown_title: String::new(),
             assistant: crate::assistant::Assistant::default(),
             updates: crate::updates::Updates::new(is_alone),
@@ -687,6 +689,16 @@ impl App {
         }
     }
 
+    /// The colours that are set now, in the window and behind the notes.
+    fn keep_theme(&mut self, ctx: &egui::Context) {
+        self.doc.board_color = self.settings.canvas;
+        let theme = Theme::of(&self.settings);
+        if self.shown_theme != Some(theme) {
+            self.shown_theme = Some(theme);
+            theme.show(ctx);
+        }
+    }
+
     pub fn switch(&mut self, change: impl FnOnce(&mut Settings)) {
         change(&mut self.settings);
         self.settings_changed = true;
@@ -890,6 +902,7 @@ impl eframe::App for App {
             self.shows_large = self.settings.large_buttons;
             crate::theme::set_large(&ctx, self.shows_large);
         }
+        self.keep_theme(&ctx);
         self.size_interface(&ctx);
         if self.tool.is_busy() && self.last_tool.as_ref() != Some(&self.tool) {
             self.last_tool = Some(self.tool.clone());

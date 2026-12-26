@@ -254,6 +254,7 @@
 	Next song	Następny utwór
 	Previous song	Poprzedni utwór
 	Place in the song	Miejsce w utworze
+	Write	Pisanie
 	Say what the colours of this board mean.	Napisz, co oznaczają kolory tej tablicy.
 	Meaning	Znaczenie
 	Add a Colour	Dodaj kolor
@@ -357,17 +358,23 @@ kind	Group	Grupa
 	Show it	Pokaż
 	New versions	Nowe wersje
 	Look for one every day	Szukaj codziennie
+	Theme	Motyw
+	Dark	Ciemny
+	Light	Jasny
+	Custom	Własny
+	Panels	Panele
+	Highlights	Wyróżnienia
+	Background	Tło
+	Grid colour	Kolor siatki
 	Menus and buttons	Menu i przyciski
 	Spelling	Pisownia
 	The languages you write in. They do not change with the menus.	Języki, w których piszesz. Nie zmieniają się razem z menu.
-	Background	Tło
 	Grid	Siatka
 	Snap to it	Przyciągaj do niej
 	Made of	Złożona z
 	Dots	Kropki
 	Lines	Linie
 	Distance	Odległość
-	Grid colour	Kolor siatki
 	New notes	Nowe notatki
 	New lines	Nowe linie
 	Gap when arranging	Odstęp przy układaniu
@@ -466,7 +473,6 @@ kind	Group	Grupa
 	BoardCraft is now version {version}.	BoardCraft jest teraz w wersji {version}.
 	The update was not installed. BoardCraft is as it was.	Aktualizacja nie została zainstalowana. BoardCraft pozostał bez zmian.
 	New Note	Notatka
-	Write	Pisanie
 	Text Colour	Kolor tekstu
 	Everywhere	Wszędzie
 	Only Pinned	Tylko przypięte

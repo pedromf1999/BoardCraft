@@ -254,6 +254,7 @@
 	Next song	Næste sang
 	Previous song	Forrige sang
 	Place in the song	Sted i sangen
+	Write	Skriv
 	Say what the colours of this board mean.	Fortæl, hvad farverne på denne tavle betyder.
 	Meaning	Betydning
 	Add a Colour	Tilføj en farve
@@ -357,17 +358,23 @@ kind	Group	Gruppe
 	Show it	Vis
 	New versions	Nye versioner
 	Look for one every day	Søg hver dag
+	Theme	Tema
+	Dark	Mørkt
+	Light	Lyst
+	Custom	Tilpasset
+	Panels	Paneler
+	Highlights	Fremhævning
+	Background	Baggrund
+	Grid colour	Gitterfarve
 	Menus and buttons	Menuer og knapper
 	Spelling	Stavekontrol
 	The languages you write in. They do not change with the menus.	De sprog, du skriver på. De ændres ikke sammen med menuerne.
-	Background	Baggrund
 	Grid	Gitter
 	Snap to it	Fastgør til det
 	Made of	Består af
 	Dots	Prikker
 	Lines	Linjer
 	Distance	Afstand
-	Grid colour	Gitterfarve
 	New notes	Nye noter
 	New lines	Nye linjer
 	Gap when arranging	Mellemrum ved arrangering
@@ -466,7 +473,6 @@ kind	Group	Gruppe
 	BoardCraft is now version {version}.	BoardCraft er nu version {version}.
 	The update was not installed. BoardCraft is as it was.	Opdateringen blev ikke installeret. BoardCraft er, som det var.
 	New Note	Note
-	Write	Skriv
 	Text Colour	Tekstfarve
 	Everywhere	Overalt
 	Only Pinned	Kun fastgjorte

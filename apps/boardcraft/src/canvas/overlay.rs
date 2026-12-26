@@ -16,7 +16,7 @@ use super::{Drag, Tool};
 use crate::app::App;
 use crate::icons::{self, Icon};
 use crate::sight::Sight;
-use crate::theme::{ACCENT, FAINT, INK, PANEL};
+use crate::theme;
 
 const HANDLE: f32 = 4.5;
 /// Lines of the grid are between these many points apart.
@@ -104,8 +104,8 @@ impl App {
                 let around = outline(&node.to_board, &body, sight);
                 painter.add(Shape::convex_polygon(
                     around,
-                    ACCENT.gamma_multiply(0.12),
-                    PathStroke::new(3.0, ACCENT),
+                    theme::accent().gamma_multiply(0.12),
+                    PathStroke::new(3.0, theme::accent()),
                 ));
             }
         }
@@ -118,8 +118,13 @@ impl App {
         }
         if let Some(area) = &self.choosing {
             let area = sight.rect(area);
-            painter.rect_filled(area, 0.0, ACCENT.gamma_multiply(0.12));
-            painter.rect_stroke(area, 0.0, Stroke::new(1.0, ACCENT), StrokeKind::Inside);
+            painter.rect_filled(area, 0.0, theme::accent().gamma_multiply(0.12));
+            painter.rect_stroke(
+                area,
+                0.0,
+                Stroke::new(1.0, theme::accent()),
+                StrokeKind::Inside,
+            );
         }
         if let Some(Drag::Draw { drawing, points }) = &self.drag {
             let points = Self::drawn(*drawing, points);
@@ -168,18 +173,18 @@ impl App {
             let rect = band.map(|band| band.shape.rect).or(node.look.body());
             if let Some(rect) = rect {
                 let around = outline(&node.to_board, &rect, sight);
-                let line = PathStroke::new(1.5, ACCENT);
+                let line = PathStroke::new(1.5, theme::accent());
                 painter.add(Shape::closed_line(around, line));
             }
         }
         let place = Area::from_min_size(mouse + vec2(7.0, 5.0), Vec2::splat(20.0));
-        painter.rect_filled(place, 5.0, PANEL.gamma_multiply(0.9));
+        painter.rect_filled(place, 5.0, theme::panel().gamma_multiply(0.9));
         let (icon, color) = if under.is_some() {
-            (Icon::EditText, ACCENT)
+            (Icon::EditText, theme::accent())
         } else if self.is_free_for_note(scene, sight.board(mouse), sight) {
-            (Icon::Note, INK)
+            (Icon::Note, theme::ink())
         } else {
-            (Icon::EditText, FAINT)
+            (Icon::EditText, theme::faint())
         };
         icons::draw(icon, painter, place.shrink(2.0), color);
     }
@@ -246,7 +251,7 @@ impl App {
                 inside.is_some_and(|inside| super::holds(&grip, inside.apply(sight.board(mouse))))
             });
             let color = match color32(task.color) {
-                _ if is_held => ACCENT,
+                _ if is_held => theme::accent(),
                 color if is_on_it => color,
                 color => color.gamma_multiply(0.55),
             };
@@ -262,7 +267,7 @@ impl App {
     }
 
     fn paint_selection(&self, painter: &Painter, scene: &Scene, sight: &Sight) {
-        let stroke = Stroke::new(1.5, ACCENT);
+        let stroke = Stroke::new(1.5, theme::accent());
         let is_moving = matches!(self.drag, Some(Drag::Move { .. } | Drag::Draw { .. }));
         let chosen = self.doc.editor.selection();
         for id in chosen {
@@ -280,7 +285,7 @@ impl App {
             if chosen.len() > 1 {
                 painter.add(Shape::closed_line(
                     around,
-                    Stroke::new(1.0, ACCENT.gamma_multiply(0.8)),
+                    Stroke::new(1.0, theme::accent().gamma_multiply(0.8)),
                 ));
             }
         }
@@ -317,7 +322,7 @@ impl App {
                 let middle = frame.on_screen(side, sight);
                 let along = long.normalized() * 8.0;
                 let line = [middle - along, middle + along];
-                painter.line_segment(line, Stroke::new(6.0, ACCENT));
+                painter.line_segment(line, Stroke::new(6.0, theme::accent()));
                 painter.line_segment(
                     line.map(|p| p + (middle - p) * 0.12),
                     Stroke::new(3.5, Color32::WHITE),
@@ -423,7 +428,7 @@ fn paint_task_place(painter: &Painter, node: &Node, before: usize, sight: &Sight
     );
     let ends = [shape.rect.left, shape.rect.right]
         .map(|x| sight.screen(node.to_board.apply(Point::new(x, y))));
-    painter.line_segment(ends, Stroke::new(2.5, ACCENT));
+    painter.line_segment(ends, Stroke::new(2.5, theme::accent()));
 }
 
 /// The box of an element with its title or caption.
@@ -459,7 +464,7 @@ fn handle(painter: &Painter, at: Pos2, is_round: bool) {
         square,
         radius,
         Color32::WHITE,
-        Stroke::new(1.5, ACCENT),
+        Stroke::new(1.5, theme::accent()),
         StrokeKind::Inside,
     );
 }

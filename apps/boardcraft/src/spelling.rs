@@ -19,7 +19,7 @@ use crate::app::App;
 use crate::commands::Command;
 use crate::language::{fill, tl};
 use crate::sight::Sight;
-use crate::theme::FAINT;
+use crate::theme;
 
 /// The rules and words of English, British and American.
 const ENGLISH: [(&[u8], &[u8]); 2] = [
@@ -511,7 +511,7 @@ impl App {
                     }
                 }
                 if menu.suggestions.is_empty() {
-                    ui.label(RichText::new(tl("No suggestions")).color(FAINT));
+                    ui.label(RichText::new(tl("No suggestions")).color(theme::faint()));
                 }
                 add = ui.button(tl("Add to Dictionary")).clicked();
                 ui.separator();

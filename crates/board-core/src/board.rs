@@ -369,7 +369,7 @@ impl Color {
 
     /// How well one colour is seen on the other, from 1 to 21, as web pages
     /// are judged (WCAG 2).
-    fn contrast(self, other: Self) -> f64 {
+    pub fn contrast(self, other: Self) -> f64 {
         let (a, b) = (self.light(), other.light());
         (a.max(b) + 0.05) / (a.min(b) + 0.05)
     }

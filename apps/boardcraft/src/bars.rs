@@ -16,7 +16,7 @@ use crate::commands::{COMMANDS, Command, Menu, entry};
 use crate::icons::Icon;
 use crate::language::{fill, step_of, tl};
 use crate::questions::Question;
-use crate::theme::{self, ACCENT, FAINT, INK};
+use crate::theme;
 use crate::widgets::{Picked, button_side, color_button, divider, icon_button, named_button};
 
 /// Near the left or right of the window the toolbar stands upright.
@@ -623,9 +623,9 @@ impl App {
         };
         let (area, response) = ui.allocate_exact_size(size, Sense::drag());
         let color = if response.hovered() || response.dragged() {
-            INK
+            theme::ink()
         } else {
-            FAINT
+            theme::faint()
         };
         for long in [-6.0, 0.0, 6.0] {
             for short in [-2.0, 2.0] {
@@ -807,9 +807,9 @@ impl App {
             let is_on = matches!(&self.tool, Tool::Stamp { kind: now, .. } if now == kind);
             let (area, response) = ui.allocate_exact_size(Vec2::splat(32.0), Sense::click());
             let fill = if is_on {
-                ACCENT.gamma_multiply(0.45)
+                theme::accent().gamma_multiply(0.45)
             } else if response.hovered() {
-                Color32::from_white_alpha(22)
+                theme::tint(22)
             } else {
                 Color32::TRANSPARENT
             };
@@ -818,7 +818,7 @@ impl App {
                 let font = egui::FontId::proportional(15.0);
                 let at = area.center();
                 ui.painter()
-                    .text(at, egui::Align2::CENTER_CENTER, "Aa", font, Color32::WHITE);
+                    .text(at, egui::Align2::CENTER_CENTER, "Aa", font, theme::strong());
             } else {
                 let painter = ui.painter().with_clip_rect(area);
                 let scale = 24.0 / board_core::scene::STAMP_SIZE;
@@ -1338,7 +1338,11 @@ fn width_field(ui: &mut Ui, width: &mut f64) -> bool {
 }
 
 fn tab(ui: &mut Ui, name: &str, color: Option<Color>, is_current: bool) -> egui::Response {
-    let ink = if is_current { Color32::WHITE } else { FAINT };
+    let ink = if is_current {
+        theme::strong()
+    } else {
+        theme::faint()
+    };
     let words = RichText::new(name).color(ink);
     let galley = egui::WidgetText::from(words).into_galley(
         ui,
@@ -1349,11 +1353,11 @@ fn tab(ui: &mut Ui, name: &str, color: Option<Color>, is_current: bool) -> egui:
     let size = galley.size() + vec2(22.0, 10.0);
     let (area, response) = ui.allocate_exact_size(size, Sense::click_and_drag());
     let fill = if is_current {
-        Color32::from_rgb(62, 66, 73)
+        theme::shade(0.13)
     } else if response.hovered() {
-        Color32::from_rgb(50, 53, 58)
+        theme::shade(0.075)
     } else {
-        Color32::from_rgb(42, 44, 49)
+        theme::shade(0.03)
     };
     ui.painter().rect_filled(area, 6.0, fill);
     if let Some(color) = color {

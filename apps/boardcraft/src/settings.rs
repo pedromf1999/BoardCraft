@@ -1,6 +1,7 @@
 //! What is remembered on this computer: how the window looks and works,
 //! and nothing of the boards.
 
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use board_core::board::Color;
@@ -22,6 +23,12 @@ pub struct Settings {
     pub grid_size: f64,
     pub grid_color: Color,
     pub snap_to_grid: bool,
+    /// The colours of the window. `canvas` and `grid_color` are those of the
+    /// theme in use; the other themes keep theirs in `theme_boards`.
+    pub theme: Theme,
+    pub theme_boards: BTreeMap<String, [Color; 2]>,
+    /// Panels, words and highlights of the person's own theme.
+    custom_colors: Option<[Color; 3]>,
     /// Turning the wheel towards you comes closer.
     pub wheel_pulls: bool,
     /// How much one notch of the wheel zooms, from 1 to 10.
@@ -88,6 +95,38 @@ pub struct Settings {
     file: Option<PathBuf>,
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Theme {
+    #[default]
+    Dark,
+    Light,
+    Custom,
+}
+
+impl Theme {
+    pub const ALL: [Self; 3] = [Self::Dark, Self::Light, Self::Custom];
+
+    fn name(self) -> &'static str {
+        match self {
+            Self::Dark => "dark",
+            Self::Light => "light",
+            Self::Custom => "custom",
+        }
+    }
+
+    pub fn named(name: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|theme| theme.name() == name)
+    }
+
+    /// The board and its grid.
+    fn board(self) -> [Color; 2] {
+        match self {
+            Self::Light => [Color([235, 236, 238, 255]), Color([0, 0, 0, 56])],
+            _ => [Color([0x27, 0x27, 0x27, 255]), Color([255, 255, 255, 38])],
+        }
+    }
+}
+
 /// What the button on the side of a pen does.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum SideButton {
@@ -118,12 +157,15 @@ impl Default for Settings {
         Self {
             recent: Vec::new(),
             language: crate::language::AUTO.to_owned(),
-            canvas: Color([0x27, 0x27, 0x27, 255]),
+            canvas: Theme::Dark.board()[0],
             grid: true,
             grid_dots: true,
             grid_size: 100.0,
-            grid_color: Color([255, 255, 255, 38]),
+            grid_color: Theme::Dark.board()[1],
             snap_to_grid: false,
+            theme: Theme::Dark,
+            theme_boards: BTreeMap::new(),
+            custom_colors: None,
             wheel_pulls: true,
             wheel_speed: 5.0,
             puck: true,
@@ -233,6 +275,16 @@ impl Settings {
         read!(grid_size, between(4.0, 10_000.0));
         read!(grid_color, Color::from_json);
         read!(snap_to_grid, Value::as_bool);
+        read!(theme, |value| Theme::named(value.as_str()?));
+        read!(custom_colors, |value| colors(value).map(Some));
+        read!(theme_boards, |value| {
+            let boards = value.as_object()?.iter();
+            Some(
+                boards
+                    .filter_map(|(name, board)| Some((name.clone(), colors(board)?)))
+                    .collect(),
+            )
+        });
         read!(wheel_pulls, Value::as_bool);
         read!(wheel_speed, between(1.0, 10.0));
         read!(puck, Value::as_bool);
@@ -347,6 +399,12 @@ impl Settings {
         if let Value::Object(known) = known {
             map.extend(known);
         }
+        map.insert("theme".to_owned(), self.theme.name().into());
+        let boards = self.theme_boards.iter();
+        let boards = boards.map(|(name, board)| (name.clone(), to_json(board)));
+        map.insert("theme_boards".to_owned(), boards.collect());
+        let custom = self.custom_colors.as_ref().map(|colors| to_json(colors));
+        map.insert("custom_colors".to_owned(), custom.into());
         map.insert("language".to_owned(), self.language.as_str().into());
         map.insert("interface_size".to_owned(), self.interface_size.into());
         map.insert("update_looks".to_owned(), self.update_looks.into());
@@ -370,6 +428,44 @@ impl Settings {
         std::fs::rename(new, file)
     }
 
+    /// Every theme has its own board, which comes back with it.
+    pub fn use_theme(&mut self, theme: Theme) {
+        if theme == self.theme {
+            return;
+        }
+        if theme == Theme::Custom && self.custom_colors.is_none() {
+            // It starts as a copy of the one in use.
+            self.custom_colors = Some(crate::theme::Theme::main_colors(self.theme));
+            self.theme_boards
+                .insert(theme.name().to_owned(), [self.canvas, self.grid_color]);
+        }
+        self.theme_boards
+            .insert(self.theme.name().to_owned(), [self.canvas, self.grid_color]);
+        let board = self.theme_boards.get(theme.name()).copied();
+        [self.canvas, self.grid_color] = board.unwrap_or(theme.board());
+        self.theme = theme;
+    }
+
+    pub fn custom_colors(&self) -> [Color; 3] {
+        let usual = || crate::theme::Theme::main_colors(Theme::Dark);
+        self.custom_colors.unwrap_or_else(usual)
+    }
+
+    pub fn custom_colors_mut(&mut self) -> &mut [Color; 3] {
+        let now = self.custom_colors();
+        self.custom_colors.get_or_insert(now)
+    }
+
+    /// The board a theme has at first.
+    fn usual_board(&self) -> [Color; 2] {
+        let is_light = self.theme == Theme::Custom && self.custom_colors()[0].ink() == Color::BLACK;
+        if is_light {
+            Theme::Light.board()
+        } else {
+            self.theme.board()
+        }
+    }
+
     /// All as in a new installation, or only what is on one page of the
     /// window. Lists that grew with use are not settings, and stay.
     pub fn reset(&mut self, only: Option<Tab>) {
@@ -385,16 +481,24 @@ impl Settings {
             ($($field:ident),*) => {{ $( self.$field = new.$field; )* }};
         }
         match tab {
-            Tab::General => take!(
-                interface_size,
-                always_on_top,
-                hide_menu,
-                reading,
-                link_previews,
-                music,
-                update_looks
-            ),
-            Tab::Board => take!(canvas, grid, snap_to_grid, grid_dots, grid_size, grid_color),
+            Tab::General => {
+                self.use_theme(Theme::default());
+                self.theme_boards.remove(Theme::Custom.name());
+                take!(
+                    custom_colors,
+                    interface_size,
+                    always_on_top,
+                    hide_menu,
+                    reading,
+                    link_previews,
+                    music,
+                    update_looks
+                );
+            }
+            Tab::Board => {
+                take!(grid, snap_to_grid, grid_dots, grid_size);
+                [self.canvas, self.grid_color] = self.usual_board();
+            }
             Tab::Elements => take!(note_color, line_color, gap, pin_points),
             Tab::Language => take!(language, languages, spelling, corrects_slips),
             Tab::Mouse => take!(wheel_pulls, wheel_speed),
@@ -425,9 +529,47 @@ impl Settings {
     }
 }
 
+fn colors<const N: usize>(value: &Value) -> Option<[Color; N]> {
+    let colors: Option<Vec<Color>> = value.as_array()?.iter().map(Color::from_json).collect();
+    colors?.try_into().ok()
+}
+
+fn to_json(colors: &[Color]) -> Value {
+    colors.iter().map(|color| color.to_json()).collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn each_theme_keeps_its_own_board() {
+        let mine = Color([10, 20, 60, 255]);
+        let mut settings = Settings {
+            canvas: mine,
+            ..Settings::default()
+        };
+        settings.use_theme(Theme::Light);
+        assert_eq!(settings.canvas, Theme::Light.board()[0]);
+        settings.canvas = Color::WHITE;
+        settings.use_theme(Theme::Dark);
+        assert_eq!(settings.canvas, mine);
+        settings.use_theme(Theme::Light);
+        assert_eq!(settings.canvas, Color::WHITE);
+        // One's own starts from the one in use, and that one stays as it is.
+        settings.use_theme(Theme::Custom);
+        assert_eq!(settings.canvas, Color::WHITE);
+        assert_eq!(settings.custom_colors()[0].ink(), Color::BLACK);
+        settings.canvas = mine;
+        settings.custom_colors_mut()[2] = mine;
+        assert_eq!(Settings::from_map(settings.to_map()), settings);
+        settings.reset(Some(Tab::Board));
+        assert_eq!(settings.canvas, Theme::Light.board()[0]);
+        settings.reset(Some(Tab::General));
+        assert_eq!((settings.theme, settings.canvas), (Theme::Dark, mine));
+        settings.use_theme(Theme::Light);
+        assert_eq!(settings.canvas, Color::WHITE);
+    }
 
     #[test]
     fn settings_come_back_as_they_were_written() {

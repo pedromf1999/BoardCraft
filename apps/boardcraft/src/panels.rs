@@ -7,8 +7,7 @@ use board_core::board::{Board, Color, LegendEntry};
 use board_core::ops::{self, Beside};
 use board_core::scene::drawing_order;
 use eframe::egui::{
-    self, Align2, Area, Color32, FontId, Id, Key, Order, RichText, Sense, Stroke, StrokeKind, Ui,
-    pos2, vec2,
+    self, Align2, Area, FontId, Id, Key, Order, RichText, Sense, Stroke, StrokeKind, Ui, pos2, vec2,
 };
 
 use crate::app::App;
@@ -19,7 +18,7 @@ use crate::icons::Icon;
 use crate::language::{fill, tl};
 use crate::questions::After;
 use crate::search::{Search, name_of};
-use crate::theme::{self, ACCENT, FAINT, INK};
+use crate::theme;
 use crate::widgets::{Picked, button_side, color_button, icon_button, strong_colors};
 
 const ROW: f32 = 24.0;
@@ -184,7 +183,9 @@ impl App {
         let entries = self.doc.editor.board().pages[page].legend.clone();
         let mut new = None;
         if entries.is_empty() {
-            ui.label(RichText::new(tl("Say what the colours of this board mean.")).color(FAINT));
+            ui.label(
+                RichText::new(tl("Say what the colours of this board mean.")).color(theme::faint()),
+            );
         }
         let all = egui::ScrollArea::vertical().auto_shrink(false);
         all.show(ui, |ui| {
@@ -263,7 +264,7 @@ impl App {
         let page = self.doc.editor.page_id();
         let list = layers_of(self.doc.editor.board(), page, &self.panels.open_groups);
         if list.is_empty() {
-            ui.label(RichText::new(tl("This page is empty.")).color(FAINT));
+            ui.label(RichText::new(tl("This page is empty.")).color(theme::faint()));
             return;
         }
         ui.spacing_mut().item_spacing.y = 0.0;
@@ -310,9 +311,9 @@ impl App {
         let is_chosen = chosen.contains(&id);
         let painter = ui.painter().clone();
         if is_chosen {
-            painter.rect_filled(area, 4.0, ACCENT.gamma_multiply(0.35));
+            painter.rect_filled(area, 4.0, theme::accent().gamma_multiply(0.35));
         } else if response.hovered() {
-            painter.rect_filled(area, 4.0, Color32::from_white_alpha(12));
+            painter.rect_filled(area, 4.0, theme::tint(12));
         }
         let mut left = area.left() + 4.0 + layer.depth as f32 * 14.0;
         if layer.is_group {
@@ -333,7 +334,11 @@ impl App {
                     c + vec2(-2.0, 4.0),
                 ]
             };
-            painter.add(egui::Shape::convex_polygon(points, INK, Stroke::NONE));
+            painter.add(egui::Shape::convex_polygon(
+                points,
+                theme::ink(),
+                Stroke::NONE,
+            ));
             if arrow.clicked() {
                 if is_open {
                     self.panels.open_groups.remove(&id);
@@ -355,7 +360,7 @@ impl App {
             swatch,
             2.0,
             color32(color),
-            Stroke::new(1.0, Color32::from_white_alpha(70)),
+            Stroke::new(1.0, theme::tint(70)),
             StrokeKind::Inside,
         );
         left += 18.0;
@@ -373,7 +378,11 @@ impl App {
             return None;
         }
         let name = name_of(self.doc.editor.board(), id);
-        let ink = if is_chosen { Color32::WHITE } else { INK };
+        let ink = if is_chosen {
+            theme::strong()
+        } else {
+            theme::ink()
+        };
         let mut job =
             egui::text::LayoutJob::simple_singleline(name, FontId::proportional(13.0), ink);
         job.wrap = egui::text::TextWrapping::truncate_at_width(area.right() - left - 4.0);
@@ -441,7 +450,7 @@ impl App {
             } else {
                 Beside::Below
             };
-            let line = Stroke::new(2.0, ACCENT);
+            let line = Stroke::new(2.0, theme::accent());
             match how {
                 Beside::Inside => {
                     painter.rect_stroke(area, 4.0, line, StrokeKind::Inside);
@@ -529,7 +538,7 @@ impl App {
                             RichText::new(with_key_names(tl(
                                 "Drop pictures here, paste, or press Ctrl+T to write.",
                             )))
-                            .color(FAINT),
+                            .color(theme::faint()),
                         );
                         ui.add_space(12.0);
                         ui.horizontal(|ui| {
@@ -631,7 +640,7 @@ impl App {
                             .show(ui, |ui| {
                                 for (name, keys) in column {
                                     ui.label(name);
-                                    ui.label(RichText::new(keys).color(FAINT));
+                                    ui.label(RichText::new(keys).color(theme::faint()));
                                     ui.end_row();
                                 }
                             });
@@ -659,7 +668,7 @@ impl App {
                     &[("number", env!("CARGO_PKG_VERSION"))],
                 ));
                 ui.label(tl("An infinite board for pictures and notes."));
-                ui.label(RichText::new("MIT or Apache-2.0").color(FAINT));
+                ui.label(RichText::new("MIT or Apache-2.0").color(theme::faint()));
             });
     }
 }

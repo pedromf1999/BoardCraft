@@ -7,7 +7,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use board_core::blk::{self, FileState, SaveError, SaveOptions};
-use board_core::board::Board;
+use board_core::board::{Board, Color};
 use board_core::edit::{Edit, Editor};
 use board_core::geom::{Point, Rect};
 use board_core::ops;
@@ -30,9 +30,11 @@ pub struct Document {
     /// The element whose title or caption is being written: it has room for
     /// one, even without words.
     pub open_band: Option<i64>,
+    /// What is seen through clear notes.
+    pub board_color: Color,
     scene: Arc<Scene>,
     /// What the scene was made from: revision and page.
-    seen: Option<(u64, i64, Option<i64>)>,
+    seen: Option<(u64, i64, Option<i64>, Color)>,
 }
 
 /// What is seen of a page.
@@ -65,6 +67,7 @@ impl Document {
             views: HashMap::new(),
             looks: Looks::default(),
             open_band: None,
+            board_color: board_core::scene::BOARD,
             scene: Arc::default(),
             seen: None,
         }
@@ -77,9 +80,11 @@ impl Document {
             self.editor.revision(),
             self.editor.page_id(),
             self.open_band,
+            self.board_color,
         );
         if self.seen != Some(now) {
             self.looks.open_band = self.open_band;
+            self.looks.board = Some(self.board_color);
             self.scene = Arc::new(Scene::build(
                 self.editor.board(),
                 now.1,

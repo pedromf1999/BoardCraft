@@ -6,14 +6,13 @@ use std::time::{Duration, Instant};
 
 use board_music::{Cover, Listener, Now, Order, Song};
 use eframe::egui::{
-    self, Align, Area, Color32, FontId, Id, Layout, Pos2, Rect, RichText, Sense, Ui, Vec2, pos2,
-    vec2,
+    self, Align, Area, FontId, Id, Layout, Pos2, Rect, RichText, Sense, Ui, Vec2, pos2, vec2,
 };
 
 use crate::app::App;
 use crate::icons::{self, Icon};
 use crate::language::tl;
-use crate::theme::{self, ACCENT, EDGE, FAINT, INK};
+use crate::theme;
 use crate::widgets::icon_button;
 
 const WIDTH: f32 = 300.0;
@@ -89,11 +88,12 @@ impl App {
                         Now::Nothing => self.no_song(ui),
                         Now::Unavailable => {
                             ui.label(
-                                RichText::new(tl("Not available on this computer.")).color(FAINT),
+                                RichText::new(tl("Not available on this computer."))
+                                    .color(theme::faint()),
                             );
                         }
                         Now::Unknown => {
-                            ui.label(RichText::new(tl("Looking for music…")).color(FAINT));
+                            ui.label(RichText::new(tl("Looking for music…")).color(theme::faint()));
                         }
                     }
                 });
@@ -144,7 +144,7 @@ impl App {
 
     fn no_song(&mut self, ui: &mut Ui) {
         ui.horizontal(|ui| {
-            ui.label(RichText::new(tl("Nothing is playing.")).color(FAINT));
+            ui.label(RichText::new(tl("Nothing is playing.")).color(theme::faint()));
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 if ui.button(tl("Open Spotify")).clicked() {
                     self.open_music_program();
@@ -189,7 +189,9 @@ impl App {
                         |words: RichText| egui::Label::new(words).truncate().selectable(false);
                     ui.add(line(RichText::new(&song.title).strong()));
                     if !song.artist.is_empty() {
-                        ui.add(line(RichText::new(&song.artist).size(12.0).color(FAINT)));
+                        ui.add(line(
+                            RichText::new(&song.artist).size(12.0).color(theme::faint()),
+                        ));
                     }
                 });
             });
@@ -200,8 +202,8 @@ impl App {
     fn paint_cover(&mut self, ui: &Ui, area: Rect, cover: Option<&Arc<Cover>>) {
         let Some(cover) = cover else {
             self.music.cover = None;
-            ui.painter().rect_filled(area, 4.0, EDGE);
-            icons::draw(Icon::Music, ui.painter(), area.shrink(10.0), FAINT);
+            ui.painter().rect_filled(area, 4.0, theme::edge());
+            icons::draw(Icon::Music, ui.painter(), area.shrink(10.0), theme::faint());
             return;
         };
         let is_new = !matches!(&self.music.cover, Some((shown, _)) if Arc::ptr_eq(shown, cover));
@@ -258,13 +260,18 @@ impl App {
         let thickness = if is_lively { 5.0 } else { 3.0 };
         let line = Rect::from_center_size(area.center(), vec2(area.width(), thickness));
         let x = line.left() + line.width() * part as f32;
-        ui.painter().rect_filled(line, thickness / 2.0, EDGE);
+        ui.painter()
+            .rect_filled(line, thickness / 2.0, theme::edge());
         let played = line.with_max_x(x);
-        let color = if is_lively { ACCENT } else { INK };
+        let color = if is_lively {
+            theme::accent()
+        } else {
+            theme::ink()
+        };
         ui.painter().rect_filled(played, thickness / 2.0, color);
         if is_lively {
             let at = pos2(x, area.center().y);
-            ui.painter().circle_filled(at, 5.5, Color32::WHITE);
+            ui.painter().circle_filled(at, 5.5, theme::strong());
         }
         let time = format!("{} / {}", clock(part * length), clock(length));
         if is_held {
@@ -424,12 +431,12 @@ fn paint_time(ui: &Ui, at: Pos2, time: &str) {
         egui::Order::Tooltip,
         Id::unique("music time"),
     ));
-    let words = painter.layout_no_wrap(time.to_owned(), FontId::proportional(12.0), INK);
+    let words = painter.layout_no_wrap(time.to_owned(), FontId::proportional(12.0), theme::ink());
     let size = words.size();
     let place = pos2(at.x - size.x / 2.0, at.y - size.y);
     let around = Rect::from_min_size(place, size).expand2(vec2(6.0, 3.0));
-    painter.rect_filled(around, 5.0, Color32::from_black_alpha(220));
-    painter.galley(place, words, INK);
+    painter.rect_filled(around, 5.0, theme::deep());
+    painter.galley(place, words, theme::ink());
 }
 
 #[cfg(test)]

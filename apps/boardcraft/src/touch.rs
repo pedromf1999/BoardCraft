@@ -12,7 +12,7 @@ use crate::canvas::{Drag, Mouse, Tool};
 use crate::language::tl;
 use crate::settings::{Settings, SideButton};
 use crate::sight::Sight;
-use crate::theme::FAINT;
+use crate::theme;
 
 /// A touch comes with what the mouse would have done, in this many events.
 const COMES_WITH: u8 = 2;
@@ -287,7 +287,7 @@ impl App {
             } else {
                 tl("Not found on this computer")
             };
-            ui.label(RichText::new(words).color(FAINT));
+            ui.label(RichText::new(words).color(theme::faint()));
             ui.end_row();
         };
         state(ui, tl("Touch screen"), screens.touch);

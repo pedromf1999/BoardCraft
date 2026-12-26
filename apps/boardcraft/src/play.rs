@@ -47,6 +47,7 @@ enum Step {
     Tool(String),
     Settings(String),
     Language(String),
+    Theme(String),
     Drop(Vec<PathBuf>),
     Copied(String),
     CopiedFiles(Vec<PathBuf>),
@@ -216,6 +217,7 @@ impl Play {
                 self.steps.push_back(Step::CopiedFiles(files));
             }
             "copiedpicture" => self.steps.push_back(Step::CopiedPicture(rest.into())),
+            "theme" => self.steps.push_back(Step::Theme(rest.to_owned())),
             // Opens a part of the settings, or closes them.
             "settings" => self.steps.push_back(Step::Settings(rest.to_owned())),
             "language" => self.steps.push_back(Step::Language(rest.to_owned())),
@@ -384,6 +386,11 @@ impl Play {
                     .find(|(_, other)| *other == name);
                 app.panels.settings = tab.is_some();
                 app.panels.settings_tab = tab.map(|(tab, _)| tab).unwrap_or_default();
+            }
+            Some(Step::Theme(name)) => {
+                if let Some(theme) = crate::settings::Theme::named(&name) {
+                    app.settings.use_theme(theme);
+                }
             }
             Some(Step::Language(id)) => {
                 app.settings.language = id;

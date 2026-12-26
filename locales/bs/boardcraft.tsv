@@ -254,6 +254,7 @@
 	Next song	Sljedeća pjesma
 	Previous song	Prethodna pjesma
 	Place in the song	Mjesto u pjesmi
+	Write	Piši
 	Say what the colours of this board mean.	Napišite šta znače boje ove ploče.
 	Meaning	Značenje
 	Add a Colour	Dodaj boju
@@ -357,17 +358,23 @@ kind	Group	Grupa
 	Show it	Prikaži
 	New versions	Nove verzije
 	Look for one every day	Traži svaki dan
+	Theme	Tema
+	Dark	Tamna
+	Light	Svijetla
+	Custom	Prilagođena
+	Panels	Paneli
+	Highlights	Isticanje
+	Background	Pozadina
+	Grid colour	Boja mreže
 	Menus and buttons	Meniji i dugmad
 	Spelling	Pravopis
 	The languages you write in. They do not change with the menus.	Jezici na kojima pišete. Ne mijenjaju se s menijima.
-	Background	Pozadina
 	Grid	Mreža
 	Snap to it	Privuci na nju
 	Made of	Sastavljena od
 	Dots	Tačke
 	Lines	Linije
 	Distance	Razmak
-	Grid colour	Boja mreže
 	New notes	Nove bilješke
 	New lines	Nove linije
 	Gap when arranging	Razmak pri slaganju
@@ -466,7 +473,6 @@ kind	Group	Grupa
 	BoardCraft is now version {version}.	BoardCraft je sada verzija {version}.
 	The update was not installed. BoardCraft is as it was.	Ažuriranje nije instalirano. BoardCraft je ostao isti.
 	New Note	Bilješka
-	Write	Piši
 	Text Colour	Boja teksta
 	Everywhere	Svugdje
 	Only Pinned	Samo zakačeno

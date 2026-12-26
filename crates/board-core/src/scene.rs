@@ -153,12 +153,15 @@ pub struct Looks {
     /// The element whose title or caption is being written. It has a band
     /// for one even while there are no words in it.
     pub open_band: Option<i64>,
+    /// The colour of the board, if it is not the usual one.
+    pub board: Option<Color>,
 }
 
 struct Kept {
     item: Arc<Item>,
     /// What a group is around.
     inside: Option<Rect>,
+    behind: Color,
     has_open_band: bool,
     look: Arc<Look>,
     bounds: Rect,
@@ -415,6 +418,9 @@ struct Built {
 struct Builder<'a> {
     measure: &'a mut dyn Measure,
     looks: &'a mut Looks,
+    /// What is seen through an element that is clear: the board, or the
+    /// group it is in.
+    behind: Color,
     /// The bottom one first.
     roots: Vec<&'a Arc<Item>>,
     children: HashMap<i64, Vec<&'a Arc<Item>>>,
@@ -454,6 +460,7 @@ impl<'a> Builder<'a> {
         }
         Self {
             measure,
+            behind: looks.board.unwrap_or(BOARD),
             looks,
             roots,
             children,
@@ -467,10 +474,13 @@ impl<'a> Builder<'a> {
             return None;
         }
         let held = self.children.remove(&item.id).unwrap_or_default();
+        let behind = self.behind;
+        self.behind = through(item, behind);
         let children: Vec<(Transform, Built)> = held
             .into_iter()
             .filter_map(|child| Some((child.to_parent(), self.build(child)?)))
             .collect();
+        self.behind = behind;
         let mut inside = None;
         if item.kind == "group" {
             inside = children
@@ -508,7 +518,11 @@ impl<'a> Builder<'a> {
             };
             let same = Arc::ptr_eq(&kept.item, item)
                 || (same_picture && kept.item.kind == item.kind && kept.item.data == item.data);
-            if same && kept.inside == inside && kept.has_open_band == self.is_open(item) {
+            if same
+                && kept.inside == inside
+                && kept.behind == self.behind
+                && kept.has_open_band == self.is_open(item)
+            {
                 return (kept.look.clone(), kept.bounds);
             }
         }
@@ -519,6 +533,7 @@ impl<'a> Builder<'a> {
             Kept {
                 item: item.clone(),
                 inside,
+                behind: self.behind,
                 has_open_band: self.is_open(item),
                 look: look.clone(),
                 bounds,
@@ -626,7 +641,7 @@ impl<'a> Builder<'a> {
         let width = height * item.number("link_card_band").unwrap_or(CARD_BAND).max(0.5);
         let rect = Rect::from_size(place.right, place.top, width, height);
         let color = item.color("caption_color").unwrap_or(USUAL_BAND);
-        let ink = color.over(BOARD).ink();
+        let ink = color.over(self.behind).ink();
         let address = item.text("caption").trim();
         let shown = address
             .trim_start_matches("https://")
@@ -697,12 +712,18 @@ impl<'a> Builder<'a> {
     }
 
     fn note(&mut self, item: &Item) -> (Look, Rect) {
-        let text = text_of(item);
+        let mut text = text_of(item);
         let color = item.color("box_color").unwrap_or(Color::BLACK);
+        let behind = color.over(self.behind);
+        // Blackboard writes its white letters as if they were chosen. Where
+        // something light shows through, they would not be seen.
+        if behind.ink() == Color::BLACK && color.over(BOARD).ink() == Color::WHITE {
+            crate::ops::free_ink_in(&mut text, Color::WHITE);
+        }
         let set_width = item.number("text_width").filter(|width| *width > 0.0);
         let options = Options {
             wrap: set_width.map(|width| (width - 2.0 * NOTE_MARGIN).max(1.0)),
-            behind: color.over(BOARD),
+            behind,
             tasks_numbered: item.flag("tasks_numbered"),
             shows_finished: item.data.get("tasks_collapsed") == Some(&false.into()),
             margin: NOTE_MARGIN,
@@ -801,7 +822,8 @@ impl<'a> Builder<'a> {
         let padding = em * BAND_PADDING / 2.0;
         let room = (body.width() - 2.0 * padding).max(em);
         let (text, align) = (names::name_of(item), names::side_of(item));
-        let mut words = name(self.measure, text, em, color.over(BOARD), Some(room), align);
+        let behind = color.over(self.behind);
+        let mut words = name(self.measure, text, em, behind, Some(room), align);
         let height = words.height + 2.0 * padding;
         let rect = Rect::new(body.left, body.top - height, body.right, body.top);
         words.shift(Point::new(rect.left + padding, rect.top + padding));
@@ -852,6 +874,31 @@ impl<'a> Builder<'a> {
         let bounds = shape;
         (Look::Unknown { shape, words }, bounds)
     }
+}
+
+/// What is seen behind the elements that this one holds.
+fn through(item: &Item, behind: Color) -> Color {
+    if item.kind == "group" {
+        item.color("box_color").unwrap_or(USUAL_BAND).over(behind)
+    } else {
+        behind
+    }
+}
+
+/// What is seen through a clear element, on a board of this colour. It is
+/// what its letters were made to be read on.
+pub fn behind(board: &Board, id: i64, canvas: Color) -> Color {
+    let Some(item) = board.item(id).filter(|item| !item.is_pinned()) else {
+        return canvas;
+    };
+    let holders: Vec<&Arc<Item>> = board
+        .holders(id)
+        .into_iter()
+        .filter_map(|id| board.items.get(&id))
+        .take_while(|holder| holder.page == item.page && !holder.is_pinned())
+        .collect();
+    let outside_in = holders.iter().rev();
+    outside_in.fold(canvas, |behind, holder| through(holder, behind))
 }
 
 /// The bottom one first. At the same height pictures are under the rest, and

@@ -254,6 +254,7 @@
 	Next song	Следваща песен
 	Previous song	Предишна песен
 	Place in the song	Място в песента
+	Write	Писане
 	Say what the colours of this board mean.	Кажете какво означават цветовете на тази дъска.
 	Meaning	Значение
 	Add a Colour	Добавяне на цвят
@@ -357,17 +358,23 @@ kind	Group	Група
 	Show it	Показване
 	New versions	Нови версии
 	Look for one every day	Търсене всеки ден
+	Theme	Тема
+	Dark	Тъмна
+	Light	Светла
+	Custom	По избор
+	Panels	Панели
+	Highlights	Акценти
+	Background	Фон
+	Grid colour	Цвят на мрежата
 	Menus and buttons	Менюта и бутони
 	Spelling	Правопис
 	The languages you write in. They do not change with the menus.	Езиците, на които пишете. Те не се променят с менютата.
-	Background	Фон
 	Grid	Мрежа
 	Snap to it	Прилепване към нея
 	Made of	Съставена от
 	Dots	Точки
 	Lines	Линии
 	Distance	Разстояние
-	Grid colour	Цвят на мрежата
 	New notes	Нови бележки
 	New lines	Нови линии
 	Gap when arranging	Разстояние при подреждане
@@ -466,7 +473,6 @@ kind	Group	Група
 	BoardCraft is now version {version}.	BoardCraft вече е версия {version}.
 	The update was not installed. BoardCraft is as it was.	Обновяването не беше инсталирано. BoardCraft е както преди.
 	New Note	Бележка
-	Write	Писане
 	Text Colour	Цвят на текста
 	Everywhere	Навсякъде
 	Only Pinned	Само закачени

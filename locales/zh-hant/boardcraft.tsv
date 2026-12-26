@@ -254,6 +254,7 @@
 	Next song	下一首
 	Previous song	上一首
 	Place in the song	歌曲中的位置
+	Write	書寫
 	Say what the colours of this board mean.	說明此畫板中各種顏色的意義。
 	Meaning	意義
 	Add a Colour	加入顏色
@@ -357,17 +358,23 @@ kind	Group	群組
 	Show it	顯示
 	New versions	新版本
 	Look for one every day	每天尋找
+	Theme	主題
+	Dark	深色
+	Light	淺色
+	Custom	自訂
+	Panels	面板
+	Highlights	強調色
+	Background	背景
+	Grid colour	格線顏色
 	Menus and buttons	選單和按鈕
 	Spelling	拼字
 	The languages you write in. They do not change with the menus.	您書寫時使用的語言，不會隨選單語言改變。
-	Background	背景
 	Grid	格線
 	Snap to it	貼齊格線
 	Made of	樣式
 	Dots	點
 	Lines	線條
 	Distance	間距
-	Grid colour	格線顏色
 	New notes	新便條
 	New lines	新線條
 	Gap when arranging	排列間距
@@ -466,7 +473,6 @@ kind	Group	群組
 	BoardCraft is now version {version}.	BoardCraft 現在是版本 {version}。
 	The update was not installed. BoardCraft is as it was.	更新沒有安裝，BoardCraft 維持原樣。
 	New Note	便條
-	Write	書寫
 	Text Colour	文字顏色
 	Everywhere	所有位置
 	Only Pinned	僅釘選項目
