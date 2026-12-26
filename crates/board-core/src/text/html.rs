@@ -175,7 +175,8 @@ fn look_style(look: &Look, around: &Look) -> String {
     let mut style = String::new();
     let mut put = |key: &str, value: &str| style.push_str(&format!(" {key}:{value};"));
     if let Some(family) = &look.family {
-        put("font-family", family);
+        // Web pages put names in quotes, which would end the attribute.
+        put("font-family", &escape(family));
     }
     match look.size {
         Some(Size::Points(size)) => put("font-size", &format!("{}pt", number(size))),

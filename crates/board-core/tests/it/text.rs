@@ -288,3 +288,14 @@ fn columns_are_as_wide_as_qt_makes_them() {
     assert_eq!(widths(&[&free], None), (vec![164.0, 56.0], 226.0));
     assert_eq!(widths(&[&free], Some(142.0)), (vec![80.0, 56.0], 142.0));
 }
+
+/// Web pages put the names of fonts in quotes.
+#[test]
+fn a_quoted_font_name_does_not_end_the_style() {
+    let copied = r#"<p><span style='font-family: "Open Sans", Arial; font-weight: 700; font-style: italic'>bold</span> plain</p>"#;
+    let text = Text::from_html(copied);
+    let again = Text::from_html(&text.to_html());
+    assert_eq!(again, text);
+    let html = text.to_html();
+    assert!(html.contains("&quot;Open Sans&quot;") && html.contains("font-weight:700"));
+}
