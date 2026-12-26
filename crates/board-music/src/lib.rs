@@ -6,7 +6,7 @@
 
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::sync::{Arc, Mutex, PoisonError};
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 mod song;
 #[cfg(windows)]
@@ -122,15 +122,6 @@ fn listen(heard: &Receiver<Word>, now: &Mutex<Now>, wake: &dyn Fn()) {
             // The listener was dropped.
             Err(RecvTimeoutError::Disconnected) => return,
         }
-    }
-}
-
-/// Where in the song it is, told now.
-#[cfg(windows)]
-fn place_now(seconds: f64) -> Place {
-    Place {
-        seconds,
-        told: Instant::now(),
     }
 }
 

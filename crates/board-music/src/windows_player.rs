@@ -13,7 +13,7 @@ use windows::Media::Control::{
 use windows::Storage::Streams::DataReader;
 use windows_core::Result;
 
-use crate::{Cover, Now, Order, Place, Song, place_now};
+use crate::{Cover, Now, Order, Place, Song};
 
 /// Windows counts time in tenths of a millionth of a second.
 const TICKS: f64 = 10_000_000.0;
@@ -165,6 +165,14 @@ fn rank(player: &str, is_playing: bool) -> u8 {
 
 fn ticks(seconds: f64) -> i64 {
     (seconds.max(0.0) * TICKS) as i64
+}
+
+/// Where in the song it is, told now.
+fn place_now(seconds: f64) -> Place {
+    Place {
+        seconds,
+        told: Instant::now(),
+    }
 }
 
 /// When the player last said where it is comes as the time of day; the
