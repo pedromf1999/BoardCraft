@@ -300,6 +300,17 @@ impl App {
         Some(Hit { id: place.id, part })
     }
 
+    /// The link under the mouse, in a pin or on the board.
+    pub fn link_at(&self, scene: &Scene, at: Point, sight: &Sight) -> Option<String> {
+        let board = self.doc.editor.board();
+        let mouse = sight.screen(at);
+        if !self.is_over_pins(mouse) {
+            return board_core::hit::link_at(scene, board, at, sight.pixel());
+        }
+        let node = self.node_now(scene, self.pin_at(mouse)?.id)?;
+        board_core::hit::link_in(&node, board, at)
+    }
+
     fn buttons(place: &PinPlace, look: Option<&Node>) -> [Area; 2] {
         // Inside the band of the title, or in the corner without one.
         let band = place
@@ -610,7 +621,15 @@ impl App {
             window.right() - panel.right()
         };
         if room < size.x + 16.0 {
-            return Some(panel);
+            let tools =
+                self.panels.bars.tools.filter(|tools| {
+                    !self.settings.bar_upright && tools.center().y < window.center().y
+                });
+            let top = tools.map_or(window.top(), |tools| tools.bottom());
+            // Without room between the toolbar and the panel, under it.
+            let is_free = panel.top() - size.y - 20.0 >= top;
+            let top = if is_free { panel.top() } else { window.top() };
+            return Some(Area::from_min_max(pos2(panel.left(), top), panel.max));
         }
         let x = if is_right {
             panel.left() - size.x / 2.0 - 8.0

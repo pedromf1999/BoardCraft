@@ -313,6 +313,11 @@ pub fn is_across(start: End, end: End) -> bool {
 /// The address of the link at a place.
 pub fn link_at(scene: &Scene, board: &Board, at: Point, pixel: f64) -> Option<String> {
     let node = scene.node(innermost(scene, at, pixel)?)?;
+    link_in(node, board, at)
+}
+
+/// The same, in this element.
+pub fn link_in(node: &Node, board: &Board, at: Point) -> Option<String> {
     let inside = node.to_board.inverse()?.apply(at);
     match &*node.look {
         Look::Note { body, .. } => body.link_at(inside).map(str::to_owned),

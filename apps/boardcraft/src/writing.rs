@@ -191,12 +191,11 @@ impl App {
         let Some(id) = self.writing.as_ref().map(|writing| writing.id) else {
             return false;
         };
-        let found = board_core::hit::hit(
-            self.doc.editor.board(),
-            scene,
-            mouse.on_board,
-            sight.pixel(),
-        );
+        // Its buttons can be over the words of a pin.
+        if self.pins_cursor(scene, mouse.at).is_some() {
+            return false;
+        }
+        let found = self.hit_at(scene, mouse.on_board, sight);
         let Some(found) = found.filter(|found| found.id == id) else {
             return false;
         };
@@ -204,12 +203,7 @@ impl App {
             return false;
         }
         if mouse.modifiers.command
-            && let Some(link) = board_core::hit::link_at(
-                scene,
-                self.doc.editor.board(),
-                mouse.on_board,
-                sight.pixel(),
-            )
+            && let Some(link) = self.link_at(scene, mouse.on_board, sight)
         {
             self.open_link(&link);
             self.clicked_in_writing = true;

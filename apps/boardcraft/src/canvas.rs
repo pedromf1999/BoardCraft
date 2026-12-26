@@ -1040,10 +1040,8 @@ impl App {
         if self.cropping.is_some() || self.clicked_in_writing || self.pressed_in_pins {
             return;
         }
-        let board = self.doc.editor.board();
-        let pixel = sight.pixel();
         if mouse.modifiers.command
-            && let Some(link) = hit::link_at(&scene, board, mouse.on_board, pixel)
+            && let Some(link) = self.link_at(&scene, mouse.on_board, sight)
         {
             self.open_link(&link);
             return;
@@ -1386,9 +1384,8 @@ impl App {
         {
             return grip.cursor(&frame, sight);
         }
-        let board = self.doc.editor.board();
         let pixel = sight.pixel();
-        if mouse.modifiers.command && hit::link_at(&scene, board, mouse.on_board, pixel).is_some() {
+        if mouse.modifiers.command && self.link_at(&scene, mouse.on_board, sight).is_some() {
             return CursorIcon::PointingHand;
         }
         if self.panels.moves_window {
