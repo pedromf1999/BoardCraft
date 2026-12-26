@@ -9,7 +9,8 @@ use crate::blk::local_time;
 use crate::board::{Board, Color, Item};
 use crate::edit::Edit;
 use crate::geom::{Point, Rect, Transform};
-use crate::scene::{self, BOARD, Look, Scene};
+use crate::lines;
+use crate::scene::{self, BOARD, Scene};
 use crate::text::{Look as Letters, Text};
 
 /// These elements without those whose group is among them too: a group
@@ -87,8 +88,8 @@ fn let_go_of_missing(edit: &mut Edit<'_>, scene: &Scene) {
         .iter()
         .filter(|(_, item)| {
             let missing = |name: &str| {
-                crate::scene::line_end(item, name)
-                    .is_some_and(|id| !edit.board().items.contains_key(&id))
+                lines::end_of(item, name)
+                    .is_some_and(|end| !edit.board().items.contains_key(&end.item))
             };
             item.kind == "draw" && (missing("start") || missing("end"))
         })
@@ -96,20 +97,15 @@ fn let_go_of_missing(edit: &mut Edit<'_>, scene: &Scene) {
         .collect();
     for id in loose {
         let board = edit.board();
-        let stays = |name: &str| {
-            let end = crate::scene::line_end(board.item(id)?, name)?;
-            board.items.contains_key(&end).then_some(end)
-        };
-        let (start, end) = (stays("start"), stays("end"));
-        let seen = scene.node(id).and_then(|node| match &*node.look {
-            Look::Stroke { points, .. } if points.len() == 2 => Some(points.clone()),
-            _ => None,
-        });
+        let seen = board
+            .item(id)
+            .and_then(|item| lines::seen_points(scene, item));
+        let there: HashSet<i64> = board.items.keys().copied().collect();
         edit.update(id, |item| {
             if let Some(points) = seen {
                 set_points(item, &points);
             }
-            set_ends(item, start, end);
+            lines::change_held(item, |held| there.contains(&held).then_some(held));
         });
     }
 }
@@ -117,17 +113,6 @@ fn let_go_of_missing(edit: &mut Edit<'_>, scene: &Scene) {
 pub fn set_points(item: &mut Item, points: &[Point]) {
     let points: Vec<Value> = points.iter().map(|p| json!([p.x, p.y])).collect();
     item.set("points", Some(points.into()));
-}
-
-/// What the ends of a line are fastened to.
-pub fn set_ends(item: &mut Item, start: Option<i64>, end: Option<i64>) {
-    let mut ends = serde_json::Map::new();
-    for (name, id) in [("start", start), ("end", end)] {
-        if let Some(id) = id {
-            ends.insert(name.to_owned(), json!({ "item": id }));
-        }
-    }
-    item.set("ends", (!ends.is_empty()).then(|| ends.into()));
 }
 
 /// Moves elements on the board. Their other numbers do not change at all.
@@ -903,11 +888,11 @@ pub fn carry_lines(edit: &mut Edit<'_>, scene: &Scene) {
         };
         // How far each end has to go on the board.
         let moved = |name: &str, end: Point| {
-            let held = crate::scene::line_end(item, name).and_then(|held| {
-                let node = scene.node(held)?;
-                let middle = node.look.body()?.center();
-                let was = node.to_board.apply(middle);
-                let is = edit.board().to_board(held).apply(middle);
+            let held = lines::end_of(item, name).and_then(|held| {
+                let node = scene.node(held.item)?;
+                let was = lines::points_on(node)?[held.corner.unwrap_or(4)];
+                let place = node.to_board.inverse()?.apply(was);
+                let is = edit.board().to_board(held.item).apply(place);
                 Some(Point::new(is.x - was.x, is.y - was.y))
             });
             held.unwrap_or_else(|| {
@@ -922,15 +907,10 @@ pub fn carry_lines(edit: &mut Edit<'_>, scene: &Scene) {
         if start == Point::default() && end == Point::default() && before == now {
             continue;
         }
-        let last = (points.len() - 1) as f64;
-        let points = points
+        let points: Vec<Point> = points.iter().map(|p| before.apply(*p)).collect();
+        let points = lines::bent(&points, start, end)
             .iter()
-            .enumerate()
-            .map(|(at, point)| {
-                let was = before.apply(*point);
-                let by = start.towards(end, at as f64 / last);
-                back.apply(Point::new(was.x + by.x, was.y + by.y))
-            })
+            .map(|point| back.apply(*point))
             .collect();
         changes.push((*id, points));
     }

@@ -2,6 +2,7 @@
 
 use crate::board::Board;
 use crate::geom::{Point, Rect, Transform};
+use crate::lines::{self, End};
 use crate::ops::unlocked;
 use crate::scene::{Look, Node, STAMP_SIZE, Scene};
 
@@ -16,6 +17,8 @@ const FASTEN_REACH: f64 = 24.0;
 /// The same for a group. Its inside is empty board, so only its border
 /// counts.
 const GROUP_FASTEN_REACH: f64 = 12.0;
+/// How close it has to come to a corner to hold on to that corner.
+const CORNER_REACH: f64 = 16.0;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Part {
@@ -60,7 +63,7 @@ fn part_at(node: &Node, at: Point, pixel: f64) -> Option<Part> {
         return None;
     }
     let pixel = pixel / node.to_board.scale();
-    let is_in = |rect: &Rect| contains(rect, at);
+    let is_in = |rect: &Rect| rect.holds(at);
     match &*node.look {
         Look::Picture(picture) => {
             let on_card = picture
@@ -120,10 +123,6 @@ fn part_at(node: &Node, at: Point, pixel: f64) -> Option<Part> {
     }
 }
 
-fn contains(rect: &Rect, at: Point) -> bool {
-    at.x >= rect.left && at.x <= rect.right && at.y >= rect.top && at.y <= rect.bottom
-}
-
 /// How far a point is from the line between two others.
 pub fn distance_to_line(at: Point, from: Point, to: Point) -> f64 {
     let (x, y) = (to.x - from.x, to.y - from.y);
@@ -161,8 +160,8 @@ pub fn group_at(board: &Board, scene: &Scene, at: Point, skip: &[i64]) -> Option
                 return false;
             };
             let inside = node.to_board.inverse().map(|inside| inside.apply(at));
-            let on_title = |at| title.as_ref().is_some_and(|t| contains(&t.shape.rect, at));
-            inside.is_some_and(|at| contains(&shape.rect, at) || on_title(at))
+            let on_title = |at| title.as_ref().is_some_and(|t| t.shape.rect.holds(at));
+            inside.is_some_and(|at| shape.rect.holds(at) || on_title(at))
         })
         .map(|node| unlocked(board, node.id))
 }
@@ -239,9 +238,10 @@ fn line_touches(from: Point, to: Point, area: &Rect) -> bool {
     start <= end
 }
 
-/// What the end of a line would hold on to at a place.
-pub fn fastens_to(scene: &Scene, at: Point, pixel: f64, line: Option<i64>) -> Option<i64> {
-    let mut nearest: Option<(f64, i64)> = None;
+/// What the end of a line would hold on to at a place: a corner close by,
+/// or else the middle.
+pub fn fastens_to(scene: &Scene, at: Point, pixel: f64, line: Option<i64>) -> Option<End> {
+    let mut nearest: Option<(f64, End)> = None;
     for node in scene.nodes.iter().rev() {
         let is_group = match &*node.look {
             Look::Note { .. } | Look::Picture(_) => false,
@@ -251,29 +251,63 @@ pub fn fastens_to(scene: &Scene, at: Point, pixel: f64, line: Option<i64>) -> Op
         if Some(node.id) == line {
             continue;
         }
-        let Some(body) = node.look.body() else {
+        let (Some(contour), Some(body)) = (lines::contour(node), node.look.body()) else {
             continue;
         };
-        let Some(distance) = distance_to_box(node, &body, at) else {
+        let Some(distance) = distance_to_box(node, &contour.rect, at) else {
             continue;
+        };
+        let corner = corner_at(node, at, pixel);
+        let end = End {
+            item: node.id,
+            corner,
         };
         if is_group {
             let inner = body.grown(-GROUP_FASTEN_REACH * pixel / node.to_board.scale());
             let is_inside = inner.left < inner.right
                 && inner.top < inner.bottom
                 && distance_to_box(node, &inner, at) == Some(0.0);
-            if nearest.is_none() && !is_inside && distance <= GROUP_FASTEN_REACH * pixel {
-                nearest = Some((FASTEN_REACH * pixel, node.id));
+            let is_near = !is_inside && distance <= GROUP_FASTEN_REACH * pixel;
+            if nearest.is_none() && (is_near || corner.is_some()) {
+                nearest = Some((FASTEN_REACH * pixel, end));
             }
         } else if distance == 0.0 {
-            return Some(node.id);
+            return Some(end);
         } else if distance <= FASTEN_REACH * pixel
             && nearest.is_none_or(|(least, _)| distance <= least)
         {
-            nearest = Some((distance, node.id));
+            nearest = Some((distance, end));
         }
     }
-    nearest.map(|(_, id)| id)
+    nearest.map(|(_, end)| end)
+}
+
+/// The corner that a place is close to, if the middle is not closer.
+fn corner_at(node: &Node, at: Point, pixel: f64) -> Option<usize> {
+    let points = lines::points_on(node)?;
+    let far = points.map(|point| (point.x - at.x).hypot(point.y - at.y));
+    let (corner, distance) = (0..4)
+        .map(|corner| (corner, far[corner]))
+        .min_by(|a, b| a.1.total_cmp(&b.1))?;
+    (distance <= CORNER_REACH * pixel && distance < far[4]).then_some(corner)
+}
+
+/// What both ends of a new line would hold on to.
+pub fn ends_at(scene: &Scene, first: Point, last: Point, pixel: f64) -> [Option<End>; 2] {
+    let ends = [first, last].map(|at| fastens_to(scene, at, pixel, None));
+    if let [Some(start), Some(end)] = ends
+        && is_across(start, end)
+    {
+        return [None, None];
+    }
+    ends
+}
+
+/// From one side of an element to the other: the line is on it, and does
+/// not lead to it. Only two of its corners can be joined.
+pub fn is_across(start: End, end: End) -> bool {
+    let joins_corners = start.corner.is_some() && end.corner.is_some();
+    start.item == end.item && !(joins_corners && start != end)
 }
 
 /// The address of the link at a place.

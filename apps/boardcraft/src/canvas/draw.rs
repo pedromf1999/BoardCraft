@@ -5,6 +5,7 @@ use std::sync::Arc;
 use board_core::board::Item;
 use board_core::geom::{Point, Rect, Transform};
 use board_core::hit;
+use board_core::lines::{self, End};
 use board_core::ops::{self, Handle};
 use board_core::scene::{Look, Scene};
 use eframe::egui::{self, CursorIcon};
@@ -123,48 +124,9 @@ pub fn simplified(points: &[Point], reach: f64) -> Vec<Point> {
     }
 }
 
-/// The part of a line outside the elements its ends hold on to.
-fn outside(
-    mut points: Vec<Point>,
-    scene: &Scene,
-    start: Option<i64>,
-    end: Option<i64>,
-) -> Vec<Point> {
-    let cut = |held: Option<i64>, points: &mut Vec<Point>| {
-        let Some((inside, body)) = held.and_then(|id| {
-            let node = scene.node(id)?;
-            Some((node.to_board.inverse()?, node.look.body()?))
-        }) else {
-            return;
-        };
-        let is_in = |p: &Point| holds(&body, inside.apply(*p));
-        let Some(out) = points.iter().position(|p| !is_in(p)).filter(|out| *out > 0) else {
-            return;
-        };
-        // Where it crosses the edge, closely enough.
-        let (mut low, mut high) = (points[out - 1], points[out]);
-        for _ in 0..40 {
-            let middle = low.towards(high, 0.5);
-            if is_in(&middle) {
-                low = middle
-            } else {
-                high = middle
-            }
-        }
-        points.drain(..out);
-        points.insert(0, high);
-    };
-    cut(start, &mut points);
-    points.reverse();
-    cut(end, &mut points);
-    points.reverse();
-    points
-}
-
 impl App {
     pub(super) fn keep_drawing(
         &mut self,
-        ctx: &egui::Context,
         drawing: Drawing,
         points: &mut Vec<Point>,
         mouse: &Mouse,
@@ -183,13 +145,6 @@ impl App {
             let from = points[0];
             points.push(straightened(drawing, from, at, mouse.modifiers.shift));
         }
-        if drawing.has_ends() {
-            let scene = self.doc.scene(ctx);
-            self.drop_target = points
-                .last()
-                .and_then(|end| hit::fastens_to(&scene, *end, sight.pixel(), None))
-                .map(|id| super::Drop { holder: Some(id) });
-        }
     }
 
     /// The points of what is being drawn, for showing it.
@@ -201,6 +156,21 @@ impl App {
             (shape, points) => Rect::around([points[0], points[points.len() - 1]])
                 .map(|area| shape.shape(&area))
                 .unwrap_or_default(),
+        }
+    }
+
+    /// What the ends of a line being drawn would hold on to.
+    pub(super) fn new_ends(
+        drawing: Drawing,
+        scene: &Scene,
+        points: &[Point],
+        sight: &Sight,
+    ) -> [Option<End>; 2] {
+        match points {
+            [first, .., last] if drawing.has_ends() => {
+                hit::ends_at(scene, *first, *last, sight.pixel())
+            }
+            _ => [None, None],
         }
     }
 
@@ -219,19 +189,10 @@ impl App {
         }
         let scene = self.doc.scene(ctx);
         let mut points = Self::drawn(drawing, &points);
-        let (mut start, mut end) = (None, None);
-        if drawing.has_ends() {
-            start = hit::fastens_to(&scene, points[0], pixel, None);
-            end = hit::fastens_to(&scene, points[points.len() - 1], pixel, None);
-            if start == end {
-                // From one side of an element to the other: it is on it, and
-                // does not lead to it.
-                (start, end) = (None, None);
-            }
-        }
+        let ends = Self::new_ends(drawing, &scene, &points, sight);
         if drawing.is_by_hand() {
             if drawing != Drawing::Sketch {
-                points = outside(points, &scene, start, end);
+                points = lines::way(&scene, &points, ends, false);
             }
             let reach = if drawing == Drawing::Sketch {
                 0.35
@@ -264,7 +225,7 @@ impl App {
         if drawing.has_arrow() {
             item.set("arrow", Some(true.into()));
         }
-        ops::set_ends(&mut item, start, end);
+        lines::set_ends(&mut item, ends[0], ends[1]);
         let holder = if drawing.has_ends() {
             None
         } else {
@@ -318,10 +279,8 @@ impl App {
         let board = self.doc.editor.board();
         let other = if name == "start" { "end" } else { "start" };
         let held = hit::fastens_to(scene, mouse.on_board, sight.pixel(), Some(id));
-        let kept = board
-            .item(id)
-            .and_then(|item| board_core::scene::line_end(item, other));
-        let held = held.filter(|held| Some(*held) != kept);
+        let kept = board.item(id).and_then(|item| lines::end_of(item, other));
+        let held = held.filter(|held| kept.is_none_or(|kept| !hit::is_across(*held, kept)));
         let Some(node) = scene.node(id) else {
             return;
         };
@@ -341,10 +300,9 @@ impl App {
                 } else {
                     (kept, held)
                 };
-                ops::set_ends(item, ends.0, ends.1);
+                lines::set_ends(item, ends.0, ends.1);
             });
         });
-        self.drop_target = held.map(|id| super::Drop { holder: Some(id) });
     }
 
     pub(super) fn put_stamp(

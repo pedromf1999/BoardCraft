@@ -5,8 +5,9 @@ use std::collections::HashMap;
 use crate::board::{Board, Item};
 use crate::edit::Edit;
 use crate::geom::{Point, Rect, Transform};
-use crate::ops::{above_all, outermost, set_ends, sort_by_height};
-use crate::scene::{Scene, line_end};
+use crate::lines;
+use crate::ops::{above_all, outermost, sort_by_height};
+use crate::scene::Scene;
 
 /// Elements taken from a board, as they were seen there.
 #[derive(Clone, Debug, Default)]
@@ -101,10 +102,10 @@ impl Clip {
             let Some(item) = self.items.iter().find(|item| item.id == *original) else {
                 continue;
             };
-            let end = |name| line_end(item, name).and_then(|id| copies.get(&id)).copied();
             if item.data.contains_key("ends") {
-                let (start, finish) = (end("start"), end("end"));
-                edit.update(*copy, |item| set_ends(item, start, finish));
+                edit.update(*copy, |item| {
+                    lines::change_held(item, |held| copies.get(&held).copied());
+                });
             }
         }
         added

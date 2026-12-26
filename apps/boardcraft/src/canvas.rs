@@ -745,7 +745,7 @@ impl App {
             }
             Drag::LineEnd { id, name, scene } => self.drag_end(*id, name, scene, mouse, sight),
             Drag::Draw { drawing, points } => {
-                self.keep_drawing(ctx, *drawing, points, mouse, sight);
+                self.keep_drawing(*drawing, points, mouse, sight);
             }
             Drag::Words { from, unit } => self.choose_words(ctx, *from, *unit, mouse),
             Drag::Column {

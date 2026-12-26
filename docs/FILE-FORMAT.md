@@ -321,7 +321,7 @@ Recommended approach:
 | `color` | RGBA | |
 | `width` | float | Stroke width in local units. It scales with the element. |
 | `points` | [[x, y], ...] | Local coordinates. |
-| `ends` | `{"start": {"item": id}, "end": {"item": id}}` | Optional. A line end fastened to another element, which follows it when that element moves. Either end may be missing. |
+| `ends` | `{"start": {"item": id}, "end": {"item": id}}` | Optional. A line end fastened to another element, which follows it when that element moves. Either end may be missing. An end may also have `"corner"`: `"top_left"`, `"top_right"`, `"bottom_right"` or `"bottom_left"`, of the box around the element with its title or caption. Without it, or with a name that is not known, the line leads to the middle of that box and stops at its edge. |
 
 ### 4.5 The `pin` object (pinned notes and pictures)
 

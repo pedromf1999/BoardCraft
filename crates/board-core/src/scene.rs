@@ -10,6 +10,7 @@ use base64::engine::general_purpose::STANDARD as BASE64;
 use crate::board::{Board, Color, Item};
 use crate::geom::{Point, Rect, Transform};
 use crate::layout::{self, Font, Laid, Measure, Options};
+use crate::lines::fastened;
 use crate::names;
 use crate::picture;
 use crate::text::{Align, Block, LINE_BREAK, Line, Look as Letters, Run, Size, Text};
@@ -258,62 +259,17 @@ impl Scene {
         }
     }
 
-    /// Draws a straight line with fastened ends from the middle of one
-    /// element to the middle of the other, stopping at their edges. A line
-    /// with more points was drawn around things, and keeps its way.
+    /// Gives lines that hold on to something the way they take now.
     fn fasten_lines(&mut self, board: &Board) {
         for at in 0..self.nodes.len() {
             let node = &self.nodes[at];
-            let Look::Stroke {
-                points,
-                width,
-                color,
-                has_arrow,
-            } = &*node.look
-            else {
-                continue;
-            };
-            let (&[start, end], Some(item)) = (&points[..], board.item(node.id)) else {
-                continue;
-            };
-            let held = ["start", "end"].map(|name| {
-                let node = self.node(line_end(item, name)?)?;
-                Some((node.to_board, node.look.body()?))
-            });
-            let Some(from_board) = node.to_board.inverse() else {
-                continue;
-            };
-            if held == [None, None] {
-                continue;
-            }
-            let on_board = [start, end].map(|p| node.to_board.apply(p));
-            let aims = [0, 1].map(|i| match held[i] {
-                Some((to_board, body)) => to_board.apply(body.center()),
-                None => on_board[i],
-            });
-            let stops = [0, 1].map(|i| match held[i] {
-                Some((to_board, body)) => leave(&to_board, &body, aims[i], aims[1 - i]),
-                None => aims[i],
-            });
-            let points = stops.map(|p| from_board.apply(p)).to_vec();
-            if let Some(bounds) = Rect::around(points.iter().copied()) {
-                let bounds = bounds.grown(*width / 2.0);
-                let look = Look::Stroke {
-                    points,
-                    width: *width,
-                    color: *color,
-                    has_arrow: *has_arrow,
-                };
+            let item = board.item(node.id).filter(|item| item.kind == "draw");
+            if let Some((look, bounds)) = item.and_then(|item| fastened(self, node, item)) {
                 self.nodes[at].look = Arc::new(look);
                 self.nodes[at].bounds = bounds;
             }
         }
     }
-}
-
-/// The element a line's end is fastened to.
-pub fn line_end(item: &Item, name: &str) -> Option<i64> {
-    item.data.get("ends")?.get(name)?.get("item")?.as_i64()
 }
 
 impl Node {
@@ -362,7 +318,7 @@ impl Node {
 }
 
 impl Look {
-    /// The box a line fastens to: without title or caption.
+    /// Its box without title or caption.
     pub fn body(&self) -> Option<Rect> {
         match self {
             Self::Picture(picture) => Some(picture.place),
@@ -379,28 +335,6 @@ impl Look {
             Self::Note { title, .. } | Self::Group { title, .. } => title.as_ref(),
             _ => None,
         }
-    }
-}
-
-/// Where the line from `inside` to `outside` crosses the edge of a box.
-fn leave(to_board: &Transform, body: &Rect, inside: Point, outside: Point) -> Point {
-    let Some(from_board) = to_board.inverse() else {
-        return inside;
-    };
-    let (center, target) = (from_board.apply(inside), from_board.apply(outside));
-    let reach = |half: f64, away: f64| {
-        if away == 0.0 {
-            f64::INFINITY
-        } else {
-            half / away.abs()
-        }
-    };
-    let t = reach(body.width() / 2.0, target.x - center.x)
-        .min(reach(body.height() / 2.0, target.y - center.y));
-    if t < 1.0 {
-        inside.towards(outside, t)
-    } else {
-        inside
     }
 }
 

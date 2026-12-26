@@ -4,6 +4,8 @@
 
 use board_core::board::Color;
 use board_core::geom::{Point, Rect, Transform};
+use board_core::hit;
+use board_core::lines::{self, End};
 use board_core::ops::Handle;
 use board_core::scene::{Look, Node, Scene};
 use eframe::egui::epaint::PathStroke;
@@ -128,6 +130,12 @@ impl App {
         }
         if let Some(Drag::Draw { drawing, points }) = &self.drag {
             let points = Self::drawn(*drawing, points);
+            let ends = Self::new_ends(*drawing, scene, &points, sight);
+            let points = if ends == [None, None] {
+                points
+            } else {
+                lines::way(scene, &points, ends, false)
+            };
             let has_arrow = drawing.has_arrow() && points.len() > 1;
             let line = (
                 self.settings.line_width * self.touch.thickness(&self.settings) * sight.pixel(),
@@ -137,6 +145,9 @@ impl App {
             self.doc
                 .painter
                 .paint_line(painter, &points, line, has_arrow, &to_screen);
+        }
+        for end in self.ends_to_show(scene, sight, response) {
+            paint_points_of(painter, scene, end, sight);
         }
         if let Some(at) = response.hover_pos()
             && let Tool::Stamp { kind, words } = &self.tool
@@ -151,6 +162,27 @@ impl App {
                 .painter
                 .paint_stamp(painter, kind, words.as_ref(), &to_screen);
         }
+    }
+
+    /// What the ends of the line being drawn or moved hold on to, or what
+    /// one would that starts at the mouse.
+    fn ends_to_show(&self, scene: &Scene, sight: &Sight, response: &Response) -> Vec<End> {
+        let ends = match &self.drag {
+            Some(Drag::Draw { drawing, points }) => {
+                Self::new_ends(*drawing, scene, &Self::drawn(*drawing, points), sight)
+            }
+            Some(Drag::LineEnd { id, name, .. }) => {
+                let item = self.doc.editor.board().item(*id);
+                [item.and_then(|item| lines::end_of(item, name)), None]
+            }
+            None if matches!(&self.tool, Tool::Draw(drawing) if drawing.has_ends()) => {
+                let at = response.hover_pos().map(|at| sight.board(at));
+                let end = at.and_then(|at| hit::fastens_to(scene, at, sight.pixel(), None));
+                [end, None]
+            }
+            _ => [None, None],
+        };
+        ends.into_iter().flatten().collect()
     }
 
     /// Around the words a click would write in, and what it would do beside
@@ -429,6 +461,41 @@ fn paint_task_place(painter: &Painter, node: &Node, before: usize, sight: &Sight
     let ends = [shape.rect.left, shape.rect.right]
         .map(|x| sight.screen(node.to_board.apply(Point::new(x, y))));
     painter.line_segment(ends, Stroke::new(2.5, theme::accent()));
+}
+
+/// The contour of an element and the five points a line can hold on to. The
+/// one it would take is filled.
+fn paint_points_of(painter: &Painter, scene: &Scene, end: End, sight: &Sight) {
+    let Some(node) = scene.node(end.item) else {
+        return;
+    };
+    let (Some(contour), Some(points)) = (lines::contour(node), lines::points_on(node)) else {
+        return;
+    };
+    painter.add(Shape::closed_line(
+        outline(&node.to_board, &contour.rect, sight),
+        Stroke::new(1.5, theme::accent()),
+    ));
+    let points = points.map(|point| sight.screen(point));
+    // On something small they would cover each other.
+    let radius = (points[0].distance(points[2]) / 14.0).clamp(2.0, 4.5);
+    for (at, point) in points.into_iter().enumerate() {
+        if at == end.corner.unwrap_or(4) {
+            painter.circle(
+                point,
+                radius + 2.0,
+                theme::accent(),
+                Stroke::new(2.0, Color32::WHITE),
+            );
+        } else {
+            painter.circle(
+                point,
+                radius,
+                Color32::WHITE,
+                Stroke::new(1.5, theme::accent()),
+            );
+        }
+    }
 }
 
 /// The box of an element with its title or caption.

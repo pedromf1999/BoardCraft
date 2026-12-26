@@ -83,6 +83,10 @@ impl Rect {
         ]
     }
 
+    pub fn holds(&self, at: Point) -> bool {
+        at.x >= self.left && at.x <= self.right && at.y >= self.top && at.y <= self.bottom
+    }
+
     pub fn union(self, other: Self) -> Self {
         Self::new(
             self.left.min(other.left),

@@ -1,8 +1,11 @@
 use board_core::edit::Editor;
 use board_core::geom::{Point, Rect};
 use board_core::hit::{self, Hit, Part};
+use board_core::lines::{self, End, end_of};
 use board_core::ops;
-use board_core::scene::{Look, Scene, line_end, points_of};
+use board_core::scene::{Look, Scene, points_of};
+
+use serde_json::json;
 
 use crate::{EvenLetters, sample};
 
@@ -82,7 +85,7 @@ fn line_ends_hold_on_to_notes_and_pictures_but_not_to_the_inside_of_groups() {
     let seen = scene(&editor);
     let note = seen.bounds_of(5).unwrap();
     let beside = |by: f64| Point::new(note.right + by, note.center().y);
-    let fastens = |at, pixel| hit::fastens_to(&seen, at, pixel, None);
+    let fastens = |at, pixel| hit::fastens_to(&seen, at, pixel, None).map(|end| end.item);
     assert_eq!(fastens(note.center(), 1.0), Some(5));
     assert_eq!(fastens(beside(20.0), 1.0), Some(5));
     assert_eq!(fastens(beside(30.0), 1.0), None);
@@ -114,7 +117,8 @@ fn a_drawn_line_follows_what_it_holds_on_to() {
         panic!("a line")
     };
     assert_eq!(points.len(), 3);
-    assert_eq!(line_end(editor.board().item(7).unwrap(), "end"), Some(5));
+    let end = end_of(editor.board().item(7).unwrap(), "end");
+    assert_eq!(end, Some(End::middle_of(5)));
     editor.change("Move", |edit| {
         ops::move_by(edit, &[5], Point::new(100.0, 40.0));
         ops::carry_lines(edit, &seen);
@@ -123,4 +127,142 @@ fn a_drawn_line_follows_what_it_holds_on_to() {
     assert_eq!(after[0], before[0]);
     assert_eq!(after[2], Point::new(500.0, 190.0));
     assert_eq!(after[1], Point::new(250.0, -60.0));
+}
+
+/// Where the ends of a line are seen on the board.
+fn ends_of(editor: &Editor, id: i64) -> [Point; 2] {
+    let seen = scene(editor);
+    let node = seen.node(id).unwrap();
+    let Look::Stroke { points, .. } = &*node.look else {
+        panic!("a line")
+    };
+    [points[0], points[points.len() - 1]].map(|p| node.to_board.apply(p))
+}
+
+fn is_close(a: Point, b: Point) -> bool {
+    (a.x - b.x).hypot(a.y - b.y) < 1e-6
+}
+
+#[test]
+fn a_line_holds_on_to_the_corner_it_comes_close_to() {
+    let mut editor = Editor::new(sample());
+    let seen = scene(&editor);
+    let points = lines::points_on(seen.node(5).unwrap()).unwrap();
+    for (corner, point) in points[..4].iter().enumerate() {
+        let near = Point::new(point.x + 9.0, point.y - 9.0);
+        let held = hit::fastens_to(&seen, near, 1.0, None);
+        assert_eq!(
+            held,
+            Some(End {
+                item: 5,
+                corner: Some(corner)
+            })
+        );
+    }
+    assert_eq!(
+        hit::fastens_to(&seen, points[4], 1.0, None),
+        Some(End::middle_of(5))
+    );
+
+    // It stays at that corner when the note moves, turns and grows.
+    let corner = End {
+        item: 5,
+        corner: Some(3),
+    };
+    editor.change("Hold", |edit| {
+        edit.update(7, |item| {
+            lines::set_ends(item, Some(End::middle_of(3)), Some(corner))
+        });
+    });
+    assert_eq!(end_of(editor.board().item(7).unwrap(), "end"), Some(corner));
+    assert!(is_close(ends_of(&editor, 7)[1], points[3]));
+    editor.change("Turn", |edit| {
+        ops::move_by(edit, &[5], Point::new(-300.0, 700.0));
+        ops::scale_around(edit, &[5], Point::default(), 1.7);
+    });
+    let seen = scene(&editor);
+    let now = lines::points_on(seen.node(5).unwrap()).unwrap();
+    assert!(!is_close(now[3], points[3]));
+    assert!(is_close(ends_of(&editor, 7)[1], now[3]));
+
+    // Without the note, it stays where it was seen.
+    let before = ends_of(&editor, 7);
+    editor.change("Delete", |edit| ops::delete(edit, &seen, &[5]));
+    let after = ends_of(&editor, 7);
+    assert!(is_close(after[0], before[0]) && is_close(after[1], before[1]));
+    assert_eq!(end_of(editor.board().item(7).unwrap(), "end"), None);
+}
+
+#[test]
+fn lines_stop_at_titles_and_captions() {
+    for curve in [false, true] {
+        let mut editor = Editor::new(sample());
+        editor.change("Above and below", |edit| {
+            // The note is under the photograph, which has a caption.
+            edit.update(5, |item| {
+                item.position = Point::new(0.0, 2000.0);
+                item.set("title", None);
+            });
+            edit.update(7, |item| {
+                if curve {
+                    item.set("kind", Some("spline".into()));
+                    item.position = Point::default();
+                    item.scale = 1.0;
+                    let way = [(400.0, 250.0), (300.0, 1000.0), (60.0, 2050.0)];
+                    ops::set_points(item, &way.map(|(x, y)| Point::new(x, y)));
+                }
+            });
+        });
+        let seen = scene(&editor);
+        let held = end_of(editor.board().item(7).unwrap(), "start")
+            .unwrap()
+            .item;
+        let photograph = seen.node(held).unwrap();
+        let caption = photograph.look.band().unwrap().shape.rect;
+        let bottom = photograph.to_board.bounds_of(&caption).bottom;
+        let [start, end] = ends_of(&editor, 7);
+        assert!(
+            (start.y - bottom).abs() < 1e-6,
+            "{curve}: {start:?} {bottom}"
+        );
+
+        // A title that comes later pushes the line up.
+        editor.change("Title", |edit| {
+            edit.update(5, |item| item.set("title", Some("Parts".into())));
+        });
+        let seen = scene(&editor);
+        let note = seen.node(5).unwrap();
+        let title = note.look.band().unwrap().shape.rect;
+        let top = note.to_board.bounds_of(&title).top;
+        let now = ends_of(&editor, 7)[1];
+        assert!(top < end.y - 1.0);
+        assert!((now.y - top).abs() < 1e-6, "{curve}: {now:?} {top}");
+    }
+}
+
+#[test]
+fn what_a_newer_version_wrote_at_the_ends_of_a_line_stays() {
+    let mut editor = Editor::new(sample());
+    let ends = json!({
+        "start": {"item": 3, "corner": "top_right", "gap": 4},
+        "end": {"item": 5, "corner": "somewhere new"},
+        "bend": 0.5,
+    });
+    editor.change("Newer", |edit| {
+        edit.update(7, |item| item.set("ends", Some(ends.clone())));
+    });
+    let item = editor.board().item(7).unwrap();
+    let [start, end] = lines::NAMES.map(|name| end_of(item, name));
+    assert_eq!(
+        start,
+        Some(End {
+            item: 3,
+            corner: Some(1)
+        })
+    );
+    assert_eq!(end, Some(End::middle_of(5)));
+    editor.change("Same", |edit| {
+        edit.update(7, |item| lines::set_ends(item, start, end));
+    });
+    assert_eq!(editor.board().item(7).unwrap().data["ends"], ends);
 }

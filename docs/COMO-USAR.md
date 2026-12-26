@@ -198,6 +198,19 @@ As traduções foram feitas com a ajuda de IA e ainda não foram revistas por
 quem fala cada língua. Se vires um erro, diz: cada uma é um ficheiro de texto
 em `locales/`.
 
+## Ligar com setas e linhas
+
+Com uma seta ou uma linha na mão, passa por cima de uma nota ou de uma imagem.
+Aparecem **cinco pontos**, e o que vai ser usado fica azul:
+
+- **Nos quatro cantos:** a ponta fica presa a esse canto.
+- **No centro:** a ponta aponta para o meio e para na borda. Muda de sítio
+  sozinha quando afastas ou aproximas os elementos.
+
+Para mudar uma ponta depois, escolhe a linha e arrasta a ponta para outro
+ponto. As setas param no título da nota e na descrição da imagem, sem lhes
+passar por cima.
+
 ## Listas de tarefas
 
 Ao passar com o rato por uma tarefa, aparecem **seis pontos** antes do
