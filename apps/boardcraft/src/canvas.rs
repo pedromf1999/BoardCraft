@@ -1199,15 +1199,15 @@ impl App {
     /// The words of a note, ready to be changed.
     pub fn words_of(&self, id: i64) -> Option<Typing> {
         let item = self.doc.editor.board().item(id)?;
-        Some(Typing::new(board_core::scene::text_of(item)))
+        let typing = Typing::new(board_core::scene::text_of(item));
+        Some(typing.with_numbered_tasks(item.flag("tasks_numbered")))
     }
 
     /// Puts words into a note, as a change that is not finished yet.
     pub fn show_words(&mut self, id: i64, name: &'static str, typing: &Typing) {
-        let text = typing.text();
         self.doc
             .editor
-            .live(name, |edit| write_words(edit, id, text));
+            .live(name, |edit| write_typing(edit, id, typing));
     }
 
     /// Presses on a task's circle or the edge of a column can become a
@@ -1586,6 +1586,16 @@ pub fn write_words(edit: &mut board_core::edit::Edit<'_>, id: i64, text: &Text) 
         item.set("html", Some(text.to_html().into()));
         item.set("text", Some(text.to_plain().into()));
         ops::note_edited(item);
+    });
+}
+
+/// The same, with whether its tasks have numbers.
+pub fn write_typing(edit: &mut board_core::edit::Edit<'_>, id: i64, typing: &Typing) {
+    write_words(edit, id, typing.text());
+    edit.update(id, |item| {
+        if item.flag("tasks_numbered") != typing.numbers_tasks() {
+            item.set("tasks_numbered", Some(typing.numbers_tasks().into()));
+        }
     });
 }
 

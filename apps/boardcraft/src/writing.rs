@@ -5,14 +5,14 @@ use board_core::geom::{Point, Rect, Transform};
 use board_core::layout::{Laid, Place};
 use board_core::ops;
 use board_core::scene::{Look, Scene};
-use board_core::text::{Align, ListKind, Table, Text};
+use board_core::text::{Align, ListKind, Table};
 use board_core::typing::{Move, Typing, grow};
 use eframe::egui::{
     self, Color32, Event, ImeEvent, Key, Modifiers, Painter, Pos2, Response, Shape, Stroke, vec2,
 };
 
 use crate::app::App;
-use crate::canvas::{Drag, Unit, holds, write_words};
+use crate::canvas::{Drag, Unit, holds, write_typing};
 use crate::commands::Command;
 use crate::sight::Sight;
 use crate::spelling::{Mark, ends_word};
@@ -22,7 +22,7 @@ use crate::theme;
 pub struct Writing {
     pub id: i64,
     pub typing: Typing,
-    before: Text,
+    before: Typing,
     /// It was made for writing: without words it goes away without a trace.
     pub is_new: bool,
     /// When the cursor last moved, so that it does not blink meanwhile.
@@ -41,7 +41,7 @@ impl App {
             return;
         };
         self.doc.editor.select(vec![id]);
-        let before = typing.text().clone();
+        let before = typing.clone();
         self.writing = Some(Writing {
             id,
             typing,
@@ -95,13 +95,13 @@ impl App {
         let Some(writing) = &self.writing else {
             return;
         };
-        let (id, text) = (writing.id, writing.typing.text());
-        if *text == writing.before {
+        let (id, typing) = (writing.id, &writing.typing);
+        if typing.says_the_same(&writing.before) {
             self.doc.editor.cancel();
         } else {
             self.doc
                 .editor
-                .live("Write", |edit| write_words(edit, id, text));
+                .live("Write", |edit| write_typing(edit, id, typing));
         }
     }
 
@@ -114,9 +114,9 @@ impl App {
         if self.doc.editor.is_live() {
             return;
         }
-        let now = self.words_of(id).map(|typing| typing.text().clone());
+        let now = self.words_of(id);
         if let Some(writing) = &mut self.writing
-            && let Some(now) = now.filter(|now| *now != writing.before)
+            && let Some(now) = now.filter(|now| !now.says_the_same(&writing.before))
         {
             writing.before = now;
             if std::mem::take(&mut writing.is_new) {
@@ -153,7 +153,7 @@ impl App {
                 .change("Write", |edit| ops::delete(edit, &scene, &[id]));
             return;
         }
-        let has_changed = *writing.typing.text() != writing.before;
+        let has_changed = !writing.typing.says_the_same(&writing.before);
         self.doc.editor.finish();
         if writing.is_new && has_changed {
             self.doc.editor.join_last_two();
@@ -447,7 +447,7 @@ impl App {
             .collect();
         self.doc.editor.change(name, |edit| {
             for (id, typing) in &words {
-                write_words(edit, *id, typing.text());
+                write_typing(edit, *id, typing);
             }
         });
         true
@@ -526,6 +526,10 @@ impl App {
                 "Tasks",
                 Box::new(|t| t.toggle_list(ListKind::Task { is_done: false })),
             ),
+            Command::NumberTasks => {
+                let on = !self.words_have(Typing::numbers_tasks);
+                ("Number the Tasks", Box::new(move |t| t.number_tasks(on)))
+            }
             Command::SpaceOut => ("Space Out Lines", Box::new(Typing::space_out)),
             _ => return false,
         };

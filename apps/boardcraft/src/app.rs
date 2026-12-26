@@ -447,7 +447,6 @@ impl App {
                 | Command::Assistant
                 | Command::Updates
                 | Command::Settings
-                | Command::NumberTasks
                 | Command::ZoomIn
                 | Command::ZoomOut
                 | Command::LinkPreview
@@ -589,11 +588,6 @@ impl App {
             Command::Hexagon => self.tool = Tool::Draw(Drawing::Hexagon),
             Command::NewPage => self.new_page(ctx),
 
-            Command::NumberTasks => {
-                let ids = self.written_or_chosen();
-                let on = !ids.iter().all(|id| self.has_flag(*id, "tasks_numbered"));
-                self.set_on(&ids, "Number the Tasks", "tasks_numbered", on.into());
-            }
             Command::Title | Command::Caption => {
                 if let &[id] = &chosen[..] {
                     self.start_naming(ctx, id);

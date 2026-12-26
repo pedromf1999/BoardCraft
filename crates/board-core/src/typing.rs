@@ -30,11 +30,14 @@ pub struct Typing {
     /// Where finished tasks were, by their words: a task that is not
     /// finished after all goes back there.
     task_places: Vec<(String, usize)>,
+    /// Its tasks have their number beside them.
+    numbers_tasks: bool,
 }
 
 #[derive(Clone, Debug)]
 struct Moment {
     text: Text,
+    numbers_tasks: bool,
     cursor: Place,
     anchor: Place,
 }
@@ -94,7 +97,22 @@ impl Typing {
             undone: Vec::new(),
             last: Kind::Nothing,
             task_places: Vec::new(),
+            numbers_tasks: false,
         }
+    }
+
+    pub fn with_numbered_tasks(mut self, on: bool) -> Self {
+        self.numbers_tasks = on;
+        self
+    }
+
+    pub fn numbers_tasks(&self) -> bool {
+        self.numbers_tasks
+    }
+
+    /// Whether another one would write the same note.
+    pub fn says_the_same(&self, other: &Self) -> bool {
+        self.text == other.text && self.numbers_tasks == other.numbers_tasks
     }
 
     pub fn text(&self) -> &Text {
@@ -300,6 +318,7 @@ impl Typing {
     fn moment(&self) -> Moment {
         Moment {
             text: self.text.clone(),
+            numbers_tasks: self.numbers_tasks,
             cursor: self.cursor,
             anchor: self.anchor,
         }
@@ -328,6 +347,7 @@ impl Typing {
 
     fn return_to(&mut self, moment: Moment) {
         self.text = moment.text;
+        self.numbers_tasks = moment.numbers_tasks;
         self.cursor = moment.cursor;
         self.anchor = moment.anchor;
         self.look = None;
@@ -851,40 +871,62 @@ impl Typing {
     }
 
     /// Makes the lines a list, or plain lines when they all are such a list
-    /// already.
+    /// already. Numbers and tasks go together: a task that gets a number
+    /// stays a task, and a numbered line that becomes one keeps its number.
     pub fn toggle_list(&mut self, kind: ListKind) {
-        let same = |line: &Line| {
-            line.list.is_some_and(|list| {
-                std::mem::discriminant(&list.kind) == std::mem::discriminant(&kind)
-            })
-        };
-        let lines = self.chosen_lines();
-        let all = lines.iter().all(|at| self.line(*at).is_some_and(same));
+        let is_on = self.is_list(kind);
         self.step(Kind::Other);
-        for at in lines {
-            if let Some(line) = self.line_mut(at) {
-                if all {
-                    if line.is_done_task() {
-                        strike(line, false);
-                    }
-                    line.set_list(None);
-                    line.margins[2] = 0.0;
-                } else if !same(line) {
-                    let level = line.list.map_or(1, |list| list.level);
-                    line.set_list(Some(ListEntry::new(kind, level)));
-                    line.margins[2] = 0.0;
-                }
+        let chosen = self.chosen_lines();
+        if matches!(kind, ListKind::Number) {
+            let is_task = |at: &usize| self.line(*at).is_some_and(Line::is_task);
+            if chosen.iter().any(is_task) {
+                self.numbers_tasks = !is_on;
             }
         }
+        for at in chosen {
+            let numbers_tasks = self.numbers_tasks;
+            let Some(line) = self.line_mut(at) else {
+                continue;
+            };
+            let old = line.list.map(|list| list.kind);
+            let new = match (kind, old) {
+                (ListKind::Number, Some(ListKind::Task { .. })) => continue,
+                (ListKind::Task { .. }, Some(ListKind::Task { is_done })) if is_on => {
+                    if is_done {
+                        strike(line, false);
+                    }
+                    numbers_tasks.then_some(ListKind::Number)
+                }
+                (_, Some(old)) if is_same_list(old, kind) && !is_on => continue,
+                _ => (!is_on).then_some(kind),
+            };
+            let level = line.list.map_or(1, |list| list.level);
+            line.set_list(new.map(|kind| ListEntry::new(kind, level)));
+            line.margins[2] = 0.0;
+            if matches!((kind, old), (ListKind::Task { .. }, Some(ListKind::Number))) {
+                self.numbers_tasks = true;
+            }
+        }
+        // The next ones begin without numbers.
+        self.numbers_tasks &= self.text.has_tasks();
+    }
+
+    /// Numbers all tasks of the note, or none.
+    pub fn number_tasks(&mut self, on: bool) {
+        self.step(Kind::Other);
+        self.numbers_tasks = on;
     }
 
     pub fn is_list(&self, kind: ListKind) -> bool {
+        let is_it = |list: ListKind| {
+            let has_number = matches!(kind, ListKind::Number)
+                && matches!(list, ListKind::Task { .. })
+                && self.numbers_tasks;
+            is_same_list(list, kind) || has_number
+        };
         self.chosen_lines().into_iter().all(|at| {
-            self.line(at)
-                .and_then(|line| line.list)
-                .is_some_and(|list| {
-                    std::mem::discriminant(&list.kind) == std::mem::discriminant(&kind)
-                })
+            let list = self.line(at).and_then(|line| line.list);
+            list.is_some_and(|list| is_it(list.kind))
         })
     }
 
@@ -1125,4 +1167,9 @@ pub fn one_line(text: &str) -> String {
 /// Takes the part of a text between two characters.
 pub fn part_of(text: &str, from: usize, to: usize) -> &str {
     &text[byte_of(text, from)..byte_of(text, to)]
+}
+
+/// Finished and unfinished tasks are the same kind of list.
+fn is_same_list(a: ListKind, b: ListKind) -> bool {
+    std::mem::discriminant(&a) == std::mem::discriminant(&b)
 }

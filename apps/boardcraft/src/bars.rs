@@ -165,10 +165,7 @@ impl App {
             }
             Command::Gray => self.all_pictures("grayscale"),
             Command::LinkCard => self.all_pictures("link_card"),
-            Command::NumberTasks => {
-                let ids = self.written_or_chosen();
-                !ids.is_empty() && ids.iter().all(|id| self.has_flag(*id, "tasks_numbered"))
-            }
+            Command::NumberTasks => self.words_have(board_core::typing::Typing::numbers_tasks),
             Command::PinsPanel => {
                 let board = self.doc.editor.board();
                 board.pages[self.doc.editor.page()].pins.minimized

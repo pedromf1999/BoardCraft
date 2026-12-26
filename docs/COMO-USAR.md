@@ -216,6 +216,10 @@ passar por cima.
 Ao passar com o rato por uma tarefa, aparecem **seis pontos** antes do
 círculo. Arrasta-os para mudar a tarefa de lugar na lista.
 
+**Tarefas com números:** os botões da numeração e das tarefas, na barra do
+texto, podem estar ligados ao mesmo tempo. Cada tarefa fica com o círculo e o
+número, e cada botão tira só o que é seu. As tarefas acabadas não contam.
+
 ## Títulos e descrições
 
 Ao escrever o título de uma nota ou de um grupo, ou a descrição de uma

@@ -108,6 +108,44 @@ fn finished_tasks_go_to_the_end_and_come_back() {
 }
 
 #[test]
+fn numbers_and_tasks_go_together() {
+    let task = ListKind::Task { is_done: false };
+    let kinds = |note: &Typing| -> Vec<Option<ListKind>> {
+        let lines = note.text().lines();
+        lines.map(|line| line.list.map(|list| list.kind)).collect()
+    };
+    let mut note = typing("a\nb\nc");
+    note.select_all();
+    note.toggle_list(task);
+    assert!(!note.numbers_tasks() && !note.is_list(ListKind::Number));
+    // The numbers come to the tasks, which stay tasks.
+    note.toggle_list(ListKind::Number);
+    assert_eq!(kinds(&note), [Some(task); 3]);
+    assert!(note.numbers_tasks() && note.is_list(ListKind::Number) && note.is_list(task));
+    assert!(note.undo() && !note.numbers_tasks());
+    assert!(note.redo() && note.numbers_tasks());
+    // Each button takes away only its own.
+    note.toggle_list(task);
+    assert_eq!(kinds(&note), [Some(ListKind::Number); 3]);
+    note.toggle_list(task);
+    assert_eq!(kinds(&note), [Some(task); 3]);
+    assert!(note.numbers_tasks());
+    note.toggle_list(ListKind::Number);
+    assert_eq!(kinds(&note), [Some(task); 3]);
+    assert!(!note.numbers_tasks());
+    note.toggle_list(task);
+    assert_eq!(kinds(&note), [None; 3]);
+
+    // A numbered list and numbered tasks in one note.
+    let mut note = typing("a\nb");
+    note.toggle_list(task);
+    note.select_all();
+    note.toggle_list(ListKind::Number);
+    assert_eq!(kinds(&note), [Some(task), Some(ListKind::Number)]);
+    assert!(note.numbers_tasks());
+}
+
+#[test]
 fn a_look_covers_exactly_the_selected_letters() {
     let mut note = typing("one two three");
     note.select(place(0, 4), place(0, 7));
@@ -441,6 +479,7 @@ fn any_order_of_changes_can_be_undone() {
                 6 => note.erase_before(next(2) == 0),
                 7 => note.erase_after(next(2) == 0),
                 8 => note.toggle_list(ListKind::Dash),
+                18 => note.toggle_list(ListKind::Number),
                 9 => note.toggle_list(ListKind::Task { is_done: false }),
                 10 => note.toggle_task(next(lines)),
                 11 => note.indent(next(2) == 0),
