@@ -91,6 +91,12 @@ Para voltar ao início: **File → Settings → Reset…**, e escolhe só aquela
 página ou tudo. Os quadros, a lista dos recentes e as palavras que juntaste
 ao dicionário ficam.
 
+## Fazer um grupo
+
+Escolhe dois ou mais elementos, com **Shift** e um clique em cada um ou
+arrastando uma caixa à volta. Na barra que aparece por cima, o primeiro botão,
+**Group**, junta-os num grupo. Também dá com **Ctrl+G**.
+
 ## Escrever
 
 - **T** transforma o cursor na ferramenta de texto. Um clique numa nota, num

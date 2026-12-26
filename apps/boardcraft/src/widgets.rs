@@ -66,6 +66,30 @@ pub fn icon_button(ui: &mut Ui, icon: Icon, is_on: bool, hint: &str) -> Response
     response.on_hover_text(hint)
 }
 
+/// A button with an icon and its name, for what should be found at once.
+pub fn named_button(ui: &mut Ui, icon: Icon, name: &str, hint: &str) -> Response {
+    let side = button_side(ui);
+    let font = egui::TextStyle::Button.resolve(ui.style());
+    let words = ui.painter().layout_no_wrap(name.to_owned(), font, INK);
+    let size = vec2(side + words.size().x + 8.0, side);
+    let (area, response) = ui.allocate_exact_size(size, Sense::click());
+    if response.hovered() {
+        let fill = Color32::from_white_alpha(22);
+        ui.painter().rect_filled(area, 6.0, fill);
+    }
+    if response.has_focus() {
+        let ring = Stroke::new(1.5, ACCENT);
+        ui.painter()
+            .rect_stroke(area, 6.0, ring, StrokeKind::Inside);
+    }
+    let picture = Rect::from_min_size(area.min, Vec2::splat(side));
+    icons::draw(icon, ui.painter(), picture.shrink(side * 0.125), INK);
+    let at = egui::pos2(picture.right(), area.center().y - words.size().y / 2.0);
+    ui.painter().galley(at, words, INK);
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, name));
+    response.on_hover_text(hint)
+}
+
 /// A thin line between groups of buttons, whichever way they go.
 pub fn divider(ui: &mut Ui) {
     let is_row = ui.layout().is_horizontal();

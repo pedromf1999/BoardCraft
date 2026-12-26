@@ -16,7 +16,7 @@ use crate::icons::Icon;
 use crate::language::{fill, step_of, tl};
 use crate::questions::Question;
 use crate::theme::{self, ACCENT, FAINT, INK};
-use crate::widgets::{Picked, button_side, color_button, divider, icon_button};
+use crate::widgets::{Picked, button_side, color_button, divider, icon_button, named_button};
 
 /// Near the left or right of the window the toolbar stands upright.
 const UPRIGHT_WITHIN: f32 = 60.0;
@@ -976,6 +976,14 @@ impl App {
             self.chosen_of("group"),
             self.chosen_of("draw"),
         );
+        let has_several = chosen.len() > 1 && self.writing.is_none() && self.naming.is_none();
+        if has_several {
+            let hint = self.hint(Command::Group);
+            if named_button(ui, Icon::Group, tl("Group"), &hint).clicked() {
+                run = Some(Command::Group);
+            }
+            divider(ui);
+        }
         if self.naming.is_some() {
             self.look_buttons(ui, &mut run);
             divider(ui);
@@ -1062,9 +1070,8 @@ impl App {
         } else {
             self.icon_buttons(ui, &mut run, &[(Icon::Delete, Command::Delete)]);
         }
-        if chosen.len() > 1 && self.writing.is_none() {
+        if has_several {
             divider(ui);
-            self.icon_buttons(ui, &mut run, &[(Icon::Group, Command::Group)]);
             let arrange = icon_button(ui, Icon::Arrange, false, tl("Arrange"));
             Popup::menu(&arrange).show(|ui| {
                 for command in [
