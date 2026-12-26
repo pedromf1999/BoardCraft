@@ -59,6 +59,8 @@ pub struct App {
     pub last_press: Option<(Pos2, f64, u32)>,
     pub clicked_in_writing: bool,
     pub last_stamp: Option<i64>,
+    /// The tool that was used last, for taking it again.
+    pub last_tool: Option<Tool>,
     /// How large the interface is in this frame: 1 is its usual size.
     interface_size: f32,
     pub picked_color: Option<Receiver<Color>>,
@@ -143,6 +145,7 @@ impl App {
             last_press: None,
             clicked_in_writing: false,
             last_stamp: None,
+            last_tool: None,
             interface_size: 1.0,
             picked_color: None,
             message: None,
@@ -199,6 +202,7 @@ impl App {
                     key,
                     pressed: true,
                     modifiers,
+                    repeat,
                     ..
                 } => {
                     let is_function = matches!(key, Key::F1 | Key::F3 | Key::F11);
@@ -221,6 +225,8 @@ impl App {
                         let command = &match command {
                             Command::ZoomIn if self.has_words() => Command::Larger,
                             Command::ZoomOut if self.has_words() => Command::Smaller,
+                            // Held down, it would come and go.
+                            Command::LastTool if *repeat => continue,
                             command => *command,
                         };
                         // Fields know these themselves.
@@ -619,6 +625,17 @@ impl App {
             Command::SameWidth => self.make_equal(&scene, &chosen, Match::Width),
             Command::SameSize => self.make_equal(&scene, &chosen, Match::Size),
             Command::PickColor => self.tool = Tool::PickColor,
+            Command::LastTool => {
+                if let Some(tool) = self.last_tool.clone() {
+                    self.last_stamp = None;
+                    self.panels.bars.strip = None;
+                    self.tool = if self.tool == tool {
+                        Tool::Select
+                    } else {
+                        tool
+                    };
+                }
+            }
 
             Command::Assistant => self.open_assistant(),
             Command::Hints => self.panels.hints = !self.panels.hints,
@@ -841,6 +858,9 @@ impl eframe::App for App {
             crate::theme::set_large(&ctx, self.shows_large);
         }
         self.size_interface(&ctx);
+        if self.tool.is_busy() && self.last_tool.as_ref() != Some(&self.tool) {
+            self.last_tool = Some(self.tool.clone());
+        }
         self.finish_opening(&ctx);
         self.take_picked_color();
         self.take_links(&ctx);

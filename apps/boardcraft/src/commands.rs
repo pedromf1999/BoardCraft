@@ -84,6 +84,7 @@ commands! {
     Find, "edit.find", "Find…", Edit 3, [CTRL + F];
     FindNext, "edit.find_next", "Find Next", Edit 3, [NONE + F3];
     FindPrevious, "edit.find_previous", "Find Previous", Edit 3, [SHIFT + F3];
+    LastTool, "edit.last_tool", "Repeat Last Tool", Edit 4, [NONE + Space];
 
     SeeAll, "view.all", "See Everything", View 0, [NONE + Num1];
     SeeSelection, "view.selection", "See the Selection", View 0, [NONE + Num2];

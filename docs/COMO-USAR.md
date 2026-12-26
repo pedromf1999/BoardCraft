@@ -50,6 +50,8 @@ aparece no outro.
   Só muda o que vês: o quadro fica igual.
 - **Ctrl+=** e **Ctrl+-** (ou **Ctrl** com **+** e **−**) aproximam e afastam
   o quadro. Com texto ou notas escolhidas, mudam o tamanho das letras.
+- **Espaço** volta a pegar na última ferramenta que usaste: um stamp, uma
+  linha, uma forma, o texto ou a pipeta. Outra vez, larga-a.
 - Os botões e menus crescem e encolhem com a janela. Em **File → Settings →
   General** podes escolher um tamanho fixo.
 - **File → Settings** tem tudo o resto, em separadores: geral, quadro,

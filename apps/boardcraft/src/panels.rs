@@ -550,6 +550,7 @@ impl App {
             Command::ZoomIn,
             Command::ZoomOut,
             Command::Find,
+            Command::LastTool,
             Command::EditText,
             Command::InsertNote,
             Command::InsertTasks,
