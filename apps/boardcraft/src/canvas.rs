@@ -185,6 +185,7 @@ impl App {
         let sight = Sight { camera, area };
 
         self.sight = Some(sight);
+        self.doc.pins_room = Some(self.pins_room());
         let scene = self.doc.scene(&ctx);
         self.lay_pins(&scene);
         if let Some(measurement) = &mut self.measurement {
@@ -370,6 +371,7 @@ impl App {
     /// so that it can be dragged with the same press.
     fn press(&mut self, ctx: &egui::Context, mouse: &Mouse, sight: &Sight, response: &Response) {
         self.drag_is_live = false;
+        self.pressed_in_pins = false;
         if self.naming.is_some() && self.tool == Tool::Select {
             let scene = self.doc.scene(ctx);
             if self.press_in_name(ctx, &scene, mouse, sight) {
@@ -412,6 +414,7 @@ impl App {
             return;
         }
         if self.press_pins(&scene, mouse.at) {
+            self.pressed_in_pins = true;
             return;
         }
         // The dots of a task are beside the handle of the note's side.
@@ -1034,7 +1037,7 @@ impl App {
             Tool::Draw(_) => return,
             Tool::Select => {}
         }
-        if self.cropping.is_some() || self.clicked_in_writing {
+        if self.cropping.is_some() || self.clicked_in_writing || self.pressed_in_pins {
             return;
         }
         let board = self.doc.editor.board();
@@ -1059,7 +1062,7 @@ impl App {
     }
 
     fn double_click(&mut self, ctx: &egui::Context, mouse: &Mouse, sight: &Sight) {
-        if self.tool != Tool::Select || self.clicked_in_writing {
+        if self.tool != Tool::Select || self.clicked_in_writing || self.pressed_in_pins {
             return;
         }
         if self.cropping.is_some() {

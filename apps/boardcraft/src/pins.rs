@@ -21,6 +21,9 @@ use crate::theme;
 
 const HEAD: f32 = 26.0;
 const MARGIN: f32 = 8.0;
+/// Between the panel and the sides of the window.
+const EDGE: f32 = 8.0;
+const NARROWEST: f32 = 104.0;
 const LABEL_HEIGHT: f64 = 28.0;
 /// Let go this far from the panel, a pin goes back to the board.
 const TEAR_OFF: f32 = 40.0;
@@ -42,6 +45,8 @@ struct PinPlace {
     id: i64,
     after: Option<i64>,
     area: Area,
+    /// How large it is drawn.
+    scale: f64,
     /// Its own coordinates to the window. `None` for a label.
     to_window: Option<Transform>,
 }
@@ -75,6 +80,16 @@ impl App {
             .change_pages(|board| change(&mut board.pages[page].pins));
     }
 
+    /// Everything in the panel fits in the window, or the buttons at its
+    /// right could not be reached.
+    pub fn pins_room(&self) -> pins::Room {
+        let width = self.canvas_area.width() - 2.0 * (EDGE + MARGIN);
+        pins::Room {
+            points: self.settings.pin_points,
+            width: f64::from(width.max(NARROWEST)),
+        }
+    }
+
     /// Finds the place of everything in the panel for this frame.
     pub fn lay_pins(&mut self, scene: &Scene) {
         let window = self.canvas_area;
@@ -84,6 +99,7 @@ impl App {
             return;
         }
         let place = self.pins_place().clone();
+        let room = self.pins_room();
         let board = self.doc.editor.board();
         let mut boxes = Vec::new();
         let mut drawn = Vec::new();
@@ -93,20 +109,25 @@ impl App {
                 continue;
             };
             let after = pins::spot(item).after;
+            let mut scale = 1.0;
             let to_window = (!pins::is_folded(item)).then(|| {
                 let text = match &*node.look {
                     Look::Note { text, .. } => Some(text.as_ref()),
                     _ => None,
                 };
-                let points = self.settings.pin_points;
-                let scale = pins::scale(item, text, &node.bounds, points);
+                scale = pins::scale(item, text, &node.bounds, room.points);
                 let is_note = text.is_some();
                 let (rotation, flip, stretch) = if is_note {
                     (0.0, 1.0, (1.0, 1.0))
                 } else {
                     (item.rotation, item.flip, item.stretch())
                 };
-                Transform::of_element(Point::default(), scale, rotation, flip, stretch)
+                let at =
+                    |scale| Transform::of_element(Point::default(), scale, rotation, flip, stretch);
+                // A wide table or picture is smaller in a narrow window.
+                let width = at(scale).bounds_of(&node.bounds).width();
+                scale *= (room.width / width).min(1.0);
+                at(scale)
             });
             let size = match &to_window {
                 Some(to_window) => {
@@ -119,12 +140,12 @@ impl App {
                 }
             };
             boxes.push((id, after, size));
-            drawn.push((node.bounds, to_window));
+            drawn.push((node.bounds, to_window, scale));
         }
-        let places = pins::arrange(&boxes);
+        let places = pins::arrange(&boxes, room.width);
         let whole = places.iter().copied().reduce(Rect::union);
         let whole = whole.unwrap_or(Rect::new(0.0, 0.0, 0.0, 0.0));
-        let width = (whole.right as f32 + 2.0 * MARGIN).max(120.0);
+        let width = (whole.right as f32 + 2.0 * MARGIN).max(NARROWEST + 2.0 * MARGIN);
         let content = whole.bottom as f32 + 2.0 * MARGIN;
         let height = if place.minimized {
             HEAD
@@ -143,7 +164,9 @@ impl App {
         let view = self.doc.view();
         view.pins_scroll = view.pins_scroll.clamp(0.0, most);
         let corner = body.min + vec2(MARGIN, MARGIN - view.pins_scroll);
-        for (((id, after, _), place), (bounds, to_window)) in boxes.iter().zip(places).zip(drawn) {
+        for (((id, after, _), place), (bounds, to_window, scale)) in
+            boxes.iter().zip(places).zip(drawn)
+        {
             let area = Area::from_min_size(
                 corner + vec2(place.left as f32, place.top as f32),
                 vec2(place.width() as f32, place.height() as f32),
@@ -158,6 +181,7 @@ impl App {
                 id: *id,
                 after: *after,
                 area,
+                scale,
                 to_window,
             });
         }
@@ -166,7 +190,7 @@ impl App {
     /// The panel keeps its distance to a corner, stays in the window and
     /// out of the toolbar's way.
     fn panel_place(&self, place: &PinsPlace, size: Vec2, window: Area) -> Area {
-        let mut room = window.shrink(8.0);
+        let mut room = window.shrink(EDGE);
         let [right, bottom] = place.corner;
         let x = if right < 0.5 {
             window.left() + place.offset[0] as f32
@@ -424,16 +448,8 @@ impl App {
             };
             let bounds = node.bounds;
             let corner = sight.board(dropped.min);
-            let text = match &*node.look {
-                Look::Note { text, .. } => Some(text.clone()),
-                _ => None,
-            };
-            let points = self.settings.pin_points;
+            let scale = place.scale * sight.pixel();
             self.doc.editor.change("Unpin", |edit| {
-                let Some(item) = edit.item(id) else {
-                    return;
-                };
-                let scale = pins::scale(item, text.as_deref(), &bounds, points) * sight.pixel();
                 pins::unpin(edit, id, &bounds, corner, Some(scale));
             });
             return;
@@ -453,7 +469,8 @@ impl App {
                 )
             })
             .collect();
-        let order = pins::dropped(&boxes, id, Point::new(to.x.into(), to.y.into()));
+        let to = Point::new(to.x.into(), to.y.into());
+        let order = pins::dropped(&boxes, id, to, self.pins_room().width);
         self.doc
             .editor
             .change("Move Pin", |edit| pins::set_order(edit, &order));
@@ -576,6 +593,8 @@ impl App {
     }
 
     /// The bar of a pinned element stands beside the panel, at its height.
+    /// With no room there it goes over or under the panel, never on the
+    /// buttons at the right of the pins.
     pub fn pinned_bar_place(&self, ids: &[i64]) -> Option<Area> {
         let &[id] = ids else {
             return None;
@@ -583,7 +602,16 @@ impl App {
         let place = self.pins.places.iter().find(|place| place.id == id)?;
         let (panel, body) = (self.pins.panel?, self.pins.body?);
         let size = self.panels.bars.selection_size();
-        let is_right = panel.center().x > self.canvas_area.center().x;
+        let window = self.canvas_area;
+        let is_right = panel.center().x > window.center().x;
+        let room = if is_right {
+            panel.left() - window.left()
+        } else {
+            window.right() - panel.right()
+        };
+        if room < size.x + 16.0 {
+            return Some(panel);
+        }
         let x = if is_right {
             panel.left() - size.x / 2.0 - 8.0
         } else {

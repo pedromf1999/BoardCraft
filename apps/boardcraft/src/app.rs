@@ -41,6 +41,9 @@ pub struct App {
     pub drag: Option<Drag>,
     /// The drag is changing the board, in a change that is not finished.
     pub drag_is_live: bool,
+    /// The press was for a button of the Pins panel. It folds at once, and
+    /// the button goes up over whatever was behind it.
+    pub pressed_in_pins: bool,
     pub writing: Option<Writing>,
     pub naming: Option<Naming>,
     pub cropping: Option<Cropping>,
@@ -133,6 +136,7 @@ impl App {
             tool: Tool::Select,
             drag: None,
             drag_is_live: false,
+            pressed_in_pins: false,
             writing: None,
             naming: None,
             cropping: None,

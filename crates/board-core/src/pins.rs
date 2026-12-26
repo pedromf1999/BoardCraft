@@ -20,6 +20,28 @@ const PINNED_Z: f64 = 1_099_511_627_776.0;
 const PICTURE_WIDTH: f64 = 240.0;
 const WIDTHS: (f64, f64) = (80.0, 1200.0);
 
+/// How wide a pinned note may become, in the size of its letters: about 45
+/// of them in a line.
+const WIDEST_NOTE: f64 = 30.0;
+
+/// What the panel has for its notes.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Room {
+    /// The size their letters are shown at.
+    pub points: f64,
+    /// How wide the panel can be inside, in points on the screen.
+    pub width: f64,
+}
+
+impl Room {
+    /// The widest a note with this text can be, in its own units. Longer
+    /// lines go on in the next row.
+    pub fn widest(&self, text: &Text) -> f64 {
+        let widest = (WIDEST_NOTE * self.points).min(self.width);
+        widest * usual_points(text) / self.points
+    }
+}
+
 /// Where a pin goes: how many are before it, and beside which it is.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Spot {
@@ -55,14 +77,18 @@ pub fn pinned(board: &Board, page: i64) -> Vec<i64> {
 }
 
 /// Places boxes of these sizes, each beside another one or at the left.
-pub fn arrange(pins: &[(i64, Option<i64>, (f64, f64))]) -> Vec<Rect> {
+/// One that would end past `room` goes to the left, under the others.
+pub fn arrange(pins: &[(i64, Option<i64>, (f64, f64))], room: f64) -> Vec<Rect> {
     let mut places: Vec<Rect> = Vec::with_capacity(pins.len());
     for (_, after, (width, height)) in pins {
         let beside = after.and_then(|after| {
             let at = pins.iter().position(|(id, ..)| *id == after)?;
             places.get(at)
         });
-        let left = beside.map_or(0.0, |beside| beside.right + GAP);
+        let left = beside
+            .map(|beside| beside.right + GAP)
+            .filter(|left| left + width <= room)
+            .unwrap_or(0.0);
         let under = |place: &&Rect| place.left < left + width && place.right > left;
         let top = places
             .iter()
@@ -79,6 +105,7 @@ pub fn dropped(
     pins: &[(i64, Option<i64>, (f64, f64))],
     id: i64,
     at: Point,
+    room: f64,
 ) -> Vec<(i64, Option<i64>)> {
     let Some(from) = pins.iter().position(|(other, ..)| *other == id) else {
         return Vec::new();
@@ -98,7 +125,7 @@ pub fn dropped(
         for after in std::iter::once(None).chain(beside) {
             let mut tried = rest.clone();
             tried.insert(order, (id, after, moved.2));
-            let place = arrange(&tried)[order];
+            let place = arrange(&tried, room)[order];
             let distance = (place.left - at.x).hypot(place.top - at.y);
             if best.as_ref().is_none_or(|(least, _)| distance < *least) {
                 best = Some((distance, tried));

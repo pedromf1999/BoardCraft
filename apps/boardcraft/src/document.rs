@@ -11,6 +11,7 @@ use board_core::board::{Board, Color};
 use board_core::edit::{Edit, Editor};
 use board_core::geom::{Point, Rect};
 use board_core::ops;
+use board_core::pins::Room;
 use board_core::scene::{Looks, Scene};
 use board_render::{BoardPainter, Camera, FontMeasure};
 use eframe::egui::{Context, Rect as Area};
@@ -27,14 +28,16 @@ pub struct Document {
     pub painter: BoardPainter,
     views: HashMap<i64, View>,
     looks: Looks,
+    /// What the Pins panel has for its notes.
+    pub pins_room: Option<Room>,
     /// The element whose title or caption is being written: it has room for
     /// one, even without words.
     pub open_band: Option<i64>,
     /// What is seen through clear notes.
     pub board_color: Color,
     scene: Arc<Scene>,
-    /// What the scene was made from: revision and page.
-    seen: Option<(u64, i64, Option<i64>, Color)>,
+    /// What the scene was made from.
+    seen: Option<Seen>,
 }
 
 /// What is seen of a page.
@@ -54,6 +57,15 @@ pub struct Zooming {
     pub left: f64,
 }
 
+#[derive(PartialEq)]
+struct Seen {
+    revision: u64,
+    page: i64,
+    open_band: Option<i64>,
+    board_color: Color,
+    pins_room: Option<Room>,
+}
+
 impl Document {
     pub fn new(board: Board, painter: BoardPainter) -> Self {
         static COUNT: AtomicU64 = AtomicU64::new(0);
@@ -66,6 +78,7 @@ impl Document {
             painter,
             views: HashMap::new(),
             looks: Looks::default(),
+            pins_room: None,
             open_band: None,
             board_color: board_core::scene::BOARD,
             scene: Arc::default(),
@@ -76,18 +89,20 @@ impl Document {
     /// The page in view, ready to draw. It is made again only after a
     /// change.
     pub fn scene(&mut self, ctx: &Context) -> Arc<Scene> {
-        let now = (
-            self.editor.revision(),
-            self.editor.page_id(),
-            self.open_band,
-            self.board_color,
-        );
-        if self.seen != Some(now) {
+        let now = Seen {
+            revision: self.editor.revision(),
+            page: self.editor.page_id(),
+            open_band: self.open_band,
+            board_color: self.board_color,
+            pins_room: self.pins_room,
+        };
+        if self.seen.as_ref() != Some(&now) {
             self.looks.open_band = self.open_band;
             self.looks.board = Some(self.board_color);
+            self.looks.pins = self.pins_room;
             self.scene = Arc::new(Scene::build(
                 self.editor.board(),
-                now.1,
+                self.editor.page_id(),
                 &mut FontMeasure(ctx),
                 &mut self.looks,
             ));

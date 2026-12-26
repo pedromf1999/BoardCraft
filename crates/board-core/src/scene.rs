@@ -13,6 +13,7 @@ use crate::layout::{self, Font, Laid, Measure, Options};
 use crate::lines::fastened;
 use crate::names;
 use crate::picture;
+use crate::pins;
 use crate::text::{Align, Block, LINE_BREAK, Line, Look as Letters, Run, Size, Text};
 
 /// The space between a note's edge and its words.
@@ -156,6 +157,9 @@ pub struct Looks {
     pub open_band: Option<i64>,
     /// The colour of the board, if it is not the usual one.
     pub board: Option<Color>,
+    /// What the panel has for pinned notes. Without it they are as wide as
+    /// on the board.
+    pub pins: Option<pins::Room>,
 }
 
 struct Kept {
@@ -164,6 +168,8 @@ struct Kept {
     inside: Option<Rect>,
     behind: Color,
     has_open_band: bool,
+    /// Only of what is pinned.
+    room: Option<pins::Room>,
     look: Arc<Look>,
     bounds: Rect,
 }
@@ -456,6 +462,7 @@ impl<'a> Builder<'a> {
                 && kept.inside == inside
                 && kept.behind == self.behind
                 && kept.has_open_band == self.is_open(item)
+                && kept.room == self.room_of(item)
             {
                 return (kept.look.clone(), kept.bounds);
             }
@@ -469,6 +476,7 @@ impl<'a> Builder<'a> {
                 inside,
                 behind: self.behind,
                 has_open_band: self.is_open(item),
+                room: self.room_of(item),
                 look: look.clone(),
                 bounds,
             },
@@ -478,6 +486,10 @@ impl<'a> Builder<'a> {
 
     fn is_open(&self, item: &Item) -> bool {
         self.looks.open_band == Some(item.id)
+    }
+
+    fn room_of(&self, item: &Item) -> Option<pins::Room> {
+        self.looks.pins.filter(|_| item.is_pinned())
     }
 
     fn make_look(&mut self, item: &Item, inside: Option<Rect>) -> (Look, Rect) {
@@ -654,9 +666,14 @@ impl<'a> Builder<'a> {
         if behind.ink() == Color::BLACK && color.over(BOARD).ink() == Color::WHITE {
             crate::ops::free_ink_in(&mut text, Color::WHITE);
         }
-        let set_width = item.number("text_width").filter(|width| *width > 0.0);
-        let options = Options {
-            wrap: set_width.map(|width| (width - 2.0 * NOTE_MARGIN).max(1.0)),
+        let widest = self.room_of(item).map(|room| room.widest(&text));
+        let mut set_width = item.number("text_width").filter(|width| *width > 0.0);
+        if let (Some(width), Some(widest)) = (&mut set_width, widest) {
+            *width = width.min(widest);
+        }
+        let inside = |width: f64| (width - 2.0 * NOTE_MARGIN).max(1.0);
+        let mut options = Options {
+            wrap: set_width.map(inside),
             behind,
             tasks_numbered: item.flag("tasks_numbered"),
             shows_finished: item.data.get("tasks_collapsed") == Some(&false.into()),
@@ -667,7 +684,7 @@ impl<'a> Builder<'a> {
 
         let title = item.text("title");
         let title_em = title_em(item);
-        let width = set_width.unwrap_or_else(|| {
+        let mut width = set_width.unwrap_or_else(|| {
             let mut widest = body.width;
             if !title.is_empty() {
                 let around = title_em * 2.0 * BAND_PADDING - 2.0 * NOTE_MARGIN;
@@ -675,6 +692,13 @@ impl<'a> Builder<'a> {
             }
             widest + 2.0 * NOTE_MARGIN
         });
+        if let Some(widest) = widest.filter(|widest| width > *widest) {
+            set_width = Some(widest);
+            options.wrap = set_width.map(inside);
+            body = layout::lay_out(&text, &options, self.measure);
+            // The columns of a table do not get narrower.
+            width = widest.max(body.width + 2.0 * NOTE_MARGIN);
+        }
         // In a note as wide as its title, shorter words are in the middle.
         let spare = if set_width.is_none() {
             (width - 2.0 * NOTE_MARGIN - body.width).max(0.0)
