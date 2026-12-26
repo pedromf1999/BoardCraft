@@ -203,7 +203,16 @@ impl App {
         let is_writing = has_field || self.writing.is_some() || self.naming.is_some();
         let events = ctx.input(|input| input.events.clone());
         let mut run = Vec::new();
+        let now = ctx.input(|input| input.time);
         for event in &events {
+            if let Event::Key {
+                key: Key::V,
+                pressed: true,
+                ..
+            } = event
+            {
+                self.panels.paste.has_letter = true;
+            }
             match event {
                 Event::Key {
                     key,
@@ -259,9 +268,13 @@ impl App {
                 }
                 Event::Copy if !is_writing => run.push(Command::Copy),
                 Event::Cut if !is_writing => run.push(Command::Cut),
-                Event::Paste(_) | Event::PasteImage(_) if !is_writing => {
-                    self.panels.has_pasted = true;
-                    run.push(Command::Paste);
+                Event::Paste(_) | Event::PasteImage(_) => {
+                    self.panels.paste.is_done = true;
+                    // Words come to a note or a title with the other keys.
+                    let has_words = matches!(event, Event::Paste(_));
+                    if !has_field && !(is_writing && has_words) {
+                        run.push(Command::Paste);
+                    }
                 }
                 // Copied files are neither words nor a picture, so there is
                 // no paste event for them: only the key that goes up.
@@ -271,13 +284,18 @@ impl App {
                     modifiers,
                     ..
                 } => {
-                    let has_pasted = std::mem::take(&mut self.panels.has_pasted);
-                    if !is_writing && modifiers.command && !has_pasted {
+                    let paste = std::mem::take(&mut self.panels.paste);
+                    // Ctrl may be let go a moment before V.
+                    let with_ctrl = modifiers.command || now - paste.ctrl_at < 0.4;
+                    if with_ctrl && !paste.is_done && !paste.has_letter && !has_field {
                         run.push(Command::Paste);
                     }
                 }
                 _ => {}
             }
+        }
+        if ctx.input(|input| input.modifiers.command) {
+            self.panels.paste.ctrl_at = now;
         }
         for command in run {
             self.run(ctx, command);
@@ -381,7 +399,7 @@ impl App {
                     return;
                 }
                 Command::Paste => {
-                    self.paste_in_writing(ctx);
+                    self.paste_in_writing(ctx, "");
                     return;
                 }
                 Command::Title => {

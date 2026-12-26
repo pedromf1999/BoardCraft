@@ -49,6 +49,10 @@ enum Step {
     Language(String),
     Drop(Vec<PathBuf>),
     Copied(String),
+    CopiedFiles(Vec<PathBuf>),
+    CopiedPicture(PathBuf),
+    /// Ctrl+V, with what the window is told then.
+    Paste,
     Music(String),
     Puck(Option<board_puck::Push>),
     Tip(board_pen::Tip),
@@ -168,9 +172,14 @@ impl Play {
                 let first = match (keys.logical_key, modifiers.command) {
                     (egui::Key::C, true) => Event::Copy,
                     (egui::Key::X, true) => Event::Cut,
-                    (egui::Key::V, true) => Event::Paste("(paste)".to_owned()),
                     _ => key(true),
                 };
+                if (keys.logical_key, modifiers.command) == (egui::Key::V, true) {
+                    self.steps.push_back(Step::Paste);
+                    self.steps
+                        .push_back(Step::Events(vec![key(false)], modifiers));
+                    return Some(());
+                }
                 let mut events = vec![first];
                 // As Windows does, a key that writes also tells its letter.
                 let name = keys.logical_key.symbol_or_name();
@@ -201,6 +210,12 @@ impl Play {
             }
             // Words to paste, or those of a web page when they start with `<`.
             "copied" => self.steps.push_back(Step::Copied(rest.to_owned())),
+            // Files as they are copied in a folder, or the picture in one.
+            "copiedfiles" => {
+                let files = rest.split(" | ").map(PathBuf::from).collect();
+                self.steps.push_back(Step::CopiedFiles(files));
+            }
+            "copiedpicture" => self.steps.push_back(Step::CopiedPicture(rest.into())),
             // Opens a part of the settings, or closes them.
             "settings" => self.steps.push_back(Step::Settings(rest.to_owned())),
             "language" => self.steps.push_back(Step::Language(rest.to_owned())),
@@ -379,6 +394,23 @@ impl Play {
                 for file in files {
                     input.dropped_files.push(std::sync::Arc::new(Dropped(file)));
                 }
+            }
+            Some(Step::CopiedFiles(files)) => app.clipboard.pretend(files, None),
+            Some(Step::CopiedPicture(file)) => {
+                let bytes = std::fs::read(&file).unwrap_or_default();
+                let picture = board_core::picture::open(&bytes, 0, 0, false);
+                let whole = picture.and_then(|picture| picture.levels.into_iter().next());
+                let image = whole.map(|whole| crate::clipboard::Image {
+                    width: whole.size[0] as usize,
+                    height: whole.size[1] as usize,
+                    pixels: whole.pixels,
+                });
+                app.clipboard.pretend(Vec::new(), image);
+            }
+            Some(Step::Paste) => {
+                self.held = Modifiers::COMMAND.plus(Modifiers::CTRL);
+                input.events[0] = Event::ModifiersChanged(self.held);
+                input.events.extend(app.clipboard.event());
             }
             Some(Step::Copied(words)) if words.starts_with('<') => {
                 let text = board_core::text::Text::from_html(&words).to_plain();

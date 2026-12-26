@@ -16,6 +16,7 @@ use board_core::typing::Typing;
 use eframe::egui::{self, Color32, Painter, Popup, Pos2, RichText, Shape, Stroke, Ui, pos2, vec2};
 
 use crate::app::App;
+use crate::commands::Command;
 use crate::language::{fill, tl};
 use crate::sight::Sight;
 use crate::theme::FAINT;
@@ -453,7 +454,8 @@ impl App {
         }
     }
 
-    /// The right button on an underlined word of the note being written.
+    /// The right button in the note being written, perhaps in a table or on
+    /// an underlined word.
     pub fn press_right_in_writing(&mut self, ctx: &egui::Context, at: Point) {
         self.spelling.menu = None;
         self.panels.table_menu = false;
@@ -472,9 +474,10 @@ impl App {
             return;
         };
         self.panels.table_menu = self.choose_cell_at(body, at);
-        let Some(writing) = &self.writing else {
+        let Some(writing) = &mut self.writing else {
             return;
         };
+        crate::writing::put_cursor_for_menu(&mut writing.typing, body, at);
         let marks = writing.marks.iter().flatten();
         let is_under = |mark: &&Mark| {
             let place = |at| board_core::layout::Place::new(mark.line, at);
@@ -494,37 +497,58 @@ impl App {
         }
     }
 
-    /// Better words for the one that was clicked.
-    pub fn spelling_menu(&mut self, response: &egui::Response) {
-        let Some(menu) = &self.spelling.menu else {
-            self.table_context_menu(response);
-            return;
-        };
-        let (mut chosen, mut add) = (None, false);
+    /// The menu of the right button in words being written: better words for
+    /// the one that was clicked, copying and pasting, and the table.
+    pub fn writing_menu(&mut self, response: &egui::Response) {
+        let ctx = &response.ctx;
+        let (mut word, mut add, mut run, mut in_table) = (None, false, None, None);
         let shown = Popup::context_menu(response).show(|ui| {
-            ui.set_min_width(180.0);
-            for word in &menu.suggestions {
-                if ui.button(RichText::new(word).strong()).clicked() {
-                    chosen = Some(word.clone());
+            ui.set_min_width(200.0);
+            if let Some(menu) = &self.spelling.menu {
+                for better in &menu.suggestions {
+                    if ui.button(RichText::new(better).strong()).clicked() {
+                        word = Some(better.clone());
+                    }
+                }
+                if menu.suggestions.is_empty() {
+                    ui.label(RichText::new(tl("No suggestions")).color(FAINT));
+                }
+                add = ui.button(tl("Add to Dictionary")).clicked();
+                ui.separator();
+            }
+            for command in [
+                Command::Cut,
+                Command::Copy,
+                Command::Paste,
+                Command::SelectAll,
+            ] {
+                if self.menu_entry(ui, command) {
+                    run = Some(command);
                 }
             }
-            if menu.suggestions.is_empty() {
-                ui.label(RichText::new(tl("No suggestions")).color(FAINT));
+            if self.panels.table_menu {
+                ui.separator();
+                in_table = self.written_table_menu(ui);
             }
-            ui.separator();
-            add = ui.button(tl("Add to Dictionary")).clicked();
         });
-        let mark = menu.mark.clone();
-        if let Some(word) = chosen {
-            self.with_writing(&response.ctx, |typing| {
-                typing.replace_word(mark.line, mark.start, mark.end, &word);
+        let mark = self.spelling.menu.as_ref().map(|menu| menu.mark.clone());
+        if let (Some(mark), Some(word)) = (&mark, &word) {
+            self.with_writing(ctx, |typing| {
+                typing.replace_word(mark.line, mark.start, mark.end, word);
             });
-        } else if add {
+        } else if let Some(mark) = mark.filter(|_| add) {
             self.add_word(&mark.text);
+        } else if let Some(command) = run {
+            self.run(ctx, command);
+        } else if let Some(chosen) = in_table {
+            self.change_the_table(ctx, chosen);
+            return;
         } else if shown.is_some() || response.secondary_clicked() {
             return;
         }
         self.spelling.menu = None;
+        self.panels.table_menu = false;
+        self.panels.name_menu = false;
     }
 
     fn add_word(&mut self, word: &str) {

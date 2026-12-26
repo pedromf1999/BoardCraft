@@ -459,7 +459,18 @@ impl App {
     }
 
     fn press_right(&mut self, ctx: &egui::Context, mouse: &Mouse, sight: &Sight) {
-        if self.writing.is_some() {
+        let written = self.writing.as_ref().map(|writing| writing.id);
+        let scene = self.doc.scene(ctx);
+        self.panels.name_menu = self.is_on_name(&scene, mouse, sight);
+        if self.panels.name_menu {
+            self.press_right_in_name(&scene, mouse.on_board);
+            return;
+        }
+        let is_in_note = |hit: Hit| Some(hit.id) == written && hit.part == Part::Body;
+        if self
+            .hit_at(&scene, mouse.on_board, sight)
+            .is_some_and(is_in_note)
+        {
             self.press_right_in_writing(ctx, mouse.on_board);
             return;
         }
@@ -467,6 +478,7 @@ impl App {
             return;
         }
         self.finish_naming();
+        self.finish_writing(ctx);
         self.tool = Tool::Select;
         let scene = self.doc.scene(ctx);
         let found = self.hit_at(&scene, mouse.on_board, sight);

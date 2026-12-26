@@ -4,6 +4,7 @@ use board_core::board::Color;
 use board_core::ops;
 use board_core::stamps::STAMP_KINDS;
 use board_core::text::ListKind;
+use board_core::typing::Typing;
 use eframe::egui::{
     self, Area, Color32, Id, MenuBar, Order, Popup, Pos2, Rect, RichText, Sense, Ui, Vec2, pos2,
     vec2,
@@ -107,7 +108,7 @@ impl App {
     }
 
     /// One line of a menu. `true` when it was clicked.
-    fn menu_entry(&mut self, ui: &mut Ui, command: Command) -> bool {
+    pub fn menu_entry(&mut self, ui: &mut Ui, command: Command) -> bool {
         let name = match command {
             Command::Undo | Command::Redo => {
                 let (undo, redo) = self.doc.editor.next_steps();
@@ -187,6 +188,9 @@ impl App {
         let has = |kind: &str| !self.chosen_of(kind).is_empty();
         let (undo, redo) = self.doc.editor.next_steps();
         let writes = self.writing.is_some() || self.naming.is_some();
+        if writes && matches!(command, Command::Cut | Command::Copy) {
+            return self.typing_now().is_some_and(Typing::has_selection);
+        }
         match command {
             Command::Undo => undo.is_some() || writes,
             Command::Redo => redo.is_some() || writes,
@@ -242,8 +246,8 @@ impl App {
 
     /// The menu of the right mouse button.
     pub fn context_menu(&mut self, response: &egui::Response) {
-        if self.writing.is_some() {
-            self.spelling_menu(response);
+        if self.writing.is_some() || (self.naming.is_some() && self.panels.name_menu) {
+            self.writing_menu(response);
             return;
         }
         if self.cropping.is_some() {

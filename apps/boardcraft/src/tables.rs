@@ -135,23 +135,6 @@ impl App {
         chosen
     }
 
-    /// The menu of the right button in a cell.
-    pub fn table_context_menu(&mut self, response: &egui::Response) {
-        if !self.panels.table_menu {
-            return;
-        }
-        let mut chosen = None;
-        let shown = Popup::context_menu(response).show(|ui| {
-            ui.set_min_width(200.0);
-            chosen = self.written_table_menu(ui);
-        });
-        if let Some(chosen) = chosen {
-            self.change_the_table(&response.ctx, chosen);
-        } else if shown.is_none() && !response.secondary_clicked() {
-            self.panels.table_menu = false;
-        }
-    }
-
     /// Whether a place is in a cell. The cursor goes there, unless the cell
     /// is among those that are selected.
     pub fn choose_cell_at(&mut self, body: &Laid, at: Point) -> bool {
@@ -171,7 +154,8 @@ impl App {
         true
     }
 
-    fn written_table_menu(&self, ui: &mut Ui) -> Option<Chosen> {
+    /// What the menu of the right button has in a cell.
+    pub fn written_table_menu(&self, ui: &mut Ui) -> Option<Chosen> {
         let writing = self.writing.as_ref()?;
         let mut chosen = None;
         for (cells, name) in [
@@ -268,7 +252,7 @@ impl App {
         chosen
     }
 
-    fn change_the_table(&mut self, ctx: &egui::Context, chosen: Chosen) {
+    pub fn change_the_table(&mut self, ctx: &egui::Context, chosen: Chosen) {
         self.with_writing(ctx, |typing| apply(typing, chosen));
     }
 

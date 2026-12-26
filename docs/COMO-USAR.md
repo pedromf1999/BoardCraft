@@ -145,6 +145,9 @@ arrastando uma caixa à volta. Na barra que aparece por cima, o primeiro botão,
   ferramenta.
 - **Ctrl+T** cria uma nota onde está o rato, sem clicar.
 - O duplo clique continua a abrir o texto sem ferramenta nenhuma.
+- **Ctrl+V** cola palavras no sítio do cursor. O **botão direito** no texto
+  tem cortar, copiar, colar e escolher tudo.
+- Uma imagem copiada não entra no texto: fica no quadro, por baixo da nota.
 
 ## Tabelas
 

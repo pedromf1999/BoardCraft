@@ -22,6 +22,9 @@ const WATCH_EVERY: Duration = Duration::from_secs(2);
 /// How much of the window new pictures take.
 const NEW_PICTURE: f64 = 0.5;
 
+/// How the names of files end that come in as pictures.
+pub const PICTURES: [&str; 7] = ["png", "jpg", "jpeg", "webp", "gif", "bmp", "pdf"];
+
 /// A file being read in the background.
 pub struct Opening {
     path: PathBuf,
@@ -387,10 +390,7 @@ impl App {
             return;
         }
         let dialog = rfd::FileDialog::new()
-            .add_filter(
-                tl("Pictures and PDFs"),
-                &["png", "jpg", "jpeg", "webp", "gif", "bmp", "pdf"],
-            )
+            .add_filter(tl("Pictures and PDFs"), &PICTURES)
             .add_filter(tl("All files"), &["*"]);
         if let Some(files) = dialog.pick_files() {
             self.add_files(ctx, &files);

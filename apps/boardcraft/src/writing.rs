@@ -341,9 +341,14 @@ impl App {
         if !has_focus || self.panels.new_keys.is_some() {
             return;
         }
+        let is_in_menu = egui::Popup::is_any_open(ctx);
         let events = ctx.input(|input| input.events.clone());
         for event in events {
             match event {
+                // It closes the menu, not the note.
+                Event::Key {
+                    key: Key::Escape, ..
+                } if is_in_menu => {}
                 Event::Text(text) => {
                     self.write_and_correct(ctx, ends_word(&text), |typing| typing.write(&text));
                 }
@@ -358,7 +363,7 @@ impl App {
                         self.with_writing(ctx, |typing| typing.erase_before(false));
                     }
                 }
-                Event::Paste(_) => self.paste_in_writing(ctx),
+                Event::Paste(told) => self.paste_in_writing(ctx, &told),
                 Event::Key {
                     key,
                     pressed: true,
@@ -767,4 +772,14 @@ fn caret_color(board: &board_core::board::Board, id: i64) -> Color32 {
     let color = board.item(id).and_then(|item| item.color("box_color"));
     let color = color.filter(|color| color.0[3] > 60);
     color.map_or(Color32::WHITE, ink_on)
+}
+/// The right button asks for a menu about what is chosen. Elsewhere it is
+/// about the place that was clicked, so the cursor goes there.
+pub fn put_cursor_for_menu(typing: &mut Typing, words: &Laid, at: Point) {
+    let (from, to) = typing.selection();
+    let is_chosen = typing.box_of_cells().is_some()
+        || typing.has_selection() && words.between(from, to).iter().any(|row| holds(row, at));
+    if !is_chosen {
+        typing.put_cursor(words.place_at(at), false);
+    }
 }

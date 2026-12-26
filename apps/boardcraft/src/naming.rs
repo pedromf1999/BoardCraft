@@ -19,7 +19,9 @@ use crate::app::App;
 use crate::canvas::{Mouse, Unit, holds};
 use crate::commands::Command;
 use crate::sight::Sight;
-use crate::writing::{drag_over_words, ink_on, paint_cursor, press_words, way_to_go};
+use crate::writing::{
+    drag_over_words, ink_on, paint_cursor, press_words, put_cursor_for_menu, way_to_go,
+};
 
 /// What was set on the element meanwhile, such as the colour behind the
 /// words: its keys in the file.
@@ -305,10 +307,7 @@ impl App {
                 }
             }
             Command::Paste => {
-                if let Some((text, _)) = self.words_to_paste() {
-                    let words = one_line(&text.to_plain());
-                    self.with_naming(ctx, |typing| typing.write_in_line(&words));
-                }
+                self.paste_in_name(ctx, "");
             }
             Command::Bold | Command::Italic | Command::Underline | Command::Strike => {
                 self.run_on_words(ctx, command);
@@ -331,6 +330,15 @@ impl App {
             _ => return false,
         }
         true
+    }
+
+    fn paste_in_name(&mut self, ctx: &egui::Context, told: &str) {
+        if let Some((text, _)) = self.words_to_paste(told) {
+            let words = one_line(&text.to_plain());
+            self.with_naming(ctx, |typing| typing.write_in_line(&words));
+        } else {
+            self.paste_below(ctx);
+        }
     }
 
     /// The keys go to the title or caption being written.
@@ -364,9 +372,7 @@ impl App {
                 Event::Cut => {
                     self.run_on_naming(ctx, Command::Cut);
                 }
-                Event::Paste(_) => {
-                    self.run_on_naming(ctx, Command::Paste);
-                }
+                Event::Paste(told) => self.paste_in_name(ctx, &told),
                 Event::Key {
                     key,
                     pressed: true,
@@ -467,6 +473,18 @@ impl App {
             && let Some(naming) = &mut self.naming
         {
             naming.typing.put_cursor(band.words.place_at(at), false);
+        }
+    }
+
+    /// The right button on the words being written: the cursor goes there,
+    /// unless they are chosen.
+    pub fn press_right_in_name(&mut self, scene: &Scene, at: Point) {
+        if let Some((to_board, look)) = self.name_now(scene)
+            && let Some(band) = look.band()
+            && let Some(at) = to_board.inverse().map(|inside| inside.apply(at))
+            && let Some(naming) = &mut self.naming
+        {
+            put_cursor_for_menu(&mut naming.typing, &band.words, at);
         }
     }
 

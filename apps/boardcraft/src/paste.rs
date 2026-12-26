@@ -2,12 +2,14 @@
 
 use board_core::board::Item;
 use board_core::clip::Clip;
+use board_core::geom::Point;
 use board_core::mail::{self, is_email_link};
 use board_core::ops;
 use board_core::picture;
 use board_core::scene::text_of;
 use board_core::text::{Block, Look, Table, Text};
 use eframe::egui;
+use std::path::Path;
 
 use crate::app::App;
 use crate::canvas::write_words;
@@ -76,39 +78,61 @@ impl App {
         true
     }
 
-    pub fn paste_in_writing(&mut self, ctx: &egui::Context) {
-        if let Some((text, is_ours)) = self.words_to_paste() {
+    /// Pastes among the words being written. `told` is what came with the
+    /// keys, for when the clipboard cannot be read a second time.
+    pub fn paste_in_writing(&mut self, ctx: &egui::Context, told: &str) {
+        if let Some((text, is_ours)) = self.words_to_paste(told) {
             self.with_writing(ctx, |typing| typing.paste(&text, is_ours));
+        } else {
+            self.paste_below(ctx);
         }
     }
 
-    /// What was copied, as words, and whether they come from a note.
-    pub fn words_to_paste(&mut self) -> Option<(Text, bool)> {
-        Some(match self.clipboard.get() {
-            Some(Pasted::Html { html, text }) => {
-                let is_ours = html.contains(WORDS_MARK);
-                let read = Text::from_html(&html);
-                let read = if read.to_plain().trim().is_empty() {
-                    Text::plain(&text, &Look::default())
-                } else {
-                    read
-                };
-                (read, is_ours)
-            }
-            Some(Pasted::Text(text)) => (in_cells_or_lines(&text), false),
-            Some(Pasted::Elements(clip)) => {
-                let words: Vec<String> = clip.items().iter().map(readable).collect();
-                (Text::plain(&words.join("\n"), &Look::default()), false)
-            }
-            Some(Pasted::Files(files)) => {
-                let names: Vec<String> = files
-                    .iter()
-                    .map(|file| file.to_string_lossy().into_owned())
-                    .collect();
-                (Text::plain(&names.join("\n"), &Look::default()), false)
-            }
-            Some(Pasted::Image(_)) | None => return None,
-        })
+    /// Pictures do not go among words. While these are written, they come
+    /// below their element.
+    pub fn paste_below(&mut self, ctx: &egui::Context) {
+        if self.clipboard.get().is_none() {
+            self.say(tl("There is nothing to paste."));
+            return;
+        }
+        let written = self.writing.as_ref().map(|writing| writing.id);
+        let written = written.or(self.naming.as_ref().map(|naming| naming.id));
+        self.finish_naming();
+        self.finish_writing(ctx);
+        let revision = self.doc.editor.revision();
+        self.paste(ctx);
+        let Some(sight) = self
+            .sight
+            .filter(|_| self.doc.editor.revision() != revision)
+        else {
+            return;
+        };
+        let new = self.doc.editor.selection().to_vec();
+        let scene = self.doc.scene(ctx);
+        let (Some(above), Some(new_place)) = (
+            written.and_then(|id| scene.bounds_of_all(&[id])),
+            scene.bounds_of_all(&new),
+        ) else {
+            return;
+        };
+        if new.iter().any(|id| Some(*id) == written) || above.intersect(new_place).is_none() {
+            return;
+        }
+        let gap = self.settings.gap * sight.pixel();
+        let by = Point::new(
+            above.left - new_place.left,
+            above.bottom + gap - new_place.top,
+        );
+        self.doc
+            .editor
+            .change("Paste", |edit| ops::move_by(edit, &new, by));
+        self.doc.editor.join_last_two();
+    }
+
+    /// What was copied, as words, and whether they come from a note. `None`
+    /// for pictures.
+    pub fn words_to_paste(&mut self, told: &str) -> Option<(Text, bool)> {
+        words_in(self.clipboard.get(), told)
     }
 
     pub fn paste(&mut self, ctx: &egui::Context) {
@@ -230,6 +254,50 @@ pub fn readable(item: &Item) -> String {
     words
 }
 
+/// The words of what was copied. Where there is nothing, those that came with
+/// the keys.
+fn words_in(pasted: Option<Pasted>, told: &str) -> Option<(Text, bool)> {
+    Some(match pasted {
+        Some(Pasted::Html { html, text }) => {
+            let is_ours = html.contains(WORDS_MARK);
+            let read = Text::from_html(&html);
+            let read = if read.to_plain().trim().is_empty() {
+                Text::plain(&text, &Look::default())
+            } else {
+                read
+            };
+            (read, is_ours)
+        }
+        Some(Pasted::Text(text)) => (in_cells_or_lines(&text), false),
+        Some(Pasted::Elements(clip)) => {
+            let words: Vec<String> = clip.items().iter().map(readable).collect();
+            if words.iter().all(|words| words.trim().is_empty()) {
+                return None;
+            }
+            (Text::plain(&words.join("\n"), &Look::default()), false)
+        }
+        Some(Pasted::Files(files)) if files.iter().any(|file| is_picture(file)) => {
+            return None;
+        }
+        Some(Pasted::Files(files)) => {
+            let names: Vec<String> = files
+                .iter()
+                .map(|file| file.to_string_lossy().into_owned())
+                .collect();
+            (Text::plain(&names.join("\n"), &Look::default()), false)
+        }
+        None if !told.trim().is_empty() => (in_cells_or_lines(told), false),
+        Some(Pasted::Image(_)) | None => return None,
+    })
+}
+
+fn is_picture(file: &Path) -> bool {
+    let ending = file.extension().unwrap_or_default().to_string_lossy();
+    crate::files::PICTURES
+        .iter()
+        .any(|known| ending.eq_ignore_ascii_case(known))
+}
+
 /// Cells of a spreadsheet become a table, the rest lines.
 fn in_cells_or_lines(words: &str) -> Text {
     match Table::from_tabs(words) {
@@ -285,6 +353,29 @@ fn without_opacity(mut pixels: Vec<u8>) -> Vec<u8> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn pictures_do_not_go_among_words() {
+        let files = |name: &str| Some(Pasted::Files(vec![name.into()]));
+        let words = |pasted, told: &str| words_in(pasted, told).map(|(text, _)| text.to_plain());
+        assert_eq!(words(files("C:/a/tampa.PNG"), ""), None);
+        assert_eq!(
+            words(files("C:/a/tampa.txt"), ""),
+            Some("C:/a/tampa.txt".into())
+        );
+        let image = Image {
+            width: 1,
+            height: 1,
+            pixels: vec![0; 4],
+        };
+        assert_eq!(
+            words(Some(Pasted::Image(image)), "https://a.pt/b.png"),
+            None
+        );
+        // The clipboard was busy, but the words came with the keys.
+        assert_eq!(words(None, "tampa"), Some("tampa".into()));
+        assert_eq!(words(None, ""), None);
+    }
 
     const LINK: &str = "https://outlook.office.com/mail/inbox/id/AAQk";
 

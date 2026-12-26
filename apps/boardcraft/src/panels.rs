@@ -29,6 +29,17 @@ const ROW: f32 = 24.0;
 const LEAST_LEGEND: f32 = 90.0;
 const LEAST_LAYERS: f32 = 120.0;
 
+/// What is known of Ctrl+V when V goes up.
+#[derive(Clone, Copy, Default)]
+pub struct PasteKeys {
+    /// It came as an event, so the key going up is not another one.
+    pub is_done: bool,
+    /// V went down as a letter.
+    pub has_letter: bool,
+    /// When Ctrl was last held.
+    pub ctrl_at: f64,
+}
+
 pub struct Panels {
     pub hints: bool,
     pub settings: bool,
@@ -40,12 +51,13 @@ pub struct Panels {
     pub legend: bool,
     /// Whether the right button was pressed in a cell being written.
     pub table_menu: bool,
+    /// The right button was pressed on the title or caption being written.
+    pub name_menu: bool,
     /// The cell under the right button, in a note that is only chosen.
     pub cell_at: Option<(i64, board_core::layout::Place)>,
     /// Dragging the board moves the window.
     pub moves_window: bool,
-    /// A paste came as an event, so the key going up is not another one.
-    pub has_pasted: bool,
+    pub paste: PasteKeys,
     /// Of the last word stamp.
     pub last_words: String,
     pub last_drawing: Drawing,
@@ -80,9 +92,10 @@ impl Default for Panels {
             layers: false,
             legend: false,
             table_menu: false,
+            name_menu: false,
             cell_at: None,
             moves_window: false,
-            has_pasted: false,
+            paste: PasteKeys::default(),
             last_words: String::new(),
             last_drawing: Drawing::Sketch,
             search: Search::default(),

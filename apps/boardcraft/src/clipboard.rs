@@ -147,6 +147,11 @@ impl Clipboard {
             return Some(Pasted::Files(files));
         }
         let text = text.filter(|text| !text.trim().is_empty());
+        // Some programs only copy the formatted words.
+        let text = text.or_else(|| {
+            let words = board_core::text::Text::from_html(html.as_ref()?).to_plain();
+            Some(words).filter(|words| !words.trim().is_empty())
+        });
         // A browser copies a picture together with its address; a
         // spreadsheet copies its cells together with a picture of them.
         if let Some(image) = image
@@ -159,6 +164,31 @@ impl Clipboard {
             Some(html) => Pasted::Html { html, text },
             None => Pasted::Text(text),
         })
+    }
+
+    /// What the window would be told of when Ctrl+V is pressed, in tests.
+    pub fn event(&mut self) -> Option<eframe::egui::Event> {
+        use eframe::egui::{ColorImage, Event};
+        let Contents { text, image, .. } = self.contents();
+        match (text, image) {
+            (Some(text), _) => (!text.is_empty()).then_some(Event::Paste(text)),
+            (None, Some(image)) => {
+                let size = [image.width, image.height];
+                let image = ColorImage::from_rgba_unmultiplied(size, &image.pixels);
+                Some(Event::PasteImage(std::sync::Arc::new(image)))
+            }
+            _ => None,
+        }
+    }
+
+    /// Files or a picture that were copied, in tests.
+    pub fn pretend(&mut self, files: Vec<PathBuf>, image: Option<Image>) {
+        self.mark = None;
+        self.alone = Some(Contents {
+            files,
+            image,
+            ..Contents::default()
+        });
     }
 
     fn contents(&mut self) -> Contents {
