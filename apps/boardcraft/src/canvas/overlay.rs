@@ -16,7 +16,7 @@ use super::{Drag, Tool};
 use crate::app::App;
 use crate::icons::{self, Icon};
 use crate::sight::Sight;
-use crate::theme::{ACCENT, FAINT, PANEL};
+use crate::theme::{ACCENT, FAINT, INK, PANEL};
 
 const HANDLE: f32 = 4.5;
 /// Lines of the grid are between these many points apart.
@@ -148,8 +148,8 @@ impl App {
         }
     }
 
-    /// Around the words a click would write in, and the tool beside the
-    /// mouse.
+    /// Around the words a click would write in, and what it would do beside
+    /// the mouse: write there, make a note, or nothing.
     pub(super) fn paint_text_tool(
         &self,
         painter: &Painter,
@@ -174,8 +174,14 @@ impl App {
         }
         let place = Area::from_min_size(mouse + vec2(7.0, 5.0), Vec2::splat(20.0));
         painter.rect_filled(place, 5.0, PANEL.gamma_multiply(0.9));
-        let color = if under.is_some() { ACCENT } else { FAINT };
-        icons::draw(Icon::EditText, painter, place.shrink(2.0), color);
+        let (icon, color) = if under.is_some() {
+            (Icon::EditText, ACCENT)
+        } else if self.is_free_for_note(scene, sight.board(mouse), sight) {
+            (Icon::Note, INK)
+        } else {
+            (Icon::EditText, FAINT)
+        };
+        icons::draw(icon, painter, place.shrink(2.0), color);
     }
 
     /// Six dots before the circle of a task, to drag it by, and the line

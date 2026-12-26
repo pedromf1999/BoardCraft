@@ -61,9 +61,10 @@ ao dicionário ficam.
 ## Escrever
 
 - **T** transforma o cursor na ferramenta de texto. Um clique numa nota, num
-  título, numa imagem ou na descrição dela põe o cursor nesse sítio. **T**
-  outra vez, ou **Esc**, larga a ferramenta.
-- **Ctrl+T** cria uma nota.
+  título, numa imagem ou na descrição dela põe o cursor nesse sítio. Num
+  sítio vazio cria uma nota nova. **T** outra vez, ou **Esc**, larga a
+  ferramenta.
+- **Ctrl+T** cria uma nota onde está o rato, sem clicar.
 - O duplo clique continua a abrir o texto sem ferramenta nenhuma.
 
 ## Tabelas

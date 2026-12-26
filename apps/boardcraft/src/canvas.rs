@@ -1099,10 +1099,23 @@ impl App {
         }
     }
 
-    /// One click of the text tool. Beside words it waits for the next one.
+    /// Whether a click with the text tool would make a note here: on the
+    /// board, or in a group, with nothing under the mouse.
+    pub(crate) fn is_free_for_note(&self, scene: &Scene, at: Point, sight: &Sight) -> bool {
+        !self.is_over_pins(sight.screen(at)) && self.hit_at(scene, at, sight).is_none()
+    }
+
+    /// One click of the text tool: it writes in the words that are there, or
+    /// in a new note. On anything else it waits for the next one.
     fn edit_text_at(&mut self, ctx: &egui::Context, mouse: &Mouse, sight: &Sight) {
         let scene = self.doc.scene(ctx);
         let Some((id, is_name)) = self.text_under(&scene, mouse.on_board, sight) else {
+            if self.is_free_for_note(&scene, mouse.on_board, sight) {
+                self.tool = Tool::Select;
+                // The first line goes where the click was, not below it.
+                let corner = sight.board(mouse.at - egui::vec2(5.0, 15.0));
+                self.new_note_at(ctx, corner, sight, |_| {});
+            }
             return;
         };
         self.tool = Tool::Select;

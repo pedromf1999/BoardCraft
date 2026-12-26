@@ -58,12 +58,22 @@ impl App {
         }
     }
 
-    /// Makes a note at a place of the board and starts writing in it.
+    /// Makes a note where the mouse is and starts writing in it.
     pub fn new_note(&mut self, ctx: &egui::Context, prepare: impl FnOnce(&mut Typing)) {
+        if let Some((at, sight)) = self.place_for_new(ctx) {
+            self.new_note_at(ctx, at, &sight, prepare);
+        }
+    }
+
+    /// Makes a note at a place of the board and starts writing in it.
+    pub fn new_note_at(
+        &mut self,
+        ctx: &egui::Context,
+        at: Point,
+        sight: &Sight,
+        prepare: impl FnOnce(&mut Typing),
+    ) {
         self.finish_writing(ctx);
-        let Some((at, sight)) = self.place_for_new(ctx) else {
-            return;
-        };
         let scene = self.doc.scene(ctx);
         let holder = board_core::hit::group_at(self.doc.editor.board(), &scene, at, &[]);
         let mut item = ops::new_note(self.settings.note_color);
