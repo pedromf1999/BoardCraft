@@ -70,6 +70,7 @@ pub struct App {
     pub links: crate::links::Links,
     pub spelling: crate::spelling::Spelling,
     pub watch: crate::files::Watch,
+    pub autosave: crate::files::Autosave,
     pub dropping: crate::dropped::Dropping,
     may_close: bool,
     /// Asked to close, and not decided yet.
@@ -109,6 +110,8 @@ impl App {
         let settings = if is_alone {
             let mut settings = Settings::default();
             settings.language = "en".to_owned();
+            // A test says itself when to save.
+            settings.autosave = false;
             settings
         } else {
             Settings::load()
@@ -156,6 +159,7 @@ impl App {
             links: crate::links::Links::new(ctx),
             spelling: crate::spelling::Spelling::new(is_alone),
             watch: crate::files::Watch::default(),
+            autosave: crate::files::Autosave::default(),
             dropping: crate::dropped::Dropping::default(),
             may_close: is_alone,
             is_closing: false,
@@ -879,6 +883,9 @@ impl eframe::App for App {
     /// Runs also while the window is minimised or covered, when `ui` does
     /// not. Closing from the taskbar then must not lose what was not saved.
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        if ctx.input(|input| input.viewport().visible()) == Some(false) {
+            self.save_by_itself(ctx, false);
+        }
         let is_asked = ctx.input(|input| input.viewport().close_requested());
         if !is_asked || self.may_close || self.measurement.is_some() {
             return;
@@ -958,6 +965,7 @@ impl eframe::App for App {
         if self.measurement.is_none() {
             self.floating(&ctx);
         }
+        self.save_by_itself(&ctx, true);
         self.keep_updates(&ctx);
         self.message_box(&ctx);
         self.ask(&ctx);

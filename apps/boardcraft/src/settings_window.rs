@@ -179,6 +179,17 @@ impl App {
             ui.label(tl("Size of buttons and menus"));
             size_choice(ui, &mut self.settings.interface_size);
             ui.end_row();
+            ui.label(tl("Automatic saving"));
+            ui.horizontal(|ui| {
+                let settings = &mut self.settings;
+                ui.checkbox(&mut settings.autosave, tl("Save every"));
+                let minutes = egui::DragValue::new(&mut settings.autosave_minutes)
+                    .range(1.0..=120.0)
+                    .max_decimals(0)
+                    .suffix(format!(" {}", tl("min")));
+                ui.add_enabled(settings.autosave, minutes);
+            });
+            ui.end_row();
             ui.label(tl("Window"));
             ui.checkbox(&mut on_top, tl("Always on top"));
             ui.end_row();

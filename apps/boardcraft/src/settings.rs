@@ -86,6 +86,9 @@ pub struct Settings {
     pub show_hints: bool,
     pub hide_menu: bool,
     pub always_on_top: bool,
+    /// Save boards that have a file every so many minutes.
+    pub autosave: bool,
+    pub autosave_minutes: f64,
     /// How large buttons and menus are, or `None` to go with the window.
     pub interface_size: Option<f64>,
     /// Shortcuts that were changed: the command's id and its keys.
@@ -202,6 +205,8 @@ impl Default for Settings {
             show_hints: true,
             hide_menu: false,
             always_on_top: false,
+            autosave: true,
+            autosave_minutes: 5.0,
             interface_size: None,
             shortcuts: Vec::new(),
             extra: Map::new(),
@@ -330,6 +335,8 @@ impl Settings {
         read!(show_hints, Value::as_bool);
         read!(hide_menu, Value::as_bool);
         read!(always_on_top, Value::as_bool);
+        read!(autosave, Value::as_bool);
+        read!(autosave_minutes, between(1.0, 120.0));
         read!(interface_size, |value| between(0.5, 3.0)(value).map(Some));
         read!(shortcuts, |value| Some(
             value
@@ -400,6 +407,8 @@ impl Settings {
             map.extend(known);
         }
         map.insert("theme".to_owned(), self.theme.name().into());
+        map.insert("autosave".to_owned(), self.autosave.into());
+        map.insert("autosave_minutes".to_owned(), self.autosave_minutes.into());
         let boards = self.theme_boards.iter();
         let boards = boards.map(|(name, board)| (name.clone(), to_json(board)));
         map.insert("theme_boards".to_owned(), boards.collect());
@@ -489,6 +498,8 @@ impl Settings {
                     interface_size,
                     always_on_top,
                     hide_menu,
+                    autosave,
+                    autosave_minutes,
                     reading,
                     link_previews,
                     music,
@@ -576,6 +587,8 @@ mod tests {
         let mut settings = Settings {
             language: "pt-pt".to_owned(),
             grid: false,
+            autosave: false,
+            autosave_minutes: 12.0,
             interface_size: Some(1.25),
             wheel_pulls: false,
             line_width: 7.5,

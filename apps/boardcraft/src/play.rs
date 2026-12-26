@@ -48,6 +48,7 @@ enum Step {
     Settings(String),
     Language(String),
     Theme(String),
+    Autosave(f64),
     Drop(Vec<PathBuf>),
     Copied(String),
     CopiedFiles(Vec<PathBuf>),
@@ -218,6 +219,8 @@ impl Play {
             }
             "copiedpicture" => self.steps.push_back(Step::CopiedPicture(rest.into())),
             "theme" => self.steps.push_back(Step::Theme(rest.to_owned())),
+            // Saves by itself after this many seconds.
+            "autosave" => self.steps.push_back(Step::Autosave(rest.parse().ok()?)),
             // Opens a part of the settings, or closes them.
             "settings" => self.steps.push_back(Step::Settings(rest.to_owned())),
             "language" => self.steps.push_back(Step::Language(rest.to_owned())),
@@ -386,6 +389,10 @@ impl Play {
                     .find(|(_, other)| *other == name);
                 app.panels.settings = tab.is_some();
                 app.panels.settings_tab = tab.map(|(tab, _)| tab).unwrap_or_default();
+            }
+            Some(Step::Autosave(seconds)) => {
+                app.settings.autosave = true;
+                app.settings.autosave_minutes = seconds / 60.0;
             }
             Some(Step::Theme(name)) => {
                 if let Some(theme) = crate::settings::Theme::named(&name) {

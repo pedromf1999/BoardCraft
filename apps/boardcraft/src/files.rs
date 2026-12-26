@@ -87,7 +87,82 @@ pub struct Watch {
     pub is_changed: bool,
 }
 
+/// When the board is saved without being asked.
+#[derive(Default)]
+pub struct Autosave {
+    /// Since when there is something to save.
+    since: Option<Instant>,
+    /// When the mouse or a key was used last.
+    busy: Option<Instant>,
+}
+
+/// How long nothing is done before it saves, so that no one has to wait in
+/// the middle of something.
+const PAUSE: Duration = Duration::from_millis(1200);
+
 impl App {
+    /// Saves every few minutes when something changed. A board that has no
+    /// file yet, or whose file is no longer there, is left for the person to
+    /// save. While the window is hidden nothing can be drawn.
+    pub fn save_by_itself(&mut self, ctx: &egui::Context, can_draw: bool) {
+        let is_used = |input: &egui::InputState| {
+            let is_real = |event: &egui::Event| !matches!(event, egui::Event::ModifiersChanged(_));
+            input.events.iter().any(is_real) || input.pointer.any_down() || input.any_touches()
+        };
+        if can_draw && ctx.input(is_used) {
+            self.autosave.busy = Some(Instant::now());
+        }
+        let path = self.doc.path.clone();
+        let path = path.filter(|path| !blk::has_ending(path, "bee"));
+        let is_on = self.settings.autosave && self.measurement.is_none();
+        let (Some(path), true, true) = (path, is_on, self.doc.editor.has_unsaved_changes()) else {
+            self.autosave.since = None;
+            return;
+        };
+        let since = *self.autosave.since.get_or_insert_with(Instant::now);
+        let every = Duration::from_secs_f64(self.settings.autosave_minutes * 60.0);
+        let mut wait = every.saturating_sub(since.elapsed());
+        if can_draw && let Some(busy) = self.autosave.busy {
+            wait = wait.max(PAUSE.saturating_sub(busy.elapsed()));
+        }
+        // These are over soon, or wait for an answer.
+        let is_in_between = self.is_waiting()
+            || self.drag.is_some()
+            || self.naming.is_some()
+            || self.cropping.is_some()
+            || self.exporting.is_some();
+        if wait > Duration::ZERO || is_in_between {
+            ctx.request_repaint_after(wait.max(Duration::from_millis(500)));
+            return;
+        }
+        self.autosave.since = None;
+        ctx.request_repaint_after(every);
+        // The bar about this is shown already.
+        if !path.exists() || self.is_saved_elsewhere(&path) {
+            return;
+        }
+        if let Err(error) = self.write_to(ctx, &path, false, can_draw) {
+            self.say(&error.to_string());
+        }
+    }
+
+    fn write_to(
+        &mut self,
+        ctx: &egui::Context,
+        path: &Path,
+        replace: bool,
+        can_draw: bool,
+    ) -> Result<(), blk::SaveError> {
+        if self.writing.is_some() {
+            // What is written so far counts, and writing goes on.
+            self.show_writing();
+        }
+        let thumbnail = can_draw.then(|| self.thumbnail(ctx)).flatten();
+        self.doc.save(path, replace, thumbnail)?;
+        self.watch = Watch::default();
+        Ok(())
+    }
+
     pub fn open_file(&mut self, path: PathBuf) {
         self.opening = Some(Opening::start(path));
     }
@@ -283,14 +358,8 @@ impl App {
     }
 
     pub fn save_to(&mut self, ctx: &egui::Context, path: &Path, replace: bool) -> bool {
-        if self.writing.is_some() {
-            // What is written so far counts, and writing goes on.
-            self.show_writing();
-        }
-        let thumbnail = self.thumbnail(ctx);
-        match self.doc.save(path, replace, thumbnail) {
+        match self.write_to(ctx, path, replace, true) {
             Ok(()) => {
-                self.watch = Watch::default();
                 self.settings.opened(path);
                 self.settings_changed = true;
                 self.say(&fill("Saved {name}.", &[("name", &file_name(path))]));

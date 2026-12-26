@@ -68,6 +68,18 @@ ficar como estava antes dessa gravação, e o programa avisa. Se ao lado dele
 houver um ficheiro que acaba em `-journal`, não o apagues: é o que permite
 recuperá-lo.
 
+## Gravação automática
+
+Um quadro que já tenha ficheiro grava-se sozinho a cada 5 minutos, se houver
+alterações. O programa espera por uma pausa, para não te interromper. Em
+**Ficheiro → Definições → Geral** mudas os minutos ou desligas.
+
+- Um quadro novo tem de ser gravado por ti a primeira vez.
+- Se o ficheiro mudou noutro computador, ou já não está no sítio, não grava
+  por cima.
+- Fechar sem gravar já não volta ao que tinhas ao abrir. Para experimentar
+  coisas num quadro, faz antes uma cópia, ou desliga a gravação automática.
+
 ## Os últimos quadros
 
 Ao abrir o programa aparecem os últimos 12 quadros, cada um com uma imagem do
