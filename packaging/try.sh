@@ -15,23 +15,30 @@ else
 fi
 
 cat > "$out/try.txt" <<SCRIPT
-wait 40
+wait 15
 picture $out/sample.png
 key Ctrl+N
 wait 10
+move 300,200
 key Ctrl+T
-type Uma nota com acentos: ação, coração, à, é, ü, ñ. Привет. Ελληνικά
+type Uma nota com acentos: ação, coração, à, é, ü, ñ. Привет. Ελληνικά ✓ →
 key Escape
 wait 5
 tool check
-click 700,420
+click 330,212
 key Escape
 run insert.arrow
-drag 200,500 400,600
+drag 200,400 400,500
 key Escape
-settings General
-wait 20
+wait 10
 picture $out/written.png
+save $out/written.bcraft
+key Ctrl+N
+wait 15
+picture $out/welcome.png
+settings General
+wait 10
+picture $out/settings.png
 print
 SCRIPT
 
@@ -41,7 +48,7 @@ for _ in $(seq 60); do
     if ! kill -0 $running 2> /dev/null; then
         wait $running
         ls -l "$out"
-        test -s "$out/written.png"
+        test -s "$out/settings.png"
         exit
     fi
     sleep 1

@@ -248,17 +248,24 @@ impl Shortcuts {
     }
 }
 
+/// What the key for shortcuts is called on this system.
+pub const CTRL_NAME: &str = if cfg!(target_os = "macos") {
+    "Cmd"
+} else {
+    "Ctrl"
+};
+
+/// Words that name that key, with the name it has here.
+pub fn with_key_names(words: &str) -> String {
+    words.replace("Ctrl+", &format!("{CTRL_NAME}+"))
+}
+
 /// `Ctrl+Shift+G`
 pub fn write_keys(keys: KeyboardShortcut) -> String {
     let mut text = String::new();
     let m = keys.modifiers;
-    let ctrl = if cfg!(target_os = "macos") {
-        "Cmd"
-    } else {
-        "Ctrl"
-    };
     for (on, name) in [
-        (m.command || m.ctrl, ctrl),
+        (m.command || m.ctrl, CTRL_NAME),
         (m.alt, "Alt"),
         (m.shift, "Shift"),
     ] {
@@ -336,8 +343,8 @@ mod tests {
     fn a_changed_shortcut_replaces_the_usual_one() {
         let changed = [("file.save".to_owned(), "Ctrl+K".to_owned())];
         let shortcuts = Shortcuts::new(&changed);
-        assert_eq!(shortcuts.text(Command::Save), "Ctrl+K");
-        assert_eq!(shortcuts.text(Command::Undo), "Ctrl+Z");
+        assert_eq!(shortcuts.text(Command::Save), format!("{CTRL_NAME}+K"));
+        assert_eq!(shortcuts.text(Command::Undo), format!("{CTRL_NAME}+Z"));
         let none = [("file.save".to_owned(), String::new())];
         assert_eq!(Shortcuts::new(&none).text(Command::Save), "");
     }

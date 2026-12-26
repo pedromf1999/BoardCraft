@@ -13,7 +13,7 @@ use eframe::egui_wgpu::RenderState;
 use crate::Options;
 use crate::canvas::{Cropping, Drag, Drawing, Drop, Tool};
 use crate::clipboard::Clipboard;
-use crate::commands::{Command, NEXT_PAGE, PREVIOUS_PAGE, Shortcuts};
+use crate::commands::{Command, NEXT_PAGE, PREVIOUS_PAGE, Shortcuts, with_key_names};
 use crate::document::Document;
 use crate::files::Opening;
 use crate::language::{self, fill, tl};
@@ -523,9 +523,9 @@ impl App {
             Command::MoveWindow => {
                 self.panels.moves_window = !self.panels.moves_window;
                 if self.panels.moves_window {
-                    self.say(tl(
+                    self.say(&with_key_names(tl(
                         "Drag anywhere to move the window. Ctrl+M or Esc when done.",
-                    ));
+                    )));
                 }
             }
 

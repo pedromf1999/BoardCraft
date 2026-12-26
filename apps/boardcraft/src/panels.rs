@@ -14,7 +14,7 @@ use eframe::egui::{
 use crate::app::App;
 use crate::bars::Bars;
 use crate::canvas::{Drawing, color32};
-use crate::commands::{Command, entry};
+use crate::commands::{CTRL_NAME, Command, entry, with_key_names};
 use crate::icons::Icon;
 use crate::language::{fill, tl};
 use crate::questions::After;
@@ -496,9 +496,9 @@ impl App {
                         ui.set_width(self.welcome_width(room.x));
                         ui.label(RichText::new(board_core::APP_NAME).size(26.0).strong());
                         ui.label(
-                            RichText::new(tl(
+                            RichText::new(with_key_names(tl(
                                 "Drop pictures here, paste, or press Ctrl+T to write.",
-                            ))
+                            )))
                             .color(FAINT),
                         );
                         ui.add_space(12.0);
@@ -571,10 +571,10 @@ impl App {
             (tl("Move around"), tl("Middle button").to_owned()),
             (tl("Move sideways"), format!("Shift+{wheel}")),
             (tl("Choose more"), format!("Shift+{click}")),
-            (tl("Choose less"), format!("Ctrl+{click}")),
+            (tl("Choose less"), format!("{CTRL_NAME}+{click}")),
             (tl("Snap to others"), format!("Shift+{drag}")),
             (tl("Out of a group"), format!("Alt+{drag}")),
-            (tl("Open a link"), format!("Ctrl+{click}")),
+            (tl("Open a link"), format!("{CTRL_NAME}+{click}")),
         ];
         let mut lines: Vec<(String, String)> = commands
             .into_iter()
