@@ -1,7 +1,5 @@
 //! The window: the open board and everything around it.
 
-use std::sync::mpsc::Receiver;
-
 use board_core::board::{Board, Color};
 use board_core::geom::{Point, Rect};
 use board_core::ops::{self, Arrangement, Match};
@@ -63,7 +61,6 @@ pub struct App {
     pub last_tool: Option<Tool>,
     /// How large the interface is in this frame: 1 is its usual size.
     interface_size: f32,
-    pub picked_color: Option<Receiver<Color>>,
 
     pub message: Option<(String, f64)>,
     pub question: Option<Question>,
@@ -149,7 +146,6 @@ impl App {
             last_stamp: None,
             last_tool: None,
             interface_size: 1.0,
-            picked_color: None,
             message: None,
             question: None,
             panels: crate::panels::Panels::default(),
@@ -633,7 +629,6 @@ impl App {
             Command::SameHeight => self.make_equal(&scene, &chosen, Match::Height),
             Command::SameWidth => self.make_equal(&scene, &chosen, Match::Width),
             Command::SameSize => self.make_equal(&scene, &chosen, Match::Size),
-            Command::PickColor => self.tool = Tool::PickColor,
             Command::LastTool => {
                 if let Some(tool) = self.last_tool.clone() {
                     self.last_stamp = None;
@@ -872,7 +867,6 @@ impl eframe::App for App {
             self.last_tool = Some(self.tool.clone());
         }
         self.finish_opening(&ctx);
-        self.take_picked_color();
         self.take_links(&ctx);
         self.keep_spelling(&ctx);
         self.watch_file(&ctx);

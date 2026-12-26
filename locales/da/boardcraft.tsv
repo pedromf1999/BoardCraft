@@ -103,7 +103,6 @@
 	Same Height	Samme højde
 	Same Width	Samme bredde
 	Same Size	Samme størrelse
-	Pick a Colour from the Board	Hent en farve fra tavlen
 	Connect to AI…	Forbind til AI…
 	Look for a New Version	Søg efter en ny version
 	Shortcuts	Genveje
@@ -214,7 +213,6 @@
 	Task	Opgaveliste
 	Finished Tasks	Færdige opgaver
 	Stamps go on an element: click a picture, a note or a group.	Stempler sættes på et element: klik på et billede, en note eller en gruppe.
-	Picked {color}. It is copied too.	{color} hentet. Den er også kopieret.
 	Draw	Tegn
 	Move Line End	Flyt
 	Stamp	Stempel
@@ -466,7 +464,6 @@ kind	Group	Gruppe
 	The update could not be started: {error}	Opdateringen kunne ikke startes: {error}
 	BoardCraft is now version {version}.	BoardCraft er nu version {version}.
 	The update was not installed. BoardCraft is as it was.	Opdateringen blev ikke installeret. BoardCraft er, som det var.
-	Used before	Brugt før
 	New Note	Note
 	Write	Skriv
 	Text Colour	Tekstfarve

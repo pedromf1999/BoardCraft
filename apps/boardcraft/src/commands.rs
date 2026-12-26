@@ -166,7 +166,6 @@ commands! {
     SameHeight, "arrange.same_height", "Same Height", Arrange 4, [SHIFT + H];
     SameWidth, "arrange.same_width", "Same Width", Arrange 4, [SHIFT + W];
     SameSize, "arrange.same_size", "Same Size", Arrange 4, [SHIFT + S];
-    PickColor, "arrange.pick_color", "Pick a Colour from the Board", Arrange 5, [NONE + S];
 
     Assistant, "help.assistant", "Connect to AI…", Help 0, [];
     Updates, "help.updates", "Look for a New Version", Help 1, [];

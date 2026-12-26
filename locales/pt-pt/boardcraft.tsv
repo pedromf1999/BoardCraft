@@ -103,7 +103,6 @@
 	Same Height	Mesma altura
 	Same Width	Mesma largura
 	Same Size	Mesmo tamanho
-	Pick a Colour from the Board	Escolher uma cor do quadro
 	Connect to AI…	Ligar a uma IA…
 	Look for a New Version	Procurar uma versão nova
 	Shortcuts	Atalhos
@@ -214,7 +213,6 @@
 	Task	Lista de tarefas
 	Finished Tasks	Tarefas concluídas
 	Stamps go on an element: click a picture, a note or a group.	Os carimbos põem-se num elemento: clica numa imagem, numa nota ou num grupo.
-	Picked {color}. It is copied too.	Escolhida a cor {color}. Também foi copiada.
 	Draw	Desenhar
 	Move Line End	Mover
 	Stamp	Carimbo
@@ -466,7 +464,6 @@ kind	Group	Grupo
 	The update could not be started: {error}	Não foi possível começar a atualização: {error}
 	BoardCraft is now version {version}.	O BoardCraft está agora na versão {version}.
 	The update was not installed. BoardCraft is as it was.	A atualização não foi instalada. O BoardCraft está como estava.
-	Used before	Já usadas
 	New Note	Nota
 	Write	Escrever
 	Text Colour	Cor do texto

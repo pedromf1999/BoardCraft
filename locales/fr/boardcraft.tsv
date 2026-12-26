@@ -103,7 +103,6 @@
 	Same Height	Même hauteur
 	Same Width	Même largeur
 	Same Size	Même taille
-	Pick a Colour from the Board	Prélever une couleur du tableau
 	Connect to AI…	Connecter à une IA…
 	Look for a New Version	Chercher une nouvelle version
 	Shortcuts	Raccourcis
@@ -214,7 +213,6 @@
 	Task	Tâche
 	Finished Tasks	Tâches terminées
 	Stamps go on an element: click a picture, a note or a group.	Un tampon se pose sur un élément : cliquez sur une image, une note ou un groupe.
-	Picked {color}. It is copied too.	Couleur {color} prélevée. Elle est aussi copiée.
 	Draw	Dessiner
 	Move Line End	Déplacer
 	Stamp	Tampon
@@ -466,7 +464,6 @@ kind	Group	Groupe
 	The update could not be started: {error}	La mise à jour n'a pas pu démarrer : {error}
 	BoardCraft is now version {version}.	BoardCraft est maintenant en version {version}.
 	The update was not installed. BoardCraft is as it was.	La mise à jour n'a pas été installée. BoardCraft est resté tel quel.
-	Used before	Déjà utilisées
 	New Note	Note
 	Write	Écrire
 	Text Colour	Couleur du texte

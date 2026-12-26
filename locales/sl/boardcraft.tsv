@@ -103,7 +103,6 @@
 	Same Height	Enaka višina
 	Same Width	Enaka širina
 	Same Size	Enaka velikost
-	Pick a Colour from the Board	Izberi barvo s table
 	Connect to AI…	Poveži z AI…
 	Look for a New Version	Poišči novo različico
 	Shortcuts	Bližnjice
@@ -214,7 +213,6 @@
 	Task	Naloga
 	Finished Tasks	Dokončana opravila
 	Stamps go on an element: click a picture, a note or a group.	Žigi gredo na element: kliknite sliko, opombo ali skupino.
-	Picked {color}. It is copied too.	Izbrana je {color}. Barva je tudi kopirana.
 	Draw	Riši
 	Move Line End	Premakni
 	Stamp	Žig
@@ -466,7 +464,6 @@ kind	Group	Skupina
 	The update could not be started: {error}	Posodobitve ni bilo mogoče začeti: {error}
 	BoardCraft is now version {version}.	BoardCraft je zdaj različica {version}.
 	The update was not installed. BoardCraft is as it was.	Posodobitev ni bila nameščena. BoardCraft je tak, kot je bil.
-	Used before	Že uporabljeno
 	New Note	Opomba
 	Write	Piši
 	Text Colour	Barva besedila

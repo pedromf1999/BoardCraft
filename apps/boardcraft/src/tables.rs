@@ -74,9 +74,9 @@ impl App {
     pub fn cell_color(&mut self, ui: &mut Ui) {
         let writing = self.writing.as_ref();
         let now = writing.and_then(|writing| writing.typing.cell_color());
-        let recent = self.offered_colors();
+        let legend = self.legend_colors();
         let without = Some(tl("No Colour"));
-        let picked = color_button(ui, None, now, &recent, tl("Cell colour"), without);
+        let picked = color_button(ui, None, now, &legend, tl("Cell colour"), without);
         if let Some(picked) = picked {
             let ctx = ui.ctx().clone();
             self.change_the_table(&ctx, Chosen::CellColor(color_of(picked)));
@@ -116,9 +116,6 @@ impl App {
             Chosen::CellColor(_) | Chosen::LineColor(_) => "Colour",
             _ => "Write",
         };
-        if let Chosen::CellColor(Some(color)) | Chosen::LineColor(Some(color)) = chosen {
-            self.note_color_used(ctx, color);
-        }
         apply(&mut typing, chosen);
         self.show_words(id, step, &typing);
         if !ctx.input(|input| input.pointer.any_down()) {
@@ -127,11 +124,11 @@ impl App {
     }
 
     fn cell_color_menu(&self, typing: &Typing, ui: &mut Ui) -> Option<Chosen> {
-        let recent = self.offered_colors();
+        let legend = self.legend_colors();
         let mut chosen = None;
         ui.menu_button(tl("Cell colour"), |ui| {
             let now = typing.cell_color();
-            if let Some(picked) = color_menu(ui, now, &recent, Some(tl("No Colour"))) {
+            if let Some(picked) = color_menu(ui, now, &legend, Some(tl("No Colour"))) {
                 chosen = Some(Chosen::CellColor(color_of(picked)));
             }
         });
@@ -206,10 +203,10 @@ impl App {
                     }
                 }
             };
-        let recent = self.offered_colors();
+        let legend = self.legend_colors();
         ui.menu_button(tl("Border colour"), |ui| {
             let now = table.border_color();
-            if let Some(picked) = color_menu(ui, now, &recent, Some(tl("No Borders"))) {
+            if let Some(picked) = color_menu(ui, now, &legend, Some(tl("No Borders"))) {
                 chosen = Some(Chosen::LineColor(color_of(picked)));
             }
         });
@@ -272,9 +269,6 @@ impl App {
     }
 
     fn change_the_table(&mut self, ctx: &egui::Context, chosen: Chosen) {
-        if let Chosen::CellColor(Some(color)) | Chosen::LineColor(Some(color)) = chosen {
-            self.note_color_used(ctx, color);
-        }
         self.with_writing(ctx, |typing| apply(typing, chosen));
     }
 

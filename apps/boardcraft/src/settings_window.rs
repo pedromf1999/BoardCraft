@@ -163,9 +163,9 @@ impl App {
 
     fn color_field(&mut self, ui: &mut Ui, name: &str, color: fn(&mut Self) -> &mut Color) {
         ui.label(name);
-        let recent = self.settings.recent_colors.clone();
+        let legend = self.legend_colors();
         let now = *color(self);
-        if let Some(Picked::Color(new)) = color_button(ui, None, Some(now), &recent, name, None) {
+        if let Some(Picked::Color(new)) = color_button(ui, None, Some(now), &legend, name, None) {
             *color(self) = new;
         }
         ui.end_row();

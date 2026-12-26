@@ -98,7 +98,7 @@ aparece no outro.
 - **Ctrl+=** e **Ctrl+-** (ou **Ctrl** com **+** e **−**) aproximam e afastam
   o quadro. Com texto ou notas escolhidas, mudam o tamanho das letras.
 - **Espaço** volta a pegar na última ferramenta que usaste: um stamp, uma
-  linha, uma forma, o texto ou a pipeta. Outra vez, larga-a.
+  linha, uma forma ou o texto. Outra vez, larga-a.
 - Os botões e menus crescem e encolhem com a janela. Em **File → Settings →
   General** podes escolher um tamanho fixo.
 - **File → Settings** tem tudo o resto, em separadores: geral, quadro,
@@ -117,6 +117,12 @@ As duas estão no mesmo painel, à direita: as camadas em cima e a legenda em
 baixo. Arrasta a linha entre elas, ou a margem do painel, para mudar o
 tamanho; o programa lembra-se. Cada uma tem o seu botão na barra de
 ferramentas, e a que ficar sozinha ocupa o painel todo.
+
+## Cores
+
+Todos os botões de cor abrem a mesma paleta de 64 cores. As da legenda da
+página aparecem primeiro: ao passar o rato, vês o que cada uma quer dizer.
+Quando já há uma cor, em baixo escolhes a opacidade.
 
 ## Fazer um grupo
 

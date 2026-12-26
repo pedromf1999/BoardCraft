@@ -103,7 +103,6 @@
 	Same Height	Aceeași înălțime
 	Same Width	Aceeași lățime
 	Same Size	Aceeași dimensiune
-	Pick a Colour from the Board	Ia o culoare de pe tablă
 	Connect to AI…	Conectează la o IA…
 	Look for a New Version	Caută o versiune nouă
 	Shortcuts	Scurtături
@@ -214,7 +213,6 @@
 	Task	Listă de sarcini
 	Finished Tasks	Sarcini terminate
 	Stamps go on an element: click a picture, a note or a group.	Ștampilele se pun pe un element: dă clic pe o imagine, o notă sau un grup.
-	Picked {color}. It is copied too.	Ai luat {color}. Culoarea este și copiată.
 	Draw	Desenare
 	Move Line End	Mută
 	Stamp	Ștampilă
@@ -466,7 +464,6 @@ kind	Group	Grup
 	The update could not be started: {error}	Actualizarea nu a putut fi pornită: {error}
 	BoardCraft is now version {version}.	BoardCraft este acum la versiunea {version}.
 	The update was not installed. BoardCraft is as it was.	Actualizarea nu a fost instalată. BoardCraft este la fel ca înainte.
-	Used before	Folosite înainte
 	New Note	Notă
 	Write	Scriere
 	Text Colour	Culoarea textului

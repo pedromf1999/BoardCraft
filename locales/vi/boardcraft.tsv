@@ -103,7 +103,6 @@
 	Same Height	Cùng chiều cao
 	Same Width	Cùng chiều rộng
 	Same Size	Cùng kích thước
-	Pick a Colour from the Board	Lấy màu từ bảng
 	Connect to AI…	Kết nối với AI…
 	Look for a New Version	Tìm phiên bản mới
 	Shortcuts	Phím tắt
@@ -214,7 +213,6 @@
 	Task	Danh sách việc
 	Finished Tasks	Việc đã xong
 	Stamps go on an element: click a picture, a note or a group.	Con dấu đặt trên một phần tử: bấm vào ảnh, ghi chú hoặc nhóm.
-	Picked {color}. It is copied too.	Đã lấy màu {color}. Màu cũng đã được sao chép.
 	Draw	Vẽ
 	Move Line End	Di chuyển
 	Stamp	Con dấu
@@ -466,7 +464,6 @@ kind	Group	Nhóm
 	The update could not be started: {error}	Không thể bắt đầu cập nhật: {error}
 	BoardCraft is now version {version}.	BoardCraft hiện là phiên bản {version}.
 	The update was not installed. BoardCraft is as it was.	Bản cập nhật chưa được cài đặt. BoardCraft vẫn như cũ.
-	Used before	Đã dùng trước đây
 	New Note	Ghi chú
 	Write	Viết
 	Text Colour	Màu chữ

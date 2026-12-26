@@ -46,7 +46,6 @@ pub enum Tool {
         kind: String,
         words: String,
     },
-    PickColor,
     /// The next click writes in the words that are there.
     Text,
 }
@@ -1005,10 +1004,6 @@ impl App {
                 self.put_stamp(&scene, &kind, &words, mouse.on_board, sight);
                 return;
             }
-            Tool::PickColor => {
-                self.pick_color(ctx, mouse.at);
-                return;
-            }
             Tool::Text => {
                 self.edit_text_at(ctx, mouse, sight);
                 return;
@@ -1343,7 +1338,7 @@ impl App {
 
     fn cursor_at(&mut self, ctx: &egui::Context, mouse: &Mouse, sight: &Sight) -> CursorIcon {
         match &self.tool {
-            Tool::Draw(_) | Tool::PickColor => return CursorIcon::Crosshair,
+            Tool::Draw(_) => return CursorIcon::Crosshair,
             Tool::Stamp { .. } => return CursorIcon::None,
             Tool::Text => return CursorIcon::Text,
             Tool::Select => {}

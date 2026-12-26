@@ -2,16 +2,16 @@
 
 use std::sync::Arc;
 
-use board_core::board::{Color, Item};
+use board_core::board::Item;
 use board_core::geom::{Point, Rect, Transform};
 use board_core::hit;
 use board_core::ops::{self, Handle};
 use board_core::scene::{Look, Scene};
-use eframe::egui::{self, CursorIcon, Pos2};
+use eframe::egui::{self, CursorIcon};
 
 use super::{Cropping, Drag, Mouse, holds};
 use crate::app::App;
-use crate::language::{fill, tl};
+use crate::language::tl;
 use crate::sight::Sight;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -378,43 +378,6 @@ impl App {
             edit.add(item)
         });
         self.last_stamp = Some(id);
-    }
-
-    /// Asks for a picture of the window, and takes the colour from it.
-    pub(super) fn pick_color(&mut self, ctx: &egui::Context, at: Pos2) {
-        self.tool = super::Tool::Select;
-        let (sender, picked) = std::sync::mpsc::channel();
-        self.picked_color = Some(picked);
-        let pixels = ctx.pixels_per_point();
-        let window = ctx.clone();
-        ctx.request_screenshot(move |image| {
-            let x = (at.x * pixels) as usize;
-            let y = (at.y * pixels) as usize;
-            let [width, height] = image.size;
-            if x < width && y < height {
-                let [r, g, b, _] = image.pixels[y * width + x].to_array();
-                let _ = sender.send(Color([r, g, b, 255]));
-            }
-            window.request_repaint();
-        });
-        ctx.request_repaint();
-    }
-
-    pub fn take_picked_color(&mut self) {
-        let Some(picked) = &self.picked_color else {
-            return;
-        };
-        if let Ok(color) = picked.try_recv() {
-            self.picked_color = None;
-            self.settings.used_color(color);
-            self.settings_changed = true;
-            self.color_chosen(color);
-            self.clipboard.set_text(&color.to_hex());
-            self.say(&fill(
-                "Picked {color}. It is copied too.",
-                &[("color", &color.to_hex())],
-            ));
-        }
     }
 
     /// Shows the whole of a picture, to choose which part of it to keep.

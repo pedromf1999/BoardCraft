@@ -103,7 +103,6 @@
 	Same Height	高さを揃える
 	Same Width	幅を揃える
 	Same Size	サイズを揃える
-	Pick a Colour from the Board	ボードから色を取る
 	Connect to AI…	AI に接続…
 	Look for a New Version	新しいバージョンを探す
 	Shortcuts	ショートカット
@@ -214,7 +213,6 @@
 	Task	タスク
 	Finished Tasks	完了したタスク
 	Stamps go on an element: click a picture, a note or a group.	スタンプは要素の上に押します。画像、メモ、グループをクリックしてください。
-	Picked {color}. It is copied too.	{color} を取りました。コピーもしました。
 	Draw	描画
 	Move Line End	移動
 	Stamp	スタンプ
@@ -466,7 +464,6 @@ kind	Group	グループ
 	The update could not be started: {error}	アップデートを開始できませんでした: {error}
 	BoardCraft is now version {version}.	BoardCraft はバージョン {version} になりました。
 	The update was not installed. BoardCraft is as it was.	アップデートはインストールされませんでした。BoardCraft は元のままです。
-	Used before	使用済み
 	New Note	メモ
 	Write	書く
 	Text Colour	文字の色

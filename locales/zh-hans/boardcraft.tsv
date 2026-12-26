@@ -103,7 +103,6 @@
 	Same Height	高度相同
 	Same Width	宽度相同
 	Same Size	大小相同
-	Pick a Colour from the Board	从画板取色
 	Connect to AI…	连接 AI…
 	Look for a New Version	查找新版本
 	Shortcuts	快捷键
@@ -214,7 +213,6 @@
 	Task	任务
 	Finished Tasks	已完成的任务
 	Stamps go on an element: click a picture, a note or a group.	图章要盖在元素上：请单击图片、便笺或组。
-	Picked {color}. It is copied too.	已取色 {color}，并已复制。
 	Draw	绘制
 	Move Line End	移动
 	Stamp	图章
@@ -466,7 +464,6 @@ kind	Group	组
 	The update could not be started: {error}	无法开始更新：{error}
 	BoardCraft is now version {version}.	BoardCraft 现在是版本 {version}。
 	The update was not installed. BoardCraft is as it was.	更新没有安装，BoardCraft 保持原样。
-	Used before	以前用过
 	New Note	便笺
 	Write	书写
 	Text Colour	文字颜色

@@ -103,7 +103,6 @@
 	Same Height	Еднаква височина
 	Same Width	Еднаква ширина
 	Same Size	Еднакъв размер
-	Pick a Colour from the Board	Вземане на цвят от дъската
 	Connect to AI…	Свързване с ИИ…
 	Look for a New Version	Търсене на нова версия
 	Shortcuts	Клавишни комбинации
@@ -214,7 +213,6 @@
 	Task	Задача
 	Finished Tasks	Завършени задачи
 	Stamps go on an element: click a picture, a note or a group.	Печатите се поставят върху елемент: щракнете върху изображение, бележка или група.
-	Picked {color}. It is copied too.	Взет е цвят {color}. Той е и копиран.
 	Draw	Рисуване
 	Move Line End	Преместване
 	Stamp	Печат
@@ -466,7 +464,6 @@ kind	Group	Група
 	The update could not be started: {error}	Обновяването не можа да започне: {error}
 	BoardCraft is now version {version}.	BoardCraft вече е версия {version}.
 	The update was not installed. BoardCraft is as it was.	Обновяването не беше инсталирано. BoardCraft е както преди.
-	Used before	Вече използвани
 	New Note	Бележка
 	Write	Писане
 	Text Colour	Цвят на текста

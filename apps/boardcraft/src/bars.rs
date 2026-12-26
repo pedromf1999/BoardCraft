@@ -377,11 +377,11 @@ impl App {
                                     ui.close();
                                 }
                                 ui.menu_button(tl("Tab Colour"), |ui| {
-                                    let recent = &self.offered_colors();
+                                    let legend = &self.legend_colors();
                                     let picked = crate::widgets::color_menu(
                                         ui,
                                         color,
-                                        recent,
+                                        legend,
                                         Some(tl("No Colour")),
                                     );
                                     if let Some(picked) = picked {
@@ -562,10 +562,6 @@ impl App {
             } else {
                 self.panels.bars.strip = Some(Strip::Stamps);
             }
-        }
-        let picks = self.tool == Tool::PickColor;
-        if icon_button(ui, Icon::PickColor, picks, &self.hint(Command::PickColor)).clicked() {
-            run = Some(Command::PickColor);
         }
         divider(ui);
         for (icon, command) in [
@@ -759,26 +755,18 @@ impl App {
             }
         }
         divider(ui);
-        let recent = self.offered_colors();
+        let legend = self.legend_colors();
         let now = Some(self.settings.line_color);
         if let Some(Picked::Color(color)) =
-            color_button(ui, None, now, &recent, tl("Line colour"), None)
+            color_button(ui, None, now, &legend, tl("Line colour"), None)
         {
             self.settings.line_color = color;
-            self.note_color_used(ui.ctx(), color);
+            self.settings_changed = true;
         }
         let mut width = self.settings.line_width;
         if width_field(ui, &mut width) {
             self.settings.line_width = width;
             self.settings_changed = true;
-        }
-    }
-
-    /// Remembers a colour once the mouse lets go of the picker.
-    pub fn note_color_used(&mut self, ctx: &egui::Context, color: Color) {
-        self.settings_changed = true;
-        if !ctx.input(|input| input.pointer.any_down()) {
-            self.settings.used_color(color);
         }
     }
 
@@ -1147,7 +1135,7 @@ impl App {
                 *run = Some(command);
             }
         }
-        let recent = self.offered_colors();
+        let legend = self.legend_colors();
         let mut ink = None;
         let mut behind = None;
         if let Some(typing) = self.typing_now() {
@@ -1155,10 +1143,10 @@ impl App {
             ink = look.color;
             behind = look.background;
         }
-        match color_button(ui, Some(Icon::Ink), ink, &recent, tl("Text colour"), None) {
+        match color_button(ui, Some(Icon::Ink), ink, &legend, tl("Text colour"), None) {
             Some(Picked::Color(color)) => {
                 self.color_words(&ctx, color);
-                self.note_color_used(ui.ctx(), color);
+                self.settings_changed = true;
             }
             Some(Picked::None) | None => {}
         }
@@ -1167,13 +1155,13 @@ impl App {
             ui,
             Some(Icon::Highlight),
             behind,
-            &recent,
+            &legend,
             tl("Highlight"),
             without,
         ) {
             Some(Picked::Color(color)) => {
                 self.highlight_words(&ctx, Some(color));
-                self.note_color_used(ui.ctx(), color);
+                self.settings_changed = true;
             }
             Some(Picked::None) => self.highlight_words(&ctx, None),
             None => {}
@@ -1269,9 +1257,9 @@ impl App {
     }
 
     fn title_color(&mut self, ui: &mut Ui, ids: &[i64], now: Option<Color>) {
-        let recent = self.offered_colors();
+        let legend = self.legend_colors();
         let without = Some(tl("Like the Rest"));
-        let picked = color_button(ui, None, now, &recent, tl("Title colour"), without);
+        let picked = color_button(ui, None, now, &legend, tl("Title colour"), without);
         if let Some(picked) = picked {
             let value = match picked {
                 Picked::Color(color) => color.to_json(),
@@ -1311,9 +1299,9 @@ impl App {
     fn element_color(&mut self, ui: &mut Ui, ids: &[i64], key: &'static str, hint: &str) {
         let board = self.doc.editor.board();
         let now = ids.first().and_then(|id| board.item(*id)?.color(key));
-        let recent = self.offered_colors();
+        let legend = self.legend_colors();
         let without = (key == "outline_color").then_some(tl("No Outline"));
-        match color_button(ui, None, now, &recent, hint, without) {
+        match color_button(ui, None, now, &legend, hint, without) {
             Some(Picked::Color(color)) => {
                 match key {
                     "box_color" if !self.chosen_of("text").is_empty() => {
@@ -1326,38 +1314,13 @@ impl App {
                 if key == "outline_color" {
                     self.show_outlines(ids);
                 }
-                self.note_color_used(ui.ctx(), color);
+                self.settings_changed = true;
             }
             Some(Picked::None) => {
                 self.set_on(ids, "No Outline", "outline_width", 0.into());
             }
             None => {}
         }
-    }
-
-    /// A colour from the board goes to everything chosen.
-    pub fn color_chosen(&mut self, color: Color) {
-        if let Some((key, _)) = self.naming_color() {
-            self.dress_naming(key, color.to_json());
-            return;
-        }
-        let ids = self.doc.editor.selection().to_vec();
-        if ids.is_empty() {
-            return;
-        }
-        self.doc.editor.change("Colour", |edit| {
-            for id in ops::outermost(edit.board(), &ids) {
-                edit.update(id, |item| {
-                    let key = match item.kind.as_str() {
-                        "text" | "group" => "box_color",
-                        "draw" => "color",
-                        "pixmap" => "caption_color",
-                        _ => return,
-                    };
-                    ops::set_value(item, key, color.to_json());
-                });
-            }
-        });
     }
 }
 

@@ -103,7 +103,6 @@
 	Same Height	समान ऊँचाई
 	Same Width	समान चौड़ाई
 	Same Size	समान आकार
-	Pick a Colour from the Board	बोर्ड से रंग लें
 	Connect to AI…	AI से जोड़ें…
 	Look for a New Version	नया संस्करण खोजें
 	Shortcuts	शॉर्टकट
@@ -214,7 +213,6 @@
 	Task	कार्य सूची
 	Finished Tasks	पूरे हुए कार्य
 	Stamps go on an element: click a picture, a note or a group.	मुहर किसी तत्व पर लगती है: चित्र, नोट या समूह पर क्लिक करें।
-	Picked {color}. It is copied too.	{color} लिया गया। यह कॉपी भी हो गया है।
 	Draw	ड्रॉ
 	Move Line End	खिसकाएँ
 	Stamp	मुहर
@@ -466,7 +464,6 @@ kind	Group	समूह
 	The update could not be started: {error}	अपडेट शुरू नहीं हो सका: {error}
 	BoardCraft is now version {version}.	BoardCraft अब संस्करण {version} है।
 	The update was not installed. BoardCraft is as it was.	अपडेट इंस्टॉल नहीं हुआ। BoardCraft पहले जैसा ही है।
-	Used before	पहले इस्तेमाल किए गए
 	New Note	नोट
 	Write	लिखें
 	Text Colour	पाठ का रंग

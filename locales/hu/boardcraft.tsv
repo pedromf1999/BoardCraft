@@ -103,7 +103,6 @@
 	Same Height	Azonos magasság
 	Same Width	Azonos szélesség
 	Same Size	Azonos méret
-	Pick a Colour from the Board	Szín felvétele a tábláról
 	Connect to AI…	Kapcsolódás AI-hoz…
 	Look for a New Version	Új verzió keresése
 	Shortcuts	Gyorsbillentyűk
@@ -214,7 +213,6 @@
 	Task	Feladat
 	Finished Tasks	Kész feladatok
 	Stamps go on an element: click a picture, a note or a group.	A bélyegző elemre kerül: kattints egy képre, jegyzetre vagy csoportra.
-	Picked {color}. It is copied too.	Felvett szín: {color}. A vágólapra is került.
 	Draw	Rajzolás
 	Move Line End	Mozgatás
 	Stamp	Bélyegző
@@ -466,7 +464,6 @@ kind	Group	Csoport
 	The update could not be started: {error}	A frissítést nem sikerült elindítani: {error}
 	BoardCraft is now version {version}.	A BoardCraft mostantól {version} verziójú.
 	The update was not installed. BoardCraft is as it was.	A frissítés nem lett telepítve. A BoardCraft változatlan.
-	Used before	Korábban használt
 	New Note	Jegyzet
 	Write	Írás
 	Text Colour	Szöveg színe

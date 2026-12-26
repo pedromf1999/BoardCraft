@@ -20,7 +20,7 @@ use crate::language::{fill, tl};
 use crate::questions::After;
 use crate::search::{Search, name_of};
 use crate::theme::{self, ACCENT, FAINT, INK};
-use crate::widgets::{Picked, button_side, color_button, icon_button};
+use crate::widgets::{Picked, button_side, color_button, icon_button, palette};
 
 const ROW: f32 = 24.0;
 
@@ -152,18 +152,17 @@ impl App {
         }
     }
 
-    /// The colours to choose from first: those of the legend, which mean
-    /// something here, and the last ones used.
-    pub fn offered_colors(&self) -> Vec<Color> {
+    /// The colours that mean something on this page. They are offered first
+    /// wherever a colour is chosen.
+    pub fn legend_colors(&self) -> Vec<LegendEntry> {
         let page = &self.doc.editor.board().pages[self.doc.editor.page()];
-        let mut colors: Vec<Color> = Vec::new();
-        let legend = page.legend.iter().map(|entry| entry.color);
-        for color in legend.chain(self.settings.recent_colors.iter().copied()) {
-            if !colors.contains(&color) {
-                colors.push(color);
+        let mut entries: Vec<LegendEntry> = Vec::new();
+        for entry in &page.legend {
+            if entries.iter().all(|other| other.color != entry.color) {
+                entries.push(entry.clone());
             }
         }
-        colors
+        entries
     }
 
     fn legend(&mut self, ui: &mut Ui) {
@@ -171,7 +170,6 @@ impl App {
         let page = self.doc.editor.page();
         let entries = self.doc.editor.board().pages[page].legend.clone();
         let mut new = None;
-        let recent = self.settings.recent_colors.clone();
         if entries.is_empty() {
             ui.label(RichText::new(tl("Say what the colours of this board mean.")).color(FAINT));
         }
@@ -180,7 +178,7 @@ impl App {
             for (at, entry) in entries.iter().enumerate() {
                 ui.horizontal(|ui| {
                     let now = Some(entry.color);
-                    let picked = color_button(ui, None, now, &recent, tl("Colour"), None);
+                    let picked = color_button(ui, None, now, &[], tl("Colour"), None);
                     if let Some(Picked::Color(color)) = picked {
                         let mut entries = entries.clone();
                         entries[at].color = color;
@@ -220,10 +218,10 @@ impl App {
             }
             if ui.button(tl("Add a Colour")).clicked() {
                 let mut entries = entries.clone();
-                let color = recent.iter().copied();
-                let color = color.chain([Color([74, 144, 226, 255]), Color([111, 207, 125, 255])]);
                 let unused = |color: &Color| entries.iter().all(|entry| entry.color != *color);
-                let color = color.into_iter().find(unused);
+                // One in the middle of each row of shades is easy to tell apart.
+                let mut strong = palette().skip(7).step_by(5);
+                let color = strong.find(unused);
                 entries.push(LegendEntry {
                     color: color.unwrap_or(self.settings.line_color),
                     text: String::new(),
@@ -587,7 +585,6 @@ impl App {
             Command::Gray,
             Command::FlipHorizontal,
             Command::FlipVertical,
-            Command::PickColor,
             Command::ToTop,
             Command::ToBottom,
             Command::SnapToGrid,

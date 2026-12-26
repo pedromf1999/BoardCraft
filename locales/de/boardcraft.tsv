@@ -103,7 +103,6 @@
 	Same Height	Gleiche Höhe
 	Same Width	Gleiche Breite
 	Same Size	Gleiche Größe
-	Pick a Colour from the Board	Farbe vom Board aufnehmen
 	Connect to AI…	Mit KI verbinden…
 	Look for a New Version	Nach neuer Version suchen
 	Shortcuts	Tastenkürzel
@@ -214,7 +213,6 @@
 	Task	Aufgabe
 	Finished Tasks	Erledigte Aufgaben
 	Stamps go on an element: click a picture, a note or a group.	Stempel gehören auf ein Element: Klicke auf ein Bild, eine Notiz oder eine Gruppe.
-	Picked {color}. It is copied too.	{color} aufgenommen. Die Farbe ist auch kopiert.
 	Draw	Zeichnen
 	Move Line End	Verschieben
 	Stamp	Stempel
@@ -466,7 +464,6 @@ kind	Group	Gruppe
 	The update could not be started: {error}	Die Aktualisierung konnte nicht gestartet werden: {error}
 	BoardCraft is now version {version}.	BoardCraft ist jetzt Version {version}.
 	The update was not installed. BoardCraft is as it was.	Die Aktualisierung wurde nicht installiert. BoardCraft ist unverändert.
-	Used before	Zuletzt benutzt
 	New Note	Notiz
 	Write	Schreiben
 	Text Colour	Textfarbe

@@ -51,7 +51,6 @@ pub struct Settings {
     pub note_color: Color,
     pub line_color: Color,
     pub line_width: f64,
-    pub recent_colors: Vec<Color>,
     pub link_previews: bool,
     /// Underline words that are not known, while a note is written.
     pub spelling: bool,
@@ -143,7 +142,6 @@ impl Default for Settings {
             note_color: Color([52, 52, 52, 255]),
             line_color: Color([235, 87, 87, 255]),
             line_width: 4.0,
-            recent_colors: Vec::new(),
             link_previews: true,
             spelling: true,
             corrects_slips: true,
@@ -256,13 +254,6 @@ impl Settings {
         read!(note_color, Color::from_json);
         read!(line_color, Color::from_json);
         read!(line_width, between(0.5, 100.0));
-        read!(recent_colors, |value| Some(
-            value
-                .as_array()?
-                .iter()
-                .filter_map(Color::from_json)
-                .collect()
-        ));
         read!(link_previews, Value::as_bool);
         read!(spelling, Value::as_bool);
         read!(corrects_slips, Value::as_bool);
@@ -299,7 +290,6 @@ impl Settings {
     }
 
     fn to_map(&self) -> Map<String, Value> {
-        let colors: Vec<Value> = self.recent_colors.iter().map(|c| c.to_json()).collect();
         let recent: Vec<Value> = self
             .recent
             .iter()
@@ -337,7 +327,6 @@ impl Settings {
             "note_color": self.note_color.to_json(),
             "line_color": self.line_color.to_json(),
             "line_width": self.line_width,
-            "recent_colors": colors,
             "link_previews": self.link_previews,
             "spelling": self.spelling,
             "corrects_slips": self.corrects_slips,
@@ -386,7 +375,6 @@ impl Settings {
         let mut new = Self::default();
         let Some(tab) = only else {
             new.recent = std::mem::take(&mut self.recent);
-            new.recent_colors = std::mem::take(&mut self.recent_colors);
             new.extra = std::mem::take(&mut self.extra);
             new.file = self.file.take();
             *self = new;
@@ -434,12 +422,6 @@ impl Settings {
         self.recent.insert(0, path.to_owned());
         self.recent.truncate(RECENT_BOARDS);
     }
-
-    pub fn used_color(&mut self, color: Color) {
-        self.recent_colors.retain(|other| *other != color);
-        self.recent_colors.insert(0, color);
-        self.recent_colors.truncate(10);
-    }
 }
 
 #[cfg(test)]
@@ -485,7 +467,6 @@ mod tests {
             ..Settings::default()
         };
         settings.opened(Path::new("a.bcraft"));
-        settings.used_color(Color([1, 2, 3, 255]));
         settings.extra.insert("newer".to_owned(), json!([1]));
 
         let mut one = settings.clone();
@@ -505,7 +486,6 @@ mod tests {
         settings.reset(None);
         assert_eq!(one, settings);
         assert_eq!(settings.recent.len(), 1);
-        assert_eq!(settings.recent_colors.len(), 1);
         assert_eq!(settings.extra.len(), 1);
     }
 

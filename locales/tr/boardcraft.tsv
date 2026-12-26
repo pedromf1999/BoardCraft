@@ -103,7 +103,6 @@
 	Same Height	Aynı Yükseklik
 	Same Width	Aynı Genişlik
 	Same Size	Aynı Boyut
-	Pick a Colour from the Board	Panodan Renk Al
 	Connect to AI…	Yapay Zekâya Bağlan…
 	Look for a New Version	Yeni sürüm ara
 	Shortcuts	Kısayollar
@@ -214,7 +213,6 @@
 	Task	Görev
 	Finished Tasks	Biten görevler
 	Stamps go on an element: click a picture, a note or a group.	Damga bir öğenin üzerine konur: bir resme, nota veya gruba tıkla.
-	Picked {color}. It is copied too.	{color} alındı. Renk kopyalandı da.
 	Draw	Çiz
 	Move Line End	Taşı
 	Stamp	Damga
@@ -466,7 +464,6 @@ kind	Group	Grup
 	The update could not be started: {error}	Güncelleme başlatılamadı: {error}
 	BoardCraft is now version {version}.	BoardCraft artık {version} sürümünde.
 	The update was not installed. BoardCraft is as it was.	Güncelleme kurulmadı. BoardCraft olduğu gibi kaldı.
-	Used before	Önceden kullanılanlar
 	New Note	Not
 	Write	Yaz
 	Text Colour	Metin rengi

@@ -103,7 +103,6 @@
 	Same Height	Misma altura
 	Same Width	Misma anchura
 	Same Size	Mismo tamaño
-	Pick a Colour from the Board	Tomar un color del tablero
 	Connect to AI…	Conectar con una IA…
 	Look for a New Version	Buscar una versión nueva
 	Shortcuts	Atajos
@@ -214,7 +213,6 @@
 	Task	Tarea
 	Finished Tasks	Tareas terminadas
 	Stamps go on an element: click a picture, a note or a group.	Los sellos van sobre un elemento: haz clic en una imagen, una nota o un grupo.
-	Picked {color}. It is copied too.	Color {color} elegido. También se ha copiado.
 	Draw	Dibujar
 	Move Line End	Mover
 	Stamp	Sello
@@ -466,7 +464,6 @@ kind	Group	Grupo
 	The update could not be started: {error}	No se pudo iniciar la actualización: {error}
 	BoardCraft is now version {version}.	BoardCraft ya es la versión {version}.
 	The update was not installed. BoardCraft is as it was.	La actualización no se instaló. BoardCraft sigue como estaba.
-	Used before	Ya usados
 	New Note	Nota
 	Write	Escribir
 	Text Colour	Color del texto

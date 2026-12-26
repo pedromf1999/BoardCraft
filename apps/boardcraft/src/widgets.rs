@@ -1,6 +1,6 @@
 //! Small pieces that bars and panels are made of.
 
-use board_core::board::Color;
+use board_core::board::{Color, LegendEntry};
 use eframe::egui::{
     self, Color32, CornerRadius, Popup, PopupCloseBehavior, Rect, Response, RichText, Sense,
     Stroke, StrokeKind, Ui, Vec2, vec2,
@@ -17,27 +17,33 @@ pub fn button_side(ui: &Ui) -> f32 {
     if is_large { 38.0 } else { 28.0 }
 }
 
-/// The colours that are always offered.
-const PALETTE: [Color; 18] = [
-    Color([255, 255, 255, 255]),
-    Color([190, 190, 190, 255]),
-    Color([120, 120, 120, 255]),
-    Color([52, 52, 52, 255]),
-    Color([30, 30, 30, 255]),
-    Color([0, 0, 0, 255]),
-    Color([235, 87, 87, 255]),
-    Color([242, 153, 74, 255]),
-    Color([242, 201, 76, 255]),
-    Color([111, 207, 125, 255]),
-    Color([47, 158, 143, 255]),
-    Color([74, 144, 226, 255]),
-    Color([120, 50, 50, 255]),
-    Color([128, 82, 38, 255]),
-    Color([117, 98, 32, 255]),
-    Color([45, 96, 58, 255]),
-    Color([35, 66, 110, 255]),
-    Color([92, 58, 122, 255]),
+/// The colours that are offered: Jehkoba64, by Jehkoba. Each row goes from
+/// light to dark, and is a column in the menu.
+#[rustfmt::skip]
+const PALETTE: [u32; 64] = [
+    0x000000, 0xfabbaf, 0xeb758f, 0xd94c8e, 0xb32d7d,
+    0xfa9891, 0xff7070, 0xf53141, 0xc40c2e, 0x852264,
+    0xfaa032, 0xf58122, 0xf2621f, 0xdb4b16, 0x9e4c4c,
+    0xfad937, 0xffb938, 0xe69b22, 0xcc8029, 0xad6a45,
+    0xccc73d, 0xb3b02d, 0x989c27, 0x8c8024, 0x7a5e37,
+    0x94bf30, 0x55b33b, 0x179c43, 0x068051, 0x116061,
+    0xa0eba8, 0x7ccf9a, 0x5cb888, 0x3da17e, 0x20806c,
+    0x49c2f2, 0x25acf5, 0x1793e6, 0x1c75bd, 0x195ba6,
+    0xae88e3, 0x7e7ef2, 0x586ac4, 0x3553a6, 0x243966,
+    0xe29bfa, 0xca7ef2, 0xa35dd9, 0x773bbf, 0x4e278c,
+    0xb58c7f, 0x9e7767, 0x875d58, 0x6e4250, 0x472e3e,
+    0xa69a9c, 0x807980, 0x696570, 0x495169, 0x0d2140,
+    0x050e1a, 0xd9a798, 0xc4bbb3, 0xf2f2da,
 ];
+const SHADES: usize = 5;
+
+/// The colours that can be chosen everywhere.
+pub fn palette() -> impl Iterator<Item = Color> {
+    PALETTE.into_iter().map(|color| {
+        let [_, r, g, b] = color.to_be_bytes();
+        Color([r, g, b, 255])
+    })
+}
 
 pub fn icon_button(ui: &mut Ui, icon: Icon, is_on: bool, hint: &str) -> Response {
     let (area, response) = ui.allocate_exact_size(Vec2::splat(button_side(ui)), Sense::click());
@@ -144,7 +150,7 @@ pub fn color_button(
     ui: &mut Ui,
     icon: Option<Icon>,
     now: Option<Color>,
-    recent: &[Color],
+    legend: &[LegendEntry],
     hint: &str,
     without: Option<&str>,
 ) -> Option<Picked> {
@@ -167,7 +173,7 @@ pub fn color_button(
     Popup::menu(&response)
         .close_behavior(PopupCloseBehavior::CloseOnClickOutside)
         .show(|ui| {
-            picked = color_menu(ui, now, recent, without);
+            picked = color_menu(ui, now, legend, without);
         });
     picked
 }
@@ -175,29 +181,44 @@ pub fn color_button(
 pub fn color_menu(
     ui: &mut Ui,
     now: Option<Color>,
-    recent: &[Color],
+    legend: &[LegendEntry],
     without: Option<&str>,
 ) -> Option<Picked> {
     let mut picked = None;
     ui.spacing_mut().item_spacing = Vec2::splat(3.0);
-    let mut row = |ui: &mut Ui, colors: &[Color]| {
-        ui.horizontal(|ui| {
-            for color in colors {
-                let hint = color.to_hex();
-                if swatch(ui, Some(*color), 26.0).on_hover_text(hint).clicked() {
-                    picked = Some(Picked::Color(*color));
+    let is_now = |color: Color| now.is_some_and(|now| now.0[..3] == color.0[..3]);
+    let mut choice = |ui: &mut Ui, color: Color, hint: &str| {
+        let button = swatch(ui, Some(color), 24.0).on_hover_text(hint);
+        if is_now(color) {
+            let ring = Stroke::new(2.0, Color32::WHITE);
+            let around = button.rect.shrink(1.0);
+            ui.painter()
+                .rect_stroke(around, 5.0, ring, StrokeKind::Inside);
+        }
+        if button.clicked() {
+            picked = Some(Picked::Color(with_opacity_of(color, now)));
+        }
+    };
+    if !legend.is_empty() {
+        ui.label(RichText::new(tl("Legend")).small().color(FAINT));
+        for entries in legend.chunks(PALETTE.len().div_ceil(SHADES)) {
+            ui.horizontal(|ui| {
+                for entry in entries {
+                    let meaning = entry.text.trim();
+                    let hex = entry.color.to_hex();
+                    let hint = if meaning.is_empty() { &hex } else { meaning };
+                    choice(ui, entry.color, hint);
                 }
+            });
+        }
+        ui.add_space(4.0);
+    }
+    for shade in 0..SHADES {
+        ui.horizontal(|ui| {
+            for color in palette().skip(shade).step_by(SHADES) {
+                choice(ui, color, &color.to_hex());
             }
         });
-    };
-    for colors in PALETTE.chunks(6) {
-        row(ui, colors);
-    }
-    if !recent.is_empty() {
-        ui.label(RichText::new(tl("Used before")).small().color(FAINT));
-        for colors in recent.chunks(6) {
-            row(ui, colors);
-        }
     }
     if let Some(without) = without
         && ui.button(without).clicked()
@@ -208,13 +229,44 @@ pub fn color_menu(
         ui.close();
         return picked;
     }
+    let Color([r, g, b, opacity]) = now?;
     ui.add_space(4.0);
-    let mut color = color32(now.unwrap_or(Color::WHITE));
-    ui.spacing_mut().slider_width = 156.0;
-    let opacity = egui::color_picker::Alpha::OnlyBlend;
-    if egui::color_picker::color_picker_color32(ui, &mut color, opacity) {
-        let [r, g, b, a] = color.to_srgba_unmultiplied();
-        return Some(Picked::Color(Color([r, g, b, a])));
+    let mut percent = f32::from(opacity) / 2.55;
+    let slider = egui::Slider::new(&mut percent, 0.0..=100.0);
+    let slider = slider.fixed_decimals(0).suffix("%").text(tl("Opacity"));
+    if ui.add(slider).changed() {
+        let opacity = (percent * 2.55).round() as u8;
+        return Some(Picked::Color(Color([r, g, b, opacity])));
     }
     None
+}
+
+/// Another colour lets through as much as the last one did, unless nothing
+/// could be seen of it.
+fn with_opacity_of(color: Color, now: Option<Color>) -> Color {
+    let Color([r, g, b, opacity]) = color;
+    match now {
+        Some(Color([.., now])) if now > 0 => Color([r, g, b, now]),
+        _ => Color([r, g, b, opacity]),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_new_colour_keeps_the_opacity() {
+        let red = Color([200, 0, 0, 255]);
+        let clear = |opacity| Some(Color([1, 2, 3, opacity]));
+        assert_eq!(with_opacity_of(red, clear(40)), Color([200, 0, 0, 40]));
+        assert_eq!(with_opacity_of(red, clear(0)), red);
+        assert_eq!(with_opacity_of(red, None), red);
+    }
+
+    #[test]
+    fn no_colour_is_offered_twice() {
+        let colors: std::collections::HashSet<_> = palette().map(|color| color.0).collect();
+        assert_eq!(colors.len(), PALETTE.len());
+    }
 }

@@ -103,7 +103,6 @@
 	Same Height	같은 높이
 	Same Width	같은 너비
 	Same Size	같은 크기
-	Pick a Colour from the Board	보드에서 색 가져오기
 	Connect to AI…	AI에 연결…
 	Look for a New Version	새 버전 찾기
 	Shortcuts	단축키
@@ -214,7 +213,6 @@
 	Task	할 일 목록
 	Finished Tasks	완료한 할 일
 	Stamps go on an element: click a picture, a note or a group.	도장은 요소 위에 찍습니다. 이미지, 메모 또는 그룹을 클릭하세요.
-	Picked {color}. It is copied too.	{color} 색을 가져왔습니다. 복사도 되었습니다.
 	Draw	그리기
 	Move Line End	이동
 	Stamp	도장
@@ -466,7 +464,6 @@ kind	Group	그룹
 	The update could not be started: {error}	업데이트를 시작할 수 없습니다: {error}
 	BoardCraft is now version {version}.	이제 BoardCraft 버전은 {version}입니다.
 	The update was not installed. BoardCraft is as it was.	업데이트가 설치되지 않았습니다. BoardCraft는 이전 그대로입니다.
-	Used before	전에 사용함
 	New Note	메모
 	Write	쓰기
 	Text Colour	글자 색

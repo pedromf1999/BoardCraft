@@ -103,7 +103,6 @@
 	Same Height	Stejná výška
 	Same Width	Stejná šířka
 	Same Size	Stejná velikost
-	Pick a Colour from the Board	Nabrat barvu z nástěnky
 	Connect to AI…	Připojit k AI…
 	Look for a New Version	Vyhledat novou verzi
 	Shortcuts	Zkratky
@@ -214,7 +213,6 @@
 	Task	Úloha
 	Finished Tasks	Dokončené úkoly
 	Stamps go on an element: click a picture, a note or a group.	Razítka patří na prvek: klikněte na obrázek, poznámku nebo skupinu.
-	Picked {color}. It is copied too.	Vybrána barva {color}. Je také zkopírovaná.
 	Draw	Kreslení
 	Move Line End	Přesunout
 	Stamp	Razítko
@@ -466,7 +464,6 @@ kind	Group	Skupina
 	The update could not be started: {error}	Aktualizaci se nepodařilo spustit: {error}
 	BoardCraft is now version {version}.	BoardCraft je nyní ve verzi {version}.
 	The update was not installed. BoardCraft is as it was.	Aktualizace se nenainstalovala. BoardCraft zůstal, jak byl.
-	Used before	Dříve použité
 	New Note	Poznámka
 	Write	Psát
 	Text Colour	Barva textu

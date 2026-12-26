@@ -103,7 +103,6 @@
 	Same Height	Samma höjd
 	Same Width	Samma bredd
 	Same Size	Samma storlek
-	Pick a Colour from the Board	Hämta en färg från tavlan
 	Connect to AI…	Anslut till AI…
 	Look for a New Version	Sök efter en ny version
 	Shortcuts	Kortkommandon
@@ -214,7 +213,6 @@
 	Task	Uppgiftslista
 	Finished Tasks	Klara uppgifter
 	Stamps go on an element: click a picture, a note or a group.	Stämplar sätts på ett element: klicka på en bild, en anteckning eller en grupp.
-	Picked {color}. It is copied too.	{color} hämtad. Den är också kopierad.
 	Draw	Rita
 	Move Line End	Flytta
 	Stamp	Stämpel
@@ -466,7 +464,6 @@ kind	Group	Grupp
 	The update could not be started: {error}	Uppdateringen kunde inte startas: {error}
 	BoardCraft is now version {version}.	BoardCraft är nu version {version}.
 	The update was not installed. BoardCraft is as it was.	Uppdateringen installerades inte. BoardCraft är som det var.
-	Used before	Använda förut
 	New Note	Anteckning
 	Write	Skriv
 	Text Colour	Textfärg

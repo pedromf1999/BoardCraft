@@ -103,7 +103,6 @@
 	Same Height	Zelfde hoogte
 	Same Width	Zelfde breedte
 	Same Size	Zelfde grootte
-	Pick a Colour from the Board	Kleur van het bord kiezen
 	Connect to AI…	Verbinden met AI…
 	Look for a New Version	Nieuwe versie zoeken
 	Shortcuts	Sneltoetsen
@@ -214,7 +213,6 @@
 	Task	Takenlijst
 	Finished Tasks	Voltooide taken
 	Stamps go on an element: click a picture, a note or a group.	Stempels horen op een element: klik op een afbeelding, een notitie of een groep.
-	Picked {color}. It is copied too.	{color} gekozen. De kleur is ook gekopieerd.
 	Draw	Tekenen
 	Move Line End	Verplaatsen
 	Stamp	Stempel
@@ -466,7 +464,6 @@ kind	Group	Groep
 	The update could not be started: {error}	De update kon niet worden gestart: {error}
 	BoardCraft is now version {version}.	BoardCraft is nu versie {version}.
 	The update was not installed. BoardCraft is as it was.	De update is niet geïnstalleerd. BoardCraft is zoals het was.
-	Used before	Eerder gebruikt
 	New Note	Notitie
 	Write	Schrijven
 	Text Colour	Tekstkleur

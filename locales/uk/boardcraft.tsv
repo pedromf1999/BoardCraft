@@ -103,7 +103,6 @@
 	Same Height	Однакова висота
 	Same Width	Однакова ширина
 	Same Size	Однаковий розмір
-	Pick a Colour from the Board	Узяти колір із дошки
 	Connect to AI…	Під’єднати до ШІ…
 	Look for a New Version	Знайти нову версію
 	Shortcuts	Сполучення клавіш
@@ -214,7 +213,6 @@
 	Task	Завдання
 	Finished Tasks	Виконані завдання
 	Stamps go on an element: click a picture, a note or a group.	Штамп ставлять на елемент: клацніть зображення, нотатку або групу.
-	Picked {color}. It is copied too.	Узято колір {color}. Його також скопійовано.
 	Draw	Малювати
 	Move Line End	Перемістити
 	Stamp	Штамп
@@ -466,7 +464,6 @@ kind	Group	Група
 	The update could not be started: {error}	Не вдалося почати оновлення: {error}
 	BoardCraft is now version {version}.	Тепер у вас BoardCraft версії {version}.
 	The update was not installed. BoardCraft is as it was.	Оновлення не встановлено. BoardCraft залишився таким, як був.
-	Used before	Уже використані
 	New Note	Нотатка
 	Write	Писати
 	Text Colour	Колір тексту

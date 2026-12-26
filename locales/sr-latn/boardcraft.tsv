@@ -103,7 +103,6 @@
 	Same Height	Ista visina
 	Same Width	Ista širina
 	Same Size	Ista veličina
-	Pick a Colour from the Board	Uzmi boju sa table
 	Connect to AI…	Poveži sa AI…
 	Look for a New Version	Potraži novu verziju
 	Shortcuts	Prečice
@@ -214,7 +213,6 @@
 	Task	Lista zadataka
 	Finished Tasks	Završeni zadaci
 	Stamps go on an element: click a picture, a note or a group.	Pečati idu na element: kliknite sliku, belešku ili grupu.
-	Picked {color}. It is copied too.	Uzeta je boja {color}. Takođe je kopirana.
 	Draw	Crtanje
 	Move Line End	Pomeri
 	Stamp	Pečat
@@ -466,7 +464,6 @@ kind	Group	Grupa
 	The update could not be started: {error}	Ažuriranje nije moguće pokrenuti: {error}
 	BoardCraft is now version {version}.	BoardCraft je sada verzija {version}.
 	The update was not installed. BoardCraft is as it was.	Ažuriranje nije instalirano. BoardCraft je ostao isti.
-	Used before	Već korišćeno
 	New Note	Beleška
 	Write	Piši
 	Text Colour	Boja teksta

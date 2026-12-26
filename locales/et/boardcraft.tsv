@@ -103,7 +103,6 @@
 	Same Height	Sama kõrgus
 	Same Width	Sama laius
 	Same Size	Sama suurus
-	Pick a Colour from the Board	Võta tahvlilt värv
 	Connect to AI…	Ühenda AI-ga…
 	Look for a New Version	Otsi uut versiooni
 	Shortcuts	Kiirklahvid
@@ -214,7 +213,6 @@
 	Task	Ülesannete loend
 	Finished Tasks	Tehtud ülesanded
 	Stamps go on an element: click a picture, a note or a group.	Tempel käib elemendi peale: klõpsa pildil, märkmel või rühmal.
-	Picked {color}. It is copied too.	Võetud värv {color}. See on ka kopeeritud.
 	Draw	Joonista
 	Move Line End	Liiguta
 	Stamp	Tempel
@@ -466,7 +464,6 @@ kind	Group	Rühm
 	The update could not be started: {error}	Uuendust ei saanud käivitada: {error}
 	BoardCraft is now version {version}.	BoardCraft on nüüd versioon {version}.
 	The update was not installed. BoardCraft is as it was.	Uuendust ei paigaldatud. BoardCraft on endine.
-	Used before	Varem kasutatud
 	New Note	Märge
 	Write	Kirjuta
 	Text Colour	Teksti värv
