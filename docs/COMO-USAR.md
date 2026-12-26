@@ -15,6 +15,26 @@ Há dois ficheiros, feitos por `packaging\windows\build.ps1` e deixados em
 Nenhum dos dois está assinado. Por isso, o Windows pode avisar que não
 conhece o programa.
 
+## Instalar no Mac
+
+Precisa do macOS 11 ou mais recente; serve para processadores Apple e Intel.
+
+1. Abre o `.dmg` e arrasta o BoardCraft para a pasta **Applications**.
+2. Abre-o. A app não está assinada, por isso o Mac recusa da primeira vez.
+3. Vai a **Definições do Sistema → Privacidade e segurança**, desce até ao
+   aviso sobre o BoardCraft e carrega em **Abrir mesmo assim**.
+
+Para abrir um quadro, usa **File → Open** ou arrasta-o para a janela. O
+duplo clique no ficheiro ainda não funciona. Onde aqui se diz **Ctrl**, no
+Mac é **Cmd**.
+
+## Instalar no Linux
+
+- **Ubuntu 22.04, Debian 12 ou mais recentes:** `sudo apt install ./boardcraft-…-linux-x64.deb`.
+- **Outros:** descompacta o `.tar.gz` e corre `boardcraft`, lá dentro.
+
+No Mac e no Linux, o leitor de música e o SpaceMouse não estão disponíveis.
+
 ## Antes de usar nos teus quadros
 
 O BoardCraft abre e grava também os `.blk`. Nesta primeira versão, trabalha

@@ -56,8 +56,8 @@ derivative work. The owner decided the following on 4 December 2026:
   - Make new ones, and record their provenance (ArtCraft rule 24).
   - One exception: the program's icon, the slanted "B". The owner drew it
     and gave it to BoardCraft too, on 22 December 2026.
-  - The note font (a Selawik copy) comes from Selawik's own source, under
-    its SIL Open Font License.
+  - The note font for Mac and Linux, Selawik, came from Selawik's own
+    release, under its SIL Open Font License.
 - **`docs/FILE-FORMAT.md` already describes the file format.** Reading or
   writing the same format is interoperability, not copying.
 - **Do not use** the ArtCraft name or logo as BoardCraft's own.
@@ -121,12 +121,12 @@ These are learned from Blackboard; the reasons are in the design document.
    positions, group boxes, fastened line ends, selection.
 6. **What is measured on screen stays the same size at any zoom:**
    handles, grid lines, snapping distance, pinned notes' buttons.
-7. **Notes must wrap identically on every OS.** The owner decided on
-   22 December 2026 that the letters need not be Blackboard's: they are to
-   be one font that goes with the program and is the same on every system.
-   Until that is done, notes use Segoe UI 9 pt at 96 dpi, which only
-   Windows has. The boards that exist were made with it, so measure on a
-   copy of the owner's real board what another font changes, and show the owner first.
+7. **Notes must wrap identically on every OS.** They use Segoe UI
+   9 pt at 96 dpi on Windows. Mac and Linux do not have it: there they use
+   Selawik (`assets/fonts`), whose letters are as wide. The owner decided
+   that on 26 December 2026. A test in `board-render/src/fonts.rs` holds
+   the rows of the sample; `compare_letters_on_a_board` compares the two on
+   a copy of a real board. Show the owner before changing either font.
 
 ## Working with the owner
 

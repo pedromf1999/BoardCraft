@@ -8,11 +8,12 @@ use board_core::geom::{Point, Rect, Transform};
 use board_core::layout::{Font, LINE_REACH, Laid};
 use board_core::scene::{Band, Look, Node, PictureLook, Rounded, STAMP_SIZE, Scene};
 use board_core::{scene, stamps};
+use egui::text::{LayoutJob, TextFormat};
 use egui::{Color32, Context, FontId, Galley, Mesh, Painter, Pos2, Shape, Stroke, pos2, vec2};
 use egui_wgpu::RenderState;
 
 use crate::camera::Camera;
-use crate::fonts::family;
+use crate::fonts::{family, slants};
 use crate::pictures::{Part, Pictures, Request, Seen, Shown};
 
 /// Elements smaller than this on the screen are not drawn.
@@ -793,7 +794,11 @@ impl Canvas<'_> {
         let kept = (size.log2() * 8.0).ceil() / 8.0;
         let kept = kept.exp2().min(LARGEST_LETTERS);
         let id = FontId::new(kept as f32, family(font));
-        let galley = self.painter.layout_no_wrap(text.to_owned(), id, color);
+        let mut look = TextFormat::simple(id, color);
+        look.italics = slants(font);
+        let mut job = LayoutJob::single_section(text.to_owned(), look);
+        job.wrap.max_width = f32::INFINITY;
+        let galley = self.painter.layout_job(job);
         let shrink = em / kept;
         let in_place = Transform {
             a: shrink,

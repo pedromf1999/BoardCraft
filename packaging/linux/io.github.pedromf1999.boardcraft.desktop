@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=BoardCraft
+Comment=Endless board for pictures and notes
+Comment[pt]=Quadro sem fim para imagens e notas
+Exec=boardcraft %f
+Icon=io.github.pedromf1999.boardcraft
+Terminal=false
+Categories=Graphics;Office;
+MimeType=application/x-boardcraft;
+StartupWMClass=io.github.pedromf1999.boardcraft

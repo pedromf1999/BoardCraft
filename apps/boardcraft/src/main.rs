@@ -159,6 +159,8 @@ fn main() -> eframe::Result {
     let native = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title(APP_NAME)
+            // How Linux finds its icon: the name of its .desktop file.
+            .with_app_id("io.github.pedromf1999.boardcraft")
             .with_icon(icon())
             .with_inner_size([1280.0, 800.0])
             .with_min_inner_size([480.0, 320.0]),

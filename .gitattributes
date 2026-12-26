@@ -3,3 +3,6 @@
 *.png binary
 # Exactly as published.
 assets/spelling/** -text
+*.ttf binary
+# With its own licence, exactly as published.
+assets/fonts/** -text

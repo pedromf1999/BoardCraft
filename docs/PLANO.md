@@ -23,13 +23,13 @@ Como se usa: `docs/COMO-USAR.md`.
 
 **Falta:**
 
-- Versões para Mac e Linux, e assinar o instalador do Windows. **O autor
-  deixou-as para depois** (22 de dezembro de 2026). O código
-  nunca foi compilado fora do Windows.
-- Antes delas, **uma letra que vá com o programa e seja a mesma nos três
-  sistemas**. O autor decidiu que não tem de ser a do Blackboard. Hoje as
-  notas usam a Segoe UI, que só existe no Windows. Ao escolher, medir no
-  quadro real quantas notas mudam de linhas ou de tamanho, e mostrar-lhe antes.
+- Assinar o instalador do Windows e a app do Mac. A do Mac precisa de uma
+  conta de programador da Apple.
+- Experimentar as versões de Mac e Linux em computadores verdadeiros. São
+  feitas à mão nas máquinas do GitHub (`.github/workflows/packages.yml`),
+  que correm os testes e tiram fotografias da janela, sem publicar nada.
+- No Mac, abrir um quadro com duplo clique: a biblioteca da janela ainda não
+  recebe esse pedido. Abre-se pelo menu ou arrastando.
 - Temas e acessibilidade com as peças do ArtCraft (`craft-libs`).
 - Quem fala cada língua rever as traduções. Fica de fora o árabe, que se
   escreve da direita para a esquerda: o egui ainda não o sabe fazer.

@@ -66,6 +66,8 @@ foreach ($language in 'en-gb', 'en-us') {
     $notice = [IO.File]::ReadAllText("$root\assets\spelling\$language\LICENCE-SCOWL.txt")
     [void]$text.AppendLine("`r`n$('=' * 72)`r`nSpelling dictionary $language (SCOWL)`r`n`r`n$notice")
 }
+$notice = [IO.File]::ReadAllText("$root\assets\fonts\LICENSE-Selawik.txt")
+[void]$text.AppendLine("`r`n$('=' * 72)`r`nSelawik, the letters of notes where Segoe UI is missing`r`n`r`n$notice")
 [IO.File]::WriteAllText("$folder\THIRD-PARTY.txt", $text.ToString())
 
 Compress-Archive -Path $folder -DestinationPath "$out\$name-portable.zip"
