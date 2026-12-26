@@ -161,6 +161,8 @@ arrastando uma caixa à volta. Na barra que aparece por cima, o primeiro botão,
 - O duplo clique continua a abrir o texto sem ferramenta nenhuma.
 - **Ctrl+V** cola palavras no sítio do cursor. O **botão direito** no texto
   tem cortar, copiar, colar e escolher tudo.
+- **Ctrl+A** e **Ctrl+C** copiam a nota toda, com o título por cima. Cortar
+  leva só o texto: o título fica na nota.
 - Uma imagem copiada não entra no texto: fica no quadro, por baixo da nota.
 
 ## Tabelas

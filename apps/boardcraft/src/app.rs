@@ -394,8 +394,13 @@ impl App {
                     self.with_writing(ctx, |t| t.select_all());
                     return;
                 }
-                Command::Copy | Command::Cut => {
-                    if self.copy_words() && command == Command::Cut {
+                Command::Copy => {
+                    self.copy_note();
+                    return;
+                }
+                Command::Cut => {
+                    // The title stays where it is.
+                    if self.copy_words() {
                         self.with_writing(ctx, |t| t.erase_before(false));
                     }
                     return;

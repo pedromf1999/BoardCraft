@@ -30,6 +30,8 @@ pub struct Typing {
     /// Where finished tasks were, by their words: a task that is not
     /// finished after all goes back there.
     task_places: Vec<(String, usize)>,
+    /// All of it was chosen at once, and not by going over the words.
+    chose_all: bool,
     /// Its tasks have their number beside them.
     numbers_tasks: bool,
 }
@@ -97,6 +99,7 @@ impl Typing {
             undone: Vec::new(),
             last: Kind::Nothing,
             task_places: Vec::new(),
+            chose_all: false,
             numbers_tasks: false,
         }
     }
@@ -177,6 +180,7 @@ impl Typing {
         self.look = None;
         self.across = None;
         self.last = Kind::Nothing;
+        self.chose_all = false;
     }
 
     pub fn select(&mut self, from: Place, to: Place) {
@@ -186,6 +190,12 @@ impl Typing {
 
     pub fn select_all(&mut self) {
         self.select(Place::default(), self.end());
+        self.chose_all = true;
+    }
+
+    /// Whether the whole note is meant, and its title with it.
+    pub fn has_chosen_all(&self) -> bool {
+        self.chose_all && self.selection() == (Place::default(), self.end())
     }
 
     /// Selects the word at a place.

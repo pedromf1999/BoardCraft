@@ -60,7 +60,7 @@ impl App {
             }
             words.push_str(&own);
             if item.kind == "text" {
-                html.push_str(&text_of(item).to_html());
+                html.push_str(&with_title(item, text_of(item)).to_html());
             }
         }
         self.clipboard.set_elements(clip, image, &html, &words);
@@ -73,9 +73,28 @@ impl App {
             return false;
         };
         let words = typing.selected_text();
+        self.put_words(&words);
+        true
+    }
+
+    /// The same for a note. With all of it chosen, its title comes along.
+    pub fn copy_note(&mut self) {
+        let whole = self.writing.as_ref().and_then(|writing| {
+            let item = self.doc.editor.board().item(writing.id)?;
+            let is_whole = writing.typing.has_chosen_all() && !item.text("title").is_empty();
+            is_whole.then(|| with_title(item, writing.typing.text().clone()))
+        });
+        match whole {
+            Some(words) => self.put_words(&words),
+            None => {
+                self.copy_words();
+            }
+        }
+    }
+
+    fn put_words(&mut self, words: &Text) {
         let html = format!("{WORDS_MARK}{}", words.to_html());
         self.clipboard.set_words(&html, &words.to_readable());
-        true
     }
 
     /// Pastes among the words being written. `told` is what came with the
@@ -237,6 +256,21 @@ fn email_in(text: &Text) -> Option<(String, String)> {
     Some((link, subject.to_owned()))
 }
 
+/// The words of a note under its title, for places that have no titles.
+fn with_title(item: &Item, mut words: Text) -> Text {
+    let title = item.text("title");
+    if title.is_empty() {
+        return words;
+    }
+    let mut look = Look::default();
+    look.set_bold(true);
+    let mut whole = Text::plain(title, &look);
+    if !words.to_plain().trim().is_empty() {
+        whole.blocks.append(&mut words.blocks);
+    }
+    whole
+}
+
 /// What a person reads in an element.
 pub fn readable(item: &Item) -> String {
     let mut words = item.text("title").to_owned();
@@ -353,6 +387,19 @@ fn without_opacity(mut pixels: Vec<u8>) -> Vec<u8> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_title_comes_above_the_words_of_its_note() {
+        let mut note = ops::new_note(board_core::board::Color::BLACK);
+        let words = Text::plain("one\ntwo", &Look::default());
+        assert_eq!(with_title(&note, words.clone()), words);
+        note.set("title", Some("Parts".into()));
+        let whole = with_title(&note, words);
+        assert_eq!(whole.to_readable(), "Parts\none\ntwo");
+        assert!(whole.lines().next().unwrap().runs[0].look.is_bold());
+        let html = Text::from_html(&whole.to_html());
+        assert_eq!(html.to_readable(), "Parts\none\ntwo");
+    }
 
     #[test]
     fn pictures_do_not_go_among_words() {

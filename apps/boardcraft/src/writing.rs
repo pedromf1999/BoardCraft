@@ -355,9 +355,7 @@ impl App {
                 Event::Ime(ImeEvent::Commit(text)) => {
                     self.with_writing(ctx, |typing| typing.write(&text));
                 }
-                Event::Copy => {
-                    self.copy_words();
-                }
+                Event::Copy => self.copy_note(),
                 Event::Cut => {
                     if self.copy_words() {
                         self.with_writing(ctx, |typing| typing.erase_before(false));
@@ -576,9 +574,20 @@ impl App {
         let Some(writing) = &mut self.writing else {
             return;
         };
-        let Look::Note { body, .. } = &*node.look else {
+        let Look::Note { body, title, .. } = &*node.look else {
             return;
         };
+        if let Some(title) = title.as_ref().filter(|_| writing.typing.has_chosen_all()) {
+            // It is copied with the words.
+            let corners = title.shape.rect.corners();
+            painter.add(Shape::convex_polygon(
+                corners
+                    .map(|corner| sight.screen(node.to_board.apply(corner)))
+                    .to_vec(),
+                theme::accent().gamma_multiply(0.35),
+                Stroke::NONE,
+            ));
+        }
         let ink = caret_color(self.doc.editor.board(), id, self.settings.canvas);
         let cursor = paint_cursor(
             ctx,

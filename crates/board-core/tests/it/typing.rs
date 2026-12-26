@@ -108,6 +108,20 @@ fn finished_tasks_go_to_the_end_and_come_back() {
 }
 
 #[test]
+fn choosing_all_is_more_than_going_over_every_word() {
+    let mut note = typing("word");
+    note.select_word(place(0, 1));
+    assert!(note.has_selection() && !note.has_chosen_all());
+    note.select_all();
+    assert!(note.has_chosen_all());
+    note.write("x");
+    assert!(!note.has_chosen_all());
+    note.select_all();
+    note.select_word(place(0, 0));
+    assert!(!note.has_chosen_all());
+}
+
+#[test]
 fn numbers_and_tasks_go_together() {
     let task = ListKind::Task { is_done: false };
     let kinds = |note: &Typing| -> Vec<Option<ListKind>> {
