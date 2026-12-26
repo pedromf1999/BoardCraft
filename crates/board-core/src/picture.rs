@@ -196,8 +196,15 @@ pub fn to_look_at(
     crop: Option<[f64; 4]>,
     longest: u32,
 ) -> Option<Vec<u8>> {
+    let mut detail = 1.0;
     let whole = if is_pdf(bytes) {
-        let ([width, height], pixels) = pdf::draw(bytes, page, 0)?;
+        // Drawn about as large as it is wanted, not larger and made smaller.
+        let units = size_of(bytes, page)?.map(f64::from);
+        let [across, down] = crop.map_or(units, |[_, _, across, down]| [across, down]);
+        let pixels = across.max(down) * f64::from(PDF_DETAIL);
+        let skip = (pixels / f64::from(longest.max(1))).log2().max(0.0) as u32;
+        let ([width, height], pixels) = pdf::draw(bytes, page, skip)?;
+        detail = f64::from(width) / units[0];
         image::RgbaImage::from_raw(width, height, pixels)?
     } else {
         let reader = ImageReader::new(Cursor::new(bytes)).with_guessed_format();
@@ -208,7 +215,7 @@ pub fn to_look_at(
     };
     let (width, height) = whole.dimensions();
     let part = crop.map_or([0, 0, width, height], |crop| {
-        let [left, top, across, down] = crop.map(|side| side * f64::from(detail(bytes)));
+        let [left, top, across, down] = crop.map(|side| side * detail);
         let within = |at: f64, most: u32| at.round().clamp(0.0, f64::from(most)) as u32;
         let (x, y) = (within(left, width - 1), within(top, height - 1));
         let (right, bottom) = (within(left + across, width), within(top + down, height));

@@ -51,10 +51,16 @@ fn a_broken_file_is_an_error_and_not_a_crash() {
 
 /// A PDF with two empty pages, of 100 by 50 and 30 by 60 points.
 fn small_pdf() -> Vec<u8> {
+    pdf_of("100 50")
+}
+
+/// The same with a first page of another size.
+fn pdf_of(first: &str) -> Vec<u8> {
+    let first = format!("<</Type/Page/Parent 2 0 R/MediaBox[0 0 {first}]>>");
     let objects = [
         "<</Type/Catalog/Pages 2 0 R>>",
         "<</Type/Pages/Kids[3 0 R 4 0 R]/Count 2>>",
-        "<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 50]>>",
+        &first,
         "<</Type/Page/Parent 2 0 R/MediaBox[0 0 30 60]>>",
     ];
     let mut pdf = String::from("%PDF-1.4\n");
@@ -109,4 +115,22 @@ fn a_picture_to_look_at_is_small_and_has_only_what_shows() {
     // A crop that goes over the edge stops there.
     assert_eq!(size(Some([1500.0, 0.0, 900.0, 1000.0]), 9000), [100, 1000]);
     assert!(picture::to_look_at(b"no picture", 0, None, 800).is_none());
+}
+
+/// All of it at full size would take more than 6 GB.
+#[test]
+fn a_page_the_size_of_a_wall_is_drawn_as_large_as_it_is_wanted() {
+    let pdf = pdf_of("20000 20000");
+    let size = |crop, longest| {
+        let file = picture::to_look_at(&pdf, 0, crop, longest).unwrap();
+        picture::size_of(&file, 0).unwrap()
+    };
+    assert_eq!(size(None, 800), [800, 800]);
+    assert_eq!(
+        size(Some([1000.0, 1000.0, 8000.0, 4000.0]), 400),
+        [400, 200]
+    );
+    let small = small_pdf();
+    let file = picture::to_look_at(&small, 0, None, 9000).unwrap();
+    assert_eq!(picture::size_of(&file, 0), Some([400, 200]));
 }

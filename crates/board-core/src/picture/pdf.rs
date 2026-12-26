@@ -22,10 +22,18 @@ pub(super) fn size_of(bytes: &[u8], page: u32) -> Option<[u32; 2]> {
     Some([width, height].map(|side| (side.round() as u32).clamp(1, 20_000) * PDF_UNITS))
 }
 
-/// A page with [`PDF_DETAIL`] pixels for each unit, halved `skip` times.
+/// The most pixels that are drawn at once, 256 MB of them. The window never
+/// asks for more; a page the size of a wall would take all the memory.
+const MOST_PIXELS: u64 = 8192 * 8192;
+
+/// A page with [`PDF_DETAIL`] pixels for each unit, halved `skip` times,
+/// or more often when it is huge.
 pub(super) fn draw(bytes: &[u8], page: u32, skip: u32) -> Option<([u32; 2], Vec<u8>)> {
     let size = size_of(bytes, page)?;
-    let size = halved(size.map(|side| side.saturating_mul(PDF_DETAIL)), skip);
+    let whole = size.map(|side| side.saturating_mul(PDF_DETAIL));
+    let size = (skip..)
+        .map(|times| halved(whole, times))
+        .find(|[width, height]| u64::from(*width) * u64::from(*height) <= MOST_PIXELS)?;
     let pdf = read(bytes)?;
     let page = pdf.pages().get(page as usize)?;
     let (width, height) = page.render_dimensions();
