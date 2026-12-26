@@ -483,6 +483,8 @@ impl App {
         }
         let mut open = None;
         let mut run = None;
+        // Without its edges, and what is over the boards.
+        let room = (self.canvas_area.size() - vec2(80.0, 292.0)).max(vec2(0.0, 150.0));
         Area::new(Id::unique("welcome"))
             .order(Order::Middle)
             .pivot(Align2::CENTER_CENTER)
@@ -491,7 +493,7 @@ impl App {
                 theme::floating()
                     .inner_margin(egui::Margin::same(24))
                     .show(ui, |ui| {
-                        ui.set_width(420.0);
+                        ui.set_width(self.welcome_width(room.x));
                         ui.label(RichText::new(board_core::APP_NAME).size(26.0).strong());
                         ui.label(
                             RichText::new(tl(
@@ -512,18 +514,7 @@ impl App {
                             return;
                         }
                         ui.add_space(14.0);
-                        ui.label(RichText::new(tl("Opened last")).color(FAINT));
-                        for path in &self.settings.recent {
-                            let name = crate::document::file_name(path);
-                            let folder = path.parent().map(|folder| folder.to_string_lossy());
-                            let button = egui::Button::new(RichText::new(name).size(14.0))
-                                .frame(false)
-                                .truncate();
-                            let response = ui.add(button);
-                            if response.on_hover_text(folder.unwrap_or_default()).clicked() {
-                                open = Some(path.clone());
-                            }
-                        }
+                        open = self.recent_boards(ui, room);
                     });
             });
         if let Some(command) = run {

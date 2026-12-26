@@ -212,6 +212,22 @@ fn saving_elsewhere_takes_the_unknown_along() {
 /// The file it came from may be gone, or never have been: then the board in
 /// memory has to be enough.
 #[test]
+fn the_small_picture_is_read_on_its_own() {
+    let file = TempFile::new("thumbnail.bcraft");
+    assert_eq!(blk::thumbnail(&file.0), None);
+    let board = Board::default();
+    let mut options = SaveOptions::default();
+    blk::save(&file.0, &board, &options).unwrap();
+    assert_eq!(blk::thumbnail(&file.0), None);
+    options.thumbnail = Some("UE5H".to_owned());
+    options.source = Some(file.0.clone());
+    blk::save(&file.0, &board, &options).unwrap();
+    assert_eq!(blk::thumbnail(&file.0).as_deref(), Some(&b"PNG"[..]));
+    // Files that are not boards have none.
+    assert_eq!(blk::thumbnail(Path::new("Cargo.toml")), None);
+}
+
+#[test]
 fn a_board_can_be_saved_without_its_file() {
     let board = sample();
     let file = TempFile::new("alone.blk");

@@ -17,6 +17,9 @@ use crate::language::{fill, tl};
 
 /// The longest side of the picture in the file, in pixels.
 const THUMBNAIL: f32 = 320.0;
+/// It is painted this many times larger and then made smaller. Painted at its
+/// size, the words of notes would be too small to be letters.
+const FINER: f32 = 3.0;
 /// The longest side of an exported picture.
 const LONGEST: f64 = 8192.0;
 
@@ -36,13 +39,16 @@ impl App {
         let sight = self.sight?;
         let pixels = ctx.pixels_per_point();
         let area = sight.area.size();
-        let part = THUMBNAIL / area.max_elem().max(1.0);
+        let part = FINER * THUMBNAIL / area.max_elem().max(1.0);
         let size = [area.x * part, area.y * part].map(|side| (side.round() as u32).max(1));
         let camera = Camera {
             center: sight.camera.center,
             zoom: sight.camera.zoom * f64::from(part / pixels),
         };
         let image = self.snapshot(ctx, camera, size)?;
+        let image = image::RgbaImage::from_raw(size[0], size[1], image)?;
+        let size = size.map(|side| (side as f32 / FINER).round().max(1.0) as u32);
+        let image = image::imageops::thumbnail(&image, size[0], size[1]);
         let file = picture::as_png(&image, size)?;
         Some(base64::engine::general_purpose::STANDARD.encode(file))
     }
@@ -183,6 +189,14 @@ impl App {
         };
         let render = &self.render;
         let (device, queue) = (&render.device, &render.queue);
+        // Letters of a size that was not shown yet are not on the graphics
+        // card: the window hands them over at the end of the frame.
+        let letters = ctx.fonts(|fonts| fonts.image());
+        let letters = egui::epaint::ImageDelta::full(letters, egui::TextureOptions::LINEAR);
+        render
+            .renderer
+            .write()
+            .update_texture(device, queue, egui::TextureId::default(), &letters);
         let extent = wgpu::Extent3d {
             width: size[0],
             height: size[1],

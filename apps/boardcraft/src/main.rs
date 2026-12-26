@@ -26,6 +26,7 @@ mod pins;
 mod play;
 mod puck;
 mod questions;
+mod recent;
 mod search;
 mod settings;
 mod settings_window;

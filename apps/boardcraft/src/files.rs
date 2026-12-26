@@ -115,6 +115,7 @@ impl App {
         self.last_stamp = None;
         self.forget_search();
         self.watch = Watch::default();
+        self.recent = crate::recent::Recent::default();
         self.doc = Document::new(board, BoardPainter::new(&self.render, ctx));
     }
 

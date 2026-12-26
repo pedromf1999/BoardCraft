@@ -43,6 +43,13 @@ numa **cópia** até confirmares que o Blackboard a abre como esperas.
 Se o mesmo ficheiro estiver aberto nos dois programas, quem o tiver aberto
 é avisado quando o outro grava.
 
+## Os últimos quadros
+
+Ao abrir o programa aparecem os últimos 12 quadros, cada um com uma imagem do
+que estava à vista quando foi gravado. A imagem vai dentro do próprio
+ficheiro, também nos `.blk`; a lista fica só no teu computador. Um quadro que
+esteja só no OneDrive aparece sem imagem, para não ter de ser descarregado.
+
 ## `.bcraft` e `.blk`
 
 Os quadros novos gravam-se em **`.bcraft`**. Por dentro são iguais aos `.blk`

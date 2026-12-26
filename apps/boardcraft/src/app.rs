@@ -85,6 +85,7 @@ pub struct App {
     shown_title: String,
     pub assistant: crate::assistant::Assistant,
     pub exporting: Option<crate::snapshot::Export>,
+    pub recent: crate::recent::Recent,
 
     pub measurement: Option<Measurement>,
     picture: Option<WindowPicture>,
@@ -166,6 +167,7 @@ impl App {
             shown_title: String::new(),
             assistant: crate::assistant::Assistant::default(),
             exporting: None,
+            recent: crate::recent::Recent::default(),
             measurement: options.measure.then(|| Measurement::new(options.started)),
             picture: options
                 .picture

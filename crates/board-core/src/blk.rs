@@ -148,6 +148,49 @@ impl FileState {
     }
 }
 
+/// The small picture in a board file, of what was in view when it was saved:
+/// a PNG. Nothing else of the board is read.
+pub fn thumbnail(path: &Path) -> Option<Vec<u8>> {
+    use base64::Engine;
+    if is_only_online(&fs::metadata(path).ok()?) {
+        return None;
+    }
+    let file = open_to_read(path).ok()?;
+    let letters: String = file
+        .query_row(
+            "SELECT value FROM blackboard_meta WHERE key = 'thumbnail'",
+            [],
+            |row| row.get(0),
+        )
+        .ok()?;
+    base64::engine::general_purpose::STANDARD
+        .decode(letters)
+        .ok()
+}
+
+/// Whether reading the file would first bring all of it from the internet,
+/// as with OneDrive.
+fn is_only_online(details: &fs::Metadata) -> bool {
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        const OFFLINE: u32 = 0x1000;
+        const RECALL_ON_DATA_ACCESS: u32 = 0x0040_0000;
+        details.file_attributes() & (OFFLINE | RECALL_ON_DATA_ACCESS) != 0
+    }
+    #[cfg(target_os = "macos")]
+    {
+        use std::os::macos::fs::MetadataExt;
+        const DATALESS: u32 = 0x4000_0000;
+        details.st_flags() & DATALESS != 0
+    }
+    #[cfg(not(any(windows, target_os = "macos")))]
+    {
+        let _ = details;
+        false
+    }
+}
+
 /// Reads a whole board into memory. The file is opened read-only and closed
 /// again at once, so another program can save over it at any time.
 pub fn open(path: &Path) -> Result<Board, OpenError> {
