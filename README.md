@@ -3,6 +3,8 @@
 An endless board for pictures and notes. Collect references, write notes and
 task lists, draw, group and arrange, all on one canvas saved in one file.
 
+![A board for designing a desk lamp: groups of pictures, a brief, a task list, a table, a sketch and arrows between them](docs/images/boardcraft.png)
+
 BoardCraft is written in Rust, with egui and wgpu, and contains no `unsafe`
 code of its own. It opens large boards quickly and stays smooth: a board of
 900 elements and 200 MB is on the screen in under a second.
