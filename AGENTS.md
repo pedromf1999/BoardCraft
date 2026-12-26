@@ -152,7 +152,7 @@ These are learned from Blackboard; the reasons are in the design document.
   7. Report in Portuguese: what changed, what to look at, any numbers.
   8. Then **wait**.
 - **Version number.** It goes up **only when publishing**, never per
-  request or per commit, and every time then: after 0.3.1 comes 0.3.2.
+  request or per commit, and every time then: after 0.3.2 comes 0.3.3.
 - **Publish only when told** ("publica"). Asking for a change is not that:
   until then nothing is pushed either. Notes for a release are in
   Portuguese: what changed in plain words, and how to install.
