@@ -120,8 +120,10 @@ ferramentas, e a que ficar sozinha ocupa o painel todo.
 
 ## Cores
 
-Todos os botões de cor abrem a mesma paleta de 64 cores. As da legenda da
-página aparecem primeiro: ao passar o rato, vês o que cada uma quer dizer.
+Todos os botões de cor abrem a mesma paleta. As cores da legenda da página
+aparecem primeiro: ao passar o rato, vês o que cada uma quer dizer. Depois vêm
+os cinzentos, do branco ao preto, e uma família de cor em cada coluna, da mais
+clara à mais escura.
 Quando já há uma cor, em baixo escolhes a opacidade.
 
 ## Fazer um grupo

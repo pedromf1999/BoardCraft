@@ -20,7 +20,7 @@ use crate::language::{fill, tl};
 use crate::questions::After;
 use crate::search::{Search, name_of};
 use crate::theme::{self, ACCENT, FAINT, INK};
-use crate::widgets::{Picked, button_side, color_button, icon_button, palette};
+use crate::widgets::{Picked, button_side, color_button, icon_button, strong_colors};
 
 const ROW: f32 = 24.0;
 
@@ -219,9 +219,7 @@ impl App {
             if ui.button(tl("Add a Colour")).clicked() {
                 let mut entries = entries.clone();
                 let unused = |color: &Color| entries.iter().all(|entry| entry.color != *color);
-                // One in the middle of each row of shades is easy to tell apart.
-                let mut strong = palette().skip(7).step_by(5);
-                let color = strong.find(unused);
+                let color = strong_colors().find(unused);
                 entries.push(LegendEntry {
                     color: color.unwrap_or(self.settings.line_color),
                     text: String::new(),

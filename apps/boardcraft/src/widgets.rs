@@ -17,32 +17,41 @@ pub fn button_side(ui: &Ui) -> f32 {
     if is_large { 38.0 } else { 28.0 }
 }
 
-/// The colours that are offered: Jehkoba64, by Jehkoba. Each row goes from
-/// light to dark, and is a column in the menu.
+/// The greys that are offered, among them the usual ones of groups and of
+/// the board.
 #[rustfmt::skip]
-const PALETTE: [u32; 64] = [
-    0x000000, 0xfabbaf, 0xeb758f, 0xd94c8e, 0xb32d7d,
-    0xfa9891, 0xff7070, 0xf53141, 0xc40c2e, 0x852264,
-    0xfaa032, 0xf58122, 0xf2621f, 0xdb4b16, 0x9e4c4c,
-    0xfad937, 0xffb938, 0xe69b22, 0xcc8029, 0xad6a45,
-    0xccc73d, 0xb3b02d, 0x989c27, 0x8c8024, 0x7a5e37,
-    0x94bf30, 0x55b33b, 0x179c43, 0x068051, 0x116061,
-    0xa0eba8, 0x7ccf9a, 0x5cb888, 0x3da17e, 0x20806c,
-    0x49c2f2, 0x25acf5, 0x1793e6, 0x1c75bd, 0x195ba6,
-    0xae88e3, 0x7e7ef2, 0x586ac4, 0x3553a6, 0x243966,
-    0xe29bfa, 0xca7ef2, 0xa35dd9, 0x773bbf, 0x4e278c,
-    0xb58c7f, 0x9e7767, 0x875d58, 0x6e4250, 0x472e3e,
-    0xa69a9c, 0x807980, 0x696570, 0x495169, 0x0d2140,
-    0x050e1a, 0xd9a798, 0xc4bbb3, 0xf2f2da,
+const GREYS: [u32; 12] = [
+    0xffffff, 0xebebeb, 0xcccccc, 0xb3b3b3, 0x999999, 0x808080,
+    0x666666, 0x4d4d4d, 0x343434, 0x272727, 0x1a1a1a, 0x000000,
 ];
-const SHADES: usize = 5;
 
-/// The colours that can be chosen everywhere.
-pub fn palette() -> impl Iterator<Item = Color> {
-    PALETTE.into_iter().map(|color| {
-        let [_, r, g, b] = color.to_be_bytes();
-        Color([r, g, b, 255])
-    })
+/// The colours that are offered, a family in each column of the menu, from
+/// light to dark. They are those of Jehkoba64, by Jehkoba, without four that
+/// are almost grey or black, and with a dark red.
+#[rustfmt::skip]
+const FAMILIES: [[u32; 5]; 12] = [
+    [0xfa9891, 0xff7070, 0xf53141, 0xc40c2e, 0x8a1028], // red
+    [0xfaa032, 0xf58122, 0xf2621f, 0xdb4b16, 0x9e4c4c], // orange
+    [0xfad937, 0xffb938, 0xe69b22, 0xcc8029, 0xad6a45], // yellow
+    [0xccc73d, 0xb3b02d, 0x989c27, 0x8c8024, 0x7a5e37], // olive
+    [0x94bf30, 0x55b33b, 0x179c43, 0x068051, 0x116061], // green
+    [0xa0eba8, 0x7ccf9a, 0x5cb888, 0x3da17e, 0x20806c], // teal
+    [0x49c2f2, 0x25acf5, 0x1793e6, 0x1c75bd, 0x195ba6], // blue
+    [0xae88e3, 0x7e7ef2, 0x586ac4, 0x3553a6, 0x243966], // indigo
+    [0xe29bfa, 0xca7ef2, 0xa35dd9, 0x773bbf, 0x4e278c], // purple
+    [0xfabbaf, 0xeb758f, 0xd94c8e, 0xb32d7d, 0x852264], // pink
+    [0xd9a798, 0xb58c7f, 0x9e7767, 0x875d58, 0x6e4250], // brown
+    [0xf2f2da, 0xc4bbb3, 0xa69a9c, 0x807980, 0x495169], // stone
+];
+
+fn opaque(color: u32) -> Color {
+    let [_, r, g, b] = color.to_be_bytes();
+    Color([r, g, b, 255])
+}
+
+/// The middle one of each family: easy to tell apart.
+pub fn strong_colors() -> impl Iterator<Item = Color> {
+    FAMILIES.into_iter().map(|family| opaque(family[2]))
 }
 
 pub fn icon_button(ui: &mut Ui, icon: Icon, is_on: bool, hint: &str) -> Response {
@@ -201,7 +210,7 @@ pub fn color_menu(
     };
     if !legend.is_empty() {
         ui.label(RichText::new(tl("Legend")).small().color(FAINT));
-        for entries in legend.chunks(PALETTE.len().div_ceil(SHADES)) {
+        for entries in legend.chunks(FAMILIES.len()) {
             ui.horizontal(|ui| {
                 for entry in entries {
                     let meaning = entry.text.trim();
@@ -213,9 +222,16 @@ pub fn color_menu(
         }
         ui.add_space(4.0);
     }
-    for shade in 0..SHADES {
+    ui.horizontal(|ui| {
+        for color in GREYS.map(opaque) {
+            choice(ui, color, &color.to_hex());
+        }
+    });
+    ui.add_space(4.0);
+    for shade in 0..FAMILIES[0].len() {
         ui.horizontal(|ui| {
-            for color in palette().skip(shade).step_by(SHADES) {
+            for family in FAMILIES {
+                let color = opaque(family[shade]);
                 choice(ui, color, &color.to_hex());
             }
         });
@@ -266,7 +282,27 @@ mod tests {
 
     #[test]
     fn no_colour_is_offered_twice() {
-        let colors: std::collections::HashSet<_> = palette().map(|color| color.0).collect();
-        assert_eq!(colors.len(), PALETTE.len());
+        let all: Vec<u32> = GREYS
+            .into_iter()
+            .chain(FAMILIES.into_iter().flatten())
+            .collect();
+        let different: std::collections::HashSet<_> = all.iter().collect();
+        assert_eq!(different.len(), all.len());
+    }
+
+    #[test]
+    fn every_column_goes_from_light_to_dark() {
+        let light = |color: &u32| {
+            let Color([r, g, b, _]) = opaque(*color);
+            0.2126 * f64::from(r) + 0.7152 * f64::from(g) + 0.0722 * f64::from(b)
+        };
+        for column in FAMILIES
+            .iter()
+            .map(<[u32; 5]>::as_slice)
+            .chain([GREYS.as_slice()])
+        {
+            let falls = column.windows(2).all(|two| light(&two[0]) > light(&two[1]));
+            assert!(falls, "{column:06x?}");
+        }
     }
 }
