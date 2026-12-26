@@ -91,6 +91,13 @@ Para voltar ao início: **File → Settings → Reset…**, e escolhe só aquela
 página ou tudo. Os quadros, a lista dos recentes e as palavras que juntaste
 ao dicionário ficam.
 
+## Camadas e legenda
+
+As duas estão no mesmo painel, à direita: as camadas em cima e a legenda em
+baixo. Arrasta a linha entre elas, ou a margem do painel, para mudar o
+tamanho; o programa lembra-se. Cada uma tem o seu botão na barra de
+ferramentas, e a que ficar sozinha ocupa o painel todo.
+
 ## Fazer um grupo
 
 Escolhe dois ou mais elementos, com **Shift** e um clique em cada um ou

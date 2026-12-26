@@ -69,6 +69,9 @@ pub struct Settings {
     /// The music player, and the corner of the board it is in.
     pub music: bool,
     pub music_corner: [f32; 2],
+    /// The panel at the side, and the legend under the layers in it.
+    pub side_width: f32,
+    pub legend_height: f32,
     pub show_hints: bool,
     pub hide_menu: bool,
     pub always_on_top: bool,
@@ -147,6 +150,8 @@ impl Default for Settings {
             bar_upright: false,
             music: false,
             music_corner: [1.0, 1.0],
+            side_width: 260.0,
+            legend_height: 220.0,
             show_hints: true,
             hide_menu: false,
             always_on_top: false,
@@ -266,6 +271,10 @@ impl Settings {
         read!(bar_upright, Value::as_bool);
         read!(music, Value::as_bool);
         read!(music_corner, pair);
+        read!(side_width, |value| between(180.0, 600.0)(value)
+            .map(|size| size as f32));
+        read!(legend_height, |value| between(90.0, 4000.0)(value)
+            .map(|size| size as f32));
         read!(show_hints, Value::as_bool);
         read!(hide_menu, Value::as_bool);
         read!(always_on_top, Value::as_bool);
@@ -342,6 +351,8 @@ impl Settings {
         }
         map.insert("language".to_owned(), self.language.as_str().into());
         map.insert("interface_size".to_owned(), self.interface_size.into());
+        map.insert("side_width".to_owned(), self.side_width.into());
+        map.insert("legend_height".to_owned(), self.legend_height.into());
         map
     }
 
@@ -432,6 +443,8 @@ mod tests {
             interface_size: Some(1.25),
             wheel_pulls: false,
             line_width: 7.5,
+            side_width: 300.5,
+            legend_height: 140.0,
             puck_inverted: [false, true, false],
             puck_zoom_speed: 3.0,
             finger_moves: false,

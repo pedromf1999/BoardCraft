@@ -24,6 +24,11 @@ use crate::widgets::{Picked, button_side, color_button, icon_button};
 
 const ROW: f32 = 24.0;
 
+/// What stays of the legend and of the layers when the line between them is
+/// dragged all the way.
+const LEAST_LEGEND: f32 = 90.0;
+const LEAST_LAYERS: f32 = 120.0;
+
 pub struct Panels {
     pub hints: bool,
     pub settings: bool,
@@ -105,17 +110,45 @@ struct Layer {
 
 impl App {
     pub fn side_panels(&mut self, ui: &mut Ui) {
-        if self.panels.legend {
-            egui::Panel::right("legend")
-                .default_size(220.0)
-                .min_size(160.0)
-                .show(ui, |ui| self.legend(ui));
+        let (layers, legend) = (self.panels.layers, self.panels.legend);
+        if !layers && !legend {
+            return;
         }
-        if self.panels.layers {
-            egui::Panel::right("layers")
-                .default_size(260.0)
-                .min_size(180.0)
-                .show(ui, |ui| self.layers(ui));
+        let side = egui::Panel::right("side")
+            .default_size(self.settings.side_width)
+            .size_range(180.0..=600.0)
+            .show(ui, |ui| {
+                if layers && legend {
+                    let room = ui.available_height();
+                    let most = (room - LEAST_LAYERS).max(LEAST_LEGEND);
+                    let below = egui::Panel::bottom("legend below")
+                        .resizable(true)
+                        .default_size(self.settings.legend_height)
+                        .size_range(LEAST_LEGEND..=most)
+                        .frame(egui::Frame::new())
+                        .show(ui, |ui| self.legend(ui));
+                    // A low window makes it smaller only for now.
+                    let height = below.response.rect.height();
+                    if height < most {
+                        self.keep_side(|settings| &mut settings.legend_height, height);
+                    }
+                    self.layers(ui);
+                } else if layers {
+                    self.layers(ui);
+                } else {
+                    self.legend(ui);
+                }
+            });
+        let width = side.response.rect.width();
+        self.keep_side(|settings| &mut settings.side_width, width);
+    }
+
+    /// Remembers how large a part of the side was made.
+    fn keep_side(&mut self, part: fn(&mut crate::settings::Settings) -> &mut f32, size: f32) {
+        let kept = part(&mut self.settings);
+        if (*kept - size).abs() >= 1.0 {
+            *kept = size;
+            self.settings_changed = true;
         }
     }
 
@@ -142,7 +175,8 @@ impl App {
         if entries.is_empty() {
             ui.label(RichText::new(tl("Say what the colours of this board mean.")).color(FAINT));
         }
-        egui::ScrollArea::vertical().show(ui, |ui| {
+        let all = egui::ScrollArea::vertical().auto_shrink(false);
+        all.show(ui, |ui| {
             for (at, entry) in entries.iter().enumerate() {
                 ui.horizontal(|ui| {
                     let now = Some(entry.color);
