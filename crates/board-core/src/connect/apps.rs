@@ -226,7 +226,7 @@ impl AiApp {
         let old = self.read()?;
         let text = old.as_deref().unwrap_or_default();
         let new = match self.shape {
-            Shape::Json(list) => put_json(text, list, to)?,
+            Shape::Json(list) => with_ends_of(text, put_json(text, list, to)?),
             Shape::Toml => put_toml(text, to)?,
         };
         self.write(old.as_deref(), &new)
@@ -238,7 +238,7 @@ impl AiApp {
             return Ok(());
         };
         let new = match self.shape {
-            Shape::Json(list) => take_json(&old, list)?,
+            Shape::Json(list) => take_json(&old, list)?.map(|new| with_ends_of(&old, new)),
             Shape::Toml => take_toml(&old)?,
         };
         match new {
@@ -261,7 +261,7 @@ impl AiApp {
     }
 
     /// Writes beside the file first, so that a power cut leaves one or the
-    /// other, and keeps the old one.
+    /// other, and keeps the old one: the very first for good, and the last.
     fn write(&self, old: Option<&str>, new: &str) -> Result<(), Problem> {
         // Some people keep their settings elsewhere, with a link to them.
         let file = if self.file.is_symlink() {
@@ -279,7 +279,11 @@ impl AiApp {
         }
         let next = beside(".boardcraft-new");
         if old.is_some() {
-            fs::copy(&file, beside(".before-boardcraft"))?;
+            let mut kept = beside(".before-boardcraft");
+            if kept.exists() {
+                kept = beside(".before-boardcraft-2");
+            }
+            fs::copy(&file, kept)?;
             // A copy is for the eyes of the same people as the file.
             fs::copy(&file, &next)?;
         }
@@ -295,6 +299,19 @@ impl AiApp {
             let _ = fs::remove_file(&next);
         }
         written
+    }
+}
+
+/// How the lines of a text end.
+fn line_end(text: &str) -> &'static str {
+    if text.contains("\r\n") { "\r\n" } else { "\n" }
+}
+
+/// A new text with lines that end as those of the old one do.
+fn with_ends_of(old: &str, new: String) -> String {
+    match line_end(old) {
+        "\n" => new,
+        end => new.replace('\n', end),
     }
 }
 
@@ -411,25 +428,53 @@ fn from_toml(text: &str) -> Option<Connection> {
     from_json(&json!({ "command": get("command")?, "args": get("args")? }))
 }
 
+/// Our own entry written as a value under `[mcp_servers]`. It cannot be
+/// changed here, and a table beside it would make the file invalid.
+fn has_ours_as_value(text: &str) -> bool {
+    let mut is_inside = false;
+    text.lines().any(|line| {
+        if let Some(name) = table(line) {
+            is_inside = name.trim_matches(['"', '\'']) == "mcp_servers";
+            return false;
+        }
+        let key = line.split(['=', '.']).next().unwrap_or_default();
+        is_inside && key.trim().trim_matches(['"', '\'']) == NAME
+    })
+}
+
 fn put_toml(text: &str, to: &Connection) -> Result<String, Problem> {
     let command = json!(to.program.to_string_lossy());
     let command = format!("command = {command}");
     let args = json!(arguments(&to.folder.to_string_lossy()));
     let args = format!("args = {args}");
-    let lines: Vec<&str> = text.lines().collect();
+    let lines: Vec<&str> = text.split_inclusive('\n').collect();
     if let Some(at) = our_table(&lines) {
         if from_toml(text).is_none() {
             return Err(Problem::Foreign);
         }
-        let mut lines = lines;
-        for line in &mut lines[at] {
-            if value(line, "command").is_some() {
-                *line = &command;
+        let mut new = String::with_capacity(text.len());
+        for (number, line) in lines.iter().enumerate() {
+            let ours = if !at.contains(&number) {
+                None
+            } else if value(line, "command").is_some() {
+                Some(&command)
             } else if value(line, "args").is_some() {
-                *line = &args;
+                Some(&args)
+            } else {
+                None
+            };
+            match ours {
+                Some(ours) => {
+                    new.push_str(ours);
+                    new.push_str(&line[line.trim_end_matches(['\r', '\n']).len()..]);
+                }
+                None => new.push_str(line),
             }
         }
-        return Ok(lines.join("\n") + "\n");
+        return Ok(new);
+    }
+    if has_ours_as_value(text) {
+        return Err(Problem::Foreign);
     }
     // All connections in one value: a table cannot be added to that.
     if lines
@@ -439,22 +484,31 @@ fn put_toml(text: &str, to: &Connection) -> Result<String, Problem> {
         return Err(Problem::Unreadable);
     }
     let before = text.trim_end();
-    let gap = if before.is_empty() { "" } else { "\n\n" };
+    let end = line_end(text);
+    let gap = if before.is_empty() {
+        String::new()
+    } else {
+        end.repeat(2)
+    };
     Ok(format!(
-        "{before}{gap}[mcp_servers.{NAME}]\n{command}\n{args}\n"
+        "{before}{gap}[mcp_servers.{NAME}]{end}{command}{end}{args}{end}"
     ))
 }
 
 fn take_toml(text: &str) -> Result<Option<String>, Problem> {
-    let lines: Vec<&str> = text.lines().collect();
+    let lines: Vec<&str> = text.split_inclusive('\n').collect();
     if our_table(&lines).is_none() {
-        return Ok(None);
+        return if has_ours_as_value(text) {
+            Err(Problem::Foreign)
+        } else {
+            Ok(None)
+        };
     }
     if from_toml(text).is_none() {
         return Err(Problem::Foreign);
     }
     let mut is_ours = false;
-    let kept: Vec<&str> = lines
+    let kept: String = lines
         .into_iter()
         .filter(|line| {
             if let Some(name) = table(line) {
@@ -463,11 +517,10 @@ fn take_toml(text: &str) -> Result<Option<String>, Problem> {
             !is_ours
         })
         .collect();
-    let kept = kept.join("\n");
     let kept = kept.trim_end();
     Ok(Some(if kept.is_empty() {
         String::new()
     } else {
-        format!("{kept}\n")
+        format!("{kept}{}", line_end(text))
     }))
 }

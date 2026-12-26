@@ -107,7 +107,8 @@ fn everything_else_in_the_settings_stays() {
     };
     assert_eq!(names(&after), names(&before));
     let left = fs::read_dir(home.join(".cursor")).unwrap().count();
-    assert_eq!(left, 2, "nothing half written is left behind");
+    // The settings, the first ones and the last ones before a change.
+    assert_eq!(left, 3, "nothing half written is left behind");
 }
 
 #[test]
@@ -159,4 +160,64 @@ fn tables_of_others_stay_in_toml() {
     app.disconnect().unwrap();
     let text = fs::read_to_string(&file).unwrap();
     assert_eq!(text, format!("{before}\n[last]\nb = 2\n"));
+}
+
+#[test]
+fn our_own_entry_written_as_a_value_is_left_alone() {
+    let home = home("inline");
+    let file = home.join(".codex/config.toml");
+    let app = app(&home, "Codex");
+    for text in [
+        "[mcp_servers]\nboardcraft = { command = \"x\", args = [] }\n",
+        "[ mcp_servers ]\nother = { command = \"y\" }\n\"boardcraft\".command = \"x\"\n",
+    ] {
+        fs::write(&file, text).unwrap();
+        assert!(matches!(app.connect(&to("one")), Err(Problem::Foreign)));
+        assert!(matches!(app.disconnect(), Err(Problem::Foreign)));
+        assert_eq!(fs::read_to_string(&file).unwrap(), text);
+    }
+    // Others there are no obstacle, nor is that name anywhere else.
+    let text = "[mcp_servers]\nother = { command = \"y\" }\n[last]\nboardcraft = 1\n";
+    fs::write(&file, text).unwrap();
+    app.connect(&to("one")).unwrap();
+    assert_eq!(app.connection(), Some(to("one")));
+    app.disconnect().unwrap();
+    assert_eq!(fs::read_to_string(&file).unwrap(), text);
+}
+
+#[test]
+fn lines_go_on_ending_as_they_did() {
+    let home = home("ends");
+    let toml = "a = 1\r\n\r\n[last]\r\nb = 2\r\n";
+    let json = "{\r\n  \"a\": 1,\r\n  \"mcpServers\": {}\r\n}\r\n";
+    for (name, file, text) in [
+        ("Codex", ".codex/config.toml", toml),
+        ("Cursor", ".cursor/mcp.json", json),
+    ] {
+        let file = home.join(file);
+        fs::write(&file, text).unwrap();
+        let app = app(&home, name);
+        for folder in ["one", "two"] {
+            app.connect(&to(folder)).unwrap();
+            assert_eq!(app.connection(), Some(to(folder)));
+            let now = fs::read_to_string(&file).unwrap();
+            assert_eq!(now.matches('\n').count(), now.matches("\r\n").count());
+        }
+        app.disconnect().unwrap();
+        assert_eq!(fs::read_to_string(&file).unwrap(), text);
+    }
+}
+
+#[test]
+fn the_first_settings_are_kept_for_good() {
+    let home = home("kept");
+    let file = home.join(".codex/config.toml");
+    fs::write(&file, "first = 1\n").unwrap();
+    let app = app(&home, "Codex");
+    app.connect(&to("one")).unwrap();
+    app.connect(&to("two")).unwrap();
+    app.disconnect().unwrap();
+    let kept = |name: &str| fs::read_to_string(home.join(".codex").join(name)).unwrap();
+    assert_eq!(kept("config.toml.before-boardcraft"), "first = 1\n");
+    assert!(kept("config.toml.before-boardcraft-2").contains("two"));
 }
