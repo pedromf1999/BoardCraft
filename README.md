@@ -25,12 +25,15 @@ code of its own. It opens large boards quickly and stays smooth: a board of
 ## Install
 
 Download the newest version from
-[Releases](https://github.com/pedromf1999/BoardCraft/releases). For now there
-is only a version for Windows, and it is not signed, so Windows may warn that
-it does not know the program.
+[Releases](https://github.com/pedromf1999/BoardCraft/releases). Nothing is
+signed yet, so Windows and macOS may warn that they do not know the program.
 
-- `…-windows-x64.msi` installs it for your user, without administrator rights.
-- `…-portable.zip` runs without installing.
+- **Windows:** `…-windows-x64.msi` installs it for your user, without
+  administrator rights. `…-portable.zip` runs without installing.
+- **macOS 11 or newer:** `…-macos-universal.dmg`, for Apple and Intel
+  processors.
+- **Linux:** `…-linux-x64.deb`, or `…-linux-x64.tar.gz` to run it without
+  installing.
 
 The guide is in Portuguese: [docs/COMO-USAR.md](docs/COMO-USAR.md).
 

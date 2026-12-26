@@ -5,7 +5,7 @@
 Há dois ficheiros, feitos por `packaging\windows\build.ps1` e deixados em
 `target\package\`:
 
-- **O instalador** (`boardcraft-0.3.0-windows-x64.msi`): instala só para o
+- **O instalador** (`boardcraft-0.3.1-windows-x64.msi`): instala só para o
   teu utilizador, sem pedir administrador, e põe o BoardCraft no menu
   Iniciar. Um duplo clique abre os `.bcraft` no BoardCraft. Os `.blk`
   **continuam a abrir no Blackboard**; o BoardCraft
