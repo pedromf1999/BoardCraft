@@ -151,10 +151,19 @@
 	No folder chosen	Ingen mapp vald
 	All boards in this folder, and in the folders inside it.	Alla tavlor i den här mappen och i mapparna i den.
 	The board that is open is not in this folder.	Den öppna tavlan ligger inte i den här mappen.
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Klistra in detta i AI-appens inställningar, där det står MCP. Stäng sedan appen helt och öppna den igen.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Den del av BoardCraft som AI:n talar med saknas. Installera BoardCraft igen.
+	Other AI apps with MCP	Andra AI-appar med MCP
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Klistra in detta i AI-appens inställningar, där det står MCP. Stäng sedan appen helt och öppna den igen.
 	Copy Settings	Kopiera inställningar
 	Copy Command	Kopiera kommando
+	On this computer	På den här datorn
+	Remove	Ta bort
+	Add	Lägg till
+	Update	Uppdatera
+	Reads {folder}	Läser {folder}
+	Now close {app} completely and open it again.	Stäng nu {app} helt och öppna igen.
+	Before each change, a copy of the settings of the app is kept beside them.	Före varje ändring sparas en kopia av appens inställningar bredvid dem.
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Inställningarna för {app} kunde inte ändras och är som de var. Använd "Kopiera inställningar".
 	Then ask, for example	Fråga sedan till exempel
 	Page {count}	Sida {count}
 	Unlock Group	Lås upp grupp
@@ -246,7 +255,6 @@
 	Place in the song	Plats i låten
 	Say what the colours of this board mean.	Berätta vad färgerna på den här tavlan betyder.
 	Meaning	Betydelse
-	Remove	Ta bort
 	Add a Colour	Lägg till en färg
 	This page is empty.	Den här sidan är tom.
 	See It	Visa
@@ -255,7 +263,6 @@
 	Words changed: {date}	Text ändrad: {date}
 	Opening {name}…	Öppnar {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Släpp bilder här, klistra in eller tryck på Ctrl+T för att skriva.
-	Opened last	Senast öppnade
 	Wheel	Hjul
 	Click	Klick
 	Drag	Dra
@@ -319,6 +326,7 @@
 	Use It	Använd den
 	Keep it in this board	Behåll den på den här tavlan
 	The pictures are {size} MB smaller.	Bilderna är {size} MB mindre.
+	Opened last	Senast öppnade
 	Nothing found.	Inget hittades.
 	Nothing found	Nothing found
 	{number} of {count}	{number} av {count}

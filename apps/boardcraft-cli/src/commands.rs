@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 
 use board_core::blk::{self, SaveOptions};
 use board_core::board::{Board, Color, Item, Page};
-use board_core::connect;
+use board_core::connect::{self, apps};
 use board_core::edit::Editor;
 use board_core::geom::{Point, Rect};
 use board_core::scene::Scene;
@@ -81,6 +81,17 @@ impl Words {
     }
 }
 
+fn ai_apps() -> Result<Vec<apps::AiApp>, Failure> {
+    let places = apps::Places::here().ok_or_else(|| work("your folder is not found"))?;
+    Ok(apps::found(&places))
+}
+
+fn ai_app(name: &str) -> Result<apps::AiApp, Failure> {
+    let mut apps = ai_apps()?.into_iter();
+    apps.find(|app| app.name.eq_ignore_ascii_case(name))
+        .ok_or_else(|| work(format!("{name} is not one of the apps that ai-apps shows")))
+}
+
 pub fn run(command: &str, words: &[String]) -> Done {
     let read = |names: &[&str]| Words::read(words, names);
     match command {
@@ -106,17 +117,37 @@ pub fn run(command: &str, words: &[String]) -> Done {
         "add-picture" => add_pictures(&read(&["--page", "--at"])?),
         "convert" => convert(&read(&[])?),
         "connect" => {
-            let [folder] = read(&[])?.plain(["FOLDER"])?.map(PathBuf::from);
+            let words = read(&["--app"])?;
+            let [folder] = words.plain(["FOLDER"])?.map(PathBuf::from);
             if !folder.is_dir() {
                 return Err(work(format!("there is no folder {}", folder.display())));
             }
             let program = connect::program().ok_or_else(|| work("this program is not found"))?;
             let folder = std::path::absolute(folder).map_err(work)?;
+            if let Some(name) = words.named("--app") {
+                return ai_app(name)?
+                    .connect(&apps::Connection { program, folder })
+                    .map_err(work);
+            }
             say(&format!(
                 "{}\n\nOr as a command:\n{}\n",
                 connect::settings(&program, &folder),
                 connect::command(&program, &folder)
             ))
+        }
+        "ai-apps" => {
+            let [] = read(&[])?.plain([])?;
+            let rows = ai_apps()?.into_iter().map(|app| {
+                let folder = app.connection().map(|connection| connection.folder);
+                let folder = folder.unwrap_or_default();
+                format!("{}\t{}\n", app.name, folder.display())
+            });
+            say(&rows.collect::<String>())
+        }
+        "disconnect" => {
+            let words = read(&[])?;
+            let [name] = words.plain(["NAME"])?;
+            ai_app(name)?.disconnect().map_err(work)
         }
         "compact" => {
             let [board] = read(&[])?.plain(["BOARD"])?.map(PathBuf::from);

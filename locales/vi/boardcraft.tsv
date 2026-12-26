@@ -151,10 +151,19 @@
 	No folder chosen	Chưa chọn thư mục
 	All boards in this folder, and in the folders inside it.	Mọi bảng trong thư mục này và các thư mục con.
 	The board that is open is not in this folder.	Bảng đang mở không nằm trong thư mục này.
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Dán nội dung này vào phần cài đặt của ứng dụng AI, chỗ ghi MCP. Sau đó đóng hẳn ứng dụng rồi mở lại.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Thiếu phần của BoardCraft mà AI giao tiếp. Hãy cài đặt lại BoardCraft.
+	Other AI apps with MCP	Ứng dụng AI khác có MCP
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Dán nội dung này vào phần cài đặt của ứng dụng AI, chỗ ghi MCP. Sau đó đóng hẳn ứng dụng rồi mở lại.
 	Copy Settings	Sao chép cài đặt
 	Copy Command	Sao chép lệnh
+	On this computer	Trên máy tính này
+	Remove	Gỡ bỏ
+	Add	Thêm
+	Update	Cập nhật
+	Reads {folder}	Đọc {folder}
+	Now close {app} completely and open it again.	Bây giờ hãy đóng hẳn {app} rồi mở lại.
+	Before each change, a copy of the settings of the app is kept beside them.	Trước mỗi thay đổi, một bản sao cài đặt của ứng dụng được giữ bên cạnh.
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Không thể thay đổi cài đặt của {app}, chúng vẫn như cũ. Hãy dùng "Sao chép cài đặt".
 	Then ask, for example	Sau đó hãy hỏi, ví dụ
 	Page {count}	Trang {count}
 	Unlock Group	Mở khóa nhóm
@@ -246,7 +255,6 @@
 	Place in the song	Vị trí trong bài
 	Say what the colours of this board mean.	Hãy ghi ý nghĩa các màu của bảng này.
 	Meaning	Ý nghĩa
-	Remove	Gỡ bỏ
 	Add a Colour	Thêm màu
 	This page is empty.	Trang này trống.
 	See It	Xem
@@ -255,7 +263,6 @@
 	Words changed: {date}	Sửa chữ: {date}
 	Opening {name}…	Đang mở {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Thả ảnh vào đây, dán, hoặc nhấn Ctrl+T để viết.
-	Opened last	Mở gần đây
 	Wheel	Con lăn
 	Click	Bấm
 	Drag	Kéo
@@ -319,6 +326,7 @@
 	Use It	Dùng
 	Keep it in this board	Giữ trong bảng này
 	The pictures are {size} MB smaller.	Các ảnh nhỏ hơn {size} MB.
+	Opened last	Mở gần đây
 	Nothing found.	Không tìm thấy gì.
 	Nothing found	Nothing found
 	{number} of {count}	{number} / {count}

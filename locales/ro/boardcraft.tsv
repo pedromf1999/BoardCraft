@@ -151,10 +151,19 @@
 	No folder chosen	Niciun dosar ales
 	All boards in this folder, and in the folders inside it.	Toate tablele din acest dosar și din dosarele din el.
 	The board that is open is not in this folder.	Tabla deschisă nu este în acest dosar.
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Lipește asta în setările aplicației de IA, unde scrie MCP. Apoi închide complet aplicația și deschide-o din nou.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Lipsește partea din BoardCraft cu care vorbește IA. Instalează din nou BoardCraft.
+	Other AI apps with MCP	Alte aplicații AI cu MCP
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Lipește asta în setările aplicației de IA, unde scrie MCP. Apoi închide complet aplicația și deschide-o din nou.
 	Copy Settings	Copiază setările
 	Copy Command	Copiază comanda
+	On this computer	Pe acest computer
+	Remove	Eliminare
+	Add	Adaugă
+	Update	Actualizează
+	Reads {folder}	Citește {folder}
+	Now close {app} completely and open it again.	Acum închideți complet {app} și deschideți din nou.
+	Before each change, a copy of the settings of the app is kept beside them.	Înainte de fiecare modificare, o copie a setărilor aplicației este păstrată lângă ele.
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Setările {app} nu au putut fi modificate și au rămas la fel. Folosiți „Copiază setările”.
 	Then ask, for example	Apoi întreabă, de exemplu
 	Page {count}	Pagina {count}
 	Unlock Group	Deblochează grupul
@@ -246,7 +255,6 @@
 	Place in the song	Locul din melodie
 	Say what the colours of this board mean.	Spune ce înseamnă culorile acestei table.
 	Meaning	Semnificație
-	Remove	Eliminare
 	Add a Colour	Adaugă o culoare
 	This page is empty.	Această pagină este goală.
 	See It	Arată
@@ -255,7 +263,6 @@
 	Words changed: {date}	Text modificat: {date}
 	Opening {name}…	Se deschide {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Trage imagini aici, lipește sau apasă Ctrl+T ca să scrii.
-	Opened last	Deschise recent
 	Wheel	Rotiță
 	Click	Clic
 	Drag	Tragere
@@ -319,6 +326,7 @@
 	Use It	Folosește-l
 	Keep it in this board	Păstreaz-o pe această tablă
 	The pictures are {size} MB smaller.	Imaginile sunt mai mici cu {size} MB.
+	Opened last	Deschise recent
 	Nothing found.	Nu s-a găsit nimic.
 	Nothing found	Nu s-a găsit nimic
 	{number} of {count}	{number} din {count}

@@ -151,10 +151,19 @@
 	No folder chosen	Nenhuma pasta escolhida
 	All boards in this folder, and in the folders inside it.	Todos os quadros desta pasta e das pastas dentro dela.
 	The board that is open is not in this folder.	O quadro aberto não está nesta pasta.
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Cola isto nas definições da app de IA, onde diz MCP. Depois fecha a app por completo e abre-a de novo.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Falta a parte do BoardCraft com que a IA fala. Instala o BoardCraft outra vez.
+	Other AI apps with MCP	Outras apps de IA com MCP
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Cola isto nas definições da app de IA, onde diz MCP. Depois fecha a app por completo e abre-a de novo.
 	Copy Settings	Copiar definições
 	Copy Command	Copiar comando
+	On this computer	Neste computador
+	Remove	Remover
+	Add	Adicionar
+	Update	Atualizar
+	Reads {folder}	Lê {folder}
+	Now close {app} completely and open it again.	Agora fecha {app} por completo e volta a abrir.
+	Before each change, a copy of the settings of the app is kept beside them.	Antes de cada mudança, guarda-se uma cópia das definições da app ao lado delas.
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Não foi possível mudar as definições de {app}, que continuam como estavam. Usa "Copiar definições".
 	Then ask, for example	Depois pergunta, por exemplo
 	Page {count}	Página {count}
 	Unlock Group	Desbloquear grupo
@@ -246,7 +255,6 @@
 	Place in the song	Posição na música
 	Say what the colours of this board mean.	Diz o que significam as cores deste quadro.
 	Meaning	Significado
-	Remove	Remover
 	Add a Colour	Adicionar uma cor
 	This page is empty.	Esta página está vazia.
 	See It	Ver
@@ -255,7 +263,6 @@
 	Words changed: {date}	Texto alterado: {date}
 	Opening {name}…	A abrir {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Larga imagens aqui, cola, ou carrega em Ctrl+T para escrever.
-	Opened last	Abertos recentemente
 	Wheel	Roda
 	Click	Clique
 	Drag	Arrastar
@@ -319,6 +326,7 @@
 	Use It	Usar
 	Keep it in this board	Manter neste quadro
 	The pictures are {size} MB smaller.	As imagens ocupam menos {size} MB.
+	Opened last	Abertos recentemente
 	Nothing found.	Nada encontrado.
 	Nothing found	Nada encontrado
 	{number} of {count}	{number} de {count}

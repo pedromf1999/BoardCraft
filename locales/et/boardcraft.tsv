@@ -151,10 +151,19 @@
 	No folder chosen	Kausta pole valitud
 	All boards in this folder, and in the folders inside it.	Kõik tahvlid selles kaustas ja selle alamkaustades.
 	The board that is open is not in this folder.	Avatud tahvel pole selles kaustas.
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Kleebi see AI-rakenduse seadetesse, kus on kirjas MCP. Seejärel sulge rakendus täielikult ja ava uuesti.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	BoardCrafti osa, millega AI suhtleb, on puudu. Paigalda BoardCraft uuesti.
+	Other AI apps with MCP	Teised MCP-ga tehisintellekti rakendused
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Kleebi see AI-rakenduse seadetesse, kus on kirjas MCP. Seejärel sulge rakendus täielikult ja ava uuesti.
 	Copy Settings	Kopeeri seaded
 	Copy Command	Kopeeri käsk
+	On this computer	Selles arvutis
+	Remove	Eemalda
+	Add	Lisa
+	Update	Uuenda
+	Reads {folder}	Loeb: {folder}
+	Now close {app} completely and open it again.	Nüüd sulge {app} täielikult ja ava uuesti.
+	Before each change, a copy of the settings of the app is kept beside them.	Enne iga muudatust jäetakse rakenduse seadete kõrvale nende koopia.
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Rakenduse {app} seadeid ei saanud muuta ja need on endised. Kasuta nuppu „Kopeeri seaded“.
 	Then ask, for example	Seejärel küsi näiteks
 	Page {count}	Leht {count}
 	Unlock Group	Ava rühma lukk
@@ -246,7 +255,6 @@
 	Place in the song	Koht loos
 	Say what the colours of this board mean.	Kirjuta, mida selle tahvli värvid tähendavad.
 	Meaning	Tähendus
-	Remove	Eemalda
 	Add a Colour	Lisa värv
 	This page is empty.	See leht on tühi.
 	See It	Näita
@@ -255,7 +263,6 @@
 	Words changed: {date}	Teksti muudetud: {date}
 	Opening {name}…	Avamine: {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Lohista pildid siia, kleebi või vajuta kirjutamiseks Ctrl+T.
-	Opened last	Viimati avatud
 	Wheel	Ratas
 	Click	Klõps
 	Drag	Lohistamine
@@ -319,6 +326,7 @@
 	Use It	Kasuta
 	Keep it in this board	Hoia sellel tahvlil
 	The pictures are {size} MB smaller.	Pildid on {size} MB väiksemad.
+	Opened last	Viimati avatud
 	Nothing found.	Midagi ei leitud.
 	Nothing found	Midagi ei leitud
 	{number} of {count}	{number} / {count}

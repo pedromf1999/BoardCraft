@@ -151,10 +151,19 @@
 	No folder chosen	未選擇資料夾
 	All boards in this folder, and in the folders inside it.	此資料夾及其子資料夾中的所有畫板。
 	The board that is open is not in this folder.	目前開啟的畫板不在此資料夾中。
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	將此內容貼到 AI 應用程式設定中標有 MCP 的位置。然後完全關閉該應用程式並重新開啟。
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	缺少 BoardCraft 中與 AI 溝通的部分。請重新安裝 BoardCraft。
+	Other AI apps with MCP	其他支援 MCP 的 AI 應用程式
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	將此內容貼到 AI 應用程式設定中標有 MCP 的位置。然後完全關閉該應用程式並重新開啟。
 	Copy Settings	複製設定
 	Copy Command	複製指令
+	On this computer	在這部電腦上
+	Remove	刪除
+	Add	加入
+	Update	更新
+	Reads {folder}	讀取 {folder}
+	Now close {app} completely and open it again.	現在請完全關閉 {app}，然後重新開啟。
+	Before each change, a copy of the settings of the app is kept beside them.	每次變更前，都會在應用程式設定旁保留一份副本。
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	無法變更 {app} 的設定，設定維持原樣。請使用「複製設定」。
 	Then ask, for example	然後提問，例如
 	Page {count}	第 {count} 頁
 	Unlock Group	解除鎖定群組
@@ -246,7 +255,6 @@
 	Place in the song	歌曲中的位置
 	Say what the colours of this board mean.	說明此畫板中各種顏色的意義。
 	Meaning	意義
-	Remove	刪除
 	Add a Colour	加入顏色
 	This page is empty.	此頁面是空的。
 	See It	查看
@@ -255,7 +263,6 @@
 	Words changed: {date}	文字修改：{date}
 	Opening {name}…	正在開啟 {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	將圖片拖到這裡、貼上，或按 Ctrl+T 開始書寫。
-	Opened last	最近開啟
 	Wheel	滾輪
 	Click	按一下
 	Drag	拖曳
@@ -319,6 +326,7 @@
 	Use It	使用
 	Keep it in this board	保留在此畫板中
 	The pictures are {size} MB smaller.	圖片減少了 {size} MB。
+	Opened last	最近開啟
 	Nothing found.	找不到任何內容。
 	Nothing found	找不到任何內容
 	{number} of {count}	第 {number} 個，共 {count} 個

@@ -151,10 +151,19 @@
 	No folder chosen	कोई फ़ोल्डर नहीं चुना गया
 	All boards in this folder, and in the folders inside it.	इस फ़ोल्डर और इसके अंदर के फ़ोल्डरों के सभी बोर्ड।
 	The board that is open is not in this folder.	खुला हुआ बोर्ड इस फ़ोल्डर में नहीं है।
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	इसे AI ऐप की सेटिंग में वहाँ चिपकाएँ जहाँ MCP लिखा है। फिर ऐप को पूरी तरह बंद करके दोबारा खोलें।
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	BoardCraft का वह हिस्सा नहीं मिला जिससे AI बात करता है। BoardCraft फिर से इंस्टॉल करें।
+	Other AI apps with MCP	MCP वाले दूसरे AI ऐप
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	इसे AI ऐप की सेटिंग में वहाँ चिपकाएँ जहाँ MCP लिखा है। फिर ऐप को पूरी तरह बंद करके दोबारा खोलें।
 	Copy Settings	सेटिंग कॉपी करें
 	Copy Command	कमांड कॉपी करें
+	On this computer	इस कंप्यूटर पर
+	Remove	हटाएँ
+	Add	जोड़ें
+	Update	अपडेट करें
+	Reads {folder}	{folder} पढ़ता है
+	Now close {app} completely and open it again.	अब {app} को पूरी तरह बंद करके फिर से खोलें।
+	Before each change, a copy of the settings of the app is kept beside them.	हर बदलाव से पहले ऐप की सेटिंग की एक कॉपी उनके पास रखी जाती है।
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	{app} की सेटिंग बदली नहीं जा सकी और पहले जैसी ही है। "सेटिंग कॉपी करें" का उपयोग करें।
 	Then ask, for example	फिर पूछें, उदाहरण के लिए
 	Page {count}	पृष्ठ {count}
 	Unlock Group	समूह अनलॉक करें
@@ -246,7 +255,6 @@
 	Place in the song	गाने में स्थान
 	Say what the colours of this board mean.	बताएँ कि इस बोर्ड के रंगों का क्या अर्थ है।
 	Meaning	अर्थ
-	Remove	हटाएँ
 	Add a Colour	रंग जोड़ें
 	This page is empty.	यह पृष्ठ खाली है।
 	See It	देखें
@@ -255,7 +263,6 @@
 	Words changed: {date}	पाठ बदला गया: {date}
 	Opening {name}…	{name} खुल रहा है…
 	Drop pictures here, paste, or press Ctrl+T to write.	चित्र यहाँ छोड़ें, चिपकाएँ, या लिखने के लिए Ctrl+T दबाएँ।
-	Opened last	हाल में खोले गए
 	Wheel	व्हील
 	Click	क्लिक
 	Drag	खींचना
@@ -319,6 +326,7 @@
 	Use It	इस्तेमाल करें
 	Keep it in this board	इस बोर्ड में रखें
 	The pictures are {size} MB smaller.	चित्र {size} MB छोटे हो गए।
+	Opened last	हाल में खोले गए
 	Nothing found.	कुछ नहीं मिला।
 	Nothing found	कुछ नहीं मिला
 	{number} of {count}	{count} में से {number}

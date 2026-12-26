@@ -151,10 +151,19 @@
 	No folder chosen	Папку не вибрано
 	All boards in this folder, and in the folders inside it.	Усі дошки в цій папці та вкладених папках.
 	The board that is open is not in this folder.	Відкритої дошки немає в цій папці.
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Вставте це в налаштування застосунку ШІ, де вказано MCP. Потім повністю закрийте застосунок і відкрийте його знову.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Немає частини BoardCraft, з якою спілкується ШІ. Установіть BoardCraft знову.
+	Other AI apps with MCP	Інші застосунки зі ШІ та MCP
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Вставте це в налаштування застосунку ШІ, де вказано MCP. Потім повністю закрийте застосунок і відкрийте його знову.
 	Copy Settings	Копіювати налаштування
 	Copy Command	Копіювати команду
+	On this computer	На цьому комп'ютері
+	Remove	Видалити
+	Add	Додати
+	Update	Оновити
+	Reads {folder}	Читає {folder}
+	Now close {app} completely and open it again.	Тепер повністю закрийте {app} і відкрийте знову.
+	Before each change, a copy of the settings of the app is kept beside them.	Перед кожною зміною поруч із налаштуваннями застосунку зберігається їхня копія.
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Налаштування {app} не вдалося змінити, вони залишилися такими, як були. Скористайтеся «Копіювати налаштування».
 	Then ask, for example	Потім запитайте, наприклад
 	Page {count}	Сторінка {count}
 	Unlock Group	Розблокувати групу
@@ -246,7 +255,6 @@
 	Place in the song	Місце в пісні
 	Say what the colours of this board mean.	Укажіть, що означають кольори цієї дошки.
 	Meaning	Значення
-	Remove	Видалити
 	Add a Colour	Додати колір
 	This page is empty.	Ця сторінка порожня.
 	See It	Показати
@@ -255,7 +263,6 @@
 	Words changed: {date}	Текст змінено: {date}
 	Opening {name}…	Відкривається {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Перетягніть сюди зображення, вставте або натисніть Ctrl+T, щоб писати.
-	Opened last	Нещодавно відкриті
 	Wheel	Коліщатко
 	Click	Клацання
 	Drag	Перетягування
@@ -319,6 +326,7 @@
 	Use It	Використовувати
 	Keep it in this board	Залишити на цій дошці
 	The pictures are {size} MB smaller.	Зображення стали меншими на {size} МБ.
+	Opened last	Нещодавно відкриті
 	Nothing found.	Нічого не знайдено.
 	Nothing found	Nothing found
 	{number} of {count}	{number} з {count}

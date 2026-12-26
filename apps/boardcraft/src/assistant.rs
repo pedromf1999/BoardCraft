@@ -3,8 +3,9 @@
 
 use std::path::{Path, PathBuf};
 
+use board_core::connect::apps::{self, AiApp, Connection};
 use board_core::{connect, tell};
-use eframe::egui::{self, Align2, Color32, RichText, Ui, vec2};
+use eframe::egui::{self, Align, Align2, Color32, Layout, RichText, Ui, vec2};
 
 use crate::app::App;
 use crate::language::{fill, tl};
@@ -18,6 +19,16 @@ pub struct Assistant {
     pub is_open: bool,
     /// What was chosen here.
     folder: Option<PathBuf>,
+    /// The AI apps on this computer and what they were told, as it was when
+    /// the window opened or when that last changed.
+    apps: Vec<(AiApp, Option<Connection>)>,
+    /// The app that has to be opened again.
+    changed: Option<&'static str>,
+}
+
+enum Change {
+    Connect,
+    Disconnect,
 }
 
 /// Things to ask, about the open board when it has a name.
@@ -50,6 +61,24 @@ fn faint(words: &str) -> RichText {
 impl App {
     pub fn open_assistant(&mut self) {
         self.assistant.is_open = !self.assistant.is_open;
+        self.assistant.changed = None;
+        self.look_for_ai_apps();
+    }
+
+    fn look_for_ai_apps(&mut self) {
+        let places = if self.is_alone {
+            apps::Places::pretended()
+        } else {
+            apps::Places::here()
+        };
+        let found = places.map(|places| apps::found(&places));
+        let found = found.into_iter().flatten();
+        self.assistant.apps = found
+            .map(|app| {
+                let connection = app.connection();
+                (app, connection)
+            })
+            .collect();
     }
 
     pub fn assistant_window(&mut self, ctx: &egui::Context) {
@@ -64,9 +93,11 @@ impl App {
             .pivot(Align2::CENTER_CENTER)
             .default_pos(self.canvas_area.center())
             .show(ctx, |ui| {
-                // In a low window it scrolls.
+                // In a low window it scrolls, and only then.
+                let room = self.canvas_area.height() - 90.0;
                 egui::ScrollArea::vertical()
-                    .max_height(self.canvas_area.height() - 90.0)
+                    .max_height(room)
+                    .min_scrolled_height(room)
                     .show(ui, |ui| {
                         ui.set_width(WIDTH);
                         ui.spacing_mut().item_spacing.y = 6.0;
@@ -150,10 +181,6 @@ impl App {
             let words = tl("The board that is open is not in this folder.");
             ui.label(RichText::new(words).small().color(WARNING));
         }
-        ui.label(tl(
-            "Paste this in the settings of the AI app, where it says MCP. Then close the app \
-             completely and open it again.",
-        ));
         let Some(program) = connect::program() else {
             let words = tl(
                 "The part of BoardCraft that the AI talks to is missing. Install BoardCraft \
@@ -162,8 +189,20 @@ impl App {
             ui.label(RichText::new(words).color(WARNING));
             return;
         };
+        let folder = folder.unwrap_or_default();
+        if !self.assistant.apps.is_empty() {
+            let to = Connection {
+                program: program.clone(),
+                folder: folder.clone(),
+            };
+            self.assistant_apps(ui, &to);
+            heading(ui, tl("Other AI apps with MCP"));
+        }
+        ui.label(tl(
+            "Paste this in the settings of the AI app, where it says MCP. Then close the app \
+             completely and open it again.",
+        ));
         ui.horizontal(|ui| {
-            let folder = folder.unwrap_or_default();
             let is_ready = !folder.as_os_str().is_empty();
             let settings = egui::Button::new(tl("Copy Settings")).fill(ACCENT.gamma_multiply(0.6));
             let command = egui::Button::new(tl("Copy Command"));
@@ -179,6 +218,86 @@ impl App {
                 }
             }
         });
+    }
+
+    /// The AI apps that were found, each with its buttons.
+    fn assistant_apps(&mut self, ui: &mut Ui, to: &Connection) {
+        heading(ui, tl("On this computer"));
+        let mut asked = None;
+        for (at, (app, connection)) in self.assistant.apps.iter().enumerate() {
+            let row = vec2(ui.available_width(), 30.0);
+            ui.allocate_ui_with_layout(row, Layout::right_to_left(Align::Center), |ui| {
+                let has_folder = !to.folder.as_os_str().is_empty();
+                let button = |ui: &mut Ui, words, is_main: bool| {
+                    let mut button = egui::Button::new(words).min_size(vec2(92.0, 26.0));
+                    if is_main {
+                        button = button.fill(ACCENT.gamma_multiply(0.6));
+                    }
+                    // The hover names the app: several buttons say the same.
+                    ui.add_enabled(!is_main || has_folder, button)
+                        .on_hover_text(app.name)
+                        .clicked()
+                };
+                if connection.is_some() && button(ui, tl("Remove"), false) {
+                    asked = Some((at, Change::Disconnect));
+                }
+                let words = match connection {
+                    None => Some(tl("Add")),
+                    Some(now) if has_folder && now != to => Some(tl("Update")),
+                    Some(_) => None,
+                };
+                if words.is_some_and(|words| button(ui, words, true)) {
+                    asked = Some((at, Change::Connect));
+                }
+                ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+                    ui.label(app.name);
+                    let Some(now) = connection else {
+                        return;
+                    };
+                    let name = now.folder.file_name().unwrap_or(now.folder.as_os_str());
+                    let name = name.to_string_lossy();
+                    let words = fill("Reads {folder}", &[("folder", &name)]);
+                    let label = egui::Label::new(faint(&words)).truncate();
+                    ui.add(label)
+                        .on_hover_text(now.folder.display().to_string());
+                });
+            });
+        }
+        if let Some(app) = self.assistant.changed {
+            let words = fill(
+                "Now close {app} completely and open it again.",
+                &[("app", app)],
+            );
+            ui.label(RichText::new(words).color(WARNING));
+        }
+        ui.label(faint(tl(
+            "Before each change, a copy of the settings of the app is kept beside them.",
+        )));
+        if let Some((at, change)) = asked {
+            self.change_ai_app(at, &change, to);
+        }
+    }
+
+    fn change_ai_app(&mut self, at: usize, change: &Change, to: &Connection) {
+        let app = &self.assistant.apps[at].0;
+        let name = app.name;
+        let done = match change {
+            Change::Connect => app.connect(to),
+            Change::Disconnect => app.disconnect(),
+        };
+        match done {
+            Ok(()) => self.assistant.changed = Some(name),
+            Err(problem) => {
+                eprintln!("boardcraft: {name}: {problem}");
+                self.assistant.changed = None;
+                self.say(&fill(
+                    "The settings of {app} could not be changed, and are as they were. Use Copy \
+                     Settings.",
+                    &[("app", name)],
+                ));
+            }
+        }
+        self.look_for_ai_apps();
     }
 
     fn assistant_examples(&mut self, ui: &mut Ui) {

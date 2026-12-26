@@ -151,10 +151,19 @@
 	No folder chosen	フォルダーが選ばれていません
 	All boards in this folder, and in the folders inside it.	このフォルダーとその中のフォルダーにあるすべてのボード。
 	The board that is open is not in this folder.	開いているボードはこのフォルダーにありません。
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	これを AI アプリの設定の MCP の欄に貼り付けてください。その後、アプリを完全に終了して開き直してください。
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	AI とやり取りする BoardCraft の部品がありません。BoardCraft をもう一度インストールしてください。
+	Other AI apps with MCP	MCP対応のほかのAIアプリ
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	これを AI アプリの設定の MCP の欄に貼り付けてください。その後、アプリを完全に終了して開き直してください。
 	Copy Settings	設定をコピー
 	Copy Command	コマンドをコピー
+	On this computer	このコンピューター
+	Remove	削除
+	Add	追加
+	Update	更新
+	Reads {folder}	{folder} を読み取ります
+	Now close {app} completely and open it again.	{app} を完全に閉じてから、もう一度開いてください。
+	Before each change, a copy of the settings of the app is kept beside them.	変更の前に毎回、アプリの設定のコピーが同じ場所に保存されます。
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	{app} の設定を変更できませんでした。設定は元のままです。「設定をコピー」を使ってください。
 	Then ask, for example	次に、たとえばこう質問します
 	Page {count}	ページ {count}
 	Unlock Group	グループのロックを解除
@@ -246,7 +255,6 @@
 	Place in the song	曲の中の位置
 	Say what the colours of this board mean.	このボードの色の意味を書いてください。
 	Meaning	意味
-	Remove	削除
 	Add a Colour	色を追加
 	This page is empty.	このページは空です。
 	See It	見る
@@ -255,7 +263,6 @@
 	Words changed: {date}	文字の変更: {date}
 	Opening {name}…	{name} を開いています…
 	Drop pictures here, paste, or press Ctrl+T to write.	ここに画像をドロップするか、貼り付けるか、Ctrl+T を押して書きます。
-	Opened last	最近開いたもの
 	Wheel	ホイール
 	Click	クリック
 	Drag	ドラッグ
@@ -319,6 +326,7 @@
 	Use It	使う
 	Keep it in this board	このボードに残す
 	The pictures are {size} MB smaller.	画像が {size} MB 小さくなりました。
+	Opened last	最近開いたもの
 	Nothing found.	何も見つかりませんでした。
 	Nothing found	何も見つかりませんでした
 	{number} of {count}	{number} / {count}

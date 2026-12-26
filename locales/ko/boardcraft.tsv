@@ -151,10 +151,19 @@
 	No folder chosen	선택한 폴더 없음
 	All boards in this folder, and in the folders inside it.	이 폴더와 하위 폴더의 모든 보드.
 	The board that is open is not in this folder.	열려 있는 보드가 이 폴더에 없습니다.
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	AI 앱 설정에서 MCP라고 적힌 곳에 붙여넣으세요. 그런 다음 앱을 완전히 닫고 다시 여세요.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	AI와 통신하는 BoardCraft 구성 요소가 없습니다. BoardCraft를 다시 설치하세요.
+	Other AI apps with MCP	MCP를 지원하는 다른 AI 앱
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	AI 앱 설정에서 MCP라고 적힌 곳에 붙여넣으세요. 그런 다음 앱을 완전히 닫고 다시 여세요.
 	Copy Settings	설정 복사
 	Copy Command	명령 복사
+	On this computer	이 컴퓨터
+	Remove	제거
+	Add	추가
+	Update	업데이트
+	Reads {folder}	{folder} 읽는 중
+	Now close {app} completely and open it again.	이제 {app}을(를) 완전히 닫고 다시 여세요.
+	Before each change, a copy of the settings of the app is kept beside them.	변경하기 전마다 앱 설정의 사본이 설정 옆에 보관됩니다.
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	{app}의 설정을 변경할 수 없었으며 이전 그대로입니다. "설정 복사"를 사용하세요.
 	Then ask, for example	그런 다음 예를 들어 이렇게 물어보세요
 	Page {count}	페이지 {count}
 	Unlock Group	그룹 잠금 해제
@@ -246,7 +255,6 @@
 	Place in the song	곡에서의 위치
 	Say what the colours of this board mean.	이 보드의 색이 무엇을 뜻하는지 적으세요.
 	Meaning	뜻
-	Remove	제거
 	Add a Colour	색 추가
 	This page is empty.	이 페이지는 비어 있습니다.
 	See It	보기
@@ -255,7 +263,6 @@
 	Words changed: {date}	글 변경: {date}
 	Opening {name}…	{name} 여는 중…
 	Drop pictures here, paste, or press Ctrl+T to write.	여기에 이미지를 놓거나, 붙여 넣거나, Ctrl+T를 눌러 쓰세요.
-	Opened last	최근에 연 항목
 	Wheel	휠
 	Click	클릭
 	Drag	끌기
@@ -319,6 +326,7 @@
 	Use It	사용
 	Keep it in this board	이 보드에 보관
 	The pictures are {size} MB smaller.	이미지가 {size} MB 작아졌습니다.
+	Opened last	최근에 연 항목
 	Nothing found.	찾은 항목이 없습니다.
 	Nothing found	Nothing found
 	{number} of {count}	{number} / {count}

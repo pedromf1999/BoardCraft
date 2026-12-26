@@ -87,10 +87,11 @@ As 30 línguas (`locales/`) usam o `craft-i18n` do ArtCraft, com o inglês como
 chave. Um teste confirma que todas têm as mesmas frases.
 
 Qualquer IA pode ler os quadros (Help → Connect to AI, e na barra). As apps
-com MCP levam uma ligação que se cola nas definições delas; às outras
-copia-se o texto do quadro. O autor decidiu a 22 de dezembro de 2026 que o
-programa não nomeia nenhuma IA, por isso não escreve nas definições de
-nenhuma. A ligação faz-se em `board_core::connect`, igual na linha de comandos. O autor pediu a
+com MCP que estão no computador têm um botão **Add**, que escreve a ligação
+nas definições delas; nas restantes cola-se, e às outras IAs copia-se o texto
+do quadro. O autor aprovou a 26 de dezembro de 2026 que o painel diga o nome
+das apps encontradas; os nomes estão só em `connect/apps.rs`. A ligação
+faz-se em `board_core::connect`, igual na linha de comandos. O autor pediu a
 22 de dezembro de 2026 que o servidor soubesse tudo sobre o projeto: além
 das quatro perguntas do Blackboard, tem o mapa do quadro (`board_overview`)
 e mostra as imagens (`see_pictures`). No quadro real o mapa leva 0,5 s, ler tudo

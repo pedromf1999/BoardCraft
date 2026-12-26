@@ -151,10 +151,19 @@
 	No folder chosen	Ninguna carpeta elegida
 	All boards in this folder, and in the folders inside it.	Todos los tableros de esta carpeta y de las carpetas que contiene.
 	The board that is open is not in this folder.	El tablero abierto no está en esta carpeta.
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Pega esto en los ajustes de la aplicación de IA, donde pone MCP. Después ciérrala del todo y vuelve a abrirla.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Falta la parte de BoardCraft con la que habla la IA. Vuelve a instalar BoardCraft.
+	Other AI apps with MCP	Otras apps de IA con MCP
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Pega esto en los ajustes de la aplicación de IA, donde pone MCP. Después ciérrala del todo y vuelve a abrirla.
 	Copy Settings	Copiar ajustes
 	Copy Command	Copiar comando
+	On this computer	En este ordenador
+	Remove	Quitar
+	Add	Añadir
+	Update	Actualizar
+	Reads {folder}	Lee {folder}
+	Now close {app} completely and open it again.	Ahora cierra {app} por completo y vuelve a abrirla.
+	Before each change, a copy of the settings of the app is kept beside them.	Antes de cada cambio se guarda una copia de los ajustes de la app junto a ellos.
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	No se pudieron cambiar los ajustes de {app} y siguen como estaban. Usa «Copiar ajustes».
 	Then ask, for example	Después pregunta, por ejemplo
 	Page {count}	Página {count}
 	Unlock Group	Desbloquear grupo
@@ -246,7 +255,6 @@
 	Place in the song	Posición en la canción
 	Say what the colours of this board mean.	Indica qué significan los colores de este tablero.
 	Meaning	Significado
-	Remove	Quitar
 	Add a Colour	Añadir un color
 	This page is empty.	Esta página está vacía.
 	See It	Ver
@@ -255,7 +263,6 @@
 	Words changed: {date}	Texto modificado: {date}
 	Opening {name}…	Abriendo {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Suelta imágenes aquí, pega o pulsa Ctrl+T para escribir.
-	Opened last	Abiertos recientemente
 	Wheel	Rueda
 	Click	Clic
 	Drag	Arrastrar
@@ -319,6 +326,7 @@
 	Use It	Usarlo
 	Keep it in this board	Conservarlo en este tablero
 	The pictures are {size} MB smaller.	Las imágenes ocupan {size} MB menos.
+	Opened last	Abiertos recientemente
 	Nothing found.	No se encontró nada.
 	Nothing found	Nothing found
 	{number} of {count}	{number} de {count}

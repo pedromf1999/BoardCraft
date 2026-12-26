@@ -256,15 +256,24 @@ pedem que ele esteja fechado em todas as janelas.
 ## Perguntar a uma IA
 
 O **balão com a estrela**, no fim da barra de ferramentas, ou **Help →
-Connect to AI**. Serve qualquer IA, de uma de duas maneiras.
+Connect to AI**. Serve qualquer IA, de uma de três maneiras.
 
 **Apps de IA com MCP.** O MCP é a forma comum de ligar um programa a uma IA,
 e muitas apps já a têm. Assim, a IA lê os quadros sozinha e vê as imagens.
 
 1. Escolhe a pasta dos quadros.
-2. Carrega em **Copy Settings** e cola nas definições da app de IA, onde diz
-   MCP. Se a app pedir antes um comando, usa **Copy Command**.
-3. Fecha a app de IA por completo e volta a abri-la.
+2. Em **On this computer** estão as apps de IA que o BoardCraft encontrou.
+   Carrega em **Add** ao lado da tua.
+3. Fecha essa app por completo e volta a abri-la.
+
+O **Add** só junta a ligação às definições da app: o resto fica igual, e a
+versão anterior fica guardada ao lado, num ficheiro que acaba em
+`.before-boardcraft`. **Remove** tira a ligação. **Update** aparece quando a
+app está a ler outra pasta, e muda-a para a que escolheste.
+
+**Outras apps com MCP.** Se a tua não estiver na lista, carrega em **Copy
+Settings** e cola nas definições dela, onde diz MCP. Se a app pedir antes um
+comando, usa **Copy Command**.
 
 **Qualquer outra IA.** Carrega em **Copy Board Text** e cola na conversa. Vai
 tudo o que está escrito no quadro aberto, sem as imagens.
@@ -284,8 +293,10 @@ O que uma app ligada por MCP consegue ver:
 Só lê, e só dentro da pasta escolhida. Lê o ficheiro gravado, por isso grava
 primeiro. O que lê vai para essa IA, como o que lá escreves.
 
-Para desfazer a ligação, apaga "boardcraft" nas definições da app de IA. Pela
-linha de comandos, `boardcraft-cli connect PASTA` mostra o que colar.
+Se colaste a ligação à mão numa app que não está na lista, apaga lá
+"boardcraft" para a desfazer. Pela linha de comandos, `boardcraft-cli ai-apps`
+mostra as apps encontradas, `connect PASTA --app NOME` liga uma,
+`disconnect NOME` desliga-a, e `connect PASTA` mostra o que colar nas outras.
 
 Para instalar uma versão nova do BoardCraft, fecha antes a app de IA:
 enquanto está ligada, tem o `boardcraft-cli.exe` aberto.

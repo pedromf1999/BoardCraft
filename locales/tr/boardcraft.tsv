@@ -151,10 +151,19 @@
 	No folder chosen	Klasör seçilmedi
 	All boards in this folder, and in the folders inside it.	Bu klasördeki ve içindeki klasörlerdeki tüm panolar.
 	The board that is open is not in this folder.	Açık olan pano bu klasörde değil.
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Bunu yapay zekâ uygulamasının ayarlarında MCP yazan yere yapıştırın. Sonra uygulamayı tamamen kapatıp yeniden açın.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Yapay zekânın konuştuğu BoardCraft parçası eksik. BoardCraft’ı yeniden yükleyin.
+	Other AI apps with MCP	MCP destekli diğer yapay zekâ uygulamaları
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Bunu yapay zekâ uygulamasının ayarlarında MCP yazan yere yapıştırın. Sonra uygulamayı tamamen kapatıp yeniden açın.
 	Copy Settings	Ayarları Kopyala
 	Copy Command	Komutu Kopyala
+	On this computer	Bu bilgisayarda
+	Remove	Kaldır
+	Add	Ekle
+	Update	Güncelle
+	Reads {folder}	Okuduğu klasör: {folder}
+	Now close {app} completely and open it again.	Şimdi {app} uygulamasını tamamen kapatıp yeniden açın.
+	Before each change, a copy of the settings of the app is kept beside them.	Her değişiklikten önce uygulama ayarlarının bir kopyası yanlarında saklanır.
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	{app} ayarları değiştirilemedi ve olduğu gibi kaldı. "Ayarları Kopyala" düğmesini kullanın.
 	Then ask, for example	Sonra örneğin şunu sorun
 	Page {count}	Sayfa {count}
 	Unlock Group	Grubun Kilidini Aç
@@ -246,7 +255,6 @@
 	Place in the song	Şarkıdaki yer
 	Say what the colours of this board mean.	Bu panodaki renklerin ne anlama geldiğini yaz.
 	Meaning	Anlam
-	Remove	Kaldır
 	Add a Colour	Renk ekle
 	This page is empty.	Bu sayfa boş.
 	See It	Göster
@@ -255,7 +263,6 @@
 	Words changed: {date}	Metin değişti: {date}
 	Opening {name}…	{name} açılıyor…
 	Drop pictures here, paste, or press Ctrl+T to write.	Resimleri buraya bırak, yapıştır veya yazmak için Ctrl+T’ye bas.
-	Opened last	Son açılanlar
 	Wheel	Tekerlek
 	Click	Tıklama
 	Drag	Sürükleme
@@ -319,6 +326,7 @@
 	Use It	Kullan
 	Keep it in this board	Bu panoda sakla
 	The pictures are {size} MB smaller.	Resimler {size} MB daha küçük.
+	Opened last	Son açılanlar
 	Nothing found.	Hiçbir şey bulunamadı.
 	Nothing found	Nothing found
 	{number} of {count}	{number} / {count}

@@ -151,10 +151,19 @@
 	No folder chosen	Nessuna cartella scelta
 	All boards in this folder, and in the folders inside it.	Tutte le lavagne in questa cartella e nelle cartelle al suo interno.
 	The board that is open is not in this folder.	La lavagna aperta non è in questa cartella.
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Incolla questo nelle impostazioni dell’app di IA, dove c’è scritto MCP. Poi chiudi del tutto l’app e riaprila.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Manca la parte di BoardCraft con cui parla l’IA. Installa di nuovo BoardCraft.
+	Other AI apps with MCP	Altre app di IA con MCP
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Incolla questo nelle impostazioni dell’app di IA, dove c’è scritto MCP. Poi chiudi del tutto l’app e riaprila.
 	Copy Settings	Copia impostazioni
 	Copy Command	Copia comando
+	On this computer	Su questo computer
+	Remove	Rimuovi
+	Add	Aggiungi
+	Update	Aggiorna
+	Reads {folder}	Legge {folder}
+	Now close {app} completely and open it again.	Ora chiudi del tutto {app} e riaprila.
+	Before each change, a copy of the settings of the app is kept beside them.	Prima di ogni modifica, una copia delle impostazioni dell'app viene conservata accanto a esse.
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Non è stato possibile modificare le impostazioni di {app}, che sono rimaste com'erano. Usa "Copia impostazioni".
 	Then ask, for example	Poi chiedi, per esempio
 	Page {count}	Pagina {count}
 	Unlock Group	Sblocca gruppo
@@ -246,7 +255,6 @@
 	Place in the song	Posizione nel brano
 	Say what the colours of this board mean.	Indica che cosa significano i colori di questa lavagna.
 	Meaning	Significato
-	Remove	Rimuovi
 	Add a Colour	Aggiungi un colore
 	This page is empty.	Questa pagina è vuota.
 	See It	Vedi
@@ -255,7 +263,6 @@
 	Words changed: {date}	Testo modificato: {date}
 	Opening {name}…	Apertura di {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Trascina qui delle immagini, incolla o premi Ctrl+T per scrivere.
-	Opened last	Aperti di recente
 	Wheel	Rotellina
 	Click	Clic
 	Drag	Trascina
@@ -319,6 +326,7 @@
 	Use It	Usalo
 	Keep it in this board	Conservalo in questa lavagna
 	The pictures are {size} MB smaller.	Le immagini occupano {size} MB in meno.
+	Opened last	Aperti di recente
 	Nothing found.	Nessun risultato.
 	Nothing found	Nothing found
 	{number} of {count}	{number} di {count}

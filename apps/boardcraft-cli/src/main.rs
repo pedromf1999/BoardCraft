@@ -36,8 +36,12 @@ For AI agents:
                                    a server on standard input and output that
                                    reads the boards in the first folder. It
                                    changes nothing.
-  connect FOLDER                   what to paste in the settings of an AI app,
-                                   so that it reads the boards in a folder
+  ai-apps                          the AI apps on this computer, and the folder
+                                   that each one reads
+  connect FOLDER --app NAME        lets one of them read the boards in a folder.
+                                   Its old settings are kept beside the new
+  connect FOLDER                   what to paste in the settings of any other
+  disconnect NAME                  takes the connection out of an app
 
 Without --at, new elements go under everything else. A day is written
 2026-12-22.

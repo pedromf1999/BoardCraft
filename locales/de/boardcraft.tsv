@@ -151,10 +151,19 @@
 	No folder chosen	Kein Ordner gewählt
 	All boards in this folder, and in the folders inside it.	Alle Boards in diesem Ordner und seinen Unterordnern.
 	The board that is open is not in this folder.	Das geöffnete Board liegt nicht in diesem Ordner.
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Füge dies in den Einstellungen der KI-App ein, wo MCP steht. Schließe die App dann ganz und öffne sie wieder.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Der Teil von BoardCraft, mit dem die KI spricht, fehlt. Installiere BoardCraft neu.
+	Other AI apps with MCP	Andere KI-Apps mit MCP
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Füge dies in den Einstellungen der KI-App ein, wo MCP steht. Schließe die App dann ganz und öffne sie wieder.
 	Copy Settings	Einstellungen kopieren
 	Copy Command	Befehl kopieren
+	On this computer	Auf diesem Computer
+	Remove	Entfernen
+	Add	Hinzufügen
+	Update	Aktualisieren
+	Reads {folder}	Liest {folder}
+	Now close {app} completely and open it again.	Jetzt {app} vollständig schließen und wieder öffnen.
+	Before each change, a copy of the settings of the app is kept beside them.	Vor jeder Änderung wird neben den Einstellungen der App eine Kopie davon aufbewahrt.
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Die Einstellungen von {app} konnten nicht geändert werden und sind unverändert. „Einstellungen kopieren“ verwenden.
 	Then ask, for example	Dann frag zum Beispiel
 	Page {count}	Seite {count}
 	Unlock Group	Gruppe entsperren
@@ -246,7 +255,6 @@
 	Place in the song	Stelle im Lied
 	Say what the colours of this board mean.	Sag, was die Farben dieses Boards bedeuten.
 	Meaning	Bedeutung
-	Remove	Entfernen
 	Add a Colour	Farbe hinzufügen
 	This page is empty.	Diese Seite ist leer.
 	See It	Zeigen
@@ -255,7 +263,6 @@
 	Words changed: {date}	Text geändert: {date}
 	Opening {name}…	{name} wird geöffnet…
 	Drop pictures here, paste, or press Ctrl+T to write.	Lege Bilder hier ab, füge etwas ein oder drücke Ctrl+T zum Schreiben.
-	Opened last	Zuletzt geöffnet
 	Wheel	Mausrad
 	Click	Klick
 	Drag	Ziehen
@@ -319,6 +326,7 @@
 	Use It	Verwenden
 	Keep it in this board	In diesem Board behalten
 	The pictures are {size} MB smaller.	Die Bilder sind {size} MB kleiner.
+	Opened last	Zuletzt geöffnet
 	Nothing found.	Nichts gefunden.
 	Nothing found	Nothing found
 	{number} of {count}	{number} von {count}

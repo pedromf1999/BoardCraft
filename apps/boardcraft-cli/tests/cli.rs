@@ -20,7 +20,13 @@ fn folder(name: &str) -> PathBuf {
 
 fn run(folder: &Path, words: &[&str]) -> Output {
     let mut command = Command::new(PROGRAM);
-    command.current_dir(folder).args(words).output().unwrap()
+    command
+        .current_dir(folder)
+        // Never the AI apps of whoever runs the tests.
+        .env("BOARDCRAFT_AI_HOME", folder.join("home"))
+        .args(words)
+        .output()
+        .unwrap()
 }
 
 fn said(folder: &Path, words: &[&str]) -> String {
@@ -135,6 +141,9 @@ fn mistakes_are_said_and_change_nothing() {
         (&["overview"], 2),
         (&["connect"], 2),
         (&["connect", "no folder"], 1),
+        (&["connect", ".", "--app", "Nobody"], 1),
+        (&["disconnect"], 2),
+        (&["disconnect", "Nobody"], 1),
         (&["mcp"], 2),
         (&["mcp", "--automation-read-root", "."], 2),
         (&["mcp", "--automation-write-root", "."], 2),
@@ -296,4 +305,23 @@ fn an_agent_sees_the_pictures_and_the_map() {
     assert_eq!(answers[5]["result"]["isError"], true);
     let longest = answers.iter().map(|answer| answer.to_string().len()).max();
     assert!(longest.unwrap() < 1_000_000);
+}
+
+#[test]
+fn an_ai_app_is_connected_and_left() {
+    let folder = folder("ai");
+    assert_eq!(said(&folder, &["ai-apps"]), "");
+    std::fs::create_dir_all(folder.join("home/.cursor")).unwrap();
+    assert_eq!(said(&folder, &["ai-apps"]), "Cursor\t\n");
+    said(&folder, &["connect", ".", "--app", "cursor"]);
+    let shown = said(&folder, &["ai-apps"]);
+    assert_eq!(shown, format!("Cursor\t{}\n", folder.display()));
+    // What was written starts the server.
+    let settings = std::fs::read(folder.join("home/.cursor/mcp.json")).unwrap();
+    let settings: Value = serde_json::from_slice(&settings).unwrap();
+    let ours = &settings["mcpServers"]["boardcraft"];
+    assert!(Path::new(ours["command"].as_str().unwrap()).is_file());
+    assert_eq!(ours["args"][0], "mcp");
+    said(&folder, &["disconnect", "Cursor"]);
+    assert_eq!(said(&folder, &["ai-apps"]), "Cursor\t\n");
 }

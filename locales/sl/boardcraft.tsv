@@ -151,10 +151,19 @@
 	No folder chosen	Mapa ni izbrana
 	All boards in this folder, and in the folders inside it.	Vse table v tej mapi in v mapah v njej.
 	The board that is open is not in this folder.	Odprte table ni v tej mapi.
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Prilepite to v nastavitve aplikacije AI, kjer piše MCP. Nato aplikacijo povsem zaprite in znova odprite.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Manjka del BoardCrafta, s katerim govori AI. Znova namestite BoardCraft.
+	Other AI apps with MCP	Druge aplikacije z UI in MCP
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Prilepite to v nastavitve aplikacije AI, kjer piše MCP. Nato aplikacijo povsem zaprite in znova odprite.
 	Copy Settings	Kopiraj nastavitve
 	Copy Command	Kopiraj ukaz
+	On this computer	V tem računalniku
+	Remove	Odstrani
+	Add	Dodaj
+	Update	Posodobi
+	Reads {folder}	Bere {folder}
+	Now close {app} completely and open it again.	Zdaj povsem zaprite {app} in znova odprite.
+	Before each change, a copy of the settings of the app is kept beside them.	Pred vsako spremembo se poleg nastavitev aplikacije shrani njihova kopija.
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Nastavitev za {app} ni bilo mogoče spremeniti in so ostale enake. Uporabite »Kopiraj nastavitve«.
 	Then ask, for example	Nato vprašajte, na primer
 	Page {count}	Stran {count}
 	Unlock Group	Odkleni skupino
@@ -246,7 +255,6 @@
 	Place in the song	Mesto v skladbi
 	Say what the colours of this board mean.	Povejte, kaj pomenijo barve te table.
 	Meaning	Pomen
-	Remove	Odstrani
 	Add a Colour	Dodaj barvo
 	This page is empty.	Ta stran je prazna.
 	See It	Pokaži
@@ -255,7 +263,6 @@
 	Words changed: {date}	Besedilo spremenjeno: {date}
 	Opening {name}…	Odpiranje {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Spustite slike sem, prilepite ali pritisnite Ctrl+T za pisanje.
-	Opened last	Nazadnje odprto
 	Wheel	Kolesce
 	Click	Klik
 	Drag	Vlečenje
@@ -319,6 +326,7 @@
 	Use It	Uporabi
 	Keep it in this board	Obdrži na tej tabli
 	The pictures are {size} MB smaller.	Slike so manjše za {size} MB.
+	Opened last	Nazadnje odprto
 	Nothing found.	Nič ni bilo najdeno.
 	Nothing found	Nič ni bilo najdeno
 	{number} of {count}	{number} od {count}

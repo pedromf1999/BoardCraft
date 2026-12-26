@@ -151,10 +151,19 @@
 	No folder chosen	Няма избрана папка
 	All boards in this folder, and in the folders inside it.	Всички дъски в тази папка и в папките в нея.
 	The board that is open is not in this folder.	Отворената дъска не е в тази папка.
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Поставете това в настройките на приложението с ИИ, където пише MCP. После затворете приложението напълно и го отворете отново.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Липсва частта от BoardCraft, с която говори ИИ. Инсталирайте BoardCraft отново.
+	Other AI apps with MCP	Други ИИ приложения с MCP
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Поставете това в настройките на приложението с ИИ, където пише MCP. После затворете приложението напълно и го отворете отново.
 	Copy Settings	Копиране на настройките
 	Copy Command	Копиране на командата
+	On this computer	На този компютър
+	Remove	Премахване
+	Add	Добавяне
+	Update	Обновяване
+	Reads {folder}	Чете {folder}
+	Now close {app} completely and open it again.	Сега затворете {app} напълно и го отворете отново.
+	Before each change, a copy of the settings of the app is kept beside them.	Преди всяка промяна до настройките на приложението се запазва тяхно копие.
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Настройките на {app} не можаха да се променят и са същите като преди. Използвайте „Копиране на настройките“.
 	Then ask, for example	После попитайте например
 	Page {count}	Страница {count}
 	Unlock Group	Отключване на групата
@@ -246,7 +255,6 @@
 	Place in the song	Място в песента
 	Say what the colours of this board mean.	Кажете какво означават цветовете на тази дъска.
 	Meaning	Значение
-	Remove	Премахване
 	Add a Colour	Добавяне на цвят
 	This page is empty.	Тази страница е празна.
 	See It	Показване
@@ -255,7 +263,6 @@
 	Words changed: {date}	Текстът е променен: {date}
 	Opening {name}…	Отваряне на {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Пуснете изображения тук, поставете или натиснете Ctrl+T, за да пишете.
-	Opened last	Последно отворени
 	Wheel	Колелце
 	Click	Щракване
 	Drag	Плъзгане
@@ -319,6 +326,7 @@
 	Use It	Използване
 	Keep it in this board	Запазване в тази дъска
 	The pictures are {size} MB smaller.	Изображенията са с {size} МБ по-малки.
+	Opened last	Последно отворени
 	Nothing found.	Нищо не е намерено.
 	Nothing found	Нищо не е намерено
 	{number} of {count}	{number} от {count}

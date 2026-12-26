@@ -1,5 +1,6 @@
 //! Tests of `board-core`, on the sample board and on small made-up ones.
 
+mod ai_apps;
 mod blk;
 mod connect;
 mod edit;

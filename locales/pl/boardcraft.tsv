@@ -151,10 +151,19 @@
 	No folder chosen	Nie wybrano folderu
 	All boards in this folder, and in the folders inside it.	Wszystkie tablice w tym folderze i jego podfolderach.
 	The board that is open is not in this folder.	Otwartej tablicy nie ma w tym folderze.
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Wklej to w ustawieniach aplikacji AI, tam gdzie jest MCP. Potem całkowicie zamknij aplikację i otwórz ją ponownie.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Brakuje części BoardCraft, z którą rozmawia AI. Zainstaluj BoardCraft ponownie.
+	Other AI apps with MCP	Inne aplikacje AI z MCP
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Wklej to w ustawieniach aplikacji AI, tam gdzie jest MCP. Potem całkowicie zamknij aplikację i otwórz ją ponownie.
 	Copy Settings	Kopiuj ustawienia
 	Copy Command	Kopiuj polecenie
+	On this computer	Na tym komputerze
+	Remove	Usuń
+	Add	Dodaj
+	Update	Zaktualizuj
+	Reads {folder}	Czyta {folder}
+	Now close {app} completely and open it again.	Teraz całkowicie zamknij {app} i otwórz ponownie.
+	Before each change, a copy of the settings of the app is kept beside them.	Przed każdą zmianą obok ustawień aplikacji zostaje ich kopia.
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Nie udało się zmienić ustawień {app}; pozostały takie, jakie były. Użyj „Kopiuj ustawienia”.
 	Then ask, for example	Potem zapytaj na przykład
 	Page {count}	Strona {count}
 	Unlock Group	Odblokuj grupę
@@ -246,7 +255,6 @@
 	Place in the song	Miejsce w utworze
 	Say what the colours of this board mean.	Napisz, co oznaczają kolory tej tablicy.
 	Meaning	Znaczenie
-	Remove	Usuń
 	Add a Colour	Dodaj kolor
 	This page is empty.	Ta strona jest pusta.
 	See It	Pokaż
@@ -255,7 +263,6 @@
 	Words changed: {date}	Tekst zmieniono: {date}
 	Opening {name}…	Otwieranie {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Upuść tu obrazy, wklej lub naciśnij Ctrl+T, aby pisać.
-	Opened last	Ostatnio otwarte
 	Wheel	Kółko
 	Click	Kliknięcie
 	Drag	Przeciąganie
@@ -319,6 +326,7 @@
 	Use It	Używaj
 	Keep it in this board	Zachowaj na tej tablicy
 	The pictures are {size} MB smaller.	Obrazy są mniejsze o {size} MB.
+	Opened last	Ostatnio otwarte
 	Nothing found.	Nic nie znaleziono.
 	Nothing found	Nic nie znaleziono
 	{number} of {count}	{number} z {count}

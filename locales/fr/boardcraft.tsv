@@ -151,10 +151,19 @@
 	No folder chosen	Aucun dossier choisi
 	All boards in this folder, and in the folders inside it.	Tous les tableaux de ce dossier et de ses sous-dossiers.
 	The board that is open is not in this folder.	Le tableau ouvert n’est pas dans ce dossier.
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Collez ceci dans les réglages de l’application d’IA, là où il est écrit MCP. Fermez ensuite complètement l’application et rouvrez-la.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	La partie de BoardCraft à laquelle l’IA s’adresse est absente. Réinstallez BoardCraft.
+	Other AI apps with MCP	Autres applications d'IA avec MCP
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Collez ceci dans les réglages de l’application d’IA, là où il est écrit MCP. Fermez ensuite complètement l’application et rouvrez-la.
 	Copy Settings	Copier les réglages
 	Copy Command	Copier la commande
+	On this computer	Sur cet ordinateur
+	Remove	Retirer
+	Add	Ajouter
+	Update	Mettre à jour
+	Reads {folder}	Lit {folder}
+	Now close {app} completely and open it again.	Fermez maintenant {app} complètement, puis rouvrez-la.
+	Before each change, a copy of the settings of the app is kept beside them.	Avant chaque modification, une copie des réglages de l'application est gardée à côté d'eux.
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Les réglages de {app} n'ont pas pu être modifiés et sont restés tels quels. Utilisez « Copier les réglages ».
 	Then ask, for example	Demandez ensuite, par exemple
 	Page {count}	Page {count}
 	Unlock Group	Déverrouiller le groupe
@@ -246,7 +255,6 @@
 	Place in the song	Position dans le morceau
 	Say what the colours of this board mean.	Indiquez ce que signifient les couleurs de ce tableau.
 	Meaning	Signification
-	Remove	Retirer
 	Add a Colour	Ajouter une couleur
 	This page is empty.	Cette page est vide.
 	See It	Voir
@@ -255,7 +263,6 @@
 	Words changed: {date}	Texte modifié : {date}
 	Opening {name}…	Ouverture de {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Déposez des images ici, collez, ou appuyez sur Ctrl+T pour écrire.
-	Opened last	Ouverts récemment
 	Wheel	Molette
 	Click	Clic
 	Drag	Glisser
@@ -319,6 +326,7 @@
 	Use It	L’utiliser
 	Keep it in this board	Le garder dans ce tableau
 	The pictures are {size} MB smaller.	Les images prennent {size} Mo de moins.
+	Opened last	Ouverts récemment
 	Nothing found.	Rien trouvé.
 	Nothing found	Nothing found
 	{number} of {count}	{number} sur {count}

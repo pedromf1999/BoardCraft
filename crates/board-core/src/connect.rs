@@ -1,9 +1,11 @@
 //! What an AI app has to be told, so that it can read the boards in a folder
 //! through `boardcraft-cli mcp`.
 //!
-//! Every app keeps its connections in its own place and way, so nothing is
-//! written there for it. The person pastes one of these two, which between
-//! them suit any app that speaks the Model Context Protocol.
+//! Every app keeps its connections in its own place and way. `apps` writes
+//! them there for the apps it knows. For any other that speaks the Model
+//! Context Protocol, the person pastes one of the two texts made here.
+
+pub mod apps;
 
 use std::path::{Path, PathBuf};
 

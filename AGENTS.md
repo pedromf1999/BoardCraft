@@ -157,6 +157,10 @@ These are learned from Blackboard; the reasons are in the design document.
   Portuguese: what changed in plain words, and how to install.
 - **Bugs.** Reproduce a reported bug before fixing it, on a read-only copy
   of a real board.
+- **Names of AI products.** Only in `board-core/src/connect/apps.rs`, which
+  shows a person the AI apps on their own computer (the owner's OK of
+  26 December 2026). Its tests aside, nowhere else: not in the guide, commit messages or
+  release notes.
 - **Dependencies.** Do not add one without asking. Each phase in
   `docs/PLANO.md` lists the crates it needs, so the owner can approve them
   once per phase.

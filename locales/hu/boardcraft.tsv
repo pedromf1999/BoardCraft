@@ -151,10 +151,19 @@
 	No folder chosen	Nincs mappa kiválasztva
 	All boards in this folder, and in the folders inside it.	Minden tábla ebben a mappában és a benne lévő mappákban.
 	The board that is open is not in this folder.	A megnyitott tábla nincs ebben a mappában.
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Illeszd be ezt az AI-alkalmazás beállításaiba, ahol az MCP szerepel. Utána zárd be teljesen az alkalmazást, és nyisd meg újra.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Hiányzik a BoardCraft azon része, amellyel az AI beszél. Telepítsd újra a BoardCraftot.
+	Other AI apps with MCP	Más MI-alkalmazások MCP-vel
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Illeszd be ezt az AI-alkalmazás beállításaiba, ahol az MCP szerepel. Utána zárd be teljesen az alkalmazást, és nyisd meg újra.
 	Copy Settings	Beállítások másolása
 	Copy Command	Parancs másolása
+	On this computer	Ezen a számítógépen
+	Remove	Eltávolítás
+	Add	Hozzáadás
+	Update	Frissítés
+	Reads {folder}	Ezt olvassa: {folder}
+	Now close {app} completely and open it again.	Most zárja be teljesen, majd nyissa meg újra: {app}.
+	Before each change, a copy of the settings of the app is kept beside them.	Minden módosítás előtt az alkalmazás beállításai mellé kerül egy másolat róluk.
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	A(z) {app} beállításait nem sikerült módosítani, változatlanok maradtak. Használja ezt: „Beállítások másolása”.
 	Then ask, for example	Utána kérdezd például
 	Page {count}	{count}. oldal
 	Unlock Group	Csoport feloldása
@@ -246,7 +255,6 @@
 	Place in the song	Hely a számban
 	Say what the colours of this board mean.	Írd le, mit jelentenek a tábla színei.
 	Meaning	Jelentés
-	Remove	Eltávolítás
 	Add a Colour	Szín hozzáadása
 	This page is empty.	Ez az oldal üres.
 	See It	Mutatás
@@ -255,7 +263,6 @@
 	Words changed: {date}	Szöveg módosítva: {date}
 	Opening {name}…	{name} megnyitása…
 	Drop pictures here, paste, or press Ctrl+T to write.	Húzz ide képeket, illessz be, vagy nyomj Ctrl+T-t az íráshoz.
-	Opened last	Legutóbb megnyitott
 	Wheel	Görgő
 	Click	Kattintás
 	Drag	Húzás
@@ -319,6 +326,7 @@
 	Use It	Használat
 	Keep it in this board	Megőrzés ezen a táblán
 	The pictures are {size} MB smaller.	A képek {size} MB-tal kisebbek.
+	Opened last	Legutóbb megnyitott
 	Nothing found.	Nincs találat.
 	Nothing found	Nothing found
 	{number} of {count}	{number} / {count}

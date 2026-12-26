@@ -151,10 +151,19 @@
 	No folder chosen	Fascikla nije izabrana
 	All boards in this folder, and in the folders inside it.	Sve table u ovoj fascikli i u fasciklama u njoj.
 	The board that is open is not in this folder.	Otvorena tabla nije u ovoj fascikli.
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Nalepite ovo u podešavanja AI aplikacije, gde piše MCP. Zatim potpuno zatvorite aplikaciju i ponovo je otvorite.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Nedostaje deo BoardCraft-a sa kojim AI razgovara. Ponovo instalirajte BoardCraft.
+	Other AI apps with MCP	Druge AI aplikacije sa MCP-om
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Nalepite ovo u podešavanja AI aplikacije, gde piše MCP. Zatim potpuno zatvorite aplikaciju i ponovo je otvorite.
 	Copy Settings	Kopiraj podešavanja
 	Copy Command	Kopiraj naredbu
+	On this computer	Na ovom računaru
+	Remove	Ukloni
+	Add	Dodaj
+	Update	Ažuriraj
+	Reads {folder}	Čita {folder}
+	Now close {app} completely and open it again.	Sada potpuno zatvorite {app} i ponovo otvorite.
+	Before each change, a copy of the settings of the app is kept beside them.	Pre svake promene kopija podešavanja aplikacije čuva se pored njih.
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Podešavanja za {app} nije bilo moguće promeniti i ostala su ista. Koristite „Kopiraj podešavanja“.
 	Then ask, for example	Zatim pitajte, na primer
 	Page {count}	Stranica {count}
 	Unlock Group	Otključaj grupu
@@ -246,7 +255,6 @@
 	Place in the song	Mesto u pesmi
 	Say what the colours of this board mean.	Napišite šta znače boje ove table.
 	Meaning	Značenje
-	Remove	Ukloni
 	Add a Colour	Dodaj boju
 	This page is empty.	Ova stranica je prazna.
 	See It	Prikaži
@@ -255,7 +263,6 @@
 	Words changed: {date}	Tekst promenjen: {date}
 	Opening {name}…	Otvara se {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Spustite slike ovde, nalepite ili pritisnite Ctrl+T za pisanje.
-	Opened last	Poslednje otvoreno
 	Wheel	Točkić
 	Click	Klik
 	Drag	Prevlačenje
@@ -319,6 +326,7 @@
 	Use It	Koristi
 	Keep it in this board	Zadrži na ovoj tabli
 	The pictures are {size} MB smaller.	Slike su manje za {size} MB.
+	Opened last	Poslednje otvoreno
 	Nothing found.	Ništa nije pronađeno.
 	Nothing found	Ništa nije pronađeno
 	{number} of {count}	{number} od {count}

@@ -151,10 +151,19 @@
 	No folder chosen	Není vybrána složka
 	All boards in this folder, and in the folders inside it.	Všechny nástěnky v této složce a ve složkách v ní.
 	The board that is open is not in this folder.	Otevřená nástěnka není v této složce.
-	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Vložte to do nastavení aplikace AI, kde je uvedeno MCP. Pak aplikaci úplně zavřete a znovu otevřete.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Chybí část BoardCraftu, se kterou AI mluví. Nainstalujte BoardCraft znovu.
+	Other AI apps with MCP	Další aplikace s AI a MCP
+	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Vložte to do nastavení aplikace AI, kde je uvedeno MCP. Pak aplikaci úplně zavřete a znovu otevřete.
 	Copy Settings	Kopírovat nastavení
 	Copy Command	Kopírovat příkaz
+	On this computer	V tomto počítači
+	Remove	Odebrat
+	Add	Přidat
+	Update	Aktualizovat
+	Reads {folder}	Čte {folder}
+	Now close {app} completely and open it again.	Nyní {app} úplně zavřete a znovu otevřete.
+	Before each change, a copy of the settings of the app is kept beside them.	Před každou změnou se vedle nastavení aplikace uloží jeho kopie.
+	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Nastavení {app} se nepodařilo změnit a zůstalo stejné. Použijte „Kopírovat nastavení“.
 	Then ask, for example	Pak se zeptejte třeba
 	Page {count}	Stránka {count}
 	Unlock Group	Odemknout skupinu
@@ -246,7 +255,6 @@
 	Place in the song	Místo ve skladbě
 	Say what the colours of this board mean.	Napište, co znamenají barvy této nástěnky.
 	Meaning	Význam
-	Remove	Odebrat
 	Add a Colour	Přidat barvu
 	This page is empty.	Tato stránka je prázdná.
 	See It	Ukázat
@@ -255,7 +263,6 @@
 	Words changed: {date}	Text změněn: {date}
 	Opening {name}…	Otevírá se {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Přetáhněte sem obrázky, vložte je nebo stiskněte Ctrl+T a pište.
-	Opened last	Naposledy otevřené
 	Wheel	Kolečko
 	Click	Kliknutí
 	Drag	Tažení
@@ -319,6 +326,7 @@
 	Use It	Používat
 	Keep it in this board	Ponechat na této nástěnce
 	The pictures are {size} MB smaller.	Obrázky jsou o {size} MB menší.
+	Opened last	Naposledy otevřené
 	Nothing found.	Nic nebylo nalezeno.
 	Nothing found	Nothing found
 	{number} of {count}	{number} z {count}
