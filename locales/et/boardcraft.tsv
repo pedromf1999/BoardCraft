@@ -217,6 +217,7 @@
 	Move Line End	Liiguta
 	Stamp	Tempel
 	The board could not be read.	Tahvlit ei saanud lugeda.
+	The last save was cut short. This is the board as it was before it.	Viimane salvestamine katkes. See on tahvel, nagu see enne seda oli.
 	Boards	Tahvlid
 	All files	Kõik failid
 	Saved {name}.	{name} on salvestatud.
@@ -261,7 +262,6 @@
 	unknown	teadmata
 	Made: {date}	Loodud: {date}
 	Words changed: {date}	Teksti muudetud: {date}
-	Opening {name}…	Avamine: {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Lohista pildid siia, kleebi või vajuta kirjutamiseks Ctrl+T.
 	Wheel	Ratas
 	Click	Klõps
@@ -309,6 +309,7 @@
 	The other way round	Vastupidi
 	Left and right	Vasak ja parem
 	Up and down	Üles ja alla
+	Opening {name}…	Avamine: {name}…
 	Save the changes?	Kas salvestada muudatused?
 	"{name}" has changes that are not in its file yet.	"{name}" sisaldab muudatusi, mida failis veel pole.
 	Don't Save	Ära salvesta

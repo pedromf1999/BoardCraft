@@ -217,6 +217,7 @@
 	Move Line End	Přesunout
 	Stamp	Razítko
 	The board could not be read.	Nástěnku se nepodařilo přečíst.
+	The last save was cut short. This is the board as it was before it.	Poslední ukládání bylo přerušeno. Toto je nástěnka, jak vypadala před ním.
 	Boards	Nástěnky
 	All files	Všechny soubory
 	Saved {name}.	{name} uloženo.
@@ -261,7 +262,6 @@
 	unknown	neznámé
 	Made: {date}	Vytvořeno: {date}
 	Words changed: {date}	Text změněn: {date}
-	Opening {name}…	Otevírá se {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Přetáhněte sem obrázky, vložte je nebo stiskněte Ctrl+T a pište.
 	Wheel	Kolečko
 	Click	Kliknutí
@@ -309,6 +309,7 @@
 	The other way round	Obráceně
 	Left and right	Vlevo a vpravo
 	Up and down	Nahoru a dolů
+	Opening {name}…	Otevírá se {name}…
 	Save the changes?	Uložit změny?
 	"{name}" has changes that are not in its file yet.	"{name}" má změny, které ještě nejsou v souboru.
 	Don't Save	Neukládat

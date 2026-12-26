@@ -217,6 +217,7 @@
 	Move Line End	이동
 	Stamp	도장
 	The board could not be read.	보드를 읽지 못했습니다.
+	The last save was cut short. This is the board as it was before it.	마지막 저장이 중간에 끊겼습니다. 이것은 그 이전의 보드입니다.
 	Boards	보드
 	All files	모든 파일
 	Saved {name}.	{name} 저장됨.
@@ -261,7 +262,6 @@
 	unknown	알 수 없음
 	Made: {date}	만든 날짜: {date}
 	Words changed: {date}	글 변경: {date}
-	Opening {name}…	{name} 여는 중…
 	Drop pictures here, paste, or press Ctrl+T to write.	여기에 이미지를 놓거나, 붙여 넣거나, Ctrl+T를 눌러 쓰세요.
 	Wheel	휠
 	Click	클릭
@@ -309,6 +309,7 @@
 	The other way round	반대로
 	Left and right	왼쪽과 오른쪽
 	Up and down	위와 아래
+	Opening {name}…	{name} 여는 중…
 	Save the changes?	변경 내용을 저장할까요?
 	"{name}" has changes that are not in its file yet.	"{name}"에 아직 파일에 없는 변경 내용이 있습니다.
 	Don't Save	저장 안 함

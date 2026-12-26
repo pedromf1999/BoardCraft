@@ -217,6 +217,7 @@
 	Move Line End	Переместить
 	Stamp	Штамп
 	The board could not be read.	Не удалось прочитать доску.
+	The last save was cut short. This is the board as it was before it.	Последнее сохранение было прервано. Это доска, какой она была до него.
 	Boards	Доски
 	All files	Все файлы
 	Saved {name}.	Сохранено: {name}.
@@ -261,7 +262,6 @@
 	unknown	неизвестно
 	Made: {date}	Создано: {date}
 	Words changed: {date}	Текст изменён: {date}
-	Opening {name}…	Открывается {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Перетащите сюда изображения, вставьте или нажмите Ctrl+T, чтобы писать.
 	Wheel	Колесо
 	Click	Щелчок
@@ -309,6 +309,7 @@
 	The other way round	Наоборот
 	Left and right	Влево и вправо
 	Up and down	Вверх и вниз
+	Opening {name}…	Открывается {name}…
 	Save the changes?	Сохранить изменения?
 	"{name}" has changes that are not in its file yet.	В "{name}" есть изменения, которых ещё нет в файле.
 	Don't Save	Не сохранять

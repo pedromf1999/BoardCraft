@@ -39,6 +39,8 @@ pub struct App {
 
     pub tool: Tool,
     pub drag: Option<Drag>,
+    /// The drag is changing the board, in a change that is not finished.
+    pub drag_is_live: bool,
     pub writing: Option<Writing>,
     pub naming: Option<Naming>,
     pub cropping: Option<Cropping>,
@@ -126,6 +128,7 @@ impl App {
             first_view: options.view,
             tool: Tool::Select,
             drag: None,
+            drag_is_live: false,
             writing: None,
             naming: None,
             cropping: None,
@@ -194,7 +197,7 @@ impl App {
     /// Keys that are commands, unless they are letters being written.
     fn run_shortcuts(&mut self, ctx: &egui::Context) {
         let has_field = self.is_in_field(ctx);
-        if self.question.is_some() || self.panels.new_keys.is_some() {
+        if self.is_waiting() || self.panels.new_keys.is_some() {
             return;
         }
         let is_writing = has_field || self.writing.is_some() || self.naming.is_some();
@@ -873,7 +876,7 @@ impl eframe::App for App {
         self.take_dropped(&ctx);
 
         if ctx.input(|input| input.key_pressed(Key::Escape))
-            && self.question.is_none()
+            && !self.is_waiting()
             && self.writing.is_none()
             && self.naming.is_none()
             && !self.is_in_field(&ctx)
@@ -884,10 +887,10 @@ impl eframe::App for App {
         // The key that starts a note is not its first letter.
         let (was_writing, was_naming) = (self.writing.is_some(), self.naming.is_some());
         self.run_shortcuts(&ctx);
-        if was_writing {
+        if was_writing && !self.is_waiting() {
             self.type_keys(&ctx);
         }
-        if was_naming {
+        if was_naming && !self.is_waiting() {
             self.type_name(&ctx);
         }
 

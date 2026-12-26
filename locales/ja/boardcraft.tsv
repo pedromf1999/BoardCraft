@@ -217,6 +217,7 @@
 	Move Line End	移動
 	Stamp	スタンプ
 	The board could not be read.	ボードを読み取れませんでした。
+	The last save was cut short. This is the board as it was before it.	前回の保存が途中で中断されました。これはその前のボードです。
 	Boards	ボード
 	All files	すべてのファイル
 	Saved {name}.	{name} を保存しました。
@@ -261,7 +262,6 @@
 	unknown	不明
 	Made: {date}	作成: {date}
 	Words changed: {date}	文字の変更: {date}
-	Opening {name}…	{name} を開いています…
 	Drop pictures here, paste, or press Ctrl+T to write.	ここに画像をドロップするか、貼り付けるか、Ctrl+T を押して書きます。
 	Wheel	ホイール
 	Click	クリック
@@ -309,6 +309,7 @@
 	The other way round	逆向き
 	Left and right	左右
 	Up and down	上下
+	Opening {name}…	{name} を開いています…
 	Save the changes?	変更を保存しますか？
 	"{name}" has changes that are not in its file yet.	"{name}" には、まだファイルにない変更があります。
 	Don't Save	保存しない

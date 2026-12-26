@@ -217,6 +217,7 @@
 	Move Line End	Mover
 	Stamp	Carimbo
 	The board could not be read.	Não foi possível ler o quadro.
+	The last save was cut short. This is the board as it was before it.	O último salvamento foi interrompido. Este é o quadro como estava antes dele.
 	Boards	Quadros
 	All files	Todos os arquivos
 	Saved {name}.	{name} foi salvo.
@@ -261,7 +262,6 @@
 	unknown	desconhecido
 	Made: {date}	Criado: {date}
 	Words changed: {date}	Texto alterado: {date}
-	Opening {name}…	Abrindo {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Solte imagens aqui, cole ou pressione Ctrl+T para escrever.
 	Wheel	Roda
 	Click	Clique
@@ -309,6 +309,7 @@
 	The other way round	Ao contrário
 	Left and right	Esquerda e direita
 	Up and down	Para cima e para baixo
+	Opening {name}…	Abrindo {name}…
 	Save the changes?	Salvar as alterações?
 	"{name}" has changes that are not in its file yet.	"{name}" tem alterações que ainda não estão no arquivo.
 	Don't Save	Não Salvar

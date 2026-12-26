@@ -217,6 +217,7 @@
 	Move Line End	Di chuyển
 	Stamp	Con dấu
 	The board could not be read.	Không đọc được bảng.
+	The last save was cut short. This is the board as it was before it.	Lần lưu cuối bị gián đoạn. Đây là bảng như trước lần lưu đó.
 	Boards	Các bảng
 	All files	Tất cả tệp
 	Saved {name}.	Đã lưu {name}.
@@ -261,7 +262,6 @@
 	unknown	không rõ
 	Made: {date}	Tạo: {date}
 	Words changed: {date}	Sửa chữ: {date}
-	Opening {name}…	Đang mở {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Thả ảnh vào đây, dán, hoặc nhấn Ctrl+T để viết.
 	Wheel	Con lăn
 	Click	Bấm
@@ -309,6 +309,7 @@
 	The other way round	Ngược lại
 	Left and right	Trái và phải
 	Up and down	Lên và xuống
+	Opening {name}…	Đang mở {name}…
 	Save the changes?	Lưu thay đổi?
 	"{name}" has changes that are not in its file yet.	"{name}" có những thay đổi chưa có trong tệp.
 	Don't Save	Không lưu

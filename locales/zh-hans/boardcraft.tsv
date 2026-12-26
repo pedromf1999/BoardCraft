@@ -217,6 +217,7 @@
 	Move Line End	移动
 	Stamp	图章
 	The board could not be read.	无法读取画板。
+	The last save was cut short. This is the board as it was before it.	上次保存被中断。这是那次保存之前的画板。
 	Boards	画板
 	All files	所有文件
 	Saved {name}.	{name} 已保存。
@@ -261,7 +262,6 @@
 	unknown	未知
 	Made: {date}	创建：{date}
 	Words changed: {date}	文字修改：{date}
-	Opening {name}…	正在打开 {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	将图片拖到这里、粘贴，或按 Ctrl+T 开始书写。
 	Wheel	滚轮
 	Click	单击
@@ -309,6 +309,7 @@
 	The other way round	反向
 	Left and right	左和右
 	Up and down	上和下
+	Opening {name}…	正在打开 {name}…
 	Save the changes?	保存更改？
 	"{name}" has changes that are not in its file yet.	"{name}" 有尚未写入文件的更改。
 	Don't Save	不保存

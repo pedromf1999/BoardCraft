@@ -25,29 +25,51 @@ const NEW_PICTURE: f64 = 0.5;
 /// A file being read in the background.
 pub struct Opening {
     path: PathBuf,
-    result: Receiver<Result<(Board, Option<FileState>), OpenError>>,
+    result: Receiver<Result<Opened, OpenError>>,
+    since: Instant,
     /// Reading the same file again: the place that was in view stays.
     keep: Option<(i64, Camera)>,
 }
+
+struct Opened {
+    board: Board,
+    state: Option<FileState>,
+    /// The last save had been cut short, and was taken back.
+    is_recovered: bool,
+}
+
+/// How long opening goes on before it is worth telling.
+const QUICK: Duration = Duration::from_millis(300);
 
 impl Opening {
     pub fn start(path: PathBuf) -> Self {
         let (sender, result) = channel();
         let file = path.clone();
         thread::spawn(move || {
+            // What keeps it from being put right also shows when it is opened.
+            let is_recovered = blk::recover(&file).unwrap_or(false);
             // The state first: a save in between shows as a change.
             let state = FileState::read(&file);
-            let _ = sender.send(blk::open(&file).map(|board| (board, state)));
+            let _ = sender.send(blk::open(&file).map(|board| Opened {
+                board,
+                state,
+                is_recovered,
+            }));
         });
         Self {
             path,
             result,
+            since: Instant::now(),
             keep: None,
         }
     }
 
     pub fn name(&self) -> String {
         file_name(&self.path)
+    }
+
+    pub fn is_slow(&self) -> bool {
+        self.since.elapsed() >= QUICK
     }
 }
 
@@ -83,13 +105,18 @@ impl App {
         self.opening = None;
         match result {
             Err(error) => {
-                self.settings.recent.retain(|recent| *recent != path);
+                // A cloud or a drive that is away for now comes back.
+                let is_gone = !path.exists() && path.parent().is_some_and(Path::exists);
+                if is_gone {
+                    self.settings.recent.retain(|recent| *recent != path);
+                    self.settings_changed = true;
+                }
                 self.say(&format!("{}: {error}", file_name(&path)));
             }
-            Ok((board, state)) => {
-                self.show_board(ctx, board);
+            Ok(opened) => {
+                self.show_board(ctx, opened.board);
                 self.doc.path = Some(path.clone());
-                self.doc.state = state;
+                self.doc.state = opened.state;
                 if let Some((page, camera)) = keep {
                     let pages = &self.doc.editor.board().pages;
                     if let Some(at) = pages.iter().position(|other| other.id == page) {
@@ -102,6 +129,11 @@ impl App {
                 }
                 self.settings.opened(&path);
                 self.settings_changed = true;
+                if opened.is_recovered {
+                    self.say(tl(
+                        "The last save was cut short. This is the board as it was before it.",
+                    ));
+                }
             }
         }
     }
@@ -122,6 +154,7 @@ impl App {
     /// Leaves the open board for something else, unless there is something
     /// to save first.
     pub fn leave_board(&mut self, ctx: &egui::Context, after: After) {
+        self.opening = None;
         self.finish_crop(true);
         if self.doc.editor.has_unsaved_changes() {
             self.question = Some(Question::SaveFirst(after));
@@ -176,14 +209,22 @@ impl App {
         self.save_to(ctx, &path, false)
     }
 
-    fn is_saved_elsewhere(&self, path: &Path) -> bool {
+    /// A file that is there and cannot be read counts as well: nobody knows
+    /// what is in it.
+    pub fn is_saved_elsewhere(&self, path: &Path) -> bool {
         let Some(state) = &self.doc.state else {
             return false;
         };
-        if state.looks_unchanged(path) {
+        if state.looks_unchanged(path) || !path.exists() {
             return false;
         }
-        FileState::read(path).is_some_and(|now| !now.is_same_save(state))
+        FileState::read(path).is_none_or(|now| !now.is_same_save(state))
+    }
+
+    fn is_open_file(&self, path: &Path) -> bool {
+        let whole = |path: &Path| path.canonicalize().ok();
+        let open = self.doc.path.as_deref().and_then(whole);
+        open.is_some() && open == whole(path)
     }
 
     /// Also how a board is converted: the dialog offers both endings.
@@ -230,7 +271,12 @@ impl App {
         let Some(path) = dialog.save_file() else {
             return false;
         };
-        self.save_to(ctx, &blk::named_as_board(&path), false)
+        let path = blk::named_as_board(&path);
+        if self.is_open_file(&path) && self.is_saved_elsewhere(&path) {
+            self.question = Some(Question::SavedElsewhere);
+            return false;
+        }
+        self.save_to(ctx, &path, false)
     }
 
     pub fn save_to(&mut self, ctx: &egui::Context, path: &Path, replace: bool) -> bool {

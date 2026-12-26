@@ -39,6 +39,8 @@ const AGENT: &str = concat!(
 pub struct Links {
     sender: Sender<Found>,
     found: Receiver<Found>,
+    /// What came back while something else was being done.
+    waiting: Vec<Found>,
 }
 
 /// What came back for a note with a link.
@@ -59,7 +61,11 @@ struct Preview {
 impl Links {
     pub fn new(_ctx: &egui::Context) -> Self {
         let (sender, found) = channel();
-        Self { sender, found }
+        Self {
+            sender,
+            found,
+            waiting: Vec::new(),
+        }
     }
 }
 
@@ -169,6 +175,22 @@ impl App {
 
     pub fn take_links(&mut self, ctx: &egui::Context) {
         while let Ok(found) = self.links.found.try_recv() {
+            self.links.waiting.push(found);
+        }
+        if self.links.waiting.is_empty() {
+            return;
+        }
+        // A change of its own would end the one being made.
+        let is_busy = self.drag.is_some()
+            || self.cropping.is_some()
+            || self.writing.is_some()
+            || self.naming.is_some()
+            || self.doc.editor.is_live();
+        if is_busy {
+            ctx.request_repaint_after(Duration::from_millis(200));
+            return;
+        }
+        for found in std::mem::take(&mut self.links.waiting) {
             if found.board == self.doc.number {
                 self.show_preview(ctx, found);
             }

@@ -884,7 +884,7 @@ impl App {
     pub fn selection_bar(&mut self, ctx: &egui::Context) {
         if self.drag.is_some() && !matches!(self.drag, Some(crate::canvas::Drag::Pressed))
             || !matches!(self.tool, Tool::Select | Tool::Draw(_))
-            || self.question.is_some()
+            || self.is_waiting()
         {
             return;
         }

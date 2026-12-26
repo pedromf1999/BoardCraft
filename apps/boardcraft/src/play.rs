@@ -57,6 +57,8 @@ enum Step {
     Save(PathBuf),
     Export(PathBuf),
     Picture(PathBuf),
+    /// The same as it is right now, also while things are still opening.
+    Glance(PathBuf),
     Close,
 }
 
@@ -256,6 +258,7 @@ impl Play {
             "export" => self.steps.push_back(Step::Export(rest.into())),
             "save" => self.steps.push_back(Step::Save(rest.into())),
             "picture" => self.steps.push_back(Step::Picture(rest.into())),
+            "glance" => self.steps.push_back(Step::Glance(rest.into())),
             _ => return None,
         }
         Some(())
@@ -391,7 +394,7 @@ impl Play {
                 app.save_to(ctx, &path, false);
             }
             Some(Step::Export(file)) => app.export_to(ctx, file),
-            Some(Step::Picture(file)) => {
+            Some(Step::Picture(file) | Step::Glance(file)) => {
                 // What was asked for in the last step has to be drawn first.
                 window_picture::take(ctx, file, false);
                 self.pause = 6;

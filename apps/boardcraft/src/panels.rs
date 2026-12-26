@@ -486,23 +486,10 @@ impl App {
 
     /// The boards opened last, on a board with nothing in it.
     pub fn welcome(&mut self, ctx: &egui::Context) {
-        let middle = self.canvas_area.center();
-        if let Some(opening) = &self.opening {
-            let name = opening.name();
-            Area::new(Id::unique("opening"))
-                .order(Order::Middle)
-                .pivot(Align2::CENTER_CENTER)
-                .fixed_pos(middle)
-                .show(ctx, |ui| {
-                    ui.horizontal(|ui| {
-                        ui.spinner();
-                        ui.label(
-                            RichText::new(fill("Opening {name}…", &[("name", &name)])).size(16.0),
-                        );
-                    });
-                });
+        if self.opening.is_some() {
             return;
         }
+        let middle = self.canvas_area.center();
         let is_first = self.doc.is_empty() && self.doc.editor.board().pages.len() == 1;
         let has_window = self.panels.hints
             || self.panels.settings

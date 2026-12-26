@@ -217,6 +217,7 @@
 	Move Line End	Sposta
 	Stamp	Timbro
 	The board could not be read.	Impossibile leggere la lavagna.
+	The last save was cut short. This is the board as it was before it.	L'ultimo salvataggio è stato interrotto. Questa è la lavagna com'era prima.
 	Boards	Lavagne
 	All files	Tutti i file
 	Saved {name}.	{name} salvato.
@@ -261,7 +262,6 @@
 	unknown	sconosciuto
 	Made: {date}	Creato: {date}
 	Words changed: {date}	Testo modificato: {date}
-	Opening {name}…	Apertura di {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Trascina qui delle immagini, incolla o premi Ctrl+T per scrivere.
 	Wheel	Rotellina
 	Click	Clic
@@ -309,6 +309,7 @@
 	The other way round	Al contrario
 	Left and right	Sinistra e destra
 	Up and down	Su e giù
+	Opening {name}…	Apertura di {name}…
 	Save the changes?	Salvare le modifiche?
 	"{name}" has changes that are not in its file yet.	"{name}" ha modifiche che non sono ancora nel suo file.
 	Don't Save	Non salvare

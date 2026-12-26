@@ -352,3 +352,138 @@ fn saving_as_the_other_kind_keeps_everything() {
     assert_eq!(ask("PRAGMA application_id"), 2_060_242_126);
     assert_eq!(ask("PRAGMA user_version"), 2);
 }
+
+fn pictures(board: &Board) -> Vec<(i64, Option<&[u8]>)> {
+    let items = board.items.values();
+    items.map(|i| (i.id, i.picture.as_deref())).collect()
+}
+
+/// Two computers added a picture to the same board, and both got the same id.
+/// The copy made of mine starts from the file, which is now the other's.
+#[test]
+fn a_copy_after_a_save_elsewhere_has_my_pictures() {
+    let file = TempFile::sample_copy("conflict.blk");
+    let mine = blk::open(&file.0).unwrap();
+    let mut theirs = Editor::new(mine.clone());
+    theirs.change("Paste", |edit| {
+        edit.update(2, |item| {
+            item.picture = Some(b"theirs".as_slice().into());
+        });
+        // What is a note of mine is a picture of theirs.
+        edit.update(5, |item| {
+            item.picture = Some(b"also theirs".as_slice().into());
+        });
+    });
+    save_over(&file.0, theirs.board());
+    assert!(pictures(&blk::open(&file.0).unwrap()) == pictures(theirs.board()));
+
+    let copy = TempFile::new("conflict-copy.blk");
+    let options = SaveOptions {
+        source: Some(file.0.clone()),
+        ..SaveOptions::default()
+    };
+    blk::save(&copy.0, &mine, &options).unwrap();
+    assert!(pictures(&blk::open(&copy.0).unwrap()) == pictures(&mine));
+    assert!(pictures(&blk::open(&file.0).unwrap()) == pictures(theirs.board()));
+}
+
+#[test]
+fn smaller_pictures_make_a_smaller_file() {
+    let file = TempFile::new("compact.blk");
+    let mut item = board_core::board::Item::new("pixmap");
+    item.id = 1;
+    item.picture = Some(vec![7; 2_000_000].into());
+    let mut editor = Editor::new(crate::board_of(vec![item]));
+    blk::save(&file.0, editor.board(), &SaveOptions::default()).unwrap();
+    editor.change("Compact", |edit| {
+        edit.update(1, |item| item.picture = Some(vec![8; 1000].into()));
+    });
+    let options = SaveOptions {
+        source: Some(file.0.clone()),
+        compact: true,
+        ..SaveOptions::default()
+    };
+    let state = blk::save(&file.0, editor.board(), &options).unwrap();
+    assert!(state.looks_unchanged(&file.0));
+    assert!(std::fs::metadata(&file.0).unwrap().len() < 100_000);
+    assert!(pictures(&blk::open(&file.0).unwrap()) == pictures(editor.board()));
+}
+
+/// The files as a power cut in the middle of a save leaves them.
+fn cut_short(name: &str) -> (TempFile, TempFile) {
+    let saving = TempFile::sample_copy(&format!("saving-{name}"));
+    let left = TempFile::new(name);
+    let beside = |path: &Path| PathBuf::from(format!("{}-journal", path.display()));
+    let sql = Connection::open(&saving.0).unwrap();
+    // Without room in memory, the changes go to the file at once.
+    sql.execute_batch(
+        "PRAGMA cache_size = 1;
+         BEGIN;
+         UPDATE items SET x = x + 5000, data = data || printf('%5000s', ' ');
+         DELETE FROM sqlar WHERE item_id = 3;",
+    )
+    .unwrap();
+    std::fs::copy(&saving.0, &left.0).unwrap();
+    std::fs::copy(beside(&saving.0), beside(&left.0)).unwrap();
+    sql.execute_batch("ROLLBACK").unwrap();
+    let journal = TempFile(beside(&left.0));
+    (left, journal)
+}
+
+#[test]
+fn a_save_that_was_cut_short_is_taken_back() {
+    let (file, journal) = cut_short("cut.blk");
+    assert!(matches!(blk::open(&file.0), Err(OpenError::CutShort)));
+    assert!(blk::recover(&file.0).unwrap());
+    assert!(!journal.0.exists());
+    assert_eq!(blk::open(&file.0).unwrap().items, sample().items);
+    // Nothing to do for one that is well.
+    assert!(!blk::recover(&file.0).unwrap());
+}
+
+/// A program that synchronises files brought the journal of another save.
+#[test]
+fn a_journal_that_does_not_fit_harms_nothing() {
+    let (file, journal) = cut_short("foreign.blk");
+    let sql = Connection::open_in_memory().unwrap();
+    let words = "x".repeat(9000);
+    sql.execute_batch("CREATE TABLE items (id INTEGER PRIMARY KEY, data TEXT)")
+        .unwrap();
+    for _ in 0..200 {
+        sql.execute("INSERT INTO items (data) VALUES (?1)", [&words])
+            .unwrap();
+    }
+    // Made elsewhere: SQLite would take the journal away.
+    let other = TempFile::new("foreign-board.blk");
+    sql.execute("VACUUM INTO ?1", [other.0.to_str().unwrap()])
+        .unwrap();
+    std::fs::copy(&other.0, &file.0).unwrap();
+    let before = std::fs::read(&file.0).unwrap();
+    assert!(blk::recover(&file.0).is_err());
+    assert!(std::fs::read(&file.0).unwrap() == before);
+    assert!(journal.0.exists());
+}
+
+/// A file that arrived half, or was damaged, while the board was open.
+#[test]
+fn a_board_can_be_saved_when_its_file_is_broken() {
+    let file = TempFile::sample_copy("broken.blk");
+    let board = blk::open(&file.0).unwrap();
+    let whole = std::fs::read(&file.0).unwrap();
+    let copy = TempFile::new("broken-copy.blk");
+    let mut options = SaveOptions {
+        source: Some(file.0.clone()),
+        ..SaveOptions::default()
+    };
+    for broken in [vec![b'x'; 9000], whole[..40_000].to_vec()] {
+        std::fs::write(&file.0, &broken).unwrap();
+        blk::save(&copy.0, &board, &options).unwrap();
+        assert!(pictures(&blk::open(&copy.0).unwrap()) == pictures(&board));
+        assert!(blk::save(&file.0, &board, &options).is_err());
+        assert!(std::fs::read(&file.0).unwrap() == broken);
+        options.replace = true;
+        blk::save(&file.0, &board, &options).unwrap();
+        assert!(pictures(&blk::open(&file.0).unwrap()) == pictures(&board));
+        options.replace = false;
+    }
+}

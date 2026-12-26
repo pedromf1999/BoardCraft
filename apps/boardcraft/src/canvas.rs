@@ -369,6 +369,7 @@ impl App {
     /// The button went down: what is under the mouse gets chosen at once,
     /// so that it can be dragged with the same press.
     fn press(&mut self, ctx: &egui::Context, mouse: &Mouse, sight: &Sight, response: &Response) {
+        self.drag_is_live = false;
         if self.naming.is_some() && self.tool == Tool::Select {
             let scene = self.doc.scene(ctx);
             if self.press_in_name(ctx, &scene, mouse, sight) {
@@ -586,6 +587,7 @@ impl App {
 
     /// The mouse moved with the button down.
     fn start_drag(&mut self, ctx: &egui::Context, mouse: &Mouse, sight: &Sight) {
+        self.drag_is_live = false;
         let scene = self.doc.scene(ctx);
         let board = self.doc.editor.board();
         let found = self.hit_at(&scene, mouse.on_board, sight);
@@ -626,6 +628,12 @@ impl App {
         };
         self.snap_lines.clear();
         self.drop_target = None;
+        if std::mem::take(&mut self.drag_is_live) && !self.doc.editor.is_live() {
+            // Something made it a step, such as saving. Going on would move
+            // everything by the whole way once more.
+            self.choosing = None;
+            return;
+        }
         let at = mouse.on_board;
         match &mut drag {
             Drag::Pressed => {}
@@ -772,10 +780,12 @@ impl App {
         if self.drag.is_none() {
             self.drag = Some(drag);
         }
+        self.drag_is_live = self.doc.editor.is_live() && self.writing.is_none();
         ctx.request_repaint();
     }
 
     fn release(&mut self, ctx: &egui::Context, mouse: &Mouse, sight: &Sight) {
+        self.drag_is_live = false;
         self.snap_lines.clear();
         self.choosing = None;
         let target = self.drop_target.take();
@@ -857,6 +867,7 @@ impl App {
 
     /// Esc, or a change of mind: everything goes back to where it was.
     pub fn stop_dragging(&mut self) -> bool {
+        self.drag_is_live = false;
         self.snap_lines.clear();
         self.choosing = None;
         self.drop_target = None;

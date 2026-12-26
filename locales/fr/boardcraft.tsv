@@ -217,6 +217,7 @@
 	Move Line End	Déplacer
 	Stamp	Tampon
 	The board could not be read.	Impossible de lire le tableau.
+	The last save was cut short. This is the board as it was before it.	Le dernier enregistrement a été interrompu. Voici le tableau tel qu'il était avant.
 	Boards	Tableaux
 	All files	Tous les fichiers
 	Saved {name}.	{name} enregistré.
@@ -261,7 +262,6 @@
 	unknown	inconnu
 	Made: {date}	Créé : {date}
 	Words changed: {date}	Texte modifié : {date}
-	Opening {name}…	Ouverture de {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Déposez des images ici, collez, ou appuyez sur Ctrl+T pour écrire.
 	Wheel	Molette
 	Click	Clic
@@ -309,6 +309,7 @@
 	The other way round	Dans l’autre sens
 	Left and right	Gauche et droite
 	Up and down	Haut et bas
+	Opening {name}…	Ouverture de {name}…
 	Save the changes?	Enregistrer les modifications ?
 	"{name}" has changes that are not in its file yet.	"{name}" contient des modifications qui ne sont pas encore dans son fichier.
 	Don't Save	Ne pas enregistrer

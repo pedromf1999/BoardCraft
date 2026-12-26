@@ -82,7 +82,10 @@ These rules have each cost the owner data once. They are not optional.
    - Do the same for `blackboard_meta` keys.
 4. **Pictures are written once.**
    - A save updates `items` rows in place. `sqlar` bytes are written when a
-     picture is added and never rewritten afterwards.
+     picture is added, and again only when the row holds another picture.
+   - That happens after compacting, and when two computers add a picture to
+     the same board: both get the same id. The id alone never says that the
+     bytes are the same.
    - Removing an element deletes its `items` row, and with it its `sqlar`
      row.
 5. **Ids are stable.**

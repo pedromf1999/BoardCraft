@@ -217,6 +217,7 @@
 	Move Line End	खिसकाएँ
 	Stamp	मुहर
 	The board could not be read.	बोर्ड पढ़ा नहीं जा सका।
+	The last save was cut short. This is the board as it was before it.	पिछली बार सहेजना बीच में रुक गया था। यह उससे पहले का बोर्ड है।
 	Boards	बोर्ड
 	All files	सभी फ़ाइलें
 	Saved {name}.	{name} सहेजा गया।
@@ -261,7 +262,6 @@
 	unknown	अज्ञात
 	Made: {date}	बनाया गया: {date}
 	Words changed: {date}	पाठ बदला गया: {date}
-	Opening {name}…	{name} खुल रहा है…
 	Drop pictures here, paste, or press Ctrl+T to write.	चित्र यहाँ छोड़ें, चिपकाएँ, या लिखने के लिए Ctrl+T दबाएँ।
 	Wheel	व्हील
 	Click	क्लिक
@@ -309,6 +309,7 @@
 	The other way round	उलटी दिशा
 	Left and right	बाएँ और दाएँ
 	Up and down	ऊपर और नीचे
+	Opening {name}…	{name} खुल रहा है…
 	Save the changes?	बदलाव सहेजें?
 	"{name}" has changes that are not in its file yet.	"{name}" में ऐसे बदलाव हैं जो अभी फ़ाइल में नहीं हैं।
 	Don't Save	सहेजें नहीं

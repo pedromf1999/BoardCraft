@@ -78,6 +78,8 @@ pub enum OpenError {
     NotABoard,
     /// From before pictures and settings were stored the way they are now.
     TooOld,
+    /// A save was cut short, by a power cut for example. [`recover`] helps.
+    CutShort,
     File(rusqlite::Error),
 }
 
@@ -89,6 +91,10 @@ impl fmt::Display for OpenError {
                 f,
                 "This board was saved by a very old version. Open it in Blackboard and save it again first."
             ),
+            Self::CutShort => write!(
+                f,
+                "The last save of this board was cut short. Open it once in BoardCraft, which puts it right."
+            ),
             Self::File(error) => write!(f, "The board could not be read: {error}"),
         }
     }
@@ -98,10 +104,10 @@ impl std::error::Error for OpenError {}
 
 impl From<rusqlite::Error> for OpenError {
     fn from(error: rusqlite::Error) -> Self {
-        if error.sqlite_error_code() == Some(rusqlite::ErrorCode::NotADatabase) {
-            Self::NotABoard
-        } else {
-            Self::File(error)
+        match error.sqlite_error_code() {
+            Some(rusqlite::ErrorCode::NotADatabase) => Self::NotABoard,
+            _ if was_cut_short(&error) => Self::CutShort,
+            _ => Self::File(error),
         }
     }
 }
@@ -191,6 +197,67 @@ fn is_only_online(details: &fs::Metadata) -> bool {
     }
 }
 
+/// What SQLite says when it may only read a file whose last change was cut
+/// short: it would have to be taken back first.
+fn was_cut_short(error: &rusqlite::Error) -> bool {
+    const READONLY_ROLLBACK: i32 = 776;
+    error
+        .sqlite_error()
+        .is_some_and(|error| error.extended_code.get() == READONLY_ROLLBACK)
+}
+
+/// The file beside a board that holds what a save is replacing.
+fn journal_of(path: &Path) -> PathBuf {
+    let mut name = path.as_os_str().to_owned();
+    name.push("-journal");
+    name.into()
+}
+
+/// Takes back a save that was cut short, so that the board is again what it
+/// was before it. Returns whether there was one.
+///
+/// It is tried on a copy first: a program that synchronises files can leave
+/// an old journal beside a newer board, and the two do not go together.
+///
+/// # Errors
+///
+/// When the board cannot be copied or put right. It is then as it was.
+pub fn recover(path: &Path) -> Result<bool, SaveError> {
+    let journal = journal_of(path);
+    let is_cut_short = |path: &Path| {
+        let tried = open_to_read(path).and_then(|file| has_table(&file, "items"));
+        tried.is_err_and(|error| was_cut_short(&error))
+    };
+    if !journal.exists() || !is_cut_short(path) {
+        return Ok(false);
+    }
+    let take_back = |path: &Path| -> rusqlite::Result<bool> {
+        let file = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_WRITE)?;
+        file.busy_timeout(std::time::Duration::from_secs(5))?;
+        // Reading anything takes the save back.
+        let found: String = file.query_row("PRAGMA quick_check(1)", [], |row| row.get(0))?;
+        Ok(found == "ok" && has_table(&file, "items")?)
+    };
+    let folder = std::env::temp_dir().join(format!(
+        "boardcraft-recover-{}-{:?}",
+        std::process::id(),
+        std::thread::current().id()
+    ));
+    fs::create_dir_all(&folder)?;
+    let tried: Result<bool, SaveError> = (|| {
+        let copy = folder.join("board");
+        fs::copy(path, &copy)?;
+        fs::copy(&journal, journal_of(&copy))?;
+        Ok(take_back(&copy)?)
+    })();
+    let _ = fs::remove_dir_all(&folder);
+    if !tried? {
+        return Err(io::Error::other("what is left of the last save does not fit it").into());
+    }
+    take_back(path)?;
+    Ok(true)
+}
+
 /// Reads a whole board into memory. The file is opened read-only and closed
 /// again at once, so another program can save over it at any time.
 pub fn open(path: &Path) -> Result<Board, OpenError> {
@@ -269,18 +336,23 @@ fn read_pictures(file: &Connection) -> rusqlite::Result<HashMap<i64, StoredPictu
     let mut rows = rows.query([])?;
     let mut pictures = HashMap::new();
     while let Some(row) = rows.next()? {
-        let ValueRef::Blob(bytes) = row.get_ref(1)? else {
-            continue;
-        };
-        // A length that differs means compressed bytes, which Blackboard
-        // never writes. Such a picture shows as one that cannot be read, and
-        // its row is never touched.
-        let length = row.get::<_, Option<i64>>(2)?;
-        if length.is_none_or(|length| length == bytes.len() as i64) {
+        if let Some(bytes) = readable(row.get_ref(1)?, row.get(2)?) {
             pictures.insert(row.get(0)?, (row.get(3)?, Arc::from(bytes)));
         }
     }
     Ok(pictures)
+}
+
+/// The bytes of a picture. A length that differs means compressed bytes,
+/// which Blackboard never writes. Such a picture shows as one that cannot be
+/// read, and its row is never touched.
+fn readable(data: ValueRef<'_>, length: Option<i64>) -> Option<&[u8]> {
+    match data {
+        ValueRef::Blob(bytes) if length.is_none_or(|length| length == bytes.len() as i64) => {
+            Some(bytes)
+        }
+        _ => None,
+    }
 }
 
 /// Every row is read, whatever its type. Asking for known types only once
@@ -438,6 +510,19 @@ impl fmt::Display for SaveError {
 
 impl std::error::Error for SaveError {}
 
+impl SaveError {
+    fn is_broken_file(&self) -> bool {
+        use rusqlite::ErrorCode::{DatabaseCorrupt, NotADatabase};
+        match self {
+            Self::File(error) => matches!(
+                error.sqlite_error_code(),
+                Some(NotADatabase | DatabaseCorrupt)
+            ),
+            Self::Disk(_) => false,
+        }
+    }
+}
+
 impl From<rusqlite::Error> for SaveError {
     fn from(error: rusqlite::Error) -> Self {
         Self::File(error)
@@ -461,6 +546,9 @@ pub struct SaveOptions {
     pub replace: bool,
     /// The board as it is seen, as a PNG in base64.
     pub thumbnail: Option<String>,
+    /// Gives back the room of what is no longer in the file, which takes
+    /// writing all of it anew.
+    pub compact: bool,
 }
 
 const SCHEMA: &str = "
@@ -494,36 +582,57 @@ pub fn save(path: &Path, board: &Board, options: &SaveOptions) -> Result<FileSta
         _ => false,
     };
     let source = options.source.as_deref().filter(|source| source.exists());
-    if source.is_some_and(same_file) {
-        write(path, board, options)?;
+    let is_same = source.is_some_and(same_file);
+    let saved = if is_same {
+        write(path, board, options)
     } else {
-        // A new file is made beside its place and then put there whole.
-        let mut name = path.file_name().unwrap_or_default().to_owned();
-        name.push(".saving");
-        let beside = path.with_file_name(name);
-        let made: Result<(), SaveError> = (|| {
-            match source {
-                Some(source) => {
-                    fs::copy(source, &beside)?;
-                    let mut permissions = fs::metadata(&beside)?.permissions();
-                    if permissions.readonly() {
-                        #[allow(clippy::permissions_set_readonly_false)]
-                        permissions.set_readonly(false);
-                        fs::set_permissions(&beside, permissions)?;
-                    }
-                }
-                None if beside.exists() => fs::remove_file(&beside)?,
-                None => {}
-            }
-            write(&beside, board, options)?;
-            Ok(fs::rename(&beside, path)?)
-        })();
-        if made.is_err() {
-            let _ = fs::remove_file(&beside);
+        write_new(path, board, options, source)
+    };
+    match saved {
+        // Nothing can be taken along from a file that is broken, and the
+        // board in memory is whole.
+        Err(error)
+            if source.is_some() && error.is_broken_file() && (!is_same || options.replace) =>
+        {
+            write_new(path, board, options, None)?;
         }
-        made?;
+        saved => saved?,
     }
     FileState::read(path).ok_or_else(|| io::Error::other("it cannot be read back").into())
+}
+
+/// Makes a file beside its place, starting from `source`, and then puts it
+/// there whole.
+fn write_new(
+    path: &Path,
+    board: &Board,
+    options: &SaveOptions,
+    source: Option<&Path>,
+) -> Result<(), SaveError> {
+    let mut name = path.file_name().unwrap_or_default().to_owned();
+    name.push(".saving");
+    let beside = path.with_file_name(name);
+    let made: Result<(), SaveError> = (|| {
+        match source {
+            Some(source) => {
+                fs::copy(source, &beside)?;
+                let mut permissions = fs::metadata(&beside)?.permissions();
+                if permissions.readonly() {
+                    #[allow(clippy::permissions_set_readonly_false)]
+                    permissions.set_readonly(false);
+                    fs::set_permissions(&beside, permissions)?;
+                }
+            }
+            None if beside.exists() => fs::remove_file(&beside)?,
+            None => {}
+        }
+        write(&beside, board, options)?;
+        Ok(fs::rename(&beside, path)?)
+    })();
+    if made.is_err() {
+        let _ = fs::remove_file(&beside);
+    }
+    made
 }
 
 fn write(path: &Path, board: &Board, options: &SaveOptions) -> Result<(), SaveError> {
@@ -551,6 +660,10 @@ fn write(path: &Path, board: &Board, options: &SaveOptions) -> Result<(), SaveEr
     write_page_of(&change, board)?;
     write_meta(&change, board, options)?;
     change.commit()?;
+    if options.compact {
+        // The board is saved already: a full disk only leaves it larger.
+        let _ = file.execute_batch("VACUUM");
+    }
     file.close().map_err(|(_, error)| error)?;
     Ok(())
 }
@@ -600,12 +713,33 @@ fn same_row(a: &Item, b: &Item) -> bool {
         && a.data == b.data
 }
 
-/// A picture is written once, when it is new, and its bytes never again.
+/// Writes the pictures that differ from those in the file. An id says little:
+/// two computers that each add a picture to the same board give both the
+/// same one.
 fn write_pictures(file: &Connection, board: &Board) -> rusqlite::Result<()> {
-    let stored: HashSet<i64> = file
-        .prepare("SELECT item_id FROM sqlar")?
-        .query_map([], |row| row.get(0))?
-        .collect::<rusqlite::Result<_>>()?;
+    let mut stored = HashSet::new();
+    let mut others = Vec::new();
+    {
+        let mut rows = file.prepare("SELECT item_id, sz, data FROM sqlar")?;
+        let mut rows = rows.query([])?;
+        while let Some(row) = rows.next()? {
+            let id: i64 = row.get(0)?;
+            // What `read_pictures` cannot read is nowhere else: it stays.
+            let bytes = readable(row.get_ref(2)?, row.get(1)?);
+            let is_other = bytes.is_some()
+                && board
+                    .item(id)
+                    .is_some_and(|item| item.picture.as_deref() != bytes);
+            if is_other {
+                others.push(id);
+            } else {
+                stored.insert(id);
+            }
+        }
+    }
+    for id in others {
+        file.execute("DELETE FROM sqlar WHERE item_id = ?1", [id])?;
+    }
     let mut insert = file.prepare(
         "INSERT INTO sqlar (name, item_id, mode, sz, data) VALUES (?1, ?2, 420, ?3, ?4)",
     )?;

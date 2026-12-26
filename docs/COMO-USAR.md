@@ -63,6 +63,11 @@ numa **cópia** até confirmares que o Blackboard a abre como esperas.
 Se o mesmo ficheiro estiver aberto nos dois programas, quem o tiver aberto
 é avisado quando o outro grava.
 
+**Se faltar a luz a meio de uma gravação**, abre o quadro como sempre: volta a
+ficar como estava antes dessa gravação, e o programa avisa. Se ao lado dele
+houver um ficheiro que acaba em `-journal`, não o apagues: é o que permite
+recuperá-lo.
+
 ## Os últimos quadros
 
 Ao abrir o programa aparecem os últimos 12 quadros, cada um com uma imagem do
@@ -308,9 +313,10 @@ e muitas apps já a têm. Assim, a IA lê os quadros sozinha e vê as imagens.
 3. Fecha essa app por completo e volta a abri-la.
 
 O **Add** só junta a ligação às definições da app: o resto fica igual, e a
-versão anterior fica guardada ao lado, num ficheiro que acaba em
-`.before-boardcraft`. **Remove** tira a ligação. **Update** aparece quando a
-app está a ler outra pasta, e muda-a para a que escolheste.
+versão original fica guardada ao lado, num ficheiro que acaba em
+`.before-boardcraft`. As mudanças seguintes guardam a versão anterior noutro,
+que acaba em `.before-boardcraft-2`. **Remove** tira a ligação. **Update**
+aparece quando a app está a ler outra pasta, e muda-a para a que escolheste.
 
 **Outras apps com MCP.** Se a tua não estiver na lista, carrega em **Copy
 Settings** e cola nas definições dela, onde diz MCP. Se a app pedir antes um

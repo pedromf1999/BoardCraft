@@ -217,6 +217,7 @@
 	Move Line End	Flyt
 	Stamp	Stempel
 	The board could not be read.	Tavlen kunne ikke læses.
+	The last save was cut short. This is the board as it was before it.	Den sidste lagring blev afbrudt. Dette er tavlen, som den var før den.
 	Boards	Tavler
 	All files	Alle filer
 	Saved {name}.	{name} er gemt.
@@ -261,7 +262,6 @@
 	unknown	ukendt
 	Made: {date}	Oprettet: {date}
 	Words changed: {date}	Tekst ændret: {date}
-	Opening {name}…	Åbner {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Slip billeder her, sæt ind, eller tryk på Ctrl+T for at skrive.
 	Wheel	Hjul
 	Click	Klik
@@ -309,6 +309,7 @@
 	The other way round	Den anden vej
 	Left and right	Venstre og højre
 	Up and down	Op og ned
+	Opening {name}…	Åbner {name}…
 	Save the changes?	Gem ændringerne?
 	"{name}" has changes that are not in its file yet.	"{name}" har ændringer, der ikke er i filen endnu.
 	Don't Save	Gem ikke

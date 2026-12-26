@@ -91,6 +91,7 @@ impl App {
 
     /// Puts the words as they are now on the board.
     pub fn show_writing(&mut self) {
+        self.notice_finished_writing();
         let Some(writing) = &self.writing else {
             return;
         };
@@ -104,9 +105,30 @@ impl App {
         }
     }
 
+    /// Something made a step of what was written so far, such as saving. What
+    /// comes next starts from there.
+    fn notice_finished_writing(&mut self) {
+        let Some(id) = self.writing.as_ref().map(|writing| writing.id) else {
+            return;
+        };
+        if self.doc.editor.is_live() {
+            return;
+        }
+        let now = self.words_of(id).map(|typing| typing.text().clone());
+        if let Some(writing) = &mut self.writing
+            && let Some(now) = now.filter(|now| *now != writing.before)
+        {
+            writing.before = now;
+            if std::mem::take(&mut writing.is_new) {
+                self.doc.editor.join_last_two();
+            }
+        }
+    }
+
     /// Everything that was written becomes one step. A note without words
     /// goes away.
     pub fn finish_writing(&mut self, ctx: &egui::Context) {
+        self.notice_finished_writing();
         let Some(writing) = self.writing.take() else {
             return;
         };

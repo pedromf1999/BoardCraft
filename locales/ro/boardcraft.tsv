@@ -217,6 +217,7 @@
 	Move Line End	Mută
 	Stamp	Ștampilă
 	The board could not be read.	Tabla nu a putut fi citită.
+	The last save was cut short. This is the board as it was before it.	Ultima salvare a fost întreruptă. Aceasta este tabla așa cum era înainte.
 	Boards	Table
 	All files	Toate fișierele
 	Saved {name}.	{name} a fost salvat.
@@ -261,7 +262,6 @@
 	unknown	necunoscut
 	Made: {date}	Creat: {date}
 	Words changed: {date}	Text modificat: {date}
-	Opening {name}…	Se deschide {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Trage imagini aici, lipește sau apasă Ctrl+T ca să scrii.
 	Wheel	Rotiță
 	Click	Clic
@@ -309,6 +309,7 @@
 	The other way round	Invers
 	Left and right	Stânga și dreapta
 	Up and down	Sus și jos
+	Opening {name}…	Se deschide {name}…
 	Save the changes?	Salvezi modificările?
 	"{name}" has changes that are not in its file yet.	"{name}" are modificări care nu sunt încă în fișier.
 	Don't Save	Nu salva

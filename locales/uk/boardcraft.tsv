@@ -217,6 +217,7 @@
 	Move Line End	Перемістити
 	Stamp	Штамп
 	The board could not be read.	Не вдалося прочитати дошку.
+	The last save was cut short. This is the board as it was before it.	Останнє збереження було перервано. Це дошка, якою вона була до нього.
 	Boards	Дошки
 	All files	Усі файли
 	Saved {name}.	Збережено: {name}.
@@ -261,7 +262,6 @@
 	unknown	невідомо
 	Made: {date}	Створено: {date}
 	Words changed: {date}	Текст змінено: {date}
-	Opening {name}…	Відкривається {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Перетягніть сюди зображення, вставте або натисніть Ctrl+T, щоб писати.
 	Wheel	Коліщатко
 	Click	Клацання
@@ -309,6 +309,7 @@
 	The other way round	Навпаки
 	Left and right	Ліворуч і праворуч
 	Up and down	Угору й униз
+	Opening {name}…	Відкривається {name}…
 	Save the changes?	Зберегти зміни?
 	"{name}" has changes that are not in its file yet.	У "{name}" є зміни, яких ще немає у файлі.
 	Don't Save	Не зберігати

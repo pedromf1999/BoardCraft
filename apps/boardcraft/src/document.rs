@@ -22,6 +22,8 @@ pub struct Document {
     pub path: Option<PathBuf>,
     /// The file as it was when it was last read or written.
     pub state: Option<FileState>,
+    /// The next save also gives back the room of what is gone.
+    pub to_compact: bool,
     pub painter: BoardPainter,
     views: HashMap<i64, View>,
     looks: Looks,
@@ -58,6 +60,7 @@ impl Document {
             editor: Editor::new(board),
             path: None,
             state: None,
+            to_compact: false,
             painter,
             views: HashMap::new(),
             looks: Looks::default(),
@@ -164,10 +167,12 @@ impl Document {
             source: self.path.clone(),
             replace,
             thumbnail,
+            compact: self.to_compact,
         };
         let state = blk::save(path, &board, &options)?;
         self.path = Some(path.to_owned());
         self.state = Some(state);
+        self.to_compact = false;
         self.editor.mark_saved();
         Ok(())
     }

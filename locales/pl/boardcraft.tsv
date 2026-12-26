@@ -217,6 +217,7 @@
 	Move Line End	Przesuń
 	Stamp	Stempel
 	The board could not be read.	Nie udało się odczytać tablicy.
+	The last save was cut short. This is the board as it was before it.	Ostatni zapis został przerwany. To jest tablica sprzed tego zapisu.
 	Boards	Tablice
 	All files	Wszystkie pliki
 	Saved {name}.	Zapisano {name}.
@@ -261,7 +262,6 @@
 	unknown	nieznane
 	Made: {date}	Utworzono: {date}
 	Words changed: {date}	Tekst zmieniono: {date}
-	Opening {name}…	Otwieranie {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Upuść tu obrazy, wklej lub naciśnij Ctrl+T, aby pisać.
 	Wheel	Kółko
 	Click	Kliknięcie
@@ -309,6 +309,7 @@
 	The other way round	Odwrotnie
 	Left and right	Lewo i prawo
 	Up and down	Góra i dół
+	Opening {name}…	Otwieranie {name}…
 	Save the changes?	Zapisać zmiany?
 	"{name}" has changes that are not in its file yet.	"{name}" ma zmiany, których nie ma jeszcze w pliku.
 	Don't Save	Nie zapisuj

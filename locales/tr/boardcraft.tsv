@@ -217,6 +217,7 @@
 	Move Line End	Taşı
 	Stamp	Damga
 	The board could not be read.	Pano okunamadı.
+	The last save was cut short. This is the board as it was before it.	Son kaydetme yarıda kesildi. Bu, panonun ondan önceki hâli.
 	Boards	Panolar
 	All files	Tüm dosyalar
 	Saved {name}.	{name} kaydedildi.
@@ -261,7 +262,6 @@
 	unknown	bilinmiyor
 	Made: {date}	Oluşturuldu: {date}
 	Words changed: {date}	Metin değişti: {date}
-	Opening {name}…	{name} açılıyor…
 	Drop pictures here, paste, or press Ctrl+T to write.	Resimleri buraya bırak, yapıştır veya yazmak için Ctrl+T’ye bas.
 	Wheel	Tekerlek
 	Click	Tıklama
@@ -309,6 +309,7 @@
 	The other way round	Ters yönde
 	Left and right	Sol ve sağ
 	Up and down	Yukarı ve aşağı
+	Opening {name}…	{name} açılıyor…
 	Save the changes?	Değişiklikler kaydedilsin mi?
 	"{name}" has changes that are not in its file yet.	"{name}" henüz dosyasında olmayan değişiklikler içeriyor.
 	Don't Save	Kaydetme

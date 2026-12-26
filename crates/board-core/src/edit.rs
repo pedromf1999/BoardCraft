@@ -172,6 +172,11 @@ impl Editor {
         result
     }
 
+    /// Whether a change is being made that `finish` has not ended yet.
+    pub fn is_live(&self) -> bool {
+        self.live.is_some()
+    }
+
     /// Takes back the change `live` is making.
     pub fn cancel(&mut self) {
         if let Some(step) = self.live.take() {

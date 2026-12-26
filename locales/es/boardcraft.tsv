@@ -217,6 +217,7 @@
 	Move Line End	Mover
 	Stamp	Sello
 	The board could not be read.	No se pudo leer el tablero.
+	The last save was cut short. This is the board as it was before it.	El último guardado se interrumpió. Este es el tablero tal como estaba antes.
 	Boards	Tableros
 	All files	Todos los archivos
 	Saved {name}.	{name} guardado.
@@ -261,7 +262,6 @@
 	unknown	desconocido
 	Made: {date}	Creado: {date}
 	Words changed: {date}	Texto modificado: {date}
-	Opening {name}…	Abriendo {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Suelta imágenes aquí, pega o pulsa Ctrl+T para escribir.
 	Wheel	Rueda
 	Click	Clic
@@ -309,6 +309,7 @@
 	The other way round	Al revés
 	Left and right	Izquierda y derecha
 	Up and down	Arriba y abajo
+	Opening {name}…	Abriendo {name}…
 	Save the changes?	¿Guardar los cambios?
 	"{name}" has changes that are not in its file yet.	"{name}" tiene cambios que aún no están en su archivo.
 	Don't Save	No guardar

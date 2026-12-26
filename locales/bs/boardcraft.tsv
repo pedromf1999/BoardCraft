@@ -217,6 +217,7 @@
 	Move Line End	Pomjeri
 	Stamp	Pečat
 	The board could not be read.	Ploču nije bilo moguće pročitati.
+	The last save was cut short. This is the board as it was before it.	Posljednje spremanje je prekinuto. Ovo je ploča kakva je bila prije njega.
 	Boards	Ploče
 	All files	Sve datoteke
 	Saved {name}.	{name} je sačuvano.
@@ -261,7 +262,6 @@
 	unknown	nepoznato
 	Made: {date}	Napravljeno: {date}
 	Words changed: {date}	Tekst promijenjen: {date}
-	Opening {name}…	Otvara se {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Ispustite slike ovdje, zalijepite ili pritisnite Ctrl+T za pisanje.
 	Wheel	Točkić
 	Click	Klik
@@ -309,6 +309,7 @@
 	The other way round	Obrnuto
 	Left and right	Lijevo i desno
 	Up and down	Gore i dolje
+	Opening {name}…	Otvara se {name}…
 	Save the changes?	Sačuvati promjene?
 	"{name}" has changes that are not in its file yet.	"{name}" ima promjene koje još nisu u fajlu.
 	Don't Save	Nemoj sačuvati

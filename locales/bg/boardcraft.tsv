@@ -217,6 +217,7 @@
 	Move Line End	Преместване
 	Stamp	Печат
 	The board could not be read.	Дъската не можа да бъде прочетена.
+	The last save was cut short. This is the board as it was before it.	Последното записване беше прекъснато. Това е дъската, каквато беше преди него.
 	Boards	Дъски
 	All files	Всички файлове
 	Saved {name}.	{name} е запазено.
@@ -261,7 +262,6 @@
 	unknown	неизвестно
 	Made: {date}	Създадено: {date}
 	Words changed: {date}	Текстът е променен: {date}
-	Opening {name}…	Отваряне на {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Пуснете изображения тук, поставете или натиснете Ctrl+T, за да пишете.
 	Wheel	Колелце
 	Click	Щракване
@@ -309,6 +309,7 @@
 	The other way round	Наобратно
 	Left and right	Наляво и надясно
 	Up and down	Нагоре и надолу
+	Opening {name}…	Отваряне на {name}…
 	Save the changes?	Да се запазят ли промените?
 	"{name}" has changes that are not in its file yet.	"{name}" има промени, които още не са във файла.
 	Don't Save	Не записвай

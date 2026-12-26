@@ -217,6 +217,7 @@
 	Move Line End	Помери
 	Stamp	Печат
 	The board could not be read.	Таблу није било могуће прочитати.
+	The last save was cut short. This is the board as it was before it.	Последње чување је прекинуто. Ово је табла каква је била пре њега.
 	Boards	Табле
 	All files	Све датотеке
 	Saved {name}.	{name} је сачувано.
@@ -261,7 +262,6 @@
 	unknown	непознато
 	Made: {date}	Направљено: {date}
 	Words changed: {date}	Текст промењен: {date}
-	Opening {name}…	Отвара се {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Спустите слике овде, налепите или притисните Ctrl+T за писање.
 	Wheel	Точкић
 	Click	Клик
@@ -309,6 +309,7 @@
 	The other way round	Обрнуто
 	Left and right	Лево и десно
 	Up and down	Горе и доле
+	Opening {name}…	Отвара се {name}…
 	Save the changes?	Сачувати промене?
 	"{name}" has changes that are not in its file yet.	"{name}" има промене које још нису у датотеци.
 	Don't Save	Не чувај

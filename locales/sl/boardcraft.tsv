@@ -217,6 +217,7 @@
 	Move Line End	Premakni
 	Stamp	Žig
 	The board could not be read.	Table ni bilo mogoče prebrati.
+	The last save was cut short. This is the board as it was before it.	Zadnje shranjevanje je bilo prekinjeno. To je tabla, kakršna je bila pred njim.
 	Boards	Table
 	All files	Vse datoteke
 	Saved {name}.	{name} je shranjeno.
@@ -261,7 +262,6 @@
 	unknown	neznano
 	Made: {date}	Ustvarjeno: {date}
 	Words changed: {date}	Besedilo spremenjeno: {date}
-	Opening {name}…	Odpiranje {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Spustite slike sem, prilepite ali pritisnite Ctrl+T za pisanje.
 	Wheel	Kolesce
 	Click	Klik
@@ -309,6 +309,7 @@
 	The other way round	Obratno
 	Left and right	Levo in desno
 	Up and down	Gor in dol
+	Opening {name}…	Odpiranje {name}…
 	Save the changes?	Želite shraniti spremembe?
 	"{name}" has changes that are not in its file yet.	"{name}" ima spremembe, ki jih še ni v datoteki.
 	Don't Save	Ne shrani

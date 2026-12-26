@@ -217,6 +217,7 @@
 	Move Line End	Verplaatsen
 	Stamp	Stempel
 	The board could not be read.	Het bord kon niet worden gelezen.
+	The last save was cut short. This is the board as it was before it.	De laatste keer opslaan werd onderbroken. Dit is het bord zoals het daarvoor was.
 	Boards	Borden
 	All files	Alle bestanden
 	Saved {name}.	{name} opgeslagen.
@@ -261,7 +262,6 @@
 	unknown	onbekend
 	Made: {date}	Gemaakt: {date}
 	Words changed: {date}	Tekst gewijzigd: {date}
-	Opening {name}…	{name} openen…
 	Drop pictures here, paste, or press Ctrl+T to write.	Zet hier afbeeldingen neer, plak, of druk op Ctrl+T om te schrijven.
 	Wheel	Wiel
 	Click	Klik
@@ -309,6 +309,7 @@
 	The other way round	Andersom
 	Left and right	Links en rechts
 	Up and down	Omhoog en omlaag
+	Opening {name}…	{name} openen…
 	Save the changes?	Wijzigingen opslaan?
 	"{name}" has changes that are not in its file yet.	"{name}" heeft wijzigingen die nog niet in het bestand staan.
 	Don't Save	Niet opslaan

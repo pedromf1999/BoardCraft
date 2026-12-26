@@ -217,6 +217,7 @@
 	Move Line End	Flytta
 	Stamp	Stämpel
 	The board could not be read.	Tavlan kunde inte läsas.
+	The last save was cut short. This is the board as it was before it.	Den senaste lagringen avbröts. Det här är tavlan som den var innan.
 	Boards	Tavlor
 	All files	Alla filer
 	Saved {name}.	{name} har sparats.
@@ -261,7 +262,6 @@
 	unknown	okänt
 	Made: {date}	Skapad: {date}
 	Words changed: {date}	Text ändrad: {date}
-	Opening {name}…	Öppnar {name}…
 	Drop pictures here, paste, or press Ctrl+T to write.	Släpp bilder här, klistra in eller tryck på Ctrl+T för att skriva.
 	Wheel	Hjul
 	Click	Klick
@@ -309,6 +309,7 @@
 	The other way round	Åt andra hållet
 	Left and right	Vänster och höger
 	Up and down	Upp och ned
+	Opening {name}…	Öppnar {name}…
 	Save the changes?	Spara ändringarna?
 	"{name}" has changes that are not in its file yet.	"{name}" har ändringar som inte finns i filen än.
 	Don't Save	Spara inte

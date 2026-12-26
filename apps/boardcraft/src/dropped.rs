@@ -59,7 +59,7 @@ impl App {
     /// Not under a question that waits for its answer. What was being
     /// written, named or cropped is finished first.
     fn may_drop(&mut self, ctx: &egui::Context) -> bool {
-        if self.question.is_some() {
+        if self.is_waiting() {
             return false;
         }
         self.finish_crop(true);

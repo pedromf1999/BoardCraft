@@ -217,6 +217,7 @@
 	Move Line End	Verschieben
 	Stamp	Stempel
 	The board could not be read.	Das Board konnte nicht gelesen werden.
+	The last save was cut short. This is the board as it was before it.	Das letzte Speichern wurde unterbrochen. Das ist das Board, wie es davor war.
 	Boards	Boards
 	All files	Alle Dateien
 	Saved {name}.	{name} gespeichert.
@@ -261,7 +262,6 @@
 	unknown	unbekannt
 	Made: {date}	Erstellt: {date}
 	Words changed: {date}	Text geändert: {date}
-	Opening {name}…	{name} wird geöffnet…
 	Drop pictures here, paste, or press Ctrl+T to write.	Lege Bilder hier ab, füge etwas ein oder drücke Ctrl+T zum Schreiben.
 	Wheel	Mausrad
 	Click	Klick
@@ -309,6 +309,7 @@
 	The other way round	Umgekehrt
 	Left and right	Links und rechts
 	Up and down	Auf und ab
+	Opening {name}…	{name} wird geöffnet…
 	Save the changes?	Änderungen speichern?
 	"{name}" has changes that are not in its file yet.	"{name}" hat Änderungen, die noch nicht in der Datei sind.
 	Don't Save	Nicht speichern

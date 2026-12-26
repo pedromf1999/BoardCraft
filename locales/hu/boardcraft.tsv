@@ -217,6 +217,7 @@
 	Move Line End	Mozgatás
 	Stamp	Bélyegző
 	The board could not be read.	A táblát nem sikerült beolvasni.
+	The last save was cut short. This is the board as it was before it.	Az utolsó mentés félbeszakadt. Ez a tábla az azt megelőző állapotában.
 	Boards	Táblák
 	All files	Minden fájl
 	Saved {name}.	{name} mentve.
@@ -261,7 +262,6 @@
 	unknown	ismeretlen
 	Made: {date}	Létrehozva: {date}
 	Words changed: {date}	Szöveg módosítva: {date}
-	Opening {name}…	{name} megnyitása…
 	Drop pictures here, paste, or press Ctrl+T to write.	Húzz ide képeket, illessz be, vagy nyomj Ctrl+T-t az íráshoz.
 	Wheel	Görgő
 	Click	Kattintás
@@ -309,6 +309,7 @@
 	The other way round	Fordítva
 	Left and right	Balra és jobbra
 	Up and down	Fel és le
+	Opening {name}…	{name} megnyitása…
 	Save the changes?	Mented a változtatásokat?
 	"{name}" has changes that are not in its file yet.	"{name}" olyan változtatásokat tartalmaz, amelyek még nincsenek a fájlban.
 	Don't Save	Mentés nélkül
