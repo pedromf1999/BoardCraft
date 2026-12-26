@@ -212,12 +212,25 @@ impl App {
             ] {
                 let button = button.min_size(vec2(120.0, 30.0));
                 let button = ui.add_enabled(is_ready, button).on_hover_text(&text);
-                if button.clicked() {
+                if button.clicked() && self.has_reader() {
                     self.clipboard.set_text(&text);
                     self.say(tl("Copied. Paste it in the AI."));
                 }
             }
         });
+    }
+
+    /// Puts the program that the AI app will start in its place. Without it
+    /// there is nothing to connect to.
+    fn has_reader(&mut self) -> bool {
+        let Err(error) = connect::ready() else {
+            return true;
+        };
+        self.say(&fill(
+            "The part of BoardCraft that the AI talks to could not be copied: {error}",
+            &[("error", &error.to_string())],
+        ));
+        false
     }
 
     /// The AI apps that were found, each with its buttons.
@@ -279,6 +292,9 @@ impl App {
     }
 
     fn change_ai_app(&mut self, at: usize, change: &Change, to: &Connection) {
+        if matches!(change, Change::Connect) && !self.has_reader() {
+            return;
+        }
         let app = &self.assistant.apps[at].0;
         let name = app.name;
         let done = match change {

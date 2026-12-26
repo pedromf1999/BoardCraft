@@ -105,6 +105,7 @@
 	Same Size	大小相同
 	Pick a Colour from the Board	從畫板取色
 	Connect to AI…	連接 AI…
+	Look for a New Version	尋找新版本
 	Shortcuts	快速鍵
 	About BoardCraft	關於 BoardCraft
 	File	檔案
@@ -156,6 +157,7 @@
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	將此內容貼到 AI 應用程式設定中標有 MCP 的位置。然後完全關閉該應用程式並重新開啟。
 	Copy Settings	複製設定
 	Copy Command	複製指令
+	The part of BoardCraft that the AI talks to could not be copied: {error}	無法複製與 AI 對話的 BoardCraft 部分：{error}
 	On this computer	在這部電腦上
 	Remove	刪除
 	Add	加入
@@ -354,6 +356,8 @@ kind	Group	群組
 	Pasted links	貼上的連結
 	Get the picture of the page	取得網頁圖片
 	Show it	顯示
+	New versions	新版本
+	Look for one every day	每天尋找
 	Menus and buttons	選單和按鈕
 	Spelling	拼字
 	The languages you write in. They do not change with the menus.	您書寫時使用的語言，不會隨選單語言改變。
@@ -448,6 +452,20 @@ kind	Group	群組
 	Eraser of the pen	筆的橡皮擦
 	Takes drawings away	擦除繪圖
 	Erase	擦除
+	What came is not the installer, so it was not kept.	收到的檔案不是安裝程式，因此沒有保留。
+	The installer could not be saved: {error}	無法儲存安裝程式：{error}
+	You have the newest version.	您使用的已是最新版本。
+	Look for new versions of BoardCraft once a day?	每天尋找一次 BoardCraft 的新版本嗎？
+	It asks GitHub, and tells nothing about you or your boards.	只會詢問 GitHub，不會透露您或您的畫板的任何資訊。
+	Yes	是
+	BoardCraft {version} is out.	BoardCraft {version} 已推出。
+	The window closes, and opens again with the same board.	視窗會關閉，然後以同一畫板重新開啟。
+	What Is New	新增內容
+	Open Its Page	開啟頁面
+	Close the other BoardCraft windows first.	請先關閉其他 BoardCraft 視窗。
+	The update could not be started: {error}	無法開始更新：{error}
+	BoardCraft is now version {version}.	BoardCraft 現在是版本 {version}。
+	The update was not installed. BoardCraft is as it was.	更新沒有安裝，BoardCraft 維持原樣。
 	Used before	以前用過
 	New Note	便條
 	Write	書寫

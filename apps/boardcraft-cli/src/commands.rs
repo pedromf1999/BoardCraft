@@ -122,7 +122,7 @@ pub fn run(command: &str, words: &[String]) -> Done {
             if !folder.is_dir() {
                 return Err(work(format!("there is no folder {}", folder.display())));
             }
-            let program = connect::program().ok_or_else(|| work("this program is not found"))?;
+            let program = connect::ready().map_err(work)?;
             let folder = std::path::absolute(folder).map_err(work)?;
             if let Some(name) = words.named("--app") {
                 return ai_app(name)?

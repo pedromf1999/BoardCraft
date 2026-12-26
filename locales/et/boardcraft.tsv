@@ -105,6 +105,7 @@
 	Same Size	Sama suurus
 	Pick a Colour from the Board	Võta tahvlilt värv
 	Connect to AI…	Ühenda AI-ga…
+	Look for a New Version	Otsi uut versiooni
 	Shortcuts	Kiirklahvid
 	About BoardCraft	Teave: BoardCraft
 	File	Fail
@@ -156,6 +157,7 @@
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Kleebi see AI-rakenduse seadetesse, kus on kirjas MCP. Seejärel sulge rakendus täielikult ja ava uuesti.
 	Copy Settings	Kopeeri seaded
 	Copy Command	Kopeeri käsk
+	The part of BoardCraft that the AI talks to could not be copied: {error}	BoardCrafti osa, millega tehisintellekt räägib, ei saanud kopeerida: {error}
 	On this computer	Selles arvutis
 	Remove	Eemalda
 	Add	Lisa
@@ -354,6 +356,8 @@ kind	Group	Rühm
 	Pasted links	Kleebitud lingid
 	Get the picture of the page	Too lehe pilt
 	Show it	Näitamine
+	New versions	Uued versioonid
+	Look for one every day	Otsi iga päev
 	Menus and buttons	Menüüd ja nupud
 	Spelling	Õigekiri
 	The languages you write in. They do not change with the menus.	Keeled, milles sa kirjutad. Need ei muutu koos menüüdega.
@@ -448,6 +452,20 @@ kind	Group	Rühm
 	Eraser of the pen	Pliiatsi kustutuskumm
 	Takes drawings away	Eemaldab joonistusi
 	Erase	Kustuta
+	What came is not the installer, so it was not kept.	Saabunu ei ole paigaldaja, seega seda ei salvestatud.
+	The installer could not be saved: {error}	Paigaldajat ei saanud salvestada: {error}
+	You have the newest version.	Sul on uusim versioon.
+	Look for new versions of BoardCraft once a day?	Kas otsida kord päevas BoardCrafti uusi versioone?
+	It asks GitHub, and tells nothing about you or your boards.	See küsib GitHubilt ega räägi midagi sinu ega su tahvlite kohta.
+	Yes	Jah
+	BoardCraft {version} is out.	BoardCraft {version} on väljas.
+	The window closes, and opens again with the same board.	Aken sulgub ja avaneb uuesti sama tahvliga.
+	What Is New	Mis on uut
+	Open Its Page	Ava leht
+	Close the other BoardCraft windows first.	Sulge enne teised BoardCrafti aknad.
+	The update could not be started: {error}	Uuendust ei saanud käivitada: {error}
+	BoardCraft is now version {version}.	BoardCraft on nüüd versioon {version}.
+	The update was not installed. BoardCraft is as it was.	Uuendust ei paigaldatud. BoardCraft on endine.
 	Used before	Varem kasutatud
 	New Note	Märge
 	Write	Kirjuta

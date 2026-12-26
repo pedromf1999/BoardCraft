@@ -72,6 +72,10 @@ pub struct Settings {
     /// The panel at the side, and the legend under the layers in it.
     pub side_width: f32,
     pub legend_height: f32,
+    /// Whether to look for a new version every day, or not asked yet.
+    pub update_looks: Option<bool>,
+    /// When that was done last, in seconds since 1970.
+    pub update_looked: u64,
     pub show_hints: bool,
     pub hide_menu: bool,
     pub always_on_top: bool,
@@ -152,6 +156,8 @@ impl Default for Settings {
             music_corner: [1.0, 1.0],
             side_width: 260.0,
             legend_height: 220.0,
+            update_looks: None,
+            update_looked: 0,
             show_hints: true,
             hide_menu: false,
             always_on_top: false,
@@ -275,6 +281,8 @@ impl Settings {
             .map(|size| size as f32));
         read!(legend_height, |value| between(90.0, 4000.0)(value)
             .map(|size| size as f32));
+        read!(update_looks, |value| value.as_bool().map(Some));
+        read!(update_looked, Value::as_u64);
         read!(show_hints, Value::as_bool);
         read!(hide_menu, Value::as_bool);
         read!(always_on_top, Value::as_bool);
@@ -351,6 +359,8 @@ impl Settings {
         }
         map.insert("language".to_owned(), self.language.as_str().into());
         map.insert("interface_size".to_owned(), self.interface_size.into());
+        map.insert("update_looks".to_owned(), self.update_looks.into());
+        map.insert("update_looked".to_owned(), self.update_looked.into());
         map.insert("side_width".to_owned(), self.side_width.into());
         map.insert("legend_height".to_owned(), self.legend_height.into());
         map
@@ -392,7 +402,8 @@ impl Settings {
                 hide_menu,
                 reading,
                 link_previews,
-                music
+                music,
+                update_looks
             ),
             Tab::Board => take!(canvas, grid, snap_to_grid, grid_dots, grid_size, grid_color),
             Tab::Elements => take!(note_color, line_color, gap, pin_points),
@@ -443,6 +454,8 @@ mod tests {
             interface_size: Some(1.25),
             wheel_pulls: false,
             line_width: 7.5,
+            update_looks: Some(false),
+            update_looked: 1_798_000_000,
             side_width: 300.5,
             legend_height: 140.0,
             puck_inverted: [false, true, false],

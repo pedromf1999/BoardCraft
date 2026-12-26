@@ -105,6 +105,7 @@
 	Same Size	समान आकार
 	Pick a Colour from the Board	बोर्ड से रंग लें
 	Connect to AI…	AI से जोड़ें…
+	Look for a New Version	नया संस्करण खोजें
 	Shortcuts	शॉर्टकट
 	About BoardCraft	BoardCraft के बारे में
 	File	फ़ाइल
@@ -156,6 +157,7 @@
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	इसे AI ऐप की सेटिंग में वहाँ चिपकाएँ जहाँ MCP लिखा है। फिर ऐप को पूरी तरह बंद करके दोबारा खोलें।
 	Copy Settings	सेटिंग कॉपी करें
 	Copy Command	कमांड कॉपी करें
+	The part of BoardCraft that the AI talks to could not be copied: {error}	BoardCraft का वह हिस्सा जिससे AI बात करता है, कॉपी नहीं हो सका: {error}
 	On this computer	इस कंप्यूटर पर
 	Remove	हटाएँ
 	Add	जोड़ें
@@ -354,6 +356,8 @@ kind	Group	समूह
 	Pasted links	चिपकाए गए लिंक
 	Get the picture of the page	पृष्ठ का चित्र लाएँ
 	Show it	दिखाएँ
+	New versions	नए संस्करण
+	Look for one every day	हर दिन खोजें
 	Menus and buttons	मेनू और बटन
 	Spelling	वर्तनी
 	The languages you write in. They do not change with the menus.	वे भाषाएँ जिनमें आप लिखते हैं। ये मेनू के साथ नहीं बदलतीं।
@@ -448,6 +452,20 @@ kind	Group	समूह
 	Eraser of the pen	पेन का रबड़
 	Takes drawings away	आरेखण हटाता है
 	Erase	मिटाएँ
+	What came is not the installer, so it was not kept.	जो आया वह इंस्टॉलर नहीं है, इसलिए उसे नहीं रखा गया।
+	The installer could not be saved: {error}	इंस्टॉलर सहेजा नहीं जा सका: {error}
+	You have the newest version.	आपके पास सबसे नया संस्करण है।
+	Look for new versions of BoardCraft once a day?	क्या दिन में एक बार BoardCraft के नए संस्करण खोजे जाएँ?
+	It asks GitHub, and tells nothing about you or your boards.	यह GitHub से पूछता है और आपके या आपके बोर्ड के बारे में कुछ नहीं बताता।
+	Yes	हाँ
+	BoardCraft {version} is out.	BoardCraft {version} आ गया है।
+	The window closes, and opens again with the same board.	विंडो बंद होकर उसी बोर्ड के साथ फिर खुलती है।
+	What Is New	नया क्या है
+	Open Its Page	इसका पेज खोलें
+	Close the other BoardCraft windows first.	पहले BoardCraft की दूसरी विंडो बंद करें।
+	The update could not be started: {error}	अपडेट शुरू नहीं हो सका: {error}
+	BoardCraft is now version {version}.	BoardCraft अब संस्करण {version} है।
+	The update was not installed. BoardCraft is as it was.	अपडेट इंस्टॉल नहीं हुआ। BoardCraft पहले जैसा ही है।
 	Used before	पहले इस्तेमाल किए गए
 	New Note	नोट
 	Write	लिखें

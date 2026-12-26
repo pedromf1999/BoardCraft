@@ -105,6 +105,7 @@
 	Same Size	Еднакъв размер
 	Pick a Colour from the Board	Вземане на цвят от дъската
 	Connect to AI…	Свързване с ИИ…
+	Look for a New Version	Търсене на нова версия
 	Shortcuts	Клавишни комбинации
 	About BoardCraft	Относно BoardCraft
 	File	Файл
@@ -156,6 +157,7 @@
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Поставете това в настройките на приложението с ИИ, където пише MCP. После затворете приложението напълно и го отворете отново.
 	Copy Settings	Копиране на настройките
 	Copy Command	Копиране на командата
+	The part of BoardCraft that the AI talks to could not be copied: {error}	Частта от BoardCraft, с която говори ИИ, не можа да се копира: {error}
 	On this computer	На този компютър
 	Remove	Премахване
 	Add	Добавяне
@@ -354,6 +356,8 @@ kind	Group	Група
 	Pasted links	Поставени връзки
 	Get the picture of the page	Вземане на изображението на страницата
 	Show it	Показване
+	New versions	Нови версии
+	Look for one every day	Търсене всеки ден
 	Menus and buttons	Менюта и бутони
 	Spelling	Правопис
 	The languages you write in. They do not change with the menus.	Езиците, на които пишете. Те не се променят с менютата.
@@ -448,6 +452,20 @@ kind	Group	Група
 	Eraser of the pen	Гума на писалката
 	Takes drawings away	Премахва рисунки
 	Erase	Изтриване
+	What came is not the installer, so it was not kept.	Полученото не е инсталаторът, затова не беше запазено.
+	The installer could not be saved: {error}	Инсталаторът не можа да се запази: {error}
+	You have the newest version.	Имате най-новата версия.
+	Look for new versions of BoardCraft once a day?	Да се търсят ли нови версии на BoardCraft веднъж на ден?
+	It asks GitHub, and tells nothing about you or your boards.	Пита GitHub и не съобщава нищо за вас или вашите дъски.
+	Yes	Да
+	BoardCraft {version} is out.	Излезе BoardCraft {version}.
+	The window closes, and opens again with the same board.	Прозорецът се затваря и се отваря отново със същата дъска.
+	What Is New	Какво е новото
+	Open Its Page	Отваряне на страницата
+	Close the other BoardCraft windows first.	Първо затворете другите прозорци на BoardCraft.
+	The update could not be started: {error}	Обновяването не можа да започне: {error}
+	BoardCraft is now version {version}.	BoardCraft вече е версия {version}.
+	The update was not installed. BoardCraft is as it was.	Обновяването не беше инсталирано. BoardCraft е както преди.
 	Used before	Вече използвани
 	New Note	Бележка
 	Write	Писане

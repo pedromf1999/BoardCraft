@@ -194,6 +194,15 @@ impl App {
             ui.label(tl("Music Player"));
             ui.checkbox(&mut self.settings.music, tl("Show it"));
             ui.end_row();
+            ui.label(tl("New versions"));
+            let mut looks = self.settings.update_looks == Some(true);
+            if ui
+                .checkbox(&mut looks, tl("Look for one every day"))
+                .changed()
+            {
+                self.settings.update_looks = Some(looks);
+            }
+            ui.end_row();
         });
         if on_top != self.settings.always_on_top {
             self.run(ui.ctx(), Command::OnTop);

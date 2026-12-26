@@ -105,6 +105,7 @@
 	Same Size	Aynı Boyut
 	Pick a Colour from the Board	Panodan Renk Al
 	Connect to AI…	Yapay Zekâya Bağlan…
+	Look for a New Version	Yeni sürüm ara
 	Shortcuts	Kısayollar
 	About BoardCraft	BoardCraft Hakkında
 	File	Dosya
@@ -156,6 +157,7 @@
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Bunu yapay zekâ uygulamasının ayarlarında MCP yazan yere yapıştırın. Sonra uygulamayı tamamen kapatıp yeniden açın.
 	Copy Settings	Ayarları Kopyala
 	Copy Command	Komutu Kopyala
+	The part of BoardCraft that the AI talks to could not be copied: {error}	BoardCraft'ın yapay zekânın konuştuğu bölümü kopyalanamadı: {error}
 	On this computer	Bu bilgisayarda
 	Remove	Kaldır
 	Add	Ekle
@@ -354,6 +356,8 @@ kind	Group	Grup
 	Pasted links	Yapıştırılan bağlantılar
 	Get the picture of the page	Sayfanın resmini getir
 	Show it	Göster
+	New versions	Yeni sürümler
+	Look for one every day	Her gün ara
 	Menus and buttons	Menüler ve düğmeler
 	Spelling	Yazım
 	The languages you write in. They do not change with the menus.	Yazdığın diller. Menülerle birlikte değişmezler.
@@ -448,6 +452,20 @@ kind	Group	Grup
 	Eraser of the pen	Kalemin silgisi
 	Takes drawings away	Çizimleri kaldırır
 	Erase	Sil
+	What came is not the installer, so it was not kept.	Gelen dosya kurulum programı değil, bu yüzden saklanmadı.
+	The installer could not be saved: {error}	Kurulum programı kaydedilemedi: {error}
+	You have the newest version.	En yeni sürümü kullanıyorsunuz.
+	Look for new versions of BoardCraft once a day?	BoardCraft'ın yeni sürümleri günde bir kez aransın mı?
+	It asks GitHub, and tells nothing about you or your boards.	GitHub'a sorar; sizin veya panolarınız hakkında hiçbir şey söylemez.
+	Yes	Evet
+	BoardCraft {version} is out.	BoardCraft {version} çıktı.
+	The window closes, and opens again with the same board.	Pencere kapanır ve aynı panoyla yeniden açılır.
+	What Is New	Yenilikler
+	Open Its Page	Sayfasını aç
+	Close the other BoardCraft windows first.	Önce diğer BoardCraft pencerelerini kapatın.
+	The update could not be started: {error}	Güncelleme başlatılamadı: {error}
+	BoardCraft is now version {version}.	BoardCraft artık {version} sürümünde.
+	The update was not installed. BoardCraft is as it was.	Güncelleme kurulmadı. BoardCraft olduğu gibi kaldı.
 	Used before	Önceden kullanılanlar
 	New Note	Not
 	Write	Yaz

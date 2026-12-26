@@ -36,6 +36,7 @@ mod spelling;
 mod tables;
 mod theme;
 mod touch;
+mod updates;
 mod widgets;
 mod window_picture;
 mod writing;
@@ -69,6 +70,8 @@ struct Options {
     measure: bool,
     /// `--play script.txt`: do what the script says, and close.
     play: Option<PathBuf>,
+    /// `--after-update version`: said by the copy that installed it.
+    after_update: Option<String>,
 }
 
 impl Options {
@@ -87,6 +90,7 @@ impl Options {
             size: None,
             measure: false,
             play: None,
+            after_update: None,
         };
         while let Some(word) = words.next() {
             match word.to_str() {
@@ -95,6 +99,10 @@ impl Options {
                     let view = words.next().unwrap_or_default();
                     let view = view.to_string_lossy();
                     options.view = Some(read_view(&view).ok_or("--view needs x,y,zoom")?);
+                }
+                Some("--after-update") => {
+                    let version = words.next().unwrap_or_default();
+                    options.after_update = Some(version.to_string_lossy().into_owned());
                 }
                 Some("--play") => options.play = words.next().map(PathBuf::from),
                 Some("--picture") => options.picture = words.next().map(PathBuf::from),
@@ -143,6 +151,11 @@ fn icon() -> egui::IconData {
 }
 
 fn main() -> eframe::Result {
+    let mut words = std::env::args_os().skip(1);
+    if words.next().is_some_and(|word| word == updates::INSTALL) {
+        updates::install(words);
+        return Ok(());
+    }
     let options = match Options::read(std::env::args_os().skip(1)) {
         Ok(options) => options,
         Err(message) => {

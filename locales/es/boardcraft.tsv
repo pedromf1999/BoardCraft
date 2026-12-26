@@ -105,6 +105,7 @@
 	Same Size	Mismo tamaño
 	Pick a Colour from the Board	Tomar un color del tablero
 	Connect to AI…	Conectar con una IA…
+	Look for a New Version	Buscar una versión nueva
 	Shortcuts	Atajos
 	About BoardCraft	Acerca de BoardCraft
 	File	Archivo
@@ -156,6 +157,7 @@
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Pega esto en los ajustes de la aplicación de IA, donde pone MCP. Después ciérrala del todo y vuelve a abrirla.
 	Copy Settings	Copiar ajustes
 	Copy Command	Copiar comando
+	The part of BoardCraft that the AI talks to could not be copied: {error}	No se pudo copiar la parte de BoardCraft con la que habla la IA: {error}
 	On this computer	En este ordenador
 	Remove	Quitar
 	Add	Añadir
@@ -354,6 +356,8 @@ kind	Group	Grupo
 	Pasted links	Enlaces pegados
 	Get the picture of the page	Obtener la imagen de la página
 	Show it	Mostrar
+	New versions	Versiones nuevas
+	Look for one every day	Buscar cada día
 	Menus and buttons	Menús y botones
 	Spelling	Ortografía
 	The languages you write in. They do not change with the menus.	Los idiomas en los que escribes. No cambian con los menús.
@@ -448,6 +452,20 @@ kind	Group	Grupo
 	Eraser of the pen	Goma del lápiz
 	Takes drawings away	Borra dibujos
 	Erase	Borrar
+	What came is not the installer, so it was not kept.	Lo que llegó no es el instalador, así que no se guardó.
+	The installer could not be saved: {error}	No se pudo guardar el instalador: {error}
+	You have the newest version.	Tienes la versión más reciente.
+	Look for new versions of BoardCraft once a day?	¿Buscar versiones nuevas de BoardCraft una vez al día?
+	It asks GitHub, and tells nothing about you or your boards.	Pregunta a GitHub y no cuenta nada sobre ti ni sobre tus tableros.
+	Yes	Sí
+	BoardCraft {version} is out.	Ha salido BoardCraft {version}.
+	The window closes, and opens again with the same board.	La ventana se cierra y vuelve a abrirse con el mismo tablero.
+	What Is New	Novedades
+	Open Its Page	Abrir su página
+	Close the other BoardCraft windows first.	Cierra antes las otras ventanas de BoardCraft.
+	The update could not be started: {error}	No se pudo iniciar la actualización: {error}
+	BoardCraft is now version {version}.	BoardCraft ya es la versión {version}.
+	The update was not installed. BoardCraft is as it was.	La actualización no se instaló. BoardCraft sigue como estaba.
 	Used before	Ya usados
 	New Note	Nota
 	Write	Escribir

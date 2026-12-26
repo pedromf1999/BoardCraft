@@ -155,6 +155,7 @@ impl App {
                     self.opening = Some(opening);
                 }
             }
+            After::Update => self.install_update(ctx),
             After::Quit => self.close(ctx),
         }
     }

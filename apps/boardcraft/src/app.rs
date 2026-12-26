@@ -84,6 +84,7 @@ pub struct App {
     shows_large: bool,
     shown_title: String,
     pub assistant: crate::assistant::Assistant,
+    pub updates: crate::updates::Updates,
     pub exporting: Option<crate::snapshot::Export>,
     pub recent: crate::recent::Recent,
 
@@ -118,7 +119,7 @@ impl App {
             let level = egui::WindowLevel::AlwaysOnTop;
             ctx.send_viewport_cmd(ViewportCommand::WindowLevel(level));
         }
-        Ok(Self {
+        let mut app = Self {
             shortcuts: Shortcuts::new(&settings.shortcuts),
             doc: Document::new(Board::default(), BoardPainter::new(&render, ctx)),
             settings,
@@ -166,6 +167,7 @@ impl App {
             shows_large: false,
             shown_title: String::new(),
             assistant: crate::assistant::Assistant::default(),
+            updates: crate::updates::Updates::new(is_alone),
             exporting: None,
             recent: crate::recent::Recent::default(),
             measurement: options.measure.then(|| Measurement::new(options.started)),
@@ -173,7 +175,11 @@ impl App {
                 .picture
                 .map(|file| WindowPicture::new(file, options.size)),
             play: options.play.map(|script| Play::new(script, options.size)),
-        })
+        };
+        if let Some(version) = options.after_update {
+            app.tell_updated(&version);
+        }
+        Ok(app)
     }
 
     pub fn say(&mut self, message: &str) {
@@ -413,6 +419,7 @@ impl App {
                 | Command::Legend
                 | Command::Music
                 | Command::Assistant
+                | Command::Updates
                 | Command::Settings
                 | Command::NumberTasks
                 | Command::ZoomIn
@@ -640,6 +647,7 @@ impl App {
             }
 
             Command::Assistant => self.open_assistant(),
+            Command::Updates => self.look_for_update(ctx, true),
             Command::Hints => self.panels.hints = !self.panels.hints,
             Command::About => self.panels.about = !self.panels.about,
             _ => {}
@@ -916,6 +924,7 @@ impl eframe::App for App {
         if self.measurement.is_none() {
             self.floating(&ctx);
         }
+        self.keep_updates(&ctx);
         self.message_box(&ctx);
         self.ask(&ctx);
         self.keep_exporting(&ctx);
@@ -976,6 +985,7 @@ impl App {
         self.settings_window(ctx);
         self.about_window(ctx);
         self.assistant_window(ctx);
+        self.update_bar(ctx);
     }
 }
 

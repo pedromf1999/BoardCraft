@@ -152,8 +152,9 @@ These are learned from Blackboard; the reasons are in the design document.
   7. Report in Portuguese: what changed, what to look at, any numbers.
   8. Then **wait**.
 - **Version number.** It goes up **only when publishing**, never per
-  request or per commit. The first public one is 0.2.0.
-- **Publish only when told** ("publica"). Notes for a release are in
+  request or per commit, and every time then: after 0.3.1 comes 0.3.2.
+- **Publish only when told** ("publica"). Asking for a change is not that:
+  until then nothing is pushed either. Notes for a release are in
   Portuguese: what changed in plain words, and how to install.
 - **Bugs.** Reproduce a reported bug before fixing it, on a read-only copy
   of a real board.

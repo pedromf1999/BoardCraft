@@ -253,9 +253,13 @@ pub struct Answer {
 }
 
 pub fn get(address: &str, most: u64) -> Result<Answer, String> {
+    get_within(address, most, LONGEST_WAIT)
+}
+
+pub fn get_within(address: &str, most: u64, wait: Duration) -> Result<Answer, String> {
     use std::io::Read;
     let agent: ureq::Agent = ureq::Agent::config_builder()
-        .timeout_global(Some(LONGEST_WAIT))
+        .timeout_global(Some(wait))
         .user_agent(AGENT)
         .build()
         .into();

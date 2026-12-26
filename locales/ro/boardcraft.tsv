@@ -105,6 +105,7 @@
 	Same Size	Aceeași dimensiune
 	Pick a Colour from the Board	Ia o culoare de pe tablă
 	Connect to AI…	Conectează la o IA…
+	Look for a New Version	Caută o versiune nouă
 	Shortcuts	Scurtături
 	About BoardCraft	Despre BoardCraft
 	File	Fișier
@@ -156,6 +157,7 @@
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Lipește asta în setările aplicației de IA, unde scrie MCP. Apoi închide complet aplicația și deschide-o din nou.
 	Copy Settings	Copiază setările
 	Copy Command	Copiază comanda
+	The part of BoardCraft that the AI talks to could not be copied: {error}	Partea din BoardCraft cu care vorbește AI-ul nu a putut fi copiată: {error}
 	On this computer	Pe acest computer
 	Remove	Eliminare
 	Add	Adaugă
@@ -354,6 +356,8 @@ kind	Group	Grup
 	Pasted links	Linkuri lipite
 	Get the picture of the page	Preia imaginea paginii
 	Show it	Arată
+	New versions	Versiuni noi
+	Look for one every day	Caută în fiecare zi
 	Menus and buttons	Meniuri și butoane
 	Spelling	Ortografie
 	The languages you write in. They do not change with the menus.	Limbile în care scrii. Nu se schimbă odată cu meniurile.
@@ -448,6 +452,20 @@ kind	Group	Grup
 	Eraser of the pen	Radiera stiloului
 	Takes drawings away	Șterge desenele
 	Erase	Radiere
+	What came is not the installer, so it was not kept.	Ce a sosit nu este programul de instalare, așa că nu a fost păstrat.
+	The installer could not be saved: {error}	Programul de instalare nu a putut fi salvat: {error}
+	You have the newest version.	Aveți cea mai nouă versiune.
+	Look for new versions of BoardCraft once a day?	Căutați versiuni noi de BoardCraft o dată pe zi?
+	It asks GitHub, and tells nothing about you or your boards.	Întreabă GitHub și nu spune nimic despre dvs. sau despre tablele dvs.
+	Yes	Da
+	BoardCraft {version} is out.	A apărut BoardCraft {version}.
+	The window closes, and opens again with the same board.	Fereastra se închide și se redeschide cu aceeași tablă.
+	What Is New	Noutăți
+	Open Its Page	Deschide pagina
+	Close the other BoardCraft windows first.	Închideți mai întâi celelalte ferestre BoardCraft.
+	The update could not be started: {error}	Actualizarea nu a putut fi pornită: {error}
+	BoardCraft is now version {version}.	BoardCraft este acum la versiunea {version}.
+	The update was not installed. BoardCraft is as it was.	Actualizarea nu a fost instalată. BoardCraft este la fel ca înainte.
 	Used before	Folosite înainte
 	New Note	Notă
 	Write	Scriere

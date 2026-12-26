@@ -105,6 +105,7 @@
 	Same Size	Zelfde grootte
 	Pick a Colour from the Board	Kleur van het bord kiezen
 	Connect to AI…	Verbinden met AI…
+	Look for a New Version	Nieuwe versie zoeken
 	Shortcuts	Sneltoetsen
 	About BoardCraft	Over BoardCraft
 	File	Bestand
@@ -156,6 +157,7 @@
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Plak dit in de instellingen van de AI-app, waar MCP staat. Sluit de app daarna helemaal en open hem opnieuw.
 	Copy Settings	Instellingen kopiëren
 	Copy Command	Opdracht kopiëren
+	The part of BoardCraft that the AI talks to could not be copied: {error}	Het deel van BoardCraft waarmee de AI praat kon niet worden gekopieerd: {error}
 	On this computer	Op deze computer
 	Remove	Verwijderen
 	Add	Toevoegen
@@ -354,6 +356,8 @@ kind	Group	Groep
 	Pasted links	Geplakte links
 	Get the picture of the page	De afbeelding van de pagina ophalen
 	Show it	Tonen
+	New versions	Nieuwe versies
+	Look for one every day	Elke dag zoeken
 	Menus and buttons	Menu’s en knoppen
 	Spelling	Spelling
 	The languages you write in. They do not change with the menus.	De talen waarin je schrijft. Ze veranderen niet mee met de menu’s.
@@ -448,6 +452,20 @@ kind	Group	Groep
 	Eraser of the pen	Gum van de pen
 	Takes drawings away	Haalt tekeningen weg
 	Erase	Uitgummen
+	What came is not the installer, so it was not kept.	Wat aankwam is niet het installatieprogramma en is dus niet bewaard.
+	The installer could not be saved: {error}	Het installatieprogramma kon niet worden opgeslagen: {error}
+	You have the newest version.	Je hebt de nieuwste versie.
+	Look for new versions of BoardCraft once a day?	Eén keer per dag nieuwe versies van BoardCraft zoeken?
+	It asks GitHub, and tells nothing about you or your boards.	Het vraagt GitHub en vertelt niets over jou of je borden.
+	Yes	Ja
+	BoardCraft {version} is out.	BoardCraft {version} is uit.
+	The window closes, and opens again with the same board.	Het venster sluit en gaat weer open met hetzelfde bord.
+	What Is New	Wat is er nieuw
+	Open Its Page	Pagina openen
+	Close the other BoardCraft windows first.	Sluit eerst de andere vensters van BoardCraft.
+	The update could not be started: {error}	De update kon niet worden gestart: {error}
+	BoardCraft is now version {version}.	BoardCraft is nu versie {version}.
+	The update was not installed. BoardCraft is as it was.	De update is niet geïnstalleerd. BoardCraft is zoals het was.
 	Used before	Eerder gebruikt
 	New Note	Notitie
 	Write	Schrijven

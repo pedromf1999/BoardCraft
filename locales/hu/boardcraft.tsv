@@ -105,6 +105,7 @@
 	Same Size	Azonos méret
 	Pick a Colour from the Board	Szín felvétele a tábláról
 	Connect to AI…	Kapcsolódás AI-hoz…
+	Look for a New Version	Új verzió keresése
 	Shortcuts	Gyorsbillentyűk
 	About BoardCraft	A BoardCraft névjegye
 	File	Fájl
@@ -156,6 +157,7 @@
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Illeszd be ezt az AI-alkalmazás beállításaiba, ahol az MCP szerepel. Utána zárd be teljesen az alkalmazást, és nyisd meg újra.
 	Copy Settings	Beállítások másolása
 	Copy Command	Parancs másolása
+	The part of BoardCraft that the AI talks to could not be copied: {error}	A BoardCraft azon részét, amellyel az MI beszél, nem sikerült másolni: {error}
 	On this computer	Ezen a számítógépen
 	Remove	Eltávolítás
 	Add	Hozzáadás
@@ -354,6 +356,8 @@ kind	Group	Csoport
 	Pasted links	Beillesztett hivatkozások
 	Get the picture of the page	Az oldal képének letöltése
 	Show it	Megjelenítés
+	New versions	Új verziók
+	Look for one every day	Keresés minden nap
 	Menus and buttons	Menük és gombok
 	Spelling	Helyesírás
 	The languages you write in. They do not change with the menus.	A nyelvek, amelyeken írsz. Nem változnak a menükkel.
@@ -448,6 +452,20 @@ kind	Group	Csoport
 	Eraser of the pen	A toll radírja
 	Takes drawings away	Eltávolítja a rajzokat
 	Erase	Radírozás
+	What came is not the installer, so it was not kept.	Nem a telepítő érkezett meg, ezért nem lett megtartva.
+	The installer could not be saved: {error}	A telepítőt nem sikerült menteni: {error}
+	You have the newest version.	A legújabb verziót használja.
+	Look for new versions of BoardCraft once a day?	Keresse naponta egyszer a BoardCraft új verzióit?
+	It asks GitHub, and tells nothing about you or your boards.	A GitHubot kérdezi, és semmit sem árul el Önről vagy a tábláiról.
+	Yes	Igen
+	BoardCraft {version} is out.	Megjelent a BoardCraft {version}.
+	The window closes, and opens again with the same board.	Az ablak bezárul, majd újra megnyílik ugyanazzal a táblával.
+	What Is New	Újdonságok
+	Open Its Page	Oldal megnyitása
+	Close the other BoardCraft windows first.	Előbb zárja be a többi BoardCraft-ablakot.
+	The update could not be started: {error}	A frissítést nem sikerült elindítani: {error}
+	BoardCraft is now version {version}.	A BoardCraft mostantól {version} verziójú.
+	The update was not installed. BoardCraft is as it was.	A frissítés nem lett telepítve. A BoardCraft változatlan.
 	Used before	Korábban használt
 	New Note	Jegyzet
 	Write	Írás

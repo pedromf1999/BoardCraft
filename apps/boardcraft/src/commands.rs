@@ -169,6 +169,7 @@ commands! {
     PickColor, "arrange.pick_color", "Pick a Colour from the Board", Arrange 5, [NONE + S];
 
     Assistant, "help.assistant", "Connect to AI…", Help 0, [];
+    Updates, "help.updates", "Look for a New Version", Help 1, [];
     Hints, "help.hints", "Shortcuts", Help 0, [NONE + F1];
     About, "help.about", "About BoardCraft", Help 0, [];
 }

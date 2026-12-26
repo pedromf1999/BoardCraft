@@ -105,6 +105,7 @@
 	Same Size	サイズを揃える
 	Pick a Colour from the Board	ボードから色を取る
 	Connect to AI…	AI に接続…
+	Look for a New Version	新しいバージョンを探す
 	Shortcuts	ショートカット
 	About BoardCraft	BoardCraft について
 	File	ファイル
@@ -156,6 +157,7 @@
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	これを AI アプリの設定の MCP の欄に貼り付けてください。その後、アプリを完全に終了して開き直してください。
 	Copy Settings	設定をコピー
 	Copy Command	コマンドをコピー
+	The part of BoardCraft that the AI talks to could not be copied: {error}	AI が使う BoardCraft の部分をコピーできませんでした: {error}
 	On this computer	このコンピューター
 	Remove	削除
 	Add	追加
@@ -354,6 +356,8 @@ kind	Group	グループ
 	Pasted links	貼り付けたリンク
 	Get the picture of the page	ページの画像を取得する
 	Show it	表示
+	New versions	新しいバージョン
+	Look for one every day	毎日探す
 	Menus and buttons	メニューとボタン
 	Spelling	スペルチェック
 	The languages you write in. They do not change with the menus.	文章を書くときの言語です。メニューの言語を変えても変わりません。
@@ -448,6 +452,20 @@ kind	Group	グループ
 	Eraser of the pen	ペンの消しゴム
 	Takes drawings away	描画を消す
 	Erase	消す
+	What came is not the installer, so it was not kept.	届いたものはインストーラーではないため、保存しませんでした。
+	The installer could not be saved: {error}	インストーラーを保存できませんでした: {error}
+	You have the newest version.	最新バージョンを使用しています。
+	Look for new versions of BoardCraft once a day?	BoardCraft の新しいバージョンを1日1回探しますか？
+	It asks GitHub, and tells nothing about you or your boards.	GitHub に問い合わせるだけで、あなたやボードについては何も伝えません。
+	Yes	はい
+	BoardCraft {version} is out.	BoardCraft {version} が公開されました。
+	The window closes, and opens again with the same board.	ウィンドウが閉じ、同じボードでもう一度開きます。
+	What Is New	新機能
+	Open Its Page	ページを開く
+	Close the other BoardCraft windows first.	先に BoardCraft のほかのウィンドウを閉じてください。
+	The update could not be started: {error}	アップデートを開始できませんでした: {error}
+	BoardCraft is now version {version}.	BoardCraft はバージョン {version} になりました。
+	The update was not installed. BoardCraft is as it was.	アップデートはインストールされませんでした。BoardCraft は元のままです。
 	Used before	使用済み
 	New Note	メモ
 	Write	書く

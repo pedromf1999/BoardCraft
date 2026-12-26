@@ -15,6 +15,26 @@ Há dois ficheiros, feitos por `packaging\windows\build.ps1` e deixados em
 Nenhum dos dois está assinado. Por isso, o Windows pode avisar que não
 conhece o programa.
 
+## Atualizar
+
+O BoardCraft pergunta, na primeira vez, se pode procurar versões novas uma
+vez por dia. Pergunta só ao GitHub e não envia nada sobre ti nem sobre os teus
+quadros. Muda-se em **File → Settings → General**, e **Help → Look for a New
+Version** procura logo.
+
+Quando há uma, aparece um aviso em baixo. Carrega em **Update**:
+
+1. O instalador é descarregado, e só fica se tiver chegado intacto.
+2. Se o quadro tiver alterações, o programa pergunta se as queres gravar.
+3. A janela fecha, a versão nova instala-se e o mesmo quadro volta a abrir.
+
+Fecha antes as outras janelas do BoardCraft; o programa avisa se houver
+alguma. A app de IA pode ficar aberta: passa a usar a versão nova quando a
+voltares a abrir.
+
+No Mac, no Linux e na versão portátil, o aviso abre a página para
+descarregares.
+
 ## Instalar no Mac
 
 Precisa do macOS 11 ou mais recente; serve para processadores Apple e Intel.
@@ -311,5 +331,7 @@ Se colaste a ligação à mão numa app que não está na lista, apaga lá
 mostra as apps encontradas, `connect PASTA --app NOME` liga uma,
 `disconnect NOME` desliga-a, e `connect PASTA` mostra o que colar nas outras.
 
-Para instalar uma versão nova do BoardCraft, fecha antes a app de IA:
-enquanto está ligada, tem o `boardcraft-cli.exe` aberto.
+No Windows, a app usa uma cópia do `boardcraft-cli.exe`, em
+`%LOCALAPPDATA%\BoardCraft`. Assim não precisa de estar fechada para o
+BoardCraft se atualizar. As ligações feitas até à 0.3.1 ainda usam o original:
+carrega uma vez em **Update** ao lado da app para as mudar.

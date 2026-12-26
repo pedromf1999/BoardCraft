@@ -160,12 +160,17 @@ fn fetch_file(file: &File) -> Result<Vec<u8>, String> {
 }
 
 fn is_the_one(file: &File, bytes: &[u8]) -> bool {
+    bytes.len() == file.size && sha256(bytes) == file.sha256
+}
+
+/// The SHA-256 of what came, in hexadecimal.
+pub fn sha256(bytes: &[u8]) -> String {
     use std::fmt::Write as _;
     let mut hash = String::new();
     for byte in digest(&SHA256, bytes).as_ref() {
         let _ = write!(hash, "{byte:02x}");
     }
-    bytes.len() == file.size && hash == file.sha256
+    hash
 }
 
 fn megabytes(language: &Language) -> String {

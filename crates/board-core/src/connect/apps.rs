@@ -53,6 +53,11 @@ impl Places {
         std::env::var_os("BOARDCRAFT_AI_HOME").map(|folder| Self::under(Path::new(&folder)))
     }
 
+    /// Where programs keep what is only for this computer, on Windows.
+    pub fn local(&self) -> Option<&Path> {
+        self.local.as_deref()
+    }
+
     pub fn under(folder: &Path) -> Self {
         Self {
             home: folder.to_owned(),

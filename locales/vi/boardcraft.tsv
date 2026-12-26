@@ -105,6 +105,7 @@
 	Same Size	Cùng kích thước
 	Pick a Colour from the Board	Lấy màu từ bảng
 	Connect to AI…	Kết nối với AI…
+	Look for a New Version	Tìm phiên bản mới
 	Shortcuts	Phím tắt
 	About BoardCraft	Giới thiệu BoardCraft
 	File	Tệp
@@ -156,6 +157,7 @@
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Dán nội dung này vào phần cài đặt của ứng dụng AI, chỗ ghi MCP. Sau đó đóng hẳn ứng dụng rồi mở lại.
 	Copy Settings	Sao chép cài đặt
 	Copy Command	Sao chép lệnh
+	The part of BoardCraft that the AI talks to could not be copied: {error}	Không thể sao chép phần BoardCraft mà AI trò chuyện cùng: {error}
 	On this computer	Trên máy tính này
 	Remove	Gỡ bỏ
 	Add	Thêm
@@ -354,6 +356,8 @@ kind	Group	Nhóm
 	Pasted links	Liên kết đã dán
 	Get the picture of the page	Lấy ảnh của trang
 	Show it	Hiển thị
+	New versions	Phiên bản mới
+	Look for one every day	Tìm mỗi ngày
 	Menus and buttons	Menu và nút
 	Spelling	Chính tả
 	The languages you write in. They do not change with the menus.	Ngôn ngữ bạn dùng để viết. Chúng không thay đổi theo menu.
@@ -448,6 +452,20 @@ kind	Group	Nhóm
 	Eraser of the pen	Đầu tẩy của bút
 	Takes drawings away	Xóa hình vẽ
 	Erase	Tẩy
+	What came is not the installer, so it was not kept.	Tệp nhận được không phải là bộ cài đặt nên không được giữ lại.
+	The installer could not be saved: {error}	Không thể lưu bộ cài đặt: {error}
+	You have the newest version.	Bạn đang có phiên bản mới nhất.
+	Look for new versions of BoardCraft once a day?	Tìm phiên bản mới của BoardCraft mỗi ngày một lần?
+	It asks GitHub, and tells nothing about you or your boards.	Chương trình hỏi GitHub và không nói gì về bạn hay các bảng của bạn.
+	Yes	Có
+	BoardCraft {version} is out.	Đã có BoardCraft {version}.
+	The window closes, and opens again with the same board.	Cửa sổ đóng lại rồi mở ra với cùng bảng đó.
+	What Is New	Có gì mới
+	Open Its Page	Mở trang
+	Close the other BoardCraft windows first.	Hãy đóng các cửa sổ BoardCraft khác trước.
+	The update could not be started: {error}	Không thể bắt đầu cập nhật: {error}
+	BoardCraft is now version {version}.	BoardCraft hiện là phiên bản {version}.
+	The update was not installed. BoardCraft is as it was.	Bản cập nhật chưa được cài đặt. BoardCraft vẫn như cũ.
 	Used before	Đã dùng trước đây
 	New Note	Ghi chú
 	Write	Viết

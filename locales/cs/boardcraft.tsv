@@ -105,6 +105,7 @@
 	Same Size	Stejná velikost
 	Pick a Colour from the Board	Nabrat barvu z nástěnky
 	Connect to AI…	Připojit k AI…
+	Look for a New Version	Vyhledat novou verzi
 	Shortcuts	Zkratky
 	About BoardCraft	O aplikaci BoardCraft
 	File	Soubor
@@ -156,6 +157,7 @@
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Vložte to do nastavení aplikace AI, kde je uvedeno MCP. Pak aplikaci úplně zavřete a znovu otevřete.
 	Copy Settings	Kopírovat nastavení
 	Copy Command	Kopírovat příkaz
+	The part of BoardCraft that the AI talks to could not be copied: {error}	Část BoardCraftu, se kterou mluví AI, se nepodařilo zkopírovat: {error}
 	On this computer	V tomto počítači
 	Remove	Odebrat
 	Add	Přidat
@@ -354,6 +356,8 @@ kind	Group	Skupina
 	Pasted links	Vložené odkazy
 	Get the picture of the page	Načíst obrázek stránky
 	Show it	Zobrazit
+	New versions	Nové verze
+	Look for one every day	Hledat každý den
 	Menus and buttons	Nabídky a tlačítka
 	Spelling	Pravopis
 	The languages you write in. They do not change with the menus.	Jazyky, ve kterých píšete. S nabídkami se nemění.
@@ -448,6 +452,20 @@ kind	Group	Skupina
 	Eraser of the pen	Guma pera
 	Takes drawings away	Odstraňuje kresby
 	Erase	Vymazat
+	What came is not the installer, so it was not kept.	To, co přišlo, není instalátor, a proto se to neuložilo.
+	The installer could not be saved: {error}	Instalátor se nepodařilo uložit: {error}
+	You have the newest version.	Máte nejnovější verzi.
+	Look for new versions of BoardCraft once a day?	Hledat jednou denně nové verze BoardCraftu?
+	It asks GitHub, and tells nothing about you or your boards.	Ptá se GitHubu a nesděluje nic o vás ani o vašich nástěnkách.
+	Yes	Ano
+	BoardCraft {version} is out.	Vyšel BoardCraft {version}.
+	The window closes, and opens again with the same board.	Okno se zavře a znovu otevře se stejnou nástěnkou.
+	What Is New	Co je nového
+	Open Its Page	Otevřít stránku
+	Close the other BoardCraft windows first.	Nejprve zavřete ostatní okna BoardCraftu.
+	The update could not be started: {error}	Aktualizaci se nepodařilo spustit: {error}
+	BoardCraft is now version {version}.	BoardCraft je nyní ve verzi {version}.
+	The update was not installed. BoardCraft is as it was.	Aktualizace se nenainstalovala. BoardCraft zůstal, jak byl.
 	Used before	Dříve použité
 	New Note	Poznámka
 	Write	Psát

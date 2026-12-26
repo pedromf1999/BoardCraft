@@ -105,6 +105,7 @@
 	Same Size	Иста величина
 	Pick a Colour from the Board	Узми боју са табле
 	Connect to AI…	Повежи са AI…
+	Look for a New Version	Потражи нову верзију
 	Shortcuts	Пречице
 	About BoardCraft	О програму BoardCraft
 	File	Фајл
@@ -156,6 +157,7 @@
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Налепите ово у подешавања AI апликације, где пише MCP. Затим потпуно затворите апликацију и поново је отворите.
 	Copy Settings	Копирај подешавања
 	Copy Command	Копирај наредбу
+	The part of BoardCraft that the AI talks to could not be copied: {error}	Део BoardCraft-а са којим AI разговара није могуће копирати: {error}
 	On this computer	На овом рачунару
 	Remove	Уклони
 	Add	Додај
@@ -354,6 +356,8 @@ kind	Group	Група
 	Pasted links	Налепљене везе
 	Get the picture of the page	Преузми слику странице
 	Show it	Прикажи
+	New versions	Нове верзије
+	Look for one every day	Тражи сваки дан
 	Menus and buttons	Менији и дугмад
 	Spelling	Правопис
 	The languages you write in. They do not change with the menus.	Језици на којима пишете. Не мењају се са менијима.
@@ -448,6 +452,20 @@ kind	Group	Група
 	Eraser of the pen	Гумица оловке
 	Takes drawings away	Уклања цртеже
 	Erase	Избриши
+	What came is not the installer, so it was not kept.	Оно што је стигло није инсталациони програм, па није сачувано.
+	The installer could not be saved: {error}	Инсталациони програм није могуће сачувати: {error}
+	You have the newest version.	Имате најновију верзију.
+	Look for new versions of BoardCraft once a day?	Тражити нове верзије BoardCraft-а једном дневно?
+	It asks GitHub, and tells nothing about you or your boards.	Пита GitHub и не говори ништа о вама ни о вашим таблама.
+	Yes	Да
+	BoardCraft {version} is out.	Изашао је BoardCraft {version}.
+	The window closes, and opens again with the same board.	Прозор се затвара и поново отвара са истом таблом.
+	What Is New	Шта је ново
+	Open Its Page	Отвори страницу
+	Close the other BoardCraft windows first.	Прво затворите остале прозоре BoardCraft-а.
+	The update could not be started: {error}	Ажурирање није могуће покренути: {error}
+	BoardCraft is now version {version}.	BoardCraft је сада верзија {version}.
+	The update was not installed. BoardCraft is as it was.	Ажурирање није инсталирано. BoardCraft је остао исти.
 	Used before	Већ коришћено
 	New Note	Белешка
 	Write	Пиши

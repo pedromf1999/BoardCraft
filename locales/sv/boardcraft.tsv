@@ -105,6 +105,7 @@
 	Same Size	Samma storlek
 	Pick a Colour from the Board	Hämta en färg från tavlan
 	Connect to AI…	Anslut till AI…
+	Look for a New Version	Sök efter en ny version
 	Shortcuts	Kortkommandon
 	About BoardCraft	Om BoardCraft
 	File	Arkiv
@@ -156,6 +157,7 @@
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Klistra in detta i AI-appens inställningar, där det står MCP. Stäng sedan appen helt och öppna den igen.
 	Copy Settings	Kopiera inställningar
 	Copy Command	Kopiera kommando
+	The part of BoardCraft that the AI talks to could not be copied: {error}	Den del av BoardCraft som AI:n talar med kunde inte kopieras: {error}
 	On this computer	På den här datorn
 	Remove	Ta bort
 	Add	Lägg till
@@ -354,6 +356,8 @@ kind	Group	Grupp
 	Pasted links	Inklistrade länkar
 	Get the picture of the page	Hämta sidans bild
 	Show it	Visa
+	New versions	Nya versioner
+	Look for one every day	Sök varje dag
 	Menus and buttons	Menyer och knappar
 	Spelling	Stavning
 	The languages you write in. They do not change with the menus.	Språken du skriver på. De ändras inte med menyerna.
@@ -448,6 +452,20 @@ kind	Group	Grupp
 	Eraser of the pen	Pennans suddgummi
 	Takes drawings away	Tar bort teckningar
 	Erase	Sudda
+	What came is not the installer, so it was not kept.	Det som kom är inte installationsprogrammet, så det sparades inte.
+	The installer could not be saved: {error}	Installationsprogrammet kunde inte sparas: {error}
+	You have the newest version.	Du har den senaste versionen.
+	Look for new versions of BoardCraft once a day?	Söka efter nya versioner av BoardCraft en gång om dagen?
+	It asks GitHub, and tells nothing about you or your boards.	Programmet frågar GitHub och berättar inget om dig eller dina tavlor.
+	Yes	Ja
+	BoardCraft {version} is out.	BoardCraft {version} är ute.
+	The window closes, and opens again with the same board.	Fönstret stängs och öppnas igen med samma tavla.
+	What Is New	Nyheter
+	Open Its Page	Öppna sidan
+	Close the other BoardCraft windows first.	Stäng de andra BoardCraft-fönstren först.
+	The update could not be started: {error}	Uppdateringen kunde inte startas: {error}
+	BoardCraft is now version {version}.	BoardCraft är nu version {version}.
+	The update was not installed. BoardCraft is as it was.	Uppdateringen installerades inte. BoardCraft är som det var.
 	Used before	Använda förut
 	New Note	Anteckning
 	Write	Skriv

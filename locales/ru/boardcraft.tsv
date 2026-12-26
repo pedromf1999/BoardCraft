@@ -105,6 +105,7 @@
 	Same Size	Одинаковый размер
 	Pick a Colour from the Board	Взять цвет с доски
 	Connect to AI…	Подключить к ИИ…
+	Look for a New Version	Найти новую версию
 	Shortcuts	Сочетания клавиш
 	About BoardCraft	О программе BoardCraft
 	File	Файл
@@ -156,6 +157,7 @@
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Вставьте это в настройки приложения ИИ, туда, где указано MCP. Затем полностью закройте приложение и откройте его снова.
 	Copy Settings	Копировать настройки
 	Copy Command	Копировать команду
+	The part of BoardCraft that the AI talks to could not be copied: {error}	Не удалось скопировать часть BoardCraft, с которой общается ИИ: {error}
 	On this computer	На этом компьютере
 	Remove	Удалить
 	Add	Добавить
@@ -354,6 +356,8 @@ kind	Group	Группа
 	Pasted links	Вставленные ссылки
 	Get the picture of the page	Загружать изображение страницы
 	Show it	Показывать
+	New versions	Новые версии
+	Look for one every day	Искать каждый день
 	Menus and buttons	Меню и кнопки
 	Spelling	Орфография
 	The languages you write in. They do not change with the menus.	Языки, на которых вы пишете. Они не меняются вместе с меню.
@@ -448,6 +452,20 @@ kind	Group	Группа
 	Eraser of the pen	Ластик пера
 	Takes drawings away	Убирает рисунки
 	Erase	Стереть
+	What came is not the installer, so it was not kept.	Полученный файл не является установщиком, поэтому он не сохранён.
+	The installer could not be saved: {error}	Не удалось сохранить установщик: {error}
+	You have the newest version.	У вас самая новая версия.
+	Look for new versions of BoardCraft once a day?	Искать новые версии BoardCraft раз в день?
+	It asks GitHub, and tells nothing about you or your boards.	Программа спрашивает GitHub и ничего не сообщает о вас и ваших досках.
+	Yes	Да
+	BoardCraft {version} is out.	Вышла версия BoardCraft {version}.
+	The window closes, and opens again with the same board.	Окно закроется и снова откроется с той же доской.
+	What Is New	Что нового
+	Open Its Page	Открыть страницу
+	Close the other BoardCraft windows first.	Сначала закройте другие окна BoardCraft.
+	The update could not be started: {error}	Не удалось начать обновление: {error}
+	BoardCraft is now version {version}.	Теперь у вас BoardCraft версии {version}.
+	The update was not installed. BoardCraft is as it was.	Обновление не установлено. BoardCraft остался прежним.
 	Used before	Уже использованные
 	New Note	Заметка
 	Write	Писать
