@@ -65,7 +65,8 @@ pub struct Settings {
     pub bar_corner: [f32; 2],
     pub bar_offset: [f32; 2],
     pub bar_upright: bool,
-    /// The music player, and the corner of the board it is in.
+    /// The music player, and where on the board it is: how far across and
+    /// down, from 0 to 1.
     pub music: bool,
     pub music_corner: [f32; 2],
     /// The panel at the side, and the legend under the layers in it.

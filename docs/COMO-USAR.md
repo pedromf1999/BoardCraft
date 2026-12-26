@@ -223,7 +223,7 @@ o Spotify, ou um vídeo no navegador. Se houver vários, o Spotify ganha.
 
 - Tem os botões para a música anterior, pausa e seguinte. A linha arrasta-se
   para andar na música, quando o programa que toca o permite.
-- Arrasta-se para qualquer canto da janela, e fica lá da próxima vez.
+- Arrasta-se para qualquer sítio do quadro, e fica lá da próxima vez.
 - Não precisa de conta nem de internet: pergunta ao Windows.
 - O volume muda-se no computador ou no próprio Spotify.
 

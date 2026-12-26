@@ -62,11 +62,16 @@ impl App {
             self.music.size
         };
         let at = match self.music.held {
-            Some(_) => self.music.dragged_to,
+            Some(_) => within(self.canvas_area, size, self.music.dragged_to),
             None => {
                 let taken = [self.panels.bars.tools, self.pins.panel];
-                let corner = self.settings.music_corner;
-                corner_place(self.canvas_area, size, corner, taken)
+                let at = self.settings.music_corner;
+                if at.iter().all(|part| [0.0, 1.0].contains(part)) {
+                    corner_place(self.canvas_area, size, at, taken)
+                } else {
+                    let room = (self.canvas_area.size() - size).max(Vec2::ZERO);
+                    self.canvas_area.min + room * Vec2::from(at)
+                }
             }
         };
         let shown = Area::new(Id::unique("music"))
@@ -298,22 +303,23 @@ impl App {
         }
     }
 
-    /// It follows the mouse, and goes to the closest corner once let go.
+    /// It follows the mouse, and stays where it is let go.
     fn drag_player(&mut self, response: &egui::Response, at: Pos2) {
         let Some(mouse) = response
             .interact_pointer_pos()
             .filter(|_| response.dragged_by(egui::PointerButton::Primary))
         else {
             if self.music.held.take().is_some() {
-                let middle = response.rect.center();
-                let board = self.canvas_area.center();
-                let corner = [middle.x > board.x, middle.y > board.y].map(f32::from);
-                self.switch(|settings| settings.music_corner = corner);
+                let place = resting_place(self.canvas_area, response.rect);
+                self.switch(|settings| settings.music_corner = place);
                 response.ctx.request_repaint();
             }
             return;
         };
-        let held = *self.music.held.get_or_insert(at - mouse);
+        // The drag starts a little after the press, where it was taken.
+        let taken = response.ctx.input(|input| input.pointer.press_origin());
+        let grab = at - taken.unwrap_or(mouse);
+        let held = *self.music.held.get_or_insert(grab);
         self.music.dragged_to = mouse + held;
     }
 
@@ -381,6 +387,21 @@ fn corner_place(board: Rect, size: Vec2, corner: [f32; 2], taken: [Option<Rect>;
     } else {
         at
     }
+}
+
+/// The closest left top corner with which all of it is on the board.
+fn within(board: Rect, size: Vec2, at: Pos2) -> Pos2 {
+    let room = (board.size() - size).max(Vec2::ZERO);
+    board.min + (at - board.min).clamp(Vec2::ZERO, room)
+}
+
+/// Where the player was put, as parts of the way across and down that it can
+/// go, so that it stays on the board when the window gets another size.
+/// Never exactly 0 or 1: those are the corners it starts from.
+fn resting_place(board: Rect, player: Rect) -> [f32; 2] {
+    let room = (board.size() - player.size()).max(vec2(1.0, 1.0));
+    let part = (player.min - board.min) / room;
+    [part.x, part.y].map(|part| part.clamp(0.0001, 0.9999))
 }
 
 fn part_at(line: Rect, x: f32) -> f64 {
@@ -454,6 +475,30 @@ mod tests {
         // Without room anywhere, it stays in the corner.
         let all = Some(board);
         assert_eq!(place([0.0, 0.0], [all, None]), pos2(12.0, 62.0));
+    }
+
+    #[test]
+    fn the_player_stays_where_it_is_put() {
+        let board = Rect::from_min_max(pos2(0.0, 50.0), pos2(1000.0, 850.0));
+        let size = vec2(300.0, 100.0);
+        let put = |at| {
+            let at = within(board, size, at);
+            let place = resting_place(board, Rect::from_min_size(at, size));
+            (at, board.min + (board.size() - size) * Vec2::from(place))
+        };
+        for at in [pos2(350.0, 400.0), pos2(3.0, 60.0), pos2(690.0, 749.0)] {
+            let (dropped, rests) = put(at);
+            assert_eq!(dropped, at);
+            assert!(rests.distance(at) < 0.1, "{rests} {at}");
+        }
+        let (dropped, rests) = put(pos2(-80.0, 2000.0));
+        assert_eq!(dropped, pos2(0.0, 750.0));
+        assert!(rests.distance(dropped) < 0.2);
+        // Larger than the board, it starts at its corner.
+        assert_eq!(
+            within(board, vec2(2000.0, 900.0), pos2(9.0, 90.0)),
+            board.min
+        );
     }
 
     #[test]
