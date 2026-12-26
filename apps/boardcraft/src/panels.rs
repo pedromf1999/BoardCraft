@@ -547,6 +547,8 @@ impl App {
             Command::Redo,
             Command::SeeAll,
             Command::SeeSelection,
+            Command::ZoomIn,
+            Command::ZoomOut,
             Command::Find,
             Command::EditText,
             Command::InsertNote,

@@ -174,6 +174,9 @@ impl App {
     fn general_fields(&mut self, ui: &mut Ui) {
         let (mut on_top, mut hide_menu) = (self.settings.always_on_top, self.settings.hide_menu);
         fields(ui, "general", |ui| {
+            ui.label(tl("Size of buttons and menus"));
+            size_choice(ui, &mut self.settings.interface_size);
+            ui.end_row();
             ui.label(tl("Window"));
             ui.checkbox(&mut on_top, tl("Always on top"));
             ui.end_row();
@@ -410,6 +413,23 @@ impl App {
 }
 
 /// The languages to choose from, and whether they are on show.
+/// Interface sizes to choose from, in hundredths.
+const SIZES: [u8; 8] = [75, 90, 100, 110, 125, 150, 175, 200];
+
+fn size_choice(ui: &mut Ui, chosen: &mut Option<f64>) {
+    let in_words = |size: f64| format!("{:.0} %", size * 100.0);
+    let fits = tl("To fit the window");
+    egui::ComboBox::from_id_salt("interface size")
+        .selected_text(chosen.map_or(fits.to_owned(), in_words))
+        .width(200.0)
+        .show_ui(ui, |ui| {
+            ui.selectable_value(chosen, None, fits);
+            for size in SIZES.map(|size| f64::from(size) / 100.0) {
+                ui.selectable_value(chosen, Some(size), in_words(size));
+            }
+        });
+}
+
 fn language_choice(ui: &mut Ui, chosen: &mut String) -> bool {
     let all = language::all();
     let same = tl("Same as the computer");

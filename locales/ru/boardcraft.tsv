@@ -336,6 +336,7 @@ kind	Group	Группа
 	Your boards and the words you added stay as they are.	Ваши доски и добавленные слова останутся как есть.
 	Only This Page	Только эту страницу
 	All Settings	Все настройки
+	Size of buttons and menus	Размер кнопок и меню
 	Window	Окно
 	Always on top	Поверх всех окон
 	Hide the menu	Скрыть меню
@@ -367,6 +368,7 @@ kind	Group	Группа
 	Press the keys…	Нажмите клавиши…
 	Usual	По умолчанию
 	{keys} was for "{name}", which has no keys now.	{keys} относилось к "{name}", теперь там нет клавиш.
+	To fit the window	По размеру окна
 	Same as the computer	Как на компьютере
 	PNG picture	Изображение PNG
 	SVG drawing	Рисунок SVG

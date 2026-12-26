@@ -336,6 +336,7 @@ kind	Group	Groep
 	Your boards and the words you added stay as they are.	Je borden en de woorden die je hebt toegevoegd, blijven zoals ze zijn.
 	Only This Page	Alleen deze pagina
 	All Settings	Alle instellingen
+	Size of buttons and menus	Grootte van knoppen en menu's
 	Window	Venster
 	Always on top	Altijd bovenop
 	Hide the menu	Menu verbergen
@@ -367,6 +368,7 @@ kind	Group	Groep
 	Press the keys…	Druk op de toetsen…
 	Usual	Standaard
 	{keys} was for "{name}", which has no keys now.	{keys} hoorde bij "{name}", dat nu geen toetsen heeft.
+	To fit the window	Passend bij het venster
 	Same as the computer	Die van de computer
 	PNG picture	PNG-afbeelding
 	SVG drawing	SVG-tekening

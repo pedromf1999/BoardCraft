@@ -336,6 +336,7 @@ kind	Group	Grupa
 	Your boards and the words you added stay as they are.	Twoje tablice i dodane słowa pozostaną bez zmian.
 	Only This Page	Tylko tę stronę
 	All Settings	Wszystkie ustawienia
+	Size of buttons and menus	Rozmiar przycisków i menu
 	Window	Okno
 	Always on top	Zawsze na wierzchu
 	Hide the menu	Ukryj menu
@@ -367,6 +368,7 @@ kind	Group	Grupa
 	Press the keys…	Naciśnij klawisze…
 	Usual	Domyślne
 	{keys} was for "{name}", which has no keys now.	{keys} należały do "{name}", które nie ma teraz klawiszy.
+	To fit the window	Dopasowany do okna
 	Same as the computer	Taki jak w komputerze
 	PNG picture	Obraz PNG
 	SVG drawing	Rysunek SVG

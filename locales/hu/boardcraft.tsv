@@ -336,6 +336,7 @@ kind	Group	Csoport
 	Your boards and the words you added stay as they are.	A tábláid és a hozzáadott szavaid megmaradnak.
 	Only This Page	Csak ezt az oldalt
 	All Settings	Minden beállítást
+	Size of buttons and menus	Gombok és menük mérete
 	Window	Ablak
 	Always on top	Mindig felül
 	Hide the menu	Menü elrejtése
@@ -367,6 +368,7 @@ kind	Group	Csoport
 	Press the keys…	Nyomd le a billentyűket…
 	Usual	Alapértelmezett
 	{keys} was for "{name}", which has no keys now.	{keys} ehhez tartozott: "{name}", amelynek most nincs billentyűje.
+	To fit the window	Az ablakhoz igazítva
 	Same as the computer	Mint a számítógépé
 	PNG picture	PNG-kép
 	SVG drawing	SVG-rajz

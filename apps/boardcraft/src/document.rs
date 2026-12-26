@@ -105,6 +105,18 @@ impl Document {
             .get_or_insert_with(|| everything(&scene, area))
     }
 
+    /// Every page comes closer by this much, for when a point of the window
+    /// becomes another size.
+    pub fn zoom_views(&mut self, factor: f64) {
+        for camera in self
+            .views
+            .values_mut()
+            .filter_map(|view| view.camera.as_mut())
+        {
+            camera.zoom *= factor;
+        }
+    }
+
     pub fn look_at(&mut self, camera: Camera) {
         let view = self.view();
         view.camera = Some(camera);

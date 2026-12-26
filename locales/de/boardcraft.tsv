@@ -336,6 +336,7 @@ kind	Group	Gruppe
 	Your boards and the words you added stay as they are.	Deine Boards und die Wörter, die du hinzugefügt hast, bleiben, wie sie sind.
 	Only This Page	Nur diese Seite
 	All Settings	Alle Einstellungen
+	Size of buttons and menus	Größe von Schaltflächen und Menüs
 	Window	Fenster
 	Always on top	Immer im Vordergrund
 	Hide the menu	Menü ausblenden
@@ -367,6 +368,7 @@ kind	Group	Gruppe
 	Press the keys…	Drücke die Tasten…
 	Usual	Standard
 	{keys} was for "{name}", which has no keys now.	{keys} gehörte zu "{name}" und hat dort jetzt keine Tasten mehr.
+	To fit the window	Passend zum Fenster
 	Same as the computer	Wie der Computer
 	PNG picture	PNG-Bild
 	SVG drawing	SVG-Zeichnung

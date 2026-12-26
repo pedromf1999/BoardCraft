@@ -336,6 +336,7 @@ kind	Group	Nhóm
 	Your boards and the words you added stay as they are.	Các bảng và những từ bạn đã thêm vẫn giữ nguyên.
 	Only This Page	Chỉ trang này
 	All Settings	Tất cả cài đặt
+	Size of buttons and menus	Cỡ nút và menu
 	Window	Cửa sổ
 	Always on top	Luôn ở trên cùng
 	Hide the menu	Ẩn menu
@@ -367,6 +368,7 @@ kind	Group	Nhóm
 	Press the keys…	Nhấn phím…
 	Usual	Mặc định
 	{keys} was for "{name}", which has no keys now.	{keys} từng thuộc về "{name}", lệnh này giờ không có phím.
+	To fit the window	Theo cửa sổ
 	Same as the computer	Giống máy tính
 	PNG picture	Ảnh PNG
 	SVG drawing	Hình vẽ SVG

@@ -336,6 +336,7 @@ kind	Group	Grupp
 	Your boards and the words you added stay as they are.	Dina tavlor och orden du har lagt till förblir som de är.
 	Only This Page	Bara den här sidan
 	All Settings	Alla inställningar
+	Size of buttons and menus	Storlek på knappar och menyer
 	Window	Fönster
 	Always on top	Alltid överst
 	Hide the menu	Dölj menyn
@@ -367,6 +368,7 @@ kind	Group	Grupp
 	Press the keys…	Tryck på tangenterna…
 	Usual	Standard
 	{keys} was for "{name}", which has no keys now.	{keys} hörde till "{name}", som nu saknar tangenter.
+	To fit the window	Efter fönstret
 	Same as the computer	Samma som datorn
 	PNG picture	PNG-bild
 	SVG drawing	SVG-teckning

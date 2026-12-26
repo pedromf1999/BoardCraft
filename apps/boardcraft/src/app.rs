@@ -59,6 +59,8 @@ pub struct App {
     pub last_press: Option<(Pos2, f64, u32)>,
     pub clicked_in_writing: bool,
     pub last_stamp: Option<i64>,
+    /// How large the interface is in this frame: 1 is its usual size.
+    interface_size: f32,
     pub picked_color: Option<Receiver<Color>>,
 
     pub message: Option<(String, f64)>,
@@ -141,6 +143,7 @@ impl App {
             last_press: None,
             clicked_in_writing: false,
             last_stamp: None,
+            interface_size: 1.0,
             picked_color: None,
             message: None,
             question: None,
@@ -215,6 +218,11 @@ impl App {
                     }
                     let found = self.shortcuts.all().iter().find(|(keys, _)| matches(keys));
                     if let Some((_, command)) = found {
+                        let command = &match command {
+                            Command::ZoomIn if self.has_words() => Command::Larger,
+                            Command::ZoomOut if self.has_words() => Command::Smaller,
+                            command => *command,
+                        };
                         // Fields know these themselves.
                         let is_theirs = matches!(
                             command,
@@ -260,6 +268,15 @@ impl App {
         }
         for command in run {
             self.run(ctx, command);
+        }
+    }
+
+    /// There are words chosen to make larger or smaller: some of those being
+    /// written, a title or caption, or whole notes.
+    fn has_words(&self) -> bool {
+        match &self.writing {
+            Some(writing) => writing.typing.has_selection(),
+            None => self.naming.is_some() || !self.chosen_of("text").is_empty(),
         }
     }
 
@@ -458,8 +475,8 @@ impl App {
                 let bounds = scene.bounds_of_all(&chosen);
                 self.see(bounds);
             }
-            Command::ZoomIn => self.zoom_by(1.5),
-            Command::ZoomOut => self.zoom_by(1.0 / 1.5),
+            Command::ZoomIn => self.zoom_by(1.25),
+            Command::ZoomOut => self.zoom_by(1.0 / 1.25),
             Command::Grid => self.switch(|settings| settings.grid = !settings.grid),
             Command::SnapToGrid => {
                 self.switch(|settings| settings.snap_to_grid = !settings.snap_to_grid);
@@ -705,6 +722,21 @@ impl App {
         self.doc.editor.show_page(page);
     }
 
+    /// Buttons and menus as large as the settings say, or as the window has
+    /// room for. The board stays as it is on the screen.
+    fn size_interface(&mut self, ctx: &egui::Context) {
+        let now = ctx.zoom_factor();
+        if self.interface_size != now {
+            self.doc.zoom_views(f64::from(self.interface_size / now));
+            self.interface_size = now;
+        }
+        let wanted = match self.settings.interface_size {
+            Some(size) => size as f32,
+            None => fitting_size(ctx.content_rect().size() * now, now),
+        };
+        ctx.set_zoom_factor(wanted);
+    }
+
     fn turn_page(&mut self, ctx: &egui::Context, forward: bool) {
         let (page, count) = (self.doc.editor.page(), self.doc.editor.board().pages.len());
         let page = if forward {
@@ -756,6 +788,24 @@ impl App {
     }
 }
 
+/// How large the interface should be in a window of this size, which is in
+/// the units of the system: it knows about the density of the screen. Twice
+/// the window is not twice the buttons, but room for more board too.
+fn fitting_size(window: egui::Vec2, now: f32) -> f32 {
+    if window.x < 1.0 || window.y < 1.0 {
+        // It is minimised.
+        return now;
+    }
+    let room = (window.x / 1440.0).min(window.y / 850.0);
+    let size = room.powf(0.6).clamp(0.8, 1.75);
+    // In steps, and not back and forth between two of them.
+    if (size - now).abs() < 0.04 {
+        now
+    } else {
+        (size * 20.0).round() / 20.0
+    }
+}
+
 impl eframe::App for App {
     fn raw_input_hook(&mut self, ctx: &egui::Context, input: &mut egui::RawInput) {
         if let Some(mut play) = self.play.take() {
@@ -790,6 +840,7 @@ impl eframe::App for App {
             self.shows_large = self.settings.large_buttons;
             crate::theme::set_large(&ctx, self.shows_large);
         }
+        self.size_interface(&ctx);
         self.finish_opening(&ctx);
         self.take_picked_color();
         self.take_links(&ctx);
@@ -903,5 +954,38 @@ impl App {
         self.settings_window(ctx);
         self.about_window(ctx);
         self.assistant_window(ctx);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use eframe::egui::vec2;
+
+    #[test]
+    fn the_interface_fits_the_window() {
+        for (window, size) in [
+            (vec2(480.0, 320.0), 0.8),
+            (vec2(1440.0, 850.0), 1.0),
+            (vec2(1920.0, 1010.0), 1.1),
+            (vec2(2560.0, 1370.0), 1.35),
+            (vec2(8000.0, 5000.0), 1.75),
+        ] {
+            assert_eq!(fitting_size(window, 0.5), size, "{window}");
+        }
+        assert_eq!(fitting_size(vec2(0.0, 0.0), 1.1), 1.1);
+    }
+
+    #[test]
+    fn a_window_that_is_being_resized_keeps_its_size_between_steps() {
+        let mut now = 1.0;
+        let mut changes = 0;
+        for width in 1400..1500 {
+            let new = fitting_size(vec2(width as f32, 2000.0), now);
+            changes += usize::from(new != now);
+            now = new;
+            assert_eq!(fitting_size(vec2(width as f32, 2000.0), now), now);
+        }
+        assert!(changes <= 1, "{changes}");
     }
 }

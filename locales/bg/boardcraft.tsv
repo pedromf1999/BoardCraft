@@ -336,6 +336,7 @@ kind	Group	Група
 	Your boards and the words you added stay as they are.	Вашите дъски и думите, които сте добавили, остават както са.
 	Only This Page	Само тази страница
 	All Settings	Всички настройки
+	Size of buttons and menus	Размер на бутоните и менютата
 	Window	Прозорец
 	Always on top	Винаги най-отгоре
 	Hide the menu	Скриване на менюто
@@ -367,6 +368,7 @@ kind	Group	Група
 	Press the keys…	Натиснете клавишите…
 	Usual	По подразбиране
 	{keys} was for "{name}", which has no keys now.	{keys} беше за "{name}", която вече няма клавиши.
+	To fit the window	Според прозореца
 	Same as the computer	Като на компютъра
 	PNG picture	PNG изображение
 	SVG drawing	SVG рисунка

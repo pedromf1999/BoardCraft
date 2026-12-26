@@ -336,6 +336,7 @@ kind	Group	Grup
 	Your boards and the words you added stay as they are.	Panoların ve eklediğin sözcükler olduğu gibi kalır.
 	Only This Page	Yalnızca bu sayfa
 	All Settings	Tüm ayarlar
+	Size of buttons and menus	Düğme ve menü boyutu
 	Window	Pencere
 	Always on top	Her Zaman Üstte
 	Hide the menu	Menüyü Gizle
@@ -367,6 +368,7 @@ kind	Group	Grup
 	Press the keys…	Tuşlara bas…
 	Usual	Varsayılan
 	{keys} was for "{name}", which has no keys now.	{keys} "{name}" komutunundu, şimdi onun tuşu yok.
+	To fit the window	Pencereye göre
 	Same as the computer	Bilgisayarla aynı
 	PNG picture	PNG resmi
 	SVG drawing	SVG çizimi

@@ -336,6 +336,7 @@ kind	Group	Rühm
 	Your boards and the words you added stay as they are.	Sinu tahvlid ja lisatud sõnad jäävad alles.
 	Only This Page	Ainult see leht
 	All Settings	Kõik sätted
+	Size of buttons and menus	Nuppude ja menüüde suurus
 	Window	Aken
 	Always on top	Alati pealmine
 	Hide the menu	Peida menüü
@@ -367,6 +368,7 @@ kind	Group	Rühm
 	Press the keys…	Vajuta klahve…
 	Usual	Tavaline
 	{keys} was for "{name}", which has no keys now.	{keys} kuulus käsule "{name}", millel nüüd klahve pole.
+	To fit the window	Akna järgi
 	Same as the computer	Nagu arvutis
 	PNG picture	PNG-pilt
 	SVG drawing	SVG-joonistus

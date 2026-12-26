@@ -48,6 +48,10 @@ aparece no outro.
 - **Fast Reading**, o botão à direita do íman (ou **Ctrl+Shift+B**), põe a
   negrito o início de cada palavra das notas, para as leres mais depressa.
   Só muda o que vês: o quadro fica igual.
+- **Ctrl+=** e **Ctrl+-** (ou **Ctrl** com **+** e **−**) aproximam e afastam
+  o quadro. Com texto ou notas escolhidas, mudam o tamanho das letras.
+- Os botões e menus crescem e encolhem com a janela. Em **File → Settings →
+  General** podes escolher um tamanho fixo.
 - **File → Settings** tem tudo o resto, em separadores: geral, quadro,
   elementos, línguas, rato, caneta e toque, rato 3D e atalhos.
 

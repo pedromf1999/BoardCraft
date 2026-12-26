@@ -361,7 +361,8 @@ impl App {
         }
         if response.double_clicked() {
             self.double_click(ctx, &mouse, &sight);
-        } else if response.clicked() {
+        } else if response.clicked_by(PointerButton::Primary) {
+            // And not with a key, which egui also calls a click.
             self.click(ctx, &mouse, &sight);
         }
     }
@@ -1416,9 +1417,11 @@ impl App {
     }
 
     pub fn zoom_by(&mut self, factor: f64) {
+        // Pressed again before it is there, it goes on from where it was going.
+        let before = self.doc.view().zooming.take().map_or(0.0, |zoom| zoom.left);
         self.doc.view().zooming = Some(Zooming {
             at: Point::default(),
-            left: factor.ln(),
+            left: before + factor.ln(),
         });
     }
 

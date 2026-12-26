@@ -336,6 +336,7 @@ kind	Group	Grupo
 	Your boards and the words you added stay as they are.	Tus tableros y las palabras que has añadido se quedan como están.
 	Only This Page	Solo esta página
 	All Settings	Todos los ajustes
+	Size of buttons and menus	Tamaño de botones y menús
 	Window	Ventana
 	Always on top	Siempre visible
 	Hide the menu	Ocultar el menú
@@ -367,6 +368,7 @@ kind	Group	Grupo
 	Press the keys…	Pulsa las teclas…
 	Usual	Restablecer
 	{keys} was for "{name}", which has no keys now.	{keys} era de "{name}", que ahora no tiene teclas.
+	To fit the window	Según la ventana
 	Same as the computer	El del ordenador
 	PNG picture	Imagen PNG
 	SVG drawing	Dibujo SVG

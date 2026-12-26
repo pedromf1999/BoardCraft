@@ -336,6 +336,7 @@ kind	Group	グループ
 	Your boards and the words you added stay as they are.	ボードと追加した単語はそのまま残ります。
 	Only This Page	このページのみ
 	All Settings	すべての設定
+	Size of buttons and menus	ボタンとメニューの大きさ
 	Window	ウィンドウ
 	Always on top	常に手前に表示
 	Hide the menu	メニューを隠す
@@ -367,6 +368,7 @@ kind	Group	グループ
 	Press the keys…	キーを押してください…
 	Usual	標準
 	{keys} was for "{name}", which has no keys now.	{keys} は "{name}" のものでした。そちらのキーはなくなりました。
+	To fit the window	ウィンドウに合わせる
 	Same as the computer	コンピューターと同じ
 	PNG picture	PNG 画像
 	SVG drawing	SVG 描画

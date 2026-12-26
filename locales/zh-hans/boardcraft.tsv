@@ -336,6 +336,7 @@ kind	Group	组
 	Your boards and the words you added stay as they are.	您的画板和添加的单词保持不变。
 	Only This Page	仅此页面
 	All Settings	所有设置
+	Size of buttons and menus	按钮和菜单的大小
 	Window	窗口
 	Always on top	始终置顶
 	Hide the menu	隐藏菜单
@@ -367,6 +368,7 @@ kind	Group	组
 	Press the keys…	请按键…
 	Usual	默认
 	{keys} was for "{name}", which has no keys now.	{keys} 原属于 "{name}"，它现在没有按键。
+	To fit the window	适应窗口
 	Same as the computer	与电脑相同
 	PNG picture	PNG 图片
 	SVG drawing	SVG 绘图

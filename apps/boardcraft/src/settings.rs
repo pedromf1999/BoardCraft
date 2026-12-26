@@ -72,6 +72,8 @@ pub struct Settings {
     pub show_hints: bool,
     pub hide_menu: bool,
     pub always_on_top: bool,
+    /// How large buttons and menus are, or `None` to go with the window.
+    pub interface_size: Option<f64>,
     /// Shortcuts that were changed: the command's id and its keys.
     pub shortcuts: Vec<(String, String)>,
     /// Keys of a newer version.
@@ -148,6 +150,7 @@ impl Default for Settings {
             show_hints: true,
             hide_menu: false,
             always_on_top: false,
+            interface_size: None,
             shortcuts: Vec::new(),
             extra: Map::new(),
             file: None,
@@ -266,6 +269,7 @@ impl Settings {
         read!(show_hints, Value::as_bool);
         read!(hide_menu, Value::as_bool);
         read!(always_on_top, Value::as_bool);
+        read!(interface_size, |value| between(0.5, 3.0)(value).map(Some));
         read!(shortcuts, |value| Some(
             value
                 .as_object()?
@@ -337,6 +341,7 @@ impl Settings {
             map.extend(known);
         }
         map.insert("language".to_owned(), self.language.as_str().into());
+        map.insert("interface_size".to_owned(), self.interface_size.into());
         map
     }
 
@@ -370,7 +375,14 @@ impl Settings {
             ($($field:ident),*) => {{ $( self.$field = new.$field; )* }};
         }
         match tab {
-            Tab::General => take!(always_on_top, hide_menu, reading, link_previews, music),
+            Tab::General => take!(
+                interface_size,
+                always_on_top,
+                hide_menu,
+                reading,
+                link_previews,
+                music
+            ),
             Tab::Board => take!(canvas, grid, snap_to_grid, grid_dots, grid_size, grid_color),
             Tab::Elements => take!(note_color, line_color, gap, pin_points),
             Tab::Language => take!(language, languages, spelling, corrects_slips),
@@ -417,6 +429,7 @@ mod tests {
         let mut settings = Settings {
             language: "pt-pt".to_owned(),
             grid: false,
+            interface_size: Some(1.25),
             wheel_pulls: false,
             line_width: 7.5,
             puck_inverted: [false, true, false],

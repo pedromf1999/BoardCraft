@@ -336,6 +336,7 @@ kind	Group	Skupina
 	Your boards and the words you added stay as they are.	Vaše table in dodane besede ostanejo, kot so.
 	Only This Page	Samo to stran
 	All Settings	Vse nastavitve
+	Size of buttons and menus	Velikost gumbov in menijev
 	Window	Okno
 	Always on top	Vedno na vrhu
 	Hide the menu	Skrij meni
@@ -367,6 +368,7 @@ kind	Group	Skupina
 	Press the keys…	Pritisnite tipke…
 	Usual	Privzeto
 	{keys} was for "{name}", which has no keys now.	{keys} je pripadalo ukazu "{name}", ki zdaj nima tipk.
+	To fit the window	Glede na okno
 	Same as the computer	Kot v računalniku
 	PNG picture	Slika PNG
 	SVG drawing	Risba SVG

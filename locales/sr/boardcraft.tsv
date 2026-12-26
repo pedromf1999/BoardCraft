@@ -336,6 +336,7 @@ kind	Group	Група
 	Your boards and the words you added stay as they are.	Ваше табле и речи које сте додали остају какве јесу.
 	Only This Page	Само ову страницу
 	All Settings	Сва подешавања
+	Size of buttons and menus	Величина дугмади и менија
 	Window	Прозор
 	Always on top	Увек на врху
 	Hide the menu	Сакриј мени
@@ -367,6 +368,7 @@ kind	Group	Група
 	Press the keys…	Притисните тастере…
 	Usual	Уобичајено
 	{keys} was for "{name}", which has no keys now.	{keys} је припадало команди "{name}", која сада нема тастере.
+	To fit the window	Према прозору
 	Same as the computer	Као на рачунару
 	PNG picture	PNG слика
 	SVG drawing	SVG цртеж

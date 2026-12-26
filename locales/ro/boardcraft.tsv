@@ -336,6 +336,7 @@ kind	Group	Grup
 	Your boards and the words you added stay as they are.	Tablele tale și cuvintele adăugate rămân așa cum sunt.
 	Only This Page	Doar această pagină
 	All Settings	Toate setările
+	Size of buttons and menus	Dimensiunea butoanelor și meniurilor
 	Window	Fereastră
 	Always on top	Mereu deasupra
 	Hide the menu	Ascunde meniul
@@ -367,6 +368,7 @@ kind	Group	Grup
 	Press the keys…	Apasă tastele…
 	Usual	Implicit
 	{keys} was for "{name}", which has no keys now.	{keys} era pentru "{name}", care acum nu are taste.
+	To fit the window	După fereastră
 	Same as the computer	Ca pe computer
 	PNG picture	Imagine PNG
 	SVG drawing	Desen SVG

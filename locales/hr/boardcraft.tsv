@@ -336,6 +336,7 @@ kind	Group	Grupa
 	Your boards and the words you added stay as they are.	Vaše ploče i riječi koje ste dodali ostaju kakve jesu.
 	Only This Page	Samo ovu stranicu
 	All Settings	Sve postavke
+	Size of buttons and menus	Veličina gumba i izbornika
 	Window	Prozor
 	Always on top	Uvijek na vrhu
 	Hide the menu	Sakrij izbornik
@@ -367,6 +368,7 @@ kind	Group	Grupa
 	Press the keys…	Pritisnite tipke…
 	Usual	Zadano
 	{keys} was for "{name}", which has no keys now.	{keys} je pripadalo naredbi "{name}", koja sada nema tipki.
+	To fit the window	Prema prozoru
 	Same as the computer	Kao na računalu
 	PNG picture	PNG slika
 	SVG drawing	SVG crtež

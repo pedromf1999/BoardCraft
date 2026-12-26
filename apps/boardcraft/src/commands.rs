@@ -87,8 +87,8 @@ commands! {
 
     SeeAll, "view.all", "See Everything", View 0, [NONE + Num1];
     SeeSelection, "view.selection", "See the Selection", View 0, [NONE + Num2];
-    ZoomIn, "view.zoom_in", "Zoom In", View 0, [];
-    ZoomOut, "view.zoom_out", "Zoom Out", View 0, [];
+    ZoomIn, "view.zoom_in", "Zoom In", View 0, [CTRL + Equals, CTRL + Plus];
+    ZoomOut, "view.zoom_out", "Zoom Out", View 0, [CTRL + Minus];
     Grid, "view.grid", "Show Grid", View 1, [];
     SnapToGrid, "view.snap_to_grid", "Snap to Grid", View 1, [SHIFT + G];
     Reading, "view.fast_reading", "Fast Reading", View 1, [CTRL_SHIFT + B];
@@ -134,8 +134,8 @@ commands! {
     Italic, "text.italic", "Italic", Text 0, [];
     Underline, "text.underline", "Underline", Text 0, [CTRL + U];
     Strike, "text.strike", "Strikethrough", Text 0, [];
-    Larger, "text.larger", "Larger", Text 1, [CTRL + Equals, CTRL + Plus];
-    Smaller, "text.smaller", "Smaller", Text 1, [CTRL + Minus];
+    Larger, "text.larger", "Larger", Text 1, [];
+    Smaller, "text.smaller", "Smaller", Text 1, [];
     AlignLeft, "text.left", "Align Left", Text 2, [];
     AlignCenter, "text.center", "Align to the Middle", Text 2, [];
     AlignRight, "text.right", "Align Right", Text 2, [];
@@ -235,7 +235,15 @@ impl Shortcuts {
     }
 
     pub fn text(&self, command: Command) -> String {
-        self.of(command).map(write_keys).unwrap_or_default()
+        // The keys that zoom change words while there are some to change.
+        let shared = match command {
+            Command::Larger => Some(Command::ZoomIn),
+            Command::Smaller => Some(Command::ZoomOut),
+            _ => None,
+        };
+        let keys = self.of(command);
+        let keys = keys.or_else(|| self.of(shared?));
+        keys.map(write_keys).unwrap_or_default()
     }
 }
 

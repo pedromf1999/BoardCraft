@@ -336,6 +336,7 @@ kind	Group	Skupina
 	Your boards and the words you added stay as they are.	Vaše nástěnky a slova, která jste přidali, zůstanou beze změny.
 	Only This Page	Jen tuto stránku
 	All Settings	Všechna nastavení
+	Size of buttons and menus	Velikost tlačítek a nabídek
 	Window	Okno
 	Always on top	Vždy navrchu
 	Hide the menu	Skrýt nabídku
@@ -367,6 +368,7 @@ kind	Group	Skupina
 	Press the keys…	Stiskněte klávesy…
 	Usual	Výchozí
 	{keys} was for "{name}", which has no keys now.	{keys} patřilo k "{name}", který teď nemá klávesy.
+	To fit the window	Podle okna
 	Same as the computer	Podle počítače
 	PNG picture	Obrázek PNG
 	SVG drawing	Kresba SVG

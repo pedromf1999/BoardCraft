@@ -336,6 +336,7 @@ kind	Group	그룹
 	Your boards and the words you added stay as they are.	보드와 추가한 단어는 그대로 유지됩니다.
 	Only This Page	이 페이지만
 	All Settings	모든 설정
+	Size of buttons and menus	버튼과 메뉴 크기
 	Window	창
 	Always on top	항상 위에
 	Hide the menu	메뉴 숨기기
@@ -367,6 +368,7 @@ kind	Group	그룹
 	Press the keys…	키를 누르세요…
 	Usual	기본값
 	{keys} was for "{name}", which has no keys now.	{keys}은(는) "{name}"의 키였으며, 이제 그 명령에는 키가 없습니다.
+	To fit the window	창에 맞춤
 	Same as the computer	컴퓨터와 같게
 	PNG picture	PNG 이미지
 	SVG drawing	SVG 그림

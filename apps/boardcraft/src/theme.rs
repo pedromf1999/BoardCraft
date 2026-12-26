@@ -12,6 +12,8 @@ pub const FAINT: Color32 = Color32::from_rgb(150, 154, 161);
 
 pub fn apply(ctx: &egui::Context) {
     ctx.set_theme(egui::Theme::Dark);
+    // Ctrl and + zoom the board; the interface has a size in the settings.
+    ctx.options_mut(|options| options.zoom_with_keyboard = false);
     ctx.all_styles_mut(|style| {
         let visuals = &mut style.visuals;
         visuals.panel_fill = PANEL;

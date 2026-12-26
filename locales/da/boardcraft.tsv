@@ -336,6 +336,7 @@ kind	Group	Gruppe
 	Your boards and the words you added stay as they are.	Dine tavler og de ord, du har tilføjet, forbliver, som de er.
 	Only This Page	Kun denne side
 	All Settings	Alle indstillinger
+	Size of buttons and menus	Størrelse på knapper og menuer
 	Window	Vindue
 	Always on top	Altid øverst
 	Hide the menu	Skjul menuen
@@ -367,6 +368,7 @@ kind	Group	Gruppe
 	Press the keys…	Tryk på tasterne…
 	Usual	Standard
 	{keys} was for "{name}", which has no keys now.	{keys} hørte til "{name}", som nu ikke har nogen taster.
+	To fit the window	Efter vinduet
 	Same as the computer	Computerens
 	PNG picture	PNG-billede
 	SVG drawing	SVG-tegning

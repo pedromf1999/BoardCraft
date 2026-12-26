@@ -336,6 +336,7 @@ kind	Group	Група
 	Your boards and the words you added stay as they are.	Ваші дошки та додані слова залишаться як є.
 	Only This Page	Лише цю сторінку
 	All Settings	Усі налаштування
+	Size of buttons and menus	Розмір кнопок і меню
 	Window	Вікно
 	Always on top	Поверх усіх вікон
 	Hide the menu	Сховати меню
@@ -367,6 +368,7 @@ kind	Group	Група
 	Press the keys…	Натисніть клавіші…
 	Usual	Типово
 	{keys} was for "{name}", which has no keys now.	{keys} належало до "{name}", тепер там немає клавіш.
+	To fit the window	За розміром вікна
 	Same as the computer	Як на комп’ютері
 	PNG picture	Зображення PNG
 	SVG drawing	Малюнок SVG

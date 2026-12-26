@@ -336,6 +336,7 @@ kind	Group	समूह
 	Your boards and the words you added stay as they are.	आपके बोर्ड और जोड़े गए शब्द जैसे हैं वैसे ही रहेंगे।
 	Only This Page	केवल यह पृष्ठ
 	All Settings	सभी सेटिंग्स
+	Size of buttons and menus	बटन और मेन्यू का आकार
 	Window	विंडो
 	Always on top	हमेशा सबसे ऊपर
 	Hide the menu	मेन्यू छिपाएँ
@@ -367,6 +368,7 @@ kind	Group	समूह
 	Press the keys…	कुंजियाँ दबाएँ…
 	Usual	सामान्य
 	{keys} was for "{name}", which has no keys now.	{keys} "{name}" की थी, जिसकी अब कोई कुंजी नहीं है।
+	To fit the window	विंडो के अनुसार
 	Same as the computer	कंप्यूटर जैसी
 	PNG picture	PNG चित्र
 	SVG drawing	SVG आरेखण

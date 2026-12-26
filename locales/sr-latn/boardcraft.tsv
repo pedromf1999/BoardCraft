@@ -336,6 +336,7 @@ kind	Group	Grupa
 	Your boards and the words you added stay as they are.	Vaše table i reči koje ste dodali ostaju kakve jesu.
 	Only This Page	Samo ovu stranicu
 	All Settings	Sva podešavanja
+	Size of buttons and menus	Veličina dugmadi i menija
 	Window	Prozor
 	Always on top	Uvek na vrhu
 	Hide the menu	Sakrij meni
@@ -367,6 +368,7 @@ kind	Group	Grupa
 	Press the keys…	Pritisnite tastere…
 	Usual	Uobičajeno
 	{keys} was for "{name}", which has no keys now.	{keys} je pripadalo komandi "{name}", koja sada nema tastere.
+	To fit the window	Prema prozoru
 	Same as the computer	Kao na računaru
 	PNG picture	PNG slika
 	SVG drawing	SVG crtež

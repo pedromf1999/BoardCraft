@@ -336,6 +336,7 @@ kind	Group	Grupo
 	Your boards and the words you added stay as they are.	Os teus quadros e as palavras que juntaste ficam como estão.
 	Only This Page	Só esta página
 	All Settings	Todas as definições
+	Size of buttons and menus	Tamanho dos botões e menus
 	Window	Janela
 	Always on top	Sempre visível
 	Hide the menu	Esconder o menu
@@ -367,6 +368,7 @@ kind	Group	Grupo
 	Press the keys…	Carrega nas teclas…
 	Usual	Repor
 	{keys} was for "{name}", which has no keys now.	{keys} era de "{name}", que ficou sem teclas.
+	To fit the window	Consoante a janela
 	Same as the computer	A do computador
 	PNG picture	Imagem PNG
 	SVG drawing	Desenho SVG
