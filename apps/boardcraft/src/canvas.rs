@@ -862,6 +862,9 @@ impl App {
                         self.show_words(id, "Move Task", &base);
                         self.doc.editor.finish();
                     }
+                } else if self.is_on_circle(ctx, id, line, mouse.on_board) {
+                    // Without writing, the click does this.
+                    self.with_writing(ctx, |typing| typing.toggle_task(line));
                 }
             }
             Drag::Pins(drag) => {
@@ -1443,15 +1446,34 @@ impl App {
         });
     }
 
+    /// Whether a place is on the circle of a task in the note being written.
+    fn is_on_circle(&mut self, ctx: &egui::Context, id: i64, line: usize, at: Point) -> bool {
+        if self.writing.as_ref().is_none_or(|writing| writing.id != id) {
+            return false;
+        }
+        let Some(at) = self.in_element(ctx, id, at) else {
+            return false;
+        };
+        let scene = self.doc.scene(ctx);
+        self.node_now(&scene, id).is_some_and(|node| {
+            let Look::Note { body, .. } = &*node.look else {
+                return false;
+            };
+            let mut tasks = body.tasks.iter();
+            tasks.any(|task| task.line == line && holds(&task.rect, at))
+        })
+    }
+
     /// Where something new goes: under the mouse if it is over the board,
-    /// or in the middle of the window.
+    /// or in the middle of the window. Never behind the pinned notes.
     pub fn place_for_new(&self, ctx: &egui::Context) -> Option<(Point, Sight)> {
         let sight = self.sight?;
         let mouse = ctx.input(|input| input.pointer.latest_pos());
         let at = mouse
             .filter(|at| sight.area.contains(*at) && self.is_over_canvas(ctx, *at))
             .unwrap_or(sight.area.center());
-        Some((self.menu_at.unwrap_or(sight.board(at)), sight))
+        let at = self.menu_at.map_or(at, |menu| sight.screen(menu));
+        Some((sight.board(self.beside_pins(at, sight.area)), sight))
     }
 
     fn is_over_canvas(&self, ctx: &egui::Context, at: Pos2) -> bool {

@@ -1,4 +1,5 @@
 use board_core::board::Item;
+use board_core::clip::Clip;
 use board_core::edit::Editor;
 use board_core::geom::{Point, Rect};
 use board_core::pins::{Room, arrange, dropped, pin, pinned, scale, set_order, unpin};
@@ -122,4 +123,16 @@ fn pinning_can_be_undone_exactly() {
         editor.undo();
     }
     assert_eq!(editor.board().items, before.items);
+}
+
+#[test]
+fn the_copy_of_a_pin_goes_where_it_is_pasted() {
+    let mut editor = Editor::new(sample());
+    let id = pinned(editor.board(), editor.page_id())[0];
+    let scene_of = |editor: &Editor| Scene::new(editor.board(), editor.page_id(), &mut EvenLetters);
+    let clip = Clip::copy(editor.board(), &scene_of(&editor), &[id]);
+    let at = Point::new(5000.0, -3000.0);
+    let new = editor.change("Paste", |edit| clip.paste(edit, Some(at), None));
+    let middle = scene_of(&editor).bounds_of(new[0]).unwrap().center();
+    assert!((middle.x - at.x).abs() < 1.0 && (middle.y - at.y).abs() < 1.0);
 }

@@ -282,6 +282,20 @@ impl App {
         self.pins.panel.is_some_and(|panel| panel.contains(at))
     }
 
+    /// The place itself, or the middle of the wider side of the panel when
+    /// the panel is over it.
+    pub fn beside_pins(&self, at: Pos2, window: Area) -> Pos2 {
+        let Some(panel) = self.pins.panel.filter(|panel| panel.contains(at)) else {
+            return at;
+        };
+        let (left, right) = (panel.left() - window.left(), window.right() - panel.right());
+        if left >= right {
+            pos2(window.left() + left / 2.0, at.y)
+        } else {
+            pos2(panel.right() + right / 2.0, at.y)
+        }
+    }
+
     /// What is under the mouse: a pin, or something of the board.
     pub fn hit_at(&self, scene: &Scene, at: Point, sight: &Sight) -> Option<Hit> {
         let mouse = sight.screen(at);

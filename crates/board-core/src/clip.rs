@@ -30,9 +30,15 @@ impl Clip {
             .into_iter()
             .filter_map(|id| board.item(id).cloned())
             .collect();
+        // What is pinned is not on the board, but its copy will be.
+        let pinned = scene.pinned.iter().filter(|node| roots.contains(&node.id));
+        let bounds = pinned
+            .map(|node| board.to_board(node.id).bounds_of(&node.bounds))
+            .chain(scene.bounds_of_all(&roots))
+            .reduce(Rect::union);
         Self {
             items,
-            bounds: scene.bounds_of_all(&roots),
+            bounds,
             roots: roots
                 .into_iter()
                 .map(|id| (id, board.to_board(id)))
