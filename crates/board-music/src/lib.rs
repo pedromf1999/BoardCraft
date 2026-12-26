@@ -126,6 +126,7 @@ fn listen(heard: &Receiver<Word>, now: &Mutex<Now>, wake: &dyn Fn()) {
 }
 
 /// Where in the song it is, told now.
+#[cfg(windows)]
 fn place_now(seconds: f64) -> Place {
     Place {
         seconds,
@@ -136,7 +137,7 @@ fn place_now(seconds: f64) -> Place {
 /// Systems that are not asked yet.
 #[cfg(not(windows))]
 #[derive(Default)]
-struct System;
+struct System {}
 
 #[cfg(not(windows))]
 impl System {
