@@ -5,7 +5,7 @@ use std::sync::Arc;
 use board_core::board::Item;
 use board_core::geom::{Point, Rect, Transform};
 use board_core::hit;
-use board_core::lines::{self, End};
+use board_core::lines::{self, Curve, End};
 use board_core::ops::{self, Handle};
 use board_core::scene::{Look, Scene};
 use eframe::egui::{self, CursorIcon};
@@ -31,7 +31,12 @@ pub enum Drawing {
 
 impl Drawing {
     pub fn is_by_hand(self) -> bool {
-        matches!(self, Self::Sketch | Self::Curve | Self::CurvedArrow)
+        self == Self::Sketch
+    }
+
+    /// Bends by itself, and has a handle at each end.
+    pub fn is_curve(self) -> bool {
+        matches!(self, Self::Curve | Self::CurvedArrow)
     }
 
     /// Its ends can hold on to elements.
@@ -151,8 +156,8 @@ impl App {
     pub(super) fn drawn(drawing: Drawing, points: &[Point]) -> Vec<Point> {
         match (drawing, points) {
             (_, []) => Vec::new(),
-            (Drawing::Sketch | Drawing::Curve | Drawing::CurvedArrow, points) => points.to_vec(),
-            (Drawing::Line | Drawing::Arrow, points) => vec![points[0], points[points.len() - 1]],
+            (Drawing::Sketch, points) => points.to_vec(),
+            (line, points) if line.has_ends() => vec![points[0], points[points.len() - 1]],
             (shape, points) => Rect::around([points[0], points[points.len() - 1]])
                 .map(|area| shape.shape(&area))
                 .unwrap_or_default(),
@@ -174,6 +179,12 @@ impl App {
         }
     }
 
+    /// The curve that is being drawn, from its first point to its last.
+    pub(super) fn new_curve(scene: &Scene, points: &[Point], ends: [Option<End>; 2]) -> Curve {
+        let own = [points[0], points[points.len() - 1]];
+        lines::curve(scene, own, ends, [None; 2], &Transform::IDENTITY)
+    }
+
     pub(super) fn finish_drawing(
         &mut self,
         ctx: &egui::Context,
@@ -191,15 +202,9 @@ impl App {
         let mut points = Self::drawn(drawing, &points);
         let ends = Self::new_ends(drawing, &scene, &points, sight);
         if drawing.is_by_hand() {
-            if drawing != Drawing::Sketch {
-                points = lines::way(&scene, &points, ends, false);
-            }
-            let reach = if drawing == Drawing::Sketch {
-                0.35
-            } else {
-                3.0
-            };
-            points = simplified(&points, reach * pixel);
+            points = simplified(&points, 0.35 * pixel);
+        } else if drawing.is_curve() {
+            points = lines::written_curve(&Self::new_curve(&scene, &points, ends));
         }
         if points.len() < 2 {
             return;
@@ -224,6 +229,9 @@ impl App {
         ops::set_points(&mut item, &own);
         if drawing.has_arrow() {
             item.set("arrow", Some(true.into()));
+        }
+        if drawing.is_curve() {
+            lines::set_pulls(&mut item, [None; 2]);
         }
         lines::set_ends(&mut item, ends[0], ends[1]);
         let holder = if drawing.has_ends() {
@@ -289,18 +297,71 @@ impl App {
         else {
             return;
         };
+        let ends = if name == "start" {
+            [held, kept]
+        } else {
+            [kept, held]
+        };
+        if let Some(seen) = board.item(id).and_then(|item| lines::curve_of(scene, item)) {
+            let mut own = [seen[0], seen[3]];
+            own[usize::from(name == "end")] = mouse.on_board;
+            let to_board = node.to_board;
+            self.doc.editor.live("Move Line End", |edit| {
+                edit.update(id, |item| {
+                    let pulls = lines::pulls_of(item).unwrap_or_default();
+                    let curve = lines::curve(scene, own, ends, pulls, &to_board);
+                    lines::write_curve(item, &curve, &to_board, false);
+                    lines::set_ends(item, ends[0], ends[1]);
+                });
+            });
+            return;
+        }
         // The other end stays where it is seen.
         let mut points = vec![seen[0], seen[seen.len() - 1]];
         points[usize::from(name == "end")] = inside.apply(mouse.on_board);
         self.doc.editor.live("Move Line End", |edit| {
             edit.update(id, |item| {
                 ops::set_points(item, &points);
-                let ends = if name == "start" {
-                    (held, kept)
-                } else {
-                    (kept, held)
-                };
-                lines::set_ends(item, ends.0, ends.1);
+                lines::set_ends(item, ends[0], ends[1]);
+            });
+        });
+    }
+
+    /// Bends a curve by the handle of its start, 0, or its end, 1. Brought
+    /// back to the end itself, the handle is placed by itself again.
+    pub(super) fn drag_pull(
+        &mut self,
+        id: i64,
+        which: usize,
+        scene: &Scene,
+        mouse: &Mouse,
+        sight: &Sight,
+    ) {
+        let board = self.doc.editor.board();
+        let Some(item) = board.item(id) else {
+            return;
+        };
+        let (Some(seen), Some(node)) = (lines::curve_of(scene, item), scene.node(id)) else {
+            return;
+        };
+        let Some(inside) = node.to_board.inverse() else {
+            return;
+        };
+        let (own, ends) = (
+            [seen[0], seen[3]],
+            lines::NAMES.map(|name| lines::end_of(item, name)),
+        );
+        let is_back = sight.screen(own[which]).distance(mouse.at) <= 10.0;
+        let (from, to) = (inside.apply(own[which]), inside.apply(mouse.on_board));
+        let pull = (!is_back).then(|| Point::new(to.x - from.x, to.y - from.y));
+        let to_board = node.to_board;
+        self.doc.editor.live("Bend Curve", |edit| {
+            edit.update(id, |item| {
+                let mut pulls = lines::pulls_of(item).unwrap_or_default();
+                pulls[which] = pull;
+                lines::set_pulls(item, pulls);
+                let curve = lines::curve(scene, own, ends, pulls, &to_board);
+                lines::write_curve(item, &curve, &to_board, false);
             });
         });
     }

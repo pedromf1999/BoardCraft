@@ -97,12 +97,16 @@ fn let_go_of_missing(edit: &mut Edit<'_>, scene: &Scene) {
         .collect();
     for id in loose {
         let board = edit.board();
-        let seen = board
-            .item(id)
-            .and_then(|item| lines::seen_points(scene, item));
+        let line = board.item(id);
+        let seen = line.and_then(|item| lines::seen_points(scene, item));
+        // A curve keeps the way it had.
+        let curve = line.and_then(|item| lines::curve_of(scene, item));
+        let to_board = scene.node(id).map(|node| node.to_board);
         let there: HashSet<i64> = board.items.keys().copied().collect();
         edit.update(id, |item| {
-            if let Some(points) = seen {
+            if let (Some(curve), Some(to_board)) = (curve, to_board) {
+                lines::write_curve(item, &curve, &to_board, true);
+            } else if let Some(points) = seen {
                 set_points(item, &points);
             }
             lines::change_held(item, |held| there.contains(&held).then_some(held));

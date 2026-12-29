@@ -279,3 +279,121 @@ fn what_a_newer_version_wrote_at_the_ends_of_a_line_stays() {
     });
     assert_eq!(editor.board().item(7).unwrap().data["ends"], ends);
 }
+
+/// A curve between two elements, or free where there is none.
+fn curve_from(ends: [Option<End>; 2]) -> Editor {
+    let mut editor = Editor::new(sample());
+    editor.change("Curve", |edit| {
+        edit.update(7, |item| {
+            item.set("kind", Some("spline".into()));
+            lines::set_pulls(item, [None; 2]);
+            lines::set_ends(item, ends[0], ends[1]);
+        });
+    });
+    editor
+}
+
+fn curve(editor: &Editor) -> lines::Curve {
+    lines::curve_of(&scene(editor), editor.board().item(7).unwrap()).unwrap()
+}
+
+/// How much two directions are one, from -1 to 1.
+fn agree(a: Point, b: Point) -> f64 {
+    (a.x * b.x + a.y * b.y) / (a.x.hypot(a.y) * b.x.hypot(b.y))
+}
+
+fn way(from: Point, to: Point) -> Point {
+    Point::new(to.x - from.x, to.y - from.y)
+}
+
+#[test]
+fn a_curve_leaves_and_arrives_straight_out_of_the_sides() {
+    let held = |item, at| {
+        Some(End {
+            item,
+            point: Some(at),
+        })
+    };
+    for (from, to) in [(5, 7), (4, 4), (6, 5), (7, 6)] {
+        let editor = curve_from([held(3, from), held(5, to)]);
+        let [start, first, second, end] = curve(&editor);
+        let seen = scene(&editor);
+        for (item, at, place, handle) in [(3, from, start, first), (5, to, end, second)] {
+            let points = lines::points_on(seen.node(item).unwrap()).unwrap();
+            assert!(is_close(place, points[at]));
+            let out = way(points[lines::MIDDLE], points[at]);
+            assert!(agree(out, way(place, handle)) > 0.999, "{from} {to}");
+        }
+        assert!(is_close(ends_of(&editor, 7)[0], start));
+        assert!(is_close(ends_of(&editor, 7)[1], end));
+    }
+    // From the middle it takes the side that looks at the other one.
+    let editor = curve_from([Some(End::middle_of(3)), Some(End::middle_of(5))]);
+    let [start, first, second, end] = curve(&editor);
+    assert!(agree(way(start, first), way(start, end)) > 0.0);
+    assert!(agree(way(end, second), way(end, start)) > 0.0);
+    // One free end comes on in the direction it was sent.
+    let editor = curve_from([held(3, 5), None]);
+    let [start, first, second, end] = curve(&editor);
+    let (out, on) = (way(start, first), way(second, end));
+    assert!(agree(out, on).abs() > 0.999 || agree(out, on).abs() < 0.001);
+}
+
+#[test]
+fn a_bent_curve_keeps_its_handles_and_its_look() {
+    let mut editor = curve_from([Some(End::middle_of(3)), Some(End::middle_of(5))]);
+    let pull = Point::new(30.0, -140.0);
+    editor.change("Bend", |edit| {
+        edit.update(7, |item| lines::set_pulls(item, [Some(pull), None]));
+    });
+    assert_eq!(
+        lines::pulls_of(editor.board().item(7).unwrap()),
+        Some([Some(pull), None])
+    );
+    let before = curve(&editor);
+    editor.change("Move", |edit| {
+        ops::move_by(edit, &[5], Point::new(40.0, 900.0));
+    });
+    let after = curve(&editor);
+    let [was, is] = [before, after].map(|c| way(c[0], c[1]));
+    assert!(is_close(was, is), "{was:?} {is:?}");
+    assert!(!is_close(before[3], after[3]));
+
+    // Without what it held on to, it is seen as it was.
+    let seen = scene(&editor);
+    editor.change("Delete", |edit| ops::delete(edit, &seen, &[5]));
+    for (was, is) in after.into_iter().zip(curve(&editor)) {
+        assert!(is_close(was, is), "{was:?} {is:?}");
+    }
+}
+
+#[test]
+fn a_version_without_handles_sees_nearly_the_same_curve() {
+    let editor = curve_from([None, None]);
+    let mut editor = Editor::new(editor.board().clone());
+    let (seen, to_board) = {
+        let scene = scene(&editor);
+        let item = editor.board().item(7).unwrap();
+        let to_board = scene.node(7).unwrap().to_board;
+        (lines::curve_of(&scene, item).unwrap(), to_board)
+    };
+    editor.change("Write", |edit| {
+        edit.update(7, |item| {
+            lines::write_curve(item, &seen, &to_board, false);
+            item.set("bezier", None);
+        });
+    });
+    let scene = scene(&editor);
+    let Look::Stroke { points, .. } = &*scene.node(7).unwrap().look else {
+        panic!("a line")
+    };
+    let size = way(seen[0], seen[3]).x.hypot(way(seen[0], seen[3]).y);
+    for right in lines::drawn_curve(&seen) {
+        let near = points
+            .iter()
+            .map(|p| way(to_board.apply(*p), right))
+            .map(|by| by.x.hypot(by.y))
+            .fold(f64::INFINITY, f64::min);
+        assert!(near < 0.03 * size, "{near} of {size}");
+    }
+}

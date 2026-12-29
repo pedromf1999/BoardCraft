@@ -951,7 +951,9 @@ fn band_scale(item: &Item) -> f64 {
 fn stroke(item: &Item) -> Option<(Look, Rect)> {
     let points = points_of(item)?;
     let kind = item.text("kind");
-    let points = if kind.contains("spline") {
+    let points = if let Some(curve) = crate::lines::free_curve(item, &points) {
+        curve
+    } else if kind.contains("spline") {
         smooth(&points)
     } else {
         points
@@ -1031,11 +1033,11 @@ pub fn arrow(points: &[Point], width: f64) -> Option<(Vec<Point>, [Point; 3])> {
     }
     let (x, y) = ((tip.x - from.x) / distance, (tip.y - from.y) / distance);
     let base = Point::new(tip.x - x * length, tip.y - y * length);
-    let mut line: Vec<Point> = rest
-        .iter()
-        .copied()
-        .take_while(|p| (p.x - tip.x) * x + (p.y - tip.y) * y < -length || *p == points[0])
-        .collect();
+    // What is under the head goes. A curve may have been in front of the
+    // tip before that.
+    let is_out = |p: &Point| (tip.x - p.x).hypot(tip.y - p.y) > length;
+    let kept = rest.iter().rposition(is_out).map_or(1, |last| last + 1);
+    let mut line = rest[..kept].to_vec();
     line.push(Point::new(
         base.x + x * width * 0.5,
         base.y + y * width * 0.5,

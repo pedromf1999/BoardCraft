@@ -8,6 +8,7 @@ use std::sync::Arc;
 use board_core::geom::{Point, Rect, Transform};
 use board_core::hit::{self, Hit, Part};
 use board_core::layout::Place;
+use board_core::lines;
 use board_core::ops::{self, Handle};
 use board_core::scene::{Look, Scene};
 use board_core::text::Text;
@@ -100,6 +101,12 @@ pub enum Drag {
         name: &'static str,
         scene: Arc<Scene>,
     },
+    /// The handle of a curve at its start, 0, or its end, 1.
+    Pull {
+        id: i64,
+        which: usize,
+        scene: Arc<Scene>,
+    },
     Draw {
         drawing: Drawing,
         points: Vec<Point>,
@@ -165,6 +172,8 @@ pub struct Frame {
     pub turns: bool,
     /// A line shows its ends instead.
     pub ends: Option<[Point; 2]>,
+    /// The two handles of a curve.
+    pub pulls: Option<[Point; 2]>,
 }
 
 /// Everything about the mouse in one frame.
@@ -517,7 +526,9 @@ impl App {
             {
                 body = body.union(card.shape.rect);
             }
+            let curve = board.item(id).and_then(|item| lines::curve_of(scene, item));
             let ends = match &*node.look {
+                _ if curve.is_some() => curve.map(|curve| [curve[0], curve[3]]),
                 Look::Stroke { points, .. } if points.len() == 2 => {
                     Some([points[0], points[1]].map(|p| node.to_board.apply(p)))
                 }
@@ -530,6 +541,7 @@ impl App {
                 sides: ops::has_sides(board, id),
                 turns: kind != "stamp" && ends.is_none(),
                 ends,
+                pulls: curve.map(|curve| [curve[1], curve[2]]),
             });
         }
         let body = scene.bounds_of_all(&ids)?;
@@ -540,6 +552,7 @@ impl App {
             sides: [false; 2],
             turns: true,
             ends: None,
+            pulls: None,
         })
     }
 
@@ -594,6 +607,11 @@ impl App {
             Grip::End(name) => Drag::LineEnd {
                 id: frame.ids[0],
                 name,
+                scene,
+            },
+            Grip::Pull(which) => Drag::Pull {
+                id: frame.ids[0],
+                which,
                 scene,
             },
         });
@@ -756,6 +774,7 @@ impl App {
                 self.choosing = Some(area);
             }
             Drag::LineEnd { id, name, scene } => self.drag_end(*id, name, scene, mouse, sight),
+            Drag::Pull { id, which, scene } => self.drag_pull(*id, *which, scene, mouse, sight),
             Drag::Draw { drawing, points } => {
                 self.keep_drawing(*drawing, points, mouse, sight);
             }
@@ -886,6 +905,7 @@ impl App {
             | Drag::Side { .. }
             | Drag::Turn { .. }
             | Drag::LineEnd { .. }
+            | Drag::Pull { .. }
             | Drag::Erase { .. } => {
                 self.doc.editor.finish();
             }
@@ -1511,6 +1531,7 @@ enum Grip {
     Side(Handle),
     Turn,
     End(&'static str),
+    Pull(usize),
 }
 
 impl Frame {
@@ -1530,11 +1551,15 @@ impl Frame {
     /// than usual it may be.
     fn grip(&self, at: Pos2, sight: &Sight, reach: f32) -> Option<Grip> {
         if let Some(ends) = &self.ends {
-            return ["start", "end"]
+            let is_near =
+                |place: &Point| sight.screen(*place).distance(at) <= HANDLE_REACH * reach + 1.0;
+            let end = ["start", "end"]
                 .into_iter()
                 .zip(ends)
-                .find(|(_, end)| sight.screen(**end).distance(at) <= HANDLE_REACH * reach + 1.0)
+                .find(|(_, end)| is_near(end))
                 .map(|(name, _)| Grip::End(name));
+            let pull = || self.pulls.iter().flatten().position(is_near);
+            return end.or_else(|| pull().map(Grip::Pull));
         }
         if self.is_tiny(sight) {
             return None;
@@ -1589,7 +1614,7 @@ impl Grip {
     fn cursor(self, frame: &Frame, sight: &Sight) -> CursorIcon {
         match self {
             Self::Turn => CursorIcon::Alias,
-            Self::End(_) => CursorIcon::Crosshair,
+            Self::End(_) | Self::Pull(_) => CursorIcon::Crosshair,
             Self::Corner(handle) | Self::Side(handle) => {
                 let middle = sight.screen(frame.to_board.apply(frame.body.center()));
                 let by = frame.on_screen(handle, sight) - middle;

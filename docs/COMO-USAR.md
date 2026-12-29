@@ -226,6 +226,14 @@ Para mudar uma ponta depois, escolhe a linha e arrasta a ponta para outro
 ponto. As setas param no título da nota e na descrição da imagem, sem lhes
 passar por cima.
 
+**A curva e a seta curva** desenham-se de uma ponta à outra: carrega, arrasta e
+larga. Saem e entram a direito no lado do elemento, e a curva refaz-se sozinha
+quando os elementos mudam de sítio.
+
+**Para lhe mudar a forma,** escolhe a curva e arrasta as **pegas azuis**, uma em
+cada ponta. A pega que arrastares fica como a puseste. Para voltar a ser
+automática, leva-a até à ponta da linha.
+
 ## Listas de tarefas
 
 Ao passar com o rato por uma tarefa, aparecem **seis pontos** antes do

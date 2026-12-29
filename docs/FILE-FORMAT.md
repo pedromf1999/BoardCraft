@@ -322,6 +322,7 @@ Recommended approach:
 | `width` | float | Stroke width in local units. It scales with the element. |
 | `points` | [[x, y], ...] | Local coordinates. |
 | `ends` | `{"start": {"item": id}, "end": {"item": id}}` | Optional. A line end fastened to another element, which follows it when that element moves. Either end may be missing. An end may also have `"corner"`: `"top_left"`, `"top_right"`, `"bottom_right"` or `"bottom_left"`, or the middle of a side: `"top"`, `"right"`, `"bottom"` or `"left"` (from 0.3.6 on), of the box around the element with its title or caption. Without it, or with a name that is not known, the line leads to the middle of that box and stops at its edge. |
+| `bezier` | `{"start": [dx, dy], "end": [dx, dy]}` | Optional, on a `spline` (from 0.3.6 on). A curve with one handle at each end, given from that end in local coordinates. A missing handle is placed by the program: straight out of the side that the end holds on to, 0.42 times as long as the way between the ends. Only the first and the last of the `points` count then; the others are the curve as it was last seen, for versions that do not know this key. |
 
 ### 4.5 The `pin` object (pinned notes and pictures)
 

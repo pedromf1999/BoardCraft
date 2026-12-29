@@ -352,3 +352,18 @@ fn letters_of_a_clear_note_go_with_what_is_behind_it() {
         }
     }
 }
+
+#[test]
+fn an_arrow_that_came_from_the_front_keeps_its_line() {
+    use board_core::geom::Point;
+    // It goes past its tip, turns around and points back.
+    let mut points: Vec<Point> = (0..=20)
+        .map(|at| Point::new(f64::from(at) * 10.0, 100.0))
+        .collect();
+    points.extend((0..=15).map(|at| Point::new(200.0 - f64::from(at) * 10.0, 0.0)));
+    let (line, head) = board_core::scene::arrow(&points, 4.0).unwrap();
+    assert_eq!(head[0], Point::new(50.0, 0.0));
+    // All of it, up to the head.
+    assert_eq!(line[..34], points[..34]);
+    assert!(line[line.len() - 1].x > 60.0);
+}

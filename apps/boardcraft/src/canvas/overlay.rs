@@ -131,7 +131,9 @@ impl App {
         if let Some(Drag::Draw { drawing, points }) = &self.drag {
             let points = Self::drawn(*drawing, points);
             let ends = Self::new_ends(*drawing, scene, &points, sight);
-            let points = if ends == [None, None] {
+            let points = if drawing.is_curve() && points.len() > 1 {
+                lines::drawn_curve(&Self::new_curve(scene, &points, ends))
+            } else if ends == [None, None] {
                 points
             } else {
                 lines::way(scene, &points, ends, false)
@@ -325,6 +327,11 @@ impl App {
             return;
         };
         if let Some(ends) = &frame.ends {
+            for (end, pull) in ends.iter().zip(frame.pulls.iter().flatten()) {
+                let (end, pull) = (sight.screen(*end), sight.screen(*pull));
+                painter.line_segment([end, pull], Stroke::new(1.0, theme::accent()));
+                painter.circle(pull, 5.0, theme::accent(), Stroke::new(1.5, Color32::WHITE));
+            }
             for end in ends {
                 handle(painter, sight.screen(*end), true);
             }

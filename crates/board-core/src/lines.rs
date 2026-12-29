@@ -163,12 +163,170 @@ pub fn points_on(node: &Node) -> Option<[Point; MIDDLE + 1]> {
     Some(points.map(|point| node.to_board.apply(point)))
 }
 
+/// How far the handles of a curve are from its ends by themselves, as a part
+/// of the way between the ends.
+const PULL: f64 = 0.42;
+/// How many straight steps a curve is drawn with, and is written with for
+/// versions that do not know its handles.
+const STEPS: usize = 48;
+const WRITTEN_STEPS: usize = 8;
+
+/// How far the two handles of a curve are from its ends, in the coordinates
+/// of the drawing. `None` for one that is placed by itself.
+pub type Pulls = [Option<Point>; 2];
+
+/// Of a drawing that is a curve with handles. Curves of older versions go
+/// through many points instead.
+pub fn pulls_of(item: &Item) -> Option<Pulls> {
+    let pulls = item.data.get("bezier")?.as_object()?;
+    Some(NAMES.map(|name| {
+        let pull = pulls.get(name)?;
+        Some(Point::new(pull.get(0)?.as_f64()?, pull.get(1)?.as_f64()?))
+    }))
+}
+
+pub fn set_pulls(item: &mut Item, pulls: Pulls) {
+    let old = item.data.get("bezier").and_then(Value::as_object);
+    let mut written = old.cloned().unwrap_or_default();
+    for (name, pull) in NAMES.into_iter().zip(pulls) {
+        match pull {
+            Some(pull) => written.insert(name.to_owned(), json!([pull.x, pull.y])),
+            None => written.remove(name),
+        };
+    }
+    item.set("bezier", Some(written.into()));
+}
+
+/// A curve: its start, the handle there, the handle at its end, its end.
+pub type Curve = [Point; 4];
+
+fn on_curve(curve: &Curve, steps: usize) -> Vec<Point> {
+    let [a, b, c, d] = *curve;
+    let at = |step: usize| {
+        let t = step as f64 / steps as f64;
+        let (ab, bc, cd) = (a.towards(b, t), b.towards(c, t), c.towards(d, t));
+        ab.towards(bc, t).towards(bc.towards(cd, t), t)
+    };
+    (0..=steps).map(at).collect()
+}
+
+/// The points of a curve, as it is drawn.
+pub fn drawn_curve(curve: &Curve) -> Vec<Point> {
+    on_curve(curve, STEPS)
+}
+
+/// The points of a curve, as they are written in a file.
+pub fn written_curve(curve: &Curve) -> Vec<Point> {
+    on_curve(curve, WRITTEN_STEPS)
+}
+
+/// The curve between two places. `out` is the way straight out of what an
+/// end holds on to: the line leaves and arrives in that direction.
+fn curve_between(ends: [Point; 2], out: [Option<Point>; 2], pulls: Pulls) -> Curve {
+    let way = |i: usize| Point::new(ends[1 - i].x - ends[i].x, ends[1 - i].y - ends[i].y);
+    let far = way(0).x.hypot(way(0).y);
+    let handle = |i: usize| {
+        let by = pulls[i].unwrap_or_else(|| {
+            let out = out[i].unwrap_or_else(|| free_way(way(i), out[1 - i]));
+            Point::new(out.x * PULL * far, out.y * PULL * far)
+        });
+        Point::new(ends[i].x + by.x, ends[i].y + by.y)
+    };
+    [ends[0], handle(0), handle(1), ends[1]]
+}
+
+/// Which way the handle of an end goes that holds on to nothing. `way` leads
+/// to the other end, and `out` is the way that one goes.
+fn free_way(way: Point, out: Option<Point>) -> Point {
+    let Some(out) = out else {
+        return if way.x.abs() >= way.y.abs() {
+            Point::new(1.0_f64.copysign(way.x), 0.0)
+        } else {
+            Point::new(0.0, 1.0_f64.copysign(way.y))
+        };
+    };
+    let across = Point::new(-out.y, out.x);
+    let in_front = -(way.x * out.x + way.y * out.y);
+    let beside = way.x * across.x + way.y * across.y;
+    if in_front > 0.5 * beside.abs() {
+        // It comes on in the same direction.
+        return Point::new(-out.x, -out.y);
+    }
+    // Beside the other end or behind it: it comes from the side.
+    let side = 1.0_f64.copysign(beside);
+    Point::new(across.x * side, across.y * side)
+}
+
+/// The curve of a drawing on the board, with what its ends hold on to.
+/// `to_board` leads there from the coordinates of its handles.
+pub fn curve(
+    scene: &Scene,
+    own: [Point; 2],
+    ends: [Option<End>; 2],
+    pulls: Pulls,
+    to_board: &Transform,
+) -> Curve {
+    let held = ends.map(|end| Held::find(scene, end));
+    let aims = [0, 1].map(|i| held[i].as_ref().map_or(own[i], |held| held.aim));
+    let places = [0, 1].map(|i| match &held[i] {
+        Some(held) => {
+            let (place, out) = held.side_towards(aims[1 - i]);
+            (place, Some(out))
+        }
+        None => (own[i], None),
+    });
+    let pulls = pulls.map(|pull| pull.map(|pull| turned(to_board, pull)));
+    curve_between(places.map(|p| p.0), places.map(|p| p.1), pulls)
+}
+
+/// The curve of an element of the scene, on the board.
+pub fn curve_of(scene: &Scene, item: &Item) -> Option<Curve> {
+    let to_board = scene.node(item.id)?.to_board;
+    let pulls = pulls_of(item)?;
+    let points = points_of(item)?;
+    let own = [*points.first()?, *points.last()?];
+    let ends = NAMES.map(|name| end_of(item, name));
+    if ends == [None, None] {
+        return Some(curve_between(own, [None; 2], pulls).map(|p| to_board.apply(p)));
+    }
+    let own = own.map(|p| to_board.apply(p));
+    Some(curve(scene, own, ends, pulls, &to_board))
+}
+
+/// How a curve looks that holds on to nothing, in its own coordinates.
+pub(crate) fn free_curve(item: &Item, points: &[Point]) -> Option<Vec<Point>> {
+    let own = [*points.first()?, *points.last()?];
+    Some(drawn_curve(&curve_between(own, [None; 2], pulls_of(item)?)))
+}
+
+/// Writes the curve that is seen into the drawing: where its ends are and,
+/// with `keep`, its handles, which then do not move by themselves any more.
+pub fn write_curve(item: &mut Item, seen: &Curve, to_board: &Transform, keep: bool) {
+    let Some(inside) = to_board.inverse() else {
+        return;
+    };
+    let own = seen.map(|p| inside.apply(p));
+    crate::ops::set_points(item, &written_curve(&own));
+    if keep {
+        let by = |a: Point, b: Point| Some(Point::new(b.x - a.x, b.y - a.y));
+        set_pulls(item, [by(own[0], own[1]), by(own[3], own[2])]);
+    }
+}
+
+/// A direction and a length, without the place.
+fn turned(by: &Transform, way: Point) -> Point {
+    let (to, from) = (by.apply(way), by.apply(Point::default()));
+    Point::new(to.x - from.x, to.y - from.y)
+}
+
 /// What an end holds on to, on the board.
 struct Held {
     to_board: Transform,
     rect: Rect,
     /// Where it leads: one of the points on the contour, or the middle.
     aim: Point,
+    /// Which point, unless it is the middle.
+    point: Option<usize>,
     is_fixed: bool,
 }
 
@@ -181,8 +339,56 @@ impl Held {
             to_board: node.to_board,
             rect: contour(node)?.rect,
             aim: points[end.point.map_or(MIDDLE, |point| point % MIDDLE)],
+            point: end.point.map(|point| point % MIDDLE),
             is_fixed: end.point.is_some(),
         })
+    }
+
+    /// Where a curve to `other` leaves the contour, and the way straight out
+    /// of that side.
+    fn side_towards(&self, other: Point) -> (Point, Point) {
+        const UP: Point = Point::new(0.0, -1.0);
+        const RIGHT: Point = Point::new(1.0, 0.0);
+        const DOWN: Point = Point::new(0.0, 1.0);
+        const LEFT: Point = Point::new(-1.0, 0.0);
+        let out = |way: Point| {
+            let way = turned(&self.to_board, way);
+            let long = way.x.hypot(way.y).max(f64::MIN_POSITIVE);
+            Point::new(way.x / long, way.y / long)
+        };
+        let place = if self.is_fixed {
+            self.aim
+        } else {
+            leave(self, other)
+        };
+        let sides = match self.point {
+            Some(0) => [UP, LEFT],
+            Some(1) => [UP, RIGHT],
+            Some(2) => [DOWN, RIGHT],
+            Some(3) => [DOWN, LEFT],
+            Some(4) => [UP, UP],
+            Some(5) => [RIGHT, RIGHT],
+            Some(6) => [DOWN, DOWN],
+            Some(_) => [LEFT, LEFT],
+            None => {
+                let center = self.rect.center();
+                let inside = self.to_board.inverse().map(|inside| inside.apply(place));
+                let at = inside.unwrap_or(center);
+                let x = (at.x - center.x) / self.rect.width().max(f64::MIN_POSITIVE);
+                let y = (at.y - center.y) / self.rect.height().max(f64::MIN_POSITIVE);
+                let side = match (x.abs() >= y.abs(), x < 0.0, y < 0.0) {
+                    (true, true, _) => LEFT,
+                    (true, false, _) => RIGHT,
+                    (false, _, true) => UP,
+                    (false, _, false) => DOWN,
+                };
+                [side, side]
+            }
+        };
+        // A corner belongs to two sides: the one that looks at the other end.
+        let [a, b] = sides.map(out);
+        let faces = |out: Point| out.x * (other.x - place.x) + out.y * (other.y - place.y);
+        (place, if faces(b) > faces(a) { b } else { a })
     }
 
     /// Where a drawn line that ends at `own` has to end. Inside the contour
@@ -287,9 +493,13 @@ pub(crate) fn fastened(scene: &Scene, node: &Node, item: &Item) -> Option<(Look,
     }
     let inside = node.to_board.inverse()?;
     let points = points_of(item)?;
-    let points: Vec<Point> = points.iter().map(|p| node.to_board.apply(*p)).collect();
-    let is_curve = item.text("kind").contains("spline");
-    let points = way(scene, &points, ends, is_curve);
+    let points = if let Some(curve) = curve_of(scene, item) {
+        drawn_curve(&curve)
+    } else {
+        let points: Vec<Point> = points.iter().map(|p| node.to_board.apply(*p)).collect();
+        let is_curve = item.text("kind").contains("spline");
+        way(scene, &points, ends, is_curve)
+    };
     let points: Vec<Point> = points.iter().map(|p| inside.apply(*p)).collect();
     let head = if *has_arrow { ARROW_HALF } else { 0.5 };
     let bounds = Rect::around(points.iter().copied())?.grown(width * head);
