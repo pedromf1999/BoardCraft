@@ -271,6 +271,16 @@ entrou, sem o corte nem as alterações que lhe fizeste no quadro.
 **Para tirares todos os da página:** **Ficheiro → Exportar imagens para uma
 pasta**.
 
+## Páginas
+
+- **Ctrl+→** e **Ctrl+←** passam para a página seguinte e para a anterior,
+  também nas de sketch. **Ctrl+PgDn** e **Ctrl+PgUp** fazem o mesmo. Enquanto
+  escreves, as setas mexem o cursor.
+- **Duplicar:** botão direito no separador → **Duplicar página**, ou
+  **Inserir → Duplicar página**. A cópia fica ao lado, com tudo o que a página
+  tem: grupos, setas, notas afixadas, legenda e, num sketch, as camadas. Mudar
+  uma não muda a outra.
+
 ## Página de sketch
 
 É uma folha para desenhar à mão, com camadas, dentro do mesmo quadro. Carrega

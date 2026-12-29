@@ -45,6 +45,8 @@
 	Always on Top	Zawsze na wierzchu
 	Hide the Menu	Ukryj menu
 	Move the Window	Przesuń okno
+	Next Page	Następna strona
+	Previous Page	Poprzednia strona
 	Pictures or PDF…	Obrazy lub PDF…
 	Note	Notatka
 	Task List	Lista zadań
@@ -61,6 +63,7 @@
 	Hexagon	Sześciokąt
 	Page	Strona
 	Sketch Page	Strona szkicu
+	Duplicate Page	Powiel stronę
 	Crop	Przytnij
 	Grey	Szarość
 	Caption	Podpis
@@ -325,8 +328,6 @@
 	Pages: {count}	Strony: {count}
 	See It on the Board	Pokaż na tablicy
 	Look Inside	Zajrzyj do środka
-	Previous Page	Poprzednia strona
-	Next Page	Następna strona
 	This PDF cannot be shown.	Nie można pokazać tego pliku PDF.
 	Only links to the web and to mail addresses can be opened.	Można otwierać tylko linki do stron i adresów e-mail.
 	This link is not a proper address.	Ten link nie jest prawidłowym adresem.

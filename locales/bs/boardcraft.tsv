@@ -45,6 +45,8 @@
 	Always on Top	Uvijek na vrhu
 	Hide the Menu	Sakrij meni
 	Move the Window	Pomjeri prozor
+	Next Page	Sljedeća stranica
+	Previous Page	Prethodna stranica
 	Pictures or PDF…	Slike ili PDF…
 	Note	Bilješka
 	Task List	Lista zadataka
@@ -61,6 +63,7 @@
 	Hexagon	Šestougao
 	Page	Stranica
 	Sketch Page	Stranica za skicu
+	Duplicate Page	Dupliciraj stranicu
 	Crop	Obreži
 	Grey	Sivo
 	Caption	Opis
@@ -325,8 +328,6 @@
 	Pages: {count}	Stranice: {count}
 	See It on the Board	Pokaži na ploči
 	Look Inside	Pogledaj unutra
-	Previous Page	Prethodna stranica
-	Next Page	Sljedeća stranica
 	This PDF cannot be shown.	Ovaj PDF se ne može prikazati.
 	Only links to the web and to mail addresses can be opened.	Mogu se otvoriti samo linkovi na web i na adrese e-pošte.
 	This link is not a proper address.	Ovaj link nije ispravna adresa.

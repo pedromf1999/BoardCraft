@@ -45,6 +45,8 @@
 	Always on Top	始终置顶
 	Hide the Menu	隐藏菜单
 	Move the Window	移动窗口
+	Next Page	下一页
+	Previous Page	上一页
 	Pictures or PDF…	图片或 PDF…
 	Note	便笺
 	Task List	任务列表
@@ -61,6 +63,7 @@
 	Hexagon	六边形
 	Page	页面
 	Sketch Page	草图页
+	Duplicate Page	复制页面
 	Crop	裁剪
 	Grey	灰度
 	Caption	说明文字
@@ -325,8 +328,6 @@
 	Pages: {count}	页数：{count}
 	See It on the Board	在画板上查看
 	Look Inside	查看内容
-	Previous Page	上一页
-	Next Page	下一页
 	This PDF cannot be shown.	无法显示此 PDF。
 	Only links to the web and to mail addresses can be opened.	只能打开网页链接和电子邮件地址。
 	This link is not a proper address.	此链接不是有效的地址。

@@ -45,6 +45,8 @@
 	Always on Top	हमेशा सबसे ऊपर
 	Hide the Menu	मेन्यू छिपाएँ
 	Move the Window	विंडो खिसकाएँ
+	Next Page	अगला पृष्ठ
+	Previous Page	पिछला पृष्ठ
 	Pictures or PDF…	चित्र या PDF…
 	Note	नोट
 	Task List	कार्य सूची
@@ -61,6 +63,7 @@
 	Hexagon	षट्भुज
 	Page	पृष्ठ
 	Sketch Page	स्केच पृष्ठ
+	Duplicate Page	पृष्ठ की प्रति बनाएँ
 	Crop	क्रॉप करें
 	Grey	स्लेटी
 	Caption	विवरण
@@ -325,8 +328,6 @@
 	Pages: {count}	पृष्ठ: {count}
 	See It on the Board	बोर्ड पर देखें
 	Look Inside	अंदर देखें
-	Previous Page	पिछला पृष्ठ
-	Next Page	अगला पृष्ठ
 	This PDF cannot be shown.	यह PDF दिखाई नहीं जा सकती।
 	Only links to the web and to mail addresses can be opened.	केवल वेब और ईमेल पतों के लिंक खोले जा सकते हैं।
 	This link is not a proper address.	यह लिंक सही पता नहीं है।

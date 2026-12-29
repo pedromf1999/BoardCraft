@@ -45,6 +45,8 @@
 	Always on Top	Vždy navrchu
 	Hide the Menu	Skrýt nabídku
 	Move the Window	Přesunout okno
+	Next Page	Další stránka
+	Previous Page	Předchozí stránka
 	Pictures or PDF…	Obrázky nebo PDF…
 	Note	Poznámka
 	Task List	Seznam úkolů
@@ -61,6 +63,7 @@
 	Hexagon	Šestiúhelník
 	Page	Stránka
 	Sketch Page	Stránka skici
+	Duplicate Page	Duplikovat stránku
 	Crop	Oříznout
 	Grey	Šedá
 	Caption	Popisek
@@ -325,8 +328,6 @@
 	Pages: {count}	Stránky: {count}
 	See It on the Board	Ukázat na tabuli
 	Look Inside	Nahlédnout dovnitř
-	Previous Page	Předchozí stránka
-	Next Page	Další stránka
 	This PDF cannot be shown.	Toto PDF nelze zobrazit.
 	Only links to the web and to mail addresses can be opened.	Otevřít lze jen odkazy na web a na e-mailové adresy.
 	This link is not a proper address.	Tento odkaz není platná adresa.

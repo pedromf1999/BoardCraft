@@ -335,3 +335,36 @@ fn a_note_stays_readable_when_its_box_changes() {
     ops::set_value(&mut note, "box_color", Color::BLACK.to_json());
     assert_eq!(colors(&note), [None, red]);
 }
+
+#[test]
+fn a_copy_of_a_page_has_everything_and_shares_nothing() {
+    let mut board = sample();
+    let before = board.clone();
+    let (first, count) = (board.pages[0].id, board.pages.len());
+    let at = board_core::clip::copy_page(&mut board, 0).unwrap();
+    let again = board_core::clip::copy_page(&mut board, 0).unwrap();
+    assert_eq!((at, again, board.pages.len()), (1, 1, count + 2));
+    let names: Vec<&str> = board.pages.iter().map(|page| &page.name[..]).collect();
+    assert_eq!(names[..3], ["Page 1", "Page 1 (3)", "Page 1 (2)"]);
+
+    let copy = board.pages[1].id;
+    let of = |page: i64| board.items.values().filter(move |item| item.page == page);
+    assert_eq!(of(first).count(), of(copy).count());
+    let on_copy = |id: i64| board.item(id).is_some_and(|item| item.page == copy);
+    for (old, new) in of(first).zip(of(copy)) {
+        assert_eq!(**old, *before.item(old.id).unwrap());
+        assert_eq!(
+            (&old.kind, old.position, old.z),
+            (&new.kind, new.position, new.z)
+        );
+        assert_eq!(old.parent().is_some(), new.parent().is_some());
+        assert!(new.parent().is_none_or(on_copy));
+        for end in ["start", "end"] {
+            let held = |item: &Item| item.data.get("ends")?.get(end)?["item"].as_i64();
+            assert_eq!(held(old).is_some(), held(new).is_some());
+            assert!(held(new).is_none_or(on_copy));
+        }
+        let after = |item: &Item| item.data.get("pin")?["after"].as_i64();
+        assert!(after(new).is_none_or(on_copy));
+    }
+}

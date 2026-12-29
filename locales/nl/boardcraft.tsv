@@ -45,6 +45,8 @@
 	Always on Top	Altijd bovenop
 	Hide the Menu	Menu verbergen
 	Move the Window	Venster verplaatsen
+	Next Page	Volgende pagina
+	Previous Page	Vorige pagina
 	Pictures or PDF…	Afbeeldingen of PDF…
 	Note	Notitie
 	Task List	Takenlijst
@@ -61,6 +63,7 @@
 	Hexagon	Zeshoek
 	Page	Pagina
 	Sketch Page	Schetspagina
+	Duplicate Page	Pagina dupliceren
 	Crop	Bijsnijden
 	Grey	Grijs
 	Caption	Bijschrift
@@ -325,8 +328,6 @@
 	Pages: {count}	Pagina’s: {count}
 	See It on the Board	Op het bord tonen
 	Look Inside	Inkijken
-	Previous Page	Vorige pagina
-	Next Page	Volgende pagina
 	This PDF cannot be shown.	Deze pdf kan niet worden getoond.
 	Only links to the web and to mail addresses can be opened.	Alleen links naar het web en naar e-mailadressen kunnen worden geopend.
 	This link is not a proper address.	Deze link is geen geldig adres.

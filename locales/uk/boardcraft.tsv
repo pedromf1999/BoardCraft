@@ -45,6 +45,8 @@
 	Always on Top	Поверх усіх вікон
 	Hide the Menu	Сховати меню
 	Move the Window	Перемістити вікно
+	Next Page	Наступна сторінка
+	Previous Page	Попередня сторінка
 	Pictures or PDF…	Зображення або PDF…
 	Note	Нотатка
 	Task List	Список завдань
@@ -61,6 +63,7 @@
 	Hexagon	Шестикутник
 	Page	Сторінка
 	Sketch Page	Сторінка для ескізу
+	Duplicate Page	Дублювати сторінку
 	Crop	Обрізати
 	Grey	Відтінки сірого
 	Caption	Підпис
@@ -325,8 +328,6 @@
 	Pages: {count}	Сторінки: {count}
 	See It on the Board	Показати на дошці
 	Look Inside	Зазирнути всередину
-	Previous Page	Попередня сторінка
-	Next Page	Наступна сторінка
 	This PDF cannot be shown.	Цей PDF не можна показати.
 	Only links to the web and to mail addresses can be opened.	Можна відкривати лише посилання на сайти й адреси пошти.
 	This link is not a proper address.	Це посилання не є правильною адресою.

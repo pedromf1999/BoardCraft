@@ -107,6 +107,8 @@ commands! {
     OnTop, "view.on_top", "Always on Top", View 3, [];
     HideMenu, "view.hide_menu", "Hide the Menu", View 3, [];
     MoveWindow, "view.move_window", "Move the Window", View 3, [CTRL + M];
+    NextPage, "view.next_page", "Next Page", View 4, [CTRL + ArrowRight, CTRL + PageDown];
+    PreviousPage, "view.previous_page", "Previous Page", View 4, [CTRL + ArrowLeft, CTRL + PageUp];
 
     InsertPictures, "insert.pictures", "Pictures or PDF…", Insert 0, [CTRL + I];
     InsertNote, "insert.note", "Note", Insert 0, [CTRL + T];
@@ -124,6 +126,7 @@ commands! {
     Hexagon, "insert.hexagon", "Hexagon", Insert 2, [];
     NewPage, "insert.page", "Page", Insert 3, [CTRL_SHIFT + N];
     NewSketch, "insert.sketch_page", "Sketch Page", Insert 3, [];
+    DuplicatePage, "insert.duplicate_page", "Duplicate Page", Insert 3, [];
 
     Crop, "images.crop", "Crop", Images 0, [SHIFT + C];
     Gray, "images.gray", "Grey", Images 0, [NONE + G];
@@ -211,11 +214,6 @@ commands! {
     About, "help.about", "About BoardCraft", Help 0, [];
 }
 
-/// Commands that are not in a menu because they have another place, but do
-/// have keys.
-pub const NEXT_PAGE: KeyboardShortcut = KeyboardShortcut::new(CTRL, Key::PageDown);
-pub const PREVIOUS_PAGE: KeyboardShortcut = KeyboardShortcut::new(CTRL, Key::PageUp);
-
 pub fn entry(command: Command) -> &'static Entry {
     COMMANDS
         .iter()
@@ -259,6 +257,9 @@ pub fn is_on_sketches(command: Command) -> bool {
                 | C::InsertPictures
                 | C::NewPage
                 | C::NewSketch
+                | C::DuplicatePage
+                | C::NextPage
+                | C::PreviousPage
                 | C::ToTop
                 | C::ToBottom
                 | C::FlipHorizontal
@@ -381,6 +382,10 @@ pub fn write_keys(keys: KeyboardShortcut) -> String {
         Key::Delete => "Del",
         Key::PageUp => "PgUp",
         Key::PageDown => "PgDown",
+        Key::ArrowLeft => "←",
+        Key::ArrowRight => "→",
+        Key::ArrowUp => "↑",
+        Key::ArrowDown => "↓",
         Key::OpenBracket => "[",
         Key::CloseBracket => "]",
         key => key.name(),
@@ -409,6 +414,10 @@ pub fn read_keys(text: &str) -> Option<KeyboardShortcut> {
         "Del" => Key::Delete,
         "PgUp" => Key::PageUp,
         "PgDown" => Key::PageDown,
+        "←" => Key::ArrowLeft,
+        "→" => Key::ArrowRight,
+        "↑" => Key::ArrowUp,
+        "↓" => Key::ArrowDown,
         "[" => Key::OpenBracket,
         "]" => Key::CloseBracket,
         name => Key::from_name(name)?,

@@ -45,6 +45,8 @@
 	Always on Top	Alltid överst
 	Hide the Menu	Dölj menyn
 	Move the Window	Flytta fönstret
+	Next Page	Nästa sida
+	Previous Page	Föregående sida
 	Pictures or PDF…	Bilder eller PDF…
 	Note	Anteckning
 	Task List	Uppgiftslista
@@ -61,6 +63,7 @@
 	Hexagon	Sexhörning
 	Page	Sida
 	Sketch Page	Skissida
+	Duplicate Page	Duplicera sida
 	Crop	Beskär
 	Grey	Grå
 	Caption	Bildtext
@@ -325,8 +328,6 @@
 	Pages: {count}	Sidor: {count}
 	See It on the Board	Visa på tavlan
 	Look Inside	Titta inuti
-	Previous Page	Föregående sida
-	Next Page	Nästa sida
 	This PDF cannot be shown.	Den här PDF-filen kan inte visas.
 	Only links to the web and to mail addresses can be opened.	Bara länkar till webben och till e-postadresser kan öppnas.
 	This link is not a proper address.	Den här länken är ingen giltig adress.

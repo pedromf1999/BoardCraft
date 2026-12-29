@@ -45,6 +45,8 @@
 	Always on Top	常に手前に表示
 	Hide the Menu	メニューを隠す
 	Move the Window	ウィンドウを移動
+	Next Page	次のページ
+	Previous Page	前のページ
 	Pictures or PDF…	画像または PDF…
 	Note	メモ
 	Task List	タスクリスト
@@ -61,6 +63,7 @@
 	Hexagon	六角形
 	Page	ページ
 	Sketch Page	スケッチページ
+	Duplicate Page	ページを複製
 	Crop	切り抜き
 	Grey	グレー
 	Caption	説明文
@@ -325,8 +328,6 @@
 	Pages: {count}	ページ数: {count}
 	See It on the Board	ボードで見る
 	Look Inside	中を見る
-	Previous Page	前のページ
-	Next Page	次のページ
 	This PDF cannot be shown.	このPDFは表示できません。
 	Only links to the web and to mail addresses can be opened.	開けるのはウェブとメールアドレスへのリンクだけです。
 	This link is not a proper address.	このリンクは正しいアドレスではありません。

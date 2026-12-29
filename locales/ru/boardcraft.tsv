@@ -45,6 +45,8 @@
 	Always on Top	Поверх всех окон
 	Hide the Menu	Скрыть меню
 	Move the Window	Переместить окно
+	Next Page	Следующая страница
+	Previous Page	Предыдущая страница
 	Pictures or PDF…	Изображения или PDF…
 	Note	Заметка
 	Task List	Список задач
@@ -61,6 +63,7 @@
 	Hexagon	Шестиугольник
 	Page	Страница
 	Sketch Page	Страница для эскиза
+	Duplicate Page	Дублировать страницу
 	Crop	Обрезать
 	Grey	Оттенки серого
 	Caption	Подпись
@@ -325,8 +328,6 @@
 	Pages: {count}	Страницы: {count}
 	See It on the Board	Показать на доске
 	Look Inside	Заглянуть внутрь
-	Previous Page	Предыдущая страница
-	Next Page	Следующая страница
 	This PDF cannot be shown.	Этот PDF нельзя показать.
 	Only links to the web and to mail addresses can be opened.	Можно открывать только ссылки на сайты и адреса почты.
 	This link is not a proper address.	Эта ссылка не является правильным адресом.

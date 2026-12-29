@@ -45,6 +45,8 @@
 	Always on Top	永遠在最上層
 	Hide the Menu	隱藏選單
 	Move the Window	移動視窗
+	Next Page	下一頁
+	Previous Page	上一頁
 	Pictures or PDF…	圖片或 PDF…
 	Note	便條
 	Task List	工作清單
@@ -61,6 +63,7 @@
 	Hexagon	六邊形
 	Page	頁面
 	Sketch Page	草圖頁
+	Duplicate Page	製作頁面複本
 	Crop	裁切
 	Grey	灰階
 	Caption	說明文字
@@ -325,8 +328,6 @@
 	Pages: {count}	頁數：{count}
 	See It on the Board	在畫板上查看
 	Look Inside	查看內容
-	Previous Page	上一頁
-	Next Page	下一頁
 	This PDF cannot be shown.	無法顯示此 PDF。
 	Only links to the web and to mail addresses can be opened.	只能開啟網頁連結和電子郵件地址。
 	This link is not a proper address.	此連結不是有效的地址。

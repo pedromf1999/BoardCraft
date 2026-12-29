@@ -148,6 +148,7 @@ pub fn run(command: &str, words: &[String]) -> Done {
         "export" => export(&read(&["--page"])?),
         "export-pictures" => export_pictures(&read(&["--page", "--only"])?),
         "add-note" => add_note(&read(&["--title", "--page", "--at"])?),
+        "duplicate-page" => duplicate_page(&read(&[])?),
         "add-sketch" => add_sketch(&read(&["--size"])?),
         "add-picture" => add_pictures(&read(&["--page", "--at"])?),
         "change" => {
@@ -514,6 +515,17 @@ fn add_note(words: &Words) -> Done {
         note.set("title", Some(title.into()));
     }
     add(Path::new(board), words, vec![note])
+}
+
+fn duplicate_page(words: &Words) -> Done {
+    let [path, name] = words.plain(["BOARD", "NAME"])?;
+    let path = Path::new(path);
+    is_free(path)?;
+    let mut board = open(path)?;
+    let at = board.pages.iter().position(|page| page.name == name);
+    let at = at.ok_or_else(|| work(format!("there is no page \"{name}\"")))?;
+    board_core::clip::copy_page(&mut board, at);
+    save(path, &board)
 }
 
 /// A new page to paint on.

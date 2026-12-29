@@ -45,6 +45,8 @@
 	Always on Top	Mereu deasupra
 	Hide the Menu	Ascunde meniul
 	Move the Window	Mută fereastra
+	Next Page	Pagina următoare
+	Previous Page	Pagina anterioară
 	Pictures or PDF…	Imagini sau PDF…
 	Note	Notă
 	Task List	Listă de sarcini
@@ -61,6 +63,7 @@
 	Hexagon	Hexagon
 	Page	Pagina
 	Sketch Page	Pagină de schiță
+	Duplicate Page	Duplicare pagină
 	Crop	Decupare
 	Grey	Gri
 	Caption	Descriere
@@ -325,8 +328,6 @@
 	Pages: {count}	Pagini: {count}
 	See It on the Board	Vezi pe tablă
 	Look Inside	Privește înăuntru
-	Previous Page	Pagina anterioară
-	Next Page	Pagina următoare
 	This PDF cannot be shown.	Acest PDF nu poate fi afișat.
 	Only links to the web and to mail addresses can be opened.	Se pot deschide numai linkuri web și adrese de e-mail.
 	This link is not a proper address.	Acest link nu este o adresă corectă.

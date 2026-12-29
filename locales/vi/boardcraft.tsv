@@ -45,6 +45,8 @@
 	Always on Top	Luôn ở trên cùng
 	Hide the Menu	Ẩn menu
 	Move the Window	Di chuyển cửa sổ
+	Next Page	Trang sau
+	Previous Page	Trang trước
 	Pictures or PDF…	Ảnh hoặc PDF…
 	Note	Ghi chú
 	Task List	Danh sách việc
@@ -61,6 +63,7 @@
 	Hexagon	Hình lục giác
 	Page	Trang
 	Sketch Page	Trang phác thảo
+	Duplicate Page	Nhân bản trang
 	Crop	Cắt xén
 	Grey	Màu xám
 	Caption	Chú thích
@@ -325,8 +328,6 @@
 	Pages: {count}	Số trang: {count}
 	See It on the Board	Xem trên bảng
 	Look Inside	Xem bên trong
-	Previous Page	Trang trước
-	Next Page	Trang sau
 	This PDF cannot be shown.	Không thể hiển thị tệp PDF này.
 	Only links to the web and to mail addresses can be opened.	Chỉ mở được liên kết đến web và địa chỉ email.
 	This link is not a proper address.	Liên kết này không phải địa chỉ hợp lệ.

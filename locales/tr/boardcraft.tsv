@@ -45,6 +45,8 @@
 	Always on Top	Her Zaman Üstte
 	Hide the Menu	Menüyü Gizle
 	Move the Window	Pencereyi Taşı
+	Next Page	Sonraki sayfa
+	Previous Page	Önceki sayfa
 	Pictures or PDF…	Resimler veya PDF…
 	Note	Not
 	Task List	Görev Listesi
@@ -61,6 +63,7 @@
 	Hexagon	Altıgen
 	Page	Sayfa
 	Sketch Page	Eskiz sayfası
+	Duplicate Page	Sayfayı Çoğalt
 	Crop	Kırp
 	Grey	Gri
 	Caption	Açıklama
@@ -325,8 +328,6 @@
 	Pages: {count}	Sayfa: {count}
 	See It on the Board	Panoda göster
 	Look Inside	İçine bak
-	Previous Page	Önceki sayfa
-	Next Page	Sonraki sayfa
 	This PDF cannot be shown.	Bu PDF gösterilemiyor.
 	Only links to the web and to mail addresses can be opened.	Yalnızca web ve e-posta adresi bağlantıları açılabilir.
 	This link is not a proper address.	Bu bağlantı geçerli bir adres değil.

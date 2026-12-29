@@ -1,6 +1,7 @@
 //! Copies of elements, between places, pages and boards.
 
 use std::collections::HashMap;
+use std::sync::Arc;
 
 use crate::board::{Board, Item};
 use crate::edit::Edit;
@@ -116,6 +117,47 @@ impl Clip {
         }
         added
     }
+}
+
+/// Puts a page beside another one, with a copy of everything on it. Returns
+/// where it is.
+pub fn copy_page(board: &mut Board, at: usize) -> Option<usize> {
+    let mut page = board.pages.get(at)?.clone();
+    let from = page.id;
+    page.id = board.new_page_id();
+    page.name = (2..)
+        .map(|count| format!("{} ({count})", page.name))
+        .find(|name| board.pages.iter().all(|other| other.name != *name))?;
+    let originals: Vec<Arc<Item>> = board
+        .items
+        .values()
+        .filter(|item| item.page == from)
+        .cloned()
+        .collect();
+    let copies: HashMap<i64, i64> = originals
+        .iter()
+        .map(|item| (item.id, board.new_id()))
+        .collect();
+    let copy_of = |id: i64| copies.get(&id).copied();
+    for original in originals {
+        let mut item = Item::clone(&original);
+        item.id = copies[&original.id];
+        item.page = page.id;
+        item.picture_name = original_name(&original.picture_name, original.id);
+        item.set_parent(original.parent().and_then(copy_of));
+        if item.data.contains_key("ends") {
+            lines::change_held(&mut item, copy_of);
+        }
+        if let Some(mut pin) = item.data.get("pin").cloned() {
+            if let Some(after) = pin["after"].as_i64() {
+                pin["after"] = copy_of(after).into();
+            }
+            item.set("pin", Some(pin));
+        }
+        board.items.insert(item.id, Arc::new(item));
+    }
+    board.pages.insert(at + 1, page);
+    Some(at + 1)
 }
 
 /// `0012-house.png` was `house.png` before element 12 had it.

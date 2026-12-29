@@ -34,6 +34,7 @@ Changing a board. Close it in every window first:
                                    on a sketch page, each is a new layer
   add-sketch BOARD NAME [--size W,H]
                                    a new page to paint on, in pixels
+  duplicate-page BOARD NAME        a copy of a page, beside it
   change BOARD CHANGES.json        makes a list of changes, all or none: new
                                    notes, groups and arrows, other words, tasks
                                    done, elements moved. - reads the list from

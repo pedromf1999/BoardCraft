@@ -45,6 +45,8 @@
 	Always on Top	Sempre visível
 	Hide the Menu	Ocultar o menu
 	Move the Window	Mover a janela
+	Next Page	Próxima página
+	Previous Page	Página anterior
 	Pictures or PDF…	Imagens ou PDF…
 	Note	Nota
 	Task List	Lista de tarefas
@@ -61,6 +63,7 @@
 	Hexagon	Hexágono
 	Page	Página
 	Sketch Page	Página de desenho
+	Duplicate Page	Duplicar página
 	Crop	Cortar
 	Grey	Cinza
 	Caption	Descrição
@@ -325,8 +328,6 @@
 	Pages: {count}	Páginas: {count}
 	See It on the Board	Ver no quadro
 	Look Inside	Ver por dentro
-	Previous Page	Página anterior
-	Next Page	Próxima página
 	This PDF cannot be shown.	Não é possível mostrar este PDF.
 	Only links to the web and to mail addresses can be opened.	Só é possível abrir links para a web e para endereços de e-mail.
 	This link is not a proper address.	Este link não é um endereço válido.

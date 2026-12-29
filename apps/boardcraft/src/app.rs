@@ -11,9 +11,7 @@ use eframe::egui_wgpu::RenderState;
 use crate::Options;
 use crate::canvas::{Cropping, Drag, Drawing, Drop, Tool};
 use crate::clipboard::Clipboard;
-use crate::commands::{
-    Command, Menu, NEXT_PAGE, PREVIOUS_PAGE, Shortcuts, entry, is_on_sketches, with_key_names,
-};
+use crate::commands::{Command, Menu, Shortcuts, entry, is_on_sketches, with_key_names};
 use crate::document::Document;
 use crate::files::Opening;
 use crate::language::{self, fill, tl};
@@ -261,8 +259,12 @@ impl App {
                             && keys.modifiers.alt == modifiers.alt
                             && (symbol || keys.modifiers.shift == modifiers.shift)
                     };
-                    if matches(&NEXT_PAGE) || matches(&PREVIOUS_PAGE) {
-                        self.turn_page(ctx, matches(&NEXT_PAGE));
+                    // In words, arrows move the cursor, whatever is held.
+                    let is_arrow = matches!(
+                        key,
+                        Key::ArrowLeft | Key::ArrowRight | Key::ArrowUp | Key::ArrowDown
+                    );
+                    if is_writing && is_arrow {
                         continue;
                     }
                     let is_here = |command: Command| {
@@ -647,6 +649,10 @@ impl App {
             Command::Pentagon => self.tool = Tool::Draw(Drawing::Pentagon),
             Command::Hexagon => self.tool = Tool::Draw(Drawing::Hexagon),
             Command::NewPage => self.new_page(ctx),
+            Command::DuplicatePage => self.duplicate_page(ctx, self.doc.editor.page()),
+            Command::NextPage | Command::PreviousPage => {
+                self.turn_page(ctx, command == Command::NextPage);
+            }
             Command::NewSketch => self.add_sketch(crate::sketching::PAPERS[0].1),
 
             Command::Title | Command::Caption => {

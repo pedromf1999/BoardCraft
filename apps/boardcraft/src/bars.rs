@@ -71,6 +71,13 @@ pub fn page_name(name: &str) -> String {
         fill("Page {count}", &[("count", count)])
     } else if let Some(count) = name.strip_prefix("Sketch ").filter(is_number) {
         fill("Sketch {count}", &[("count", count)])
+    } else if let Some((original, count)) = name.rsplit_once(" (")
+        && count
+            .strip_suffix(')')
+            .is_some_and(|count| is_number(&count))
+    {
+        // A copy of a page.
+        format!("{} ({count}", page_name(original))
     } else {
         name.to_owned()
     }
@@ -266,6 +273,8 @@ impl App {
             return self.typing_now().is_some_and(Typing::has_selection);
         }
         match command {
+            Command::NextPage => self.doc.editor.page() + 1 < self.doc.editor.board().pages.len(),
+            Command::PreviousPage => self.doc.editor.page() > 0,
             Command::Undo => undo.is_some() || writes,
             Command::Redo => redo.is_some() || writes,
             Command::Cut
@@ -476,6 +485,12 @@ impl App {
                                         }));
                                     }
                                 });
+                                if ui.button(tl("Duplicate Page")).clicked() {
+                                    let ctx = ctx.clone();
+                                    change =
+                                        Some(Box::new(move |app| app.duplicate_page(&ctx, at)));
+                                    ui.close();
+                                }
                                 ui.menu_button(tl("New Page"), |ui| {
                                     if let Some(new) = new_page_menu(ui) {
                                         change = Some(new);
@@ -538,6 +553,22 @@ impl App {
     pub fn new_page(&mut self, ctx: &egui::Context) {
         self.finish_writing(ctx);
         self.add_page();
+    }
+
+    /// Puts a copy of a page beside it, and shows it.
+    pub fn duplicate_page(&mut self, ctx: &egui::Context, at: usize) {
+        self.finish_naming();
+        self.finish_writing(ctx);
+        self.finish_crop(true);
+        self.let_hand_go();
+        self.doc.write_sketches();
+        let mut copy = None;
+        self.doc.editor.change_pages(|board| {
+            copy = board_core::clip::copy_page(board, at);
+        });
+        if let Some(copy) = copy {
+            self.show_page(ctx, copy);
+        }
     }
 
     fn add_page(&mut self) {

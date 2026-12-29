@@ -628,6 +628,8 @@ impl App {
             Command::Legend,
             Command::Music,
             Command::NewPage,
+            Command::NextPage,
+            Command::PreviousPage,
             Command::FullScreen,
             Command::Settings,
         ];

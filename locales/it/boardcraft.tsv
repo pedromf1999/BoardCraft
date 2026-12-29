@@ -45,6 +45,8 @@
 	Always on Top	Sempre in primo piano
 	Hide the Menu	Nascondi il menu
 	Move the Window	Sposta la finestra
+	Next Page	Pagina successiva
+	Previous Page	Pagina precedente
 	Pictures or PDF…	Immagini o PDF…
 	Note	Nota
 	Task List	Elenco di attività
@@ -61,6 +63,7 @@
 	Hexagon	Esagono
 	Page	Pagina
 	Sketch Page	Pagina di schizzo
+	Duplicate Page	Duplica pagina
 	Crop	Ritaglia
 	Grey	Grigio
 	Caption	Didascalia
@@ -325,8 +328,6 @@
 	Pages: {count}	Pagine: {count}
 	See It on the Board	Vedi sulla lavagna
 	Look Inside	Guarda dentro
-	Previous Page	Pagina precedente
-	Next Page	Pagina successiva
 	This PDF cannot be shown.	Impossibile mostrare questo PDF.
 	Only links to the web and to mail addresses can be opened.	Si possono aprire solo link al web e a indirizzi email.
 	This link is not a proper address.	Questo link non è un indirizzo valido.

@@ -45,6 +45,8 @@
 	Always on Top	Mindig felül
 	Hide the Menu	Menü elrejtése
 	Move the Window	Ablak mozgatása
+	Next Page	Következő oldal
+	Previous Page	Előző oldal
 	Pictures or PDF…	Képek vagy PDF…
 	Note	Jegyzet
 	Task List	Feladatlista
@@ -61,6 +63,7 @@
 	Hexagon	Hatszög
 	Page	Oldal
 	Sketch Page	Vázlatoldal
+	Duplicate Page	Oldal kettőzése
 	Crop	Körülvágás
 	Grey	Szürke
 	Caption	Felirat
@@ -325,8 +328,6 @@
 	Pages: {count}	Oldalak: {count}
 	See It on the Board	Megmutatás a táblán
 	Look Inside	Belenézés
-	Previous Page	Előző oldal
-	Next Page	Következő oldal
 	This PDF cannot be shown.	Ez a PDF nem jeleníthető meg.
 	Only links to the web and to mail addresses can be opened.	Csak webes és e-mail-címekre mutató hivatkozás nyitható meg.
 	This link is not a proper address.	Ez a hivatkozás nem érvényes cím.
