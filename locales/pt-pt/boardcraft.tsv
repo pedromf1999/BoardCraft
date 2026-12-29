@@ -186,6 +186,9 @@
 	Select (Esc)	Selecionar (Esc)
 	Draw lines and shapes	Desenhar linhas e formas
 	Stamps	Carimbos
+	No Fill	Sem fundo
+	Fill colour	Cor de fundo
+	Outline colour	Cor do contorno
 	Line colour	Cor da linha
 	Question	Pergunta
 	Seen	Visto
@@ -199,7 +202,6 @@
 	Drag the corners.	Arrasta os cantos.
 	Cancel	Cancelar
 	Caption colour	Cor da legenda
-	Outline colour	Cor do contorno
 	Group colour	Cor do grupo
 	Note colour	Cor da nota
 	Text colour	Cor do texto

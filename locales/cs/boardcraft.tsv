@@ -186,6 +186,9 @@
 	Select (Esc)	Vybrat (Esc)
 	Draw lines and shapes	Kreslit čáry a tvary
 	Stamps	Razítka
+	No Fill	Bez výplně
+	Fill colour	Barva výplně
+	Outline colour	Barva obrysu
 	Line colour	Barva čáry
 	Question	Otázka
 	Seen	Viděno
@@ -199,7 +202,6 @@
 	Drag the corners.	Táhněte za rohy.
 	Cancel	Zrušit
 	Caption colour	Barva popisku
-	Outline colour	Barva obrysu
 	Group colour	Barva skupiny
 	Note colour	Barva poznámky
 	Text colour	Barva textu

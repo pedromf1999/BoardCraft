@@ -2,6 +2,7 @@
 
 use board_core::board::Color;
 use board_core::ops;
+use board_core::scene;
 use board_core::stamps::STAMP_KINDS;
 use board_core::text::ListKind;
 use board_core::typing::Typing;
@@ -757,10 +758,26 @@ impl App {
         }
         divider(ui);
         let legend = self.legend_colors();
+        let is_shape = matches!(&self.tool, Tool::Draw(drawing) if drawing.is_shape());
+        if is_shape {
+            let (now, icon) = (self.settings.fill_color, Some(Icon::FillColor));
+            let without = Some(tl("No Fill"));
+            let picked = color_button(ui, icon, now, &legend, tl("Fill colour"), without);
+            if let Some(picked) = picked {
+                self.settings.fill_color = match picked {
+                    Picked::Color(color) => Some(color),
+                    Picked::None => None,
+                };
+                self.settings_changed = true;
+            }
+        }
         let now = Some(self.settings.line_color);
-        if let Some(Picked::Color(color)) =
-            color_button(ui, None, now, &legend, tl("Line colour"), None)
-        {
+        let (icon, hint) = if is_shape {
+            (Some(Icon::OutlineColor), tl("Outline colour"))
+        } else {
+            (None, tl("Line colour"))
+        };
+        if let Some(Picked::Color(color)) = color_button(ui, icon, now, &legend, hint, None) {
             self.settings.line_color = color;
             self.settings_changed = true;
         }
@@ -1042,7 +1059,14 @@ impl App {
                 &[(icon, Command::Lock), (Icon::Ungroup, Command::Ungroup)],
             );
         } else if lines.len() == chosen.len() {
-            self.element_color(ui, &lines, "color", tl("Line colour"));
+            let board = self.doc.editor.board();
+            let is_shape = |id: &i64| board.item(*id).is_some_and(scene::is_shape);
+            if lines.iter().all(is_shape) {
+                self.element_color(ui, &lines, "fill", tl("Fill colour"));
+                self.element_color(ui, &lines, "color", tl("Outline colour"));
+            } else {
+                self.element_color(ui, &lines, "color", tl("Line colour"));
+            }
             let first = self.doc.editor.board().item(lines[0]);
             let mut width = first.and_then(|item| item.number("width")).unwrap_or(1.0);
             if width_field(ui, &mut width) {
@@ -1302,14 +1326,24 @@ impl App {
         let board = self.doc.editor.board();
         let now = ids.first().and_then(|id| board.item(*id)?.color(key));
         let legend = self.legend_colors();
-        let without = (key == "outline_color").then_some(tl("No Outline"));
-        match color_button(ui, None, now, &legend, hint, without) {
+        let without = match key {
+            "outline_color" => Some(tl("No Outline")),
+            "fill" => Some(tl("No Fill")),
+            _ => None,
+        };
+        let icon = match key {
+            "fill" => Some(Icon::FillColor),
+            "color" if board.item(ids[0]).is_some_and(scene::is_shape) => Some(Icon::OutlineColor),
+            _ => None,
+        };
+        match color_button(ui, icon, now, &legend, hint, without) {
             Some(Picked::Color(color)) => {
                 match key {
                     "box_color" if !self.chosen_of("text").is_empty() => {
                         self.settings.note_color = color;
                     }
                     "color" => self.settings.line_color = color,
+                    "fill" => self.settings.fill_color = Some(color),
                     _ => {}
                 }
                 self.set_live(ui, ids, "Colour", key, color.to_json());
@@ -1317,6 +1351,11 @@ impl App {
                     self.show_outlines(ids);
                 }
                 self.settings_changed = true;
+            }
+            Some(Picked::None) if key == "fill" => {
+                self.settings.fill_color = None;
+                self.settings_changed = true;
+                self.set_on(ids, "No Fill", "fill", serde_json::Value::Null);
             }
             Some(Picked::None) => {
                 self.set_on(ids, "No Outline", "outline_width", 0.into());

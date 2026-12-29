@@ -186,6 +186,9 @@
 	Select (Esc)	Изабери (Esc)
 	Draw lines and shapes	Цртај линије и облике
 	Stamps	Печати
+	No Fill	Без испуне
+	Fill colour	Боја испуне
+	Outline colour	Боја обриса
 	Line colour	Боја линије
 	Question	Питање
 	Seen	Виђено
@@ -199,7 +202,6 @@
 	Drag the corners.	Превуците углове.
 	Cancel	Откажи
 	Caption colour	Боја описа
-	Outline colour	Боја обриса
 	Group colour	Боја групе
 	Note colour	Боја белешке
 	Text colour	Боја текста

@@ -104,7 +104,15 @@ fn part_at(node: &Node, at: Point, pixel: f64) -> Option<Part> {
             }
             (*is_locked && is_in(&shape.rect)).then_some(Part::Body)
         }
-        Look::Stroke { points, width, .. } => {
+        Look::Stroke {
+            points,
+            width,
+            fill,
+            ..
+        } => {
+            if fill.is_some() && is_inside(points, at) {
+                return Some(Part::Body);
+            }
             let reach = (width / 2.0).max(0.0) + LINE_REACH * pixel;
             if !is_in(&node.bounds.grown(reach)) {
                 return None;
@@ -121,6 +129,16 @@ fn part_at(node: &Node, at: Point, pixel: f64) -> Option<Part> {
         }
         Look::Unknown { shape, .. } => is_in(shape).then_some(Part::Body),
     }
+}
+
+/// Whether a point is inside a closed shape without hollows.
+fn is_inside(shape: &[Point], at: Point) -> bool {
+    let side = |pair: &[Point]| {
+        let (a, b) = (pair[0], pair[1]);
+        (b.x - a.x) * (at.y - a.y) - (b.y - a.y) * (at.x - a.x)
+    };
+    let mut sides = shape.windows(2).map(side);
+    sides.clone().all(|side| side >= 0.0) || sides.all(|side| side <= 0.0)
 }
 
 /// How far a point is from the line between two others.
@@ -187,10 +205,15 @@ pub fn touched(board: &Board, scene: &Scene, area: &Rect, pixel: f64) -> Vec<i64
                 };
                 box_touches(&node.to_board, &handle, area)
             }
-            Look::Stroke { points, .. } => points.windows(2).any(|pair| {
-                let (a, b) = (node.to_board.apply(pair[0]), node.to_board.apply(pair[1]));
-                line_touches(a, b, area)
-            }),
+            Look::Stroke { points, fill, .. } => {
+                let inside = node.to_board.inverse().filter(|_| fill.is_some());
+                let holds = inside.is_some_and(|by| is_inside(points, by.apply(area.center())));
+                holds
+                    || points.windows(2).any(|pair| {
+                        let (a, b) = (node.to_board.apply(pair[0]), node.to_board.apply(pair[1]));
+                        line_touches(a, b, area)
+                    })
+            }
             _ => box_touches(&node.to_board, &node.bounds, area),
         };
         if is_touched {

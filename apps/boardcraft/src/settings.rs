@@ -58,6 +58,8 @@ pub struct Settings {
     pub note_color: Color,
     pub line_color: Color,
     pub line_width: f64,
+    /// What new shapes are filled with.
+    pub fill_color: Option<Color>,
     pub link_previews: bool,
     /// Underline words that are not known, while a note is written.
     pub spelling: bool,
@@ -188,6 +190,7 @@ impl Default for Settings {
             note_color: Color([52, 52, 52, 255]),
             line_color: Color([235, 87, 87, 255]),
             line_width: 4.0,
+            fill_color: None,
             link_previews: true,
             spelling: true,
             corrects_slips: true,
@@ -296,6 +299,7 @@ impl Settings {
         read!(note_color, Color::from_json);
         read!(line_color, Color::from_json);
         read!(line_width, between(0.5, 100.0));
+        read!(fill_color, |value: &Value| Some(Color::from_json(value)));
         read!(link_previews, Value::as_bool);
         read!(spelling, Value::as_bool);
         read!(corrects_slips, Value::as_bool);
@@ -371,6 +375,7 @@ impl Settings {
             "note_color": self.note_color.to_json(),
             "line_color": self.line_color.to_json(),
             "line_width": self.line_width,
+            "fill_color": self.fill_color.map(Color::to_json),
             "link_previews": self.link_previews,
             "spelling": self.spelling,
             "corrects_slips": self.corrects_slips,
@@ -494,7 +499,7 @@ impl Settings {
                 take!(grid, snap_to_grid, grid_dots, grid_size);
                 [self.canvas, self.grid_color] = self.usual_board();
             }
-            Tab::Elements => take!(note_color, line_color, gap, pin_points),
+            Tab::Elements => take!(note_color, line_color, fill_color, gap, pin_points),
             Tab::Language => take!(language, languages, spelling, corrects_slips),
             Tab::Mouse => take!(wheel_pulls, wheel_speed),
             Tab::Touch => take!(
@@ -576,6 +581,7 @@ mod tests {
             interface_size: Some(1.25),
             wheel_pulls: false,
             line_width: 7.5,
+            fill_color: Some(Color([1, 2, 3, 200])),
             update_looks: Some(false),
             update_looked: 1_798_000_000,
             side_width: 300.5,

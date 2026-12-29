@@ -186,6 +186,9 @@
 	Select (Esc)	選取 (Esc)
 	Draw lines and shapes	繪製線條和圖形
 	Stamps	圖章
+	No Fill	無填滿
+	Fill colour	填滿顏色
+	Outline colour	外框顏色
 	Line colour	線條顏色
 	Question	疑問
 	Seen	已看
@@ -199,7 +202,6 @@
 	Drag the corners.	拖曳四個角。
 	Cancel	取消
 	Caption colour	說明文字顏色
-	Outline colour	外框顏色
 	Group colour	群組顏色
 	Note colour	便條顏色
 	Text colour	文字顏色

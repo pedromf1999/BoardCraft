@@ -186,6 +186,9 @@
 	Select (Esc)	선택 (Esc)
 	Draw lines and shapes	선과 도형 그리기
 	Stamps	도장
+	No Fill	채우기 없음
+	Fill colour	채우기 색
+	Outline colour	윤곽선 색
 	Line colour	선 색
 	Question	질문
 	Seen	확인함
@@ -199,7 +202,6 @@
 	Drag the corners.	모서리를 끄세요.
 	Cancel	취소
 	Caption colour	설명 색
-	Outline colour	윤곽선 색
 	Group colour	그룹 색
 	Note colour	메모 색
 	Text colour	글자 색

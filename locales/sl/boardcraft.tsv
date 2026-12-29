@@ -186,6 +186,9 @@
 	Select (Esc)	Izberi (Esc)
 	Draw lines and shapes	Riši črte in oblike
 	Stamps	Žigi
+	No Fill	Brez polnila
+	Fill colour	Barva polnila
+	Outline colour	Barva obrisa
 	Line colour	Barva črte
 	Question	Vprašanje
 	Seen	Videno
@@ -199,7 +202,6 @@
 	Drag the corners.	Povlecite vogale.
 	Cancel	Prekliči
 	Caption colour	Barva napisa
-	Outline colour	Barva obrisa
 	Group colour	Barva skupine
 	Note colour	Barva opombe
 	Text colour	Barva besedila

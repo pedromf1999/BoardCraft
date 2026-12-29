@@ -34,6 +34,11 @@ impl Drawing {
         self == Self::Sketch
     }
 
+    /// Closed, so it can be filled.
+    pub fn is_shape(self) -> bool {
+        !self.is_by_hand() && !self.has_ends()
+    }
+
     /// Bends by itself, and has a handle at each end.
     pub fn is_curve(self) -> bool {
         matches!(self, Self::Curve | Self::CurvedArrow)
@@ -224,6 +229,9 @@ impl App {
         item.scale = pixel;
         item.set("kind", Some(kind.into()));
         item.set("color", Some(self.settings.line_color.to_json()));
+        if let Some(fill) = self.settings.fill_color.filter(|_| drawing.is_shape()) {
+            item.set("fill", Some(fill.to_json()));
+        }
         let width = self.settings.line_width * self.touch.thickness(&self.settings);
         item.set("width", Some(width.into()));
         ops::set_points(&mut item, &own);

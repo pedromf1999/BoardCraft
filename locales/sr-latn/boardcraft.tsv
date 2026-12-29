@@ -186,6 +186,9 @@
 	Select (Esc)	Izaberi (Esc)
 	Draw lines and shapes	Crtaj linije i oblike
 	Stamps	Pečati
+	No Fill	Bez ispune
+	Fill colour	Boja ispune
+	Outline colour	Boja obrisa
 	Line colour	Boja linije
 	Question	Pitanje
 	Seen	Viđeno
@@ -199,7 +202,6 @@
 	Drag the corners.	Prevucite uglove.
 	Cancel	Otkaži
 	Caption colour	Boja opisa
-	Outline colour	Boja obrisa
 	Group colour	Boja grupe
 	Note colour	Boja beleške
 	Text colour	Boja teksta

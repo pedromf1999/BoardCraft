@@ -186,6 +186,9 @@
 	Select (Esc)	Sélectionner (Esc)
 	Draw lines and shapes	Dessiner des lignes et des formes
 	Stamps	Tampons
+	No Fill	Sans remplissage
+	Fill colour	Couleur de remplissage
+	Outline colour	Couleur du contour
 	Line colour	Couleur de la ligne
 	Question	Question
 	Seen	Vu
@@ -199,7 +202,6 @@
 	Drag the corners.	Faites glisser les coins.
 	Cancel	Annuler
 	Caption colour	Couleur de la légende
-	Outline colour	Couleur du contour
 	Group colour	Couleur du groupe
 	Note colour	Couleur de la note
 	Text colour	Couleur du texte

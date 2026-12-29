@@ -186,6 +186,9 @@
 	Select (Esc)	Auswählen (Esc)
 	Draw lines and shapes	Linien und Formen zeichnen
 	Stamps	Stempel
+	No Fill	Keine Füllung
+	Fill colour	Füllfarbe
+	Outline colour	Konturfarbe
 	Line colour	Linienfarbe
 	Question	Frage
 	Seen	Gesehen
@@ -199,7 +202,6 @@
 	Drag the corners.	Ziehe an den Ecken.
 	Cancel	Abbrechen
 	Caption colour	Farbe der Beschriftung
-	Outline colour	Konturfarbe
 	Group colour	Gruppenfarbe
 	Note colour	Notizfarbe
 	Text colour	Textfarbe

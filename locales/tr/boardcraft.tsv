@@ -186,6 +186,9 @@
 	Select (Esc)	Seç (Esc)
 	Draw lines and shapes	Çizgi ve şekil çiz
 	Stamps	Damgalar
+	No Fill	Dolgu yok
+	Fill colour	Dolgu rengi
+	Outline colour	Çerçeve rengi
 	Line colour	Çizgi rengi
 	Question	Soru
 	Seen	Görüldü
@@ -199,7 +202,6 @@
 	Drag the corners.	Köşeleri sürükle.
 	Cancel	İptal
 	Caption colour	Açıklama rengi
-	Outline colour	Çerçeve rengi
 	Group colour	Grup rengi
 	Note colour	Not rengi
 	Text colour	Metin rengi

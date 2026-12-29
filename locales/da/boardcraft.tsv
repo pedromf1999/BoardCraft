@@ -186,6 +186,9 @@
 	Select (Esc)	Markér (Esc)
 	Draw lines and shapes	Tegn linjer og former
 	Stamps	Stempler
+	No Fill	Ingen fyld
+	Fill colour	Fyldfarve
+	Outline colour	Omridsfarve
 	Line colour	Linjefarve
 	Question	Spørgsmål
 	Seen	Set
@@ -199,7 +202,6 @@
 	Drag the corners.	Træk i hjørnerne.
 	Cancel	Annullér
 	Caption colour	Billedtekstens farve
-	Outline colour	Omridsfarve
 	Group colour	Gruppefarve
 	Note colour	Notefarve
 	Text colour	Tekstfarve

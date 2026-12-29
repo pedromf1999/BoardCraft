@@ -186,6 +186,9 @@
 	Select (Esc)	Vali (Esc)
 	Draw lines and shapes	Joonista jooni ja kujundeid
 	Stamps	Templid
+	No Fill	Täiteta
+	Fill colour	Täitevärv
+	Outline colour	Kontuuri värv
 	Line colour	Joone värv
 	Question	Küsimus
 	Seen	Nähtud
@@ -199,7 +202,6 @@
 	Drag the corners.	Lohista nurki.
 	Cancel	Loobu
 	Caption colour	Pildiallkirja värv
-	Outline colour	Kontuuri värv
 	Group colour	Rühma värv
 	Note colour	Märkme värv
 	Text colour	Teksti värv

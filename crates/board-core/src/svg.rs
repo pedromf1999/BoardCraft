@@ -142,8 +142,14 @@ impl Svg {
                 points,
                 width,
                 color,
+                fill,
                 has_arrow,
-            } => self.stroke(points, *width, *color, *has_arrow),
+            } => {
+                if let Some(fill) = fill {
+                    self.polygon(points, *fill);
+                }
+                self.stroke(points, *width, *color, *has_arrow);
+            }
             Look::Stamp { kind, words } => self.stamp(kind, words.as_ref()),
             Look::Unknown { shape, words } => {
                 self.rounded(&Rounded {

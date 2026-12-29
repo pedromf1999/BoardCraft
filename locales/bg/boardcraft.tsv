@@ -186,6 +186,9 @@
 	Select (Esc)	Избиране (Esc)
 	Draw lines and shapes	Рисуване на линии и фигури
 	Stamps	Печати
+	No Fill	Без запълване
+	Fill colour	Цвят на запълване
+	Outline colour	Цвят на контура
 	Line colour	Цвят на линията
 	Question	Въпрос
 	Seen	Видяно
@@ -199,7 +202,6 @@
 	Drag the corners.	Плъзнете ъглите.
 	Cancel	Отказ
 	Caption colour	Цвят на надписа
-	Outline colour	Цвят на контура
 	Group colour	Цвят на групата
 	Note colour	Цвят на бележката
 	Text colour	Цвят на текста

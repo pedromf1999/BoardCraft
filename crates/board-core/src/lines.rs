@@ -507,6 +507,7 @@ pub(crate) fn fastened(scene: &Scene, node: &Node, item: &Item) -> Option<(Look,
         points,
         width: *width,
         color: *color,
+        fill: None,
         has_arrow: *has_arrow,
     };
     Some((look, bounds))

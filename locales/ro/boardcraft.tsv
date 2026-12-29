@@ -186,6 +186,9 @@
 	Select (Esc)	Selectează (Esc)
 	Draw lines and shapes	Desenează linii și forme
 	Stamps	Ștampile
+	No Fill	Fără umplere
+	Fill colour	Culoare de umplere
+	Outline colour	Culoarea conturului
 	Line colour	Culoarea liniei
 	Question	Întrebare
 	Seen	Văzut
@@ -199,7 +202,6 @@
 	Drag the corners.	Trage de colțuri.
 	Cancel	Anulare
 	Caption colour	Culoarea descrierii
-	Outline colour	Culoarea conturului
 	Group colour	Culoarea grupului
 	Note colour	Culoarea notei
 	Text colour	Culoarea textului

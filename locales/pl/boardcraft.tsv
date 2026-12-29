@@ -186,6 +186,9 @@
 	Select (Esc)	Zaznaczanie (Esc)
 	Draw lines and shapes	Rysuj linie i kształty
 	Stamps	Stemple
+	No Fill	Bez wypełnienia
+	Fill colour	Kolor wypełnienia
+	Outline colour	Kolor konturu
 	Line colour	Kolor linii
 	Question	Pytanie
 	Seen	Widziane
@@ -199,7 +202,6 @@
 	Drag the corners.	Przeciągnij rogi.
 	Cancel	Anuluj
 	Caption colour	Kolor podpisu
-	Outline colour	Kolor konturu
 	Group colour	Kolor grupy
 	Note colour	Kolor notatki
 	Text colour	Kolor tekstu

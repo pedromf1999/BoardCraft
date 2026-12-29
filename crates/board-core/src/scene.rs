@@ -92,6 +92,8 @@ pub enum Look {
         points: Vec<Point>,
         width: f64,
         color: Color,
+        /// Of a closed shape.
+        fill: Option<Color>,
         has_arrow: bool,
     },
     Stamp {
@@ -963,10 +965,12 @@ fn stroke(item: &Item) -> Option<(Look, Rect)> {
     let head = if has_arrow { ARROW_HALF } else { 0.5 };
     let bounds = Rect::around(points.iter().copied())?.grown(width * head);
     let color = item.color("color").unwrap_or(Color::WHITE);
+    let fill = item.color("fill").filter(|_| is_shape(item));
     let look = Look::Stroke {
         points,
         width,
         color,
+        fill,
         has_arrow,
     };
     Some((look, bounds))
@@ -975,6 +979,39 @@ fn stroke(item: &Item) -> Option<(Look, Rect)> {
 /// Half the width of an arrow's head, in widths of its line, and its length.
 pub const ARROW_HALF: f64 = 2.2;
 pub const ARROW_LENGTH: f64 = 5.0;
+
+/// Whether a drawing is a shape that can be filled: a closed line without
+/// hollows, such as a circle or a triangle.
+pub fn is_shape(item: &Item) -> bool {
+    if item.kind != "draw" || item.text("kind") != "line" || item.data.contains_key("ends") {
+        return false;
+    }
+    let Some(points) = points_of(item).filter(|points| points.len() >= 4) else {
+        return false;
+    };
+    let corners = &points[1..];
+    let Some(size) = Rect::around(points.iter().copied()) else {
+        return false;
+    };
+    let reach = 1e-6 * size.width().max(size.height());
+    let by = |a: Point, b: Point| Point::new(b.x - a.x, b.y - a.y);
+    let gap = by(points[0], points[points.len() - 1]);
+    if gap.x.hypot(gap.y) > reach {
+        return false;
+    }
+    // Every corner turns the same way, once around in all.
+    let count = corners.len();
+    let turns: Vec<f64> = (0..count)
+        .map(|at| {
+            let [a, b, c] = [0, 1, 2].map(|more| corners[(at + more) % count]);
+            let (to, on) = (by(a, b), by(b, c));
+            (to.x * on.y - to.y * on.x).atan2(to.x * on.x + to.y * on.y)
+        })
+        .collect();
+    let around = turns.iter().sum::<f64>().abs();
+    let is_even = turns.iter().all(|turn| *turn >= -1e-9) || turns.iter().all(|turn| *turn <= 1e-9);
+    is_even && (around - std::f64::consts::TAU).abs() < 1e-3
+}
 
 /// The points a drawing goes through.
 pub fn points_of(item: &Item) -> Option<Vec<Point>> {

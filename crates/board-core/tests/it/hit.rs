@@ -1,3 +1,4 @@
+use board_core::board::Color;
 use board_core::edit::Editor;
 use board_core::geom::{Point, Rect};
 use board_core::hit::{self, Hit, Part};
@@ -396,4 +397,69 @@ fn a_version_without_handles_sees_nearly_the_same_curve() {
             .fold(f64::INFINITY, f64::min);
         assert!(near < 0.03 * size, "{near} of {size}");
     }
+}
+
+#[test]
+fn a_filled_shape_is_caught_inside_and_an_empty_one_at_its_edge() {
+    let mut editor = Editor::new(sample());
+    let shape = [(0.0, 0.0), (200.0, 0.0), (100.0, 160.0), (0.0, 0.0)];
+    let shape = shape.map(|(x, y)| Point::new(x, y));
+    let mut id = 0;
+    editor.change("Draw", |edit| {
+        let mut item = ops::new_item("draw");
+        item.position = Point::new(9000.0, 9000.0);
+        item.set("kind", Some("line".into()));
+        ops::set_points(&mut item, &shape);
+        id = edit.add(item);
+    });
+    let (middle, outside) = (Point::new(9100.0, 9050.0), Point::new(9010.0, 9150.0));
+    let within = Rect::new(9095.0, 9045.0, 9105.0, 9055.0);
+    let found =
+        |editor: &Editor, at| hit::hit(editor.board(), &scene(editor), at, 1.0).map(|hit| hit.id);
+    assert_eq!(found(&editor, middle), None);
+    assert_eq!(found(&editor, Point::new(9100.0, 9000.0)), Some(id));
+    let touched = |editor: &Editor| hit::touched(editor.board(), &scene(editor), &within, 1.0);
+    assert!(touched(&editor).is_empty());
+
+    editor.change("Fill", |edit| {
+        edit.update(id, |item| {
+            item.set("fill", Some(json!([10, 20, 30, 255])));
+        });
+    });
+    assert_eq!(found(&editor, middle), Some(id));
+    assert_eq!(found(&editor, outside), None);
+    assert_eq!(touched(&editor), [id]);
+    let svg = board_core::svg::write(&scene(&editor), Color::BLACK);
+    assert!(svg.contains("#0a141e") || svg.contains("rgb(10,20,30)"));
+}
+
+#[test]
+fn only_closed_shapes_without_hollows_can_be_filled() {
+    let is_shape = |points: &[(f64, f64)]| {
+        let mut item = ops::new_item("draw");
+        item.set("kind", Some("line".into()));
+        let points: Vec<Point> = points.iter().map(|(x, y)| Point::new(*x, *y)).collect();
+        ops::set_points(&mut item, &points);
+        board_core::scene::is_shape(&item)
+    };
+    let square = [(0.0, 0.0), (9.0, 0.0), (9.0, 9.0), (0.0, 9.0), (0.0, 0.0)];
+    assert!(is_shape(&square));
+    assert!(is_shape(&square.map(|(x, y)| (-x, y))));
+    assert!(!is_shape(&square[..4]));
+    assert!(!is_shape(&[(0.0, 0.0), (9.0, 0.0), (0.0, 0.0), (0.0, 0.0)]));
+    // A bow tie, and an arrow head with a notch.
+    assert!(!is_shape(&[
+        (0.0, 0.0),
+        (9.0, 9.0),
+        (9.0, 0.0),
+        (0.0, 9.0),
+        (0.0, 0.0)
+    ]));
+    assert!(!is_shape(&[
+        (0.0, 0.0),
+        (9.0, 5.0),
+        (0.0, 9.0),
+        (3.0, 5.0),
+        (0.0, 0.0)
+    ]));
 }

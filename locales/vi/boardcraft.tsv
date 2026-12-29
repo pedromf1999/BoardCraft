@@ -186,6 +186,9 @@
 	Select (Esc)	Chọn (Esc)
 	Draw lines and shapes	Vẽ đường và hình
 	Stamps	Con dấu
+	No Fill	Không tô màu
+	Fill colour	Màu tô
+	Outline colour	Màu viền
 	Line colour	Màu đường
 	Question	Câu hỏi
 	Seen	Đã xem
@@ -199,7 +202,6 @@
 	Drag the corners.	Kéo các góc.
 	Cancel	Hủy
 	Caption colour	Màu chú thích
-	Outline colour	Màu viền
 	Group colour	Màu nhóm
 	Note colour	Màu ghi chú
 	Text colour	Màu chữ

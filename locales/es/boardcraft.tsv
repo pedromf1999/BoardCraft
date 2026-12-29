@@ -186,6 +186,9 @@
 	Select (Esc)	Seleccionar (Esc)
 	Draw lines and shapes	Dibujar líneas y formas
 	Stamps	Sellos
+	No Fill	Sin relleno
+	Fill colour	Color de relleno
+	Outline colour	Color del contorno
 	Line colour	Color de la línea
 	Question	Pregunta
 	Seen	Visto
@@ -199,7 +202,6 @@
 	Drag the corners.	Arrastra las esquinas.
 	Cancel	Cancelar
 	Caption colour	Color de la descripción
-	Outline colour	Color del contorno
 	Group colour	Color del grupo
 	Note colour	Color de la nota
 	Text colour	Color del texto

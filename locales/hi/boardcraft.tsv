@@ -186,6 +186,9 @@
 	Select (Esc)	चुनें (Esc)
 	Draw lines and shapes	रेखाएँ और आकृतियाँ बनाएँ
 	Stamps	मुहरें
+	No Fill	कोई भराव नहीं
+	Fill colour	भराव का रंग
+	Outline colour	रूपरेखा का रंग
 	Line colour	रेखा का रंग
 	Question	प्रश्न
 	Seen	देखा
@@ -199,7 +202,6 @@
 	Drag the corners.	कोने खींचें।
 	Cancel	रद्द करें
 	Caption colour	विवरण का रंग
-	Outline colour	रूपरेखा का रंग
 	Group colour	समूह का रंग
 	Note colour	नोट का रंग
 	Text colour	पाठ का रंग

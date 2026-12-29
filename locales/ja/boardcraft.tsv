@@ -186,6 +186,9 @@
 	Select (Esc)	選択 (Esc)
 	Draw lines and shapes	線と図形を描く
 	Stamps	スタンプ
+	No Fill	塗りつぶしなし
+	Fill colour	塗りつぶしの色
+	Outline colour	輪郭の色
 	Line colour	線の色
 	Question	質問
 	Seen	確認済み
@@ -199,7 +202,6 @@
 	Drag the corners.	角をドラッグしてください。
 	Cancel	キャンセル
 	Caption colour	説明文の色
-	Outline colour	輪郭の色
 	Group colour	グループの色
 	Note colour	メモの色
 	Text colour	文字の色

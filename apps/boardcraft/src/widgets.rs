@@ -180,6 +180,9 @@ pub fn color_button(
             );
             if let Some(now) = now {
                 ui.painter().rect_filled(bar, 1.5, color32(now));
+            } else if icon == Icon::FillColor {
+                let edge = Stroke::new(1.0, theme::faint());
+                ui.painter().rect_stroke(bar, 1.5, edge, StrokeKind::Inside);
             }
             response
         }

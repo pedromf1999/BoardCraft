@@ -234,6 +234,14 @@ quando os elementos mudam de sítio.
 cada ponta. A pega que arrastares fica como a puseste. Para voltar a ser
 automática, leva-a até à ponta da linha.
 
+## Formas com cor de fundo
+
+O círculo, o quadrado, o triângulo, o pentágono e o hexágono podem ter duas
+cores: uma de **fundo** e outra de **contorno**. Os dois botões estão na barra do
+desenho, para as formas novas, e na barra que aparece ao escolheres uma forma.
+**Sem fundo** volta a deixá-la vazia. Uma forma com fundo também se agarra por
+dentro.
+
 ## Listas de tarefas
 
 Ao passar com o rato por uma tarefa, aparecem **seis pontos** antes do

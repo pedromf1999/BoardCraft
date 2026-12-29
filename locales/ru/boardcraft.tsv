@@ -186,6 +186,9 @@
 	Select (Esc)	Выбор (Esc)
 	Draw lines and shapes	Рисовать линии и фигуры
 	Stamps	Штампы
+	No Fill	Без заливки
+	Fill colour	Цвет заливки
+	Outline colour	Цвет контура
 	Line colour	Цвет линии
 	Question	Вопрос
 	Seen	Просмотрено
@@ -199,7 +202,6 @@
 	Drag the corners.	Тяните за углы.
 	Cancel	Отмена
 	Caption colour	Цвет подписи
-	Outline colour	Цвет контура
 	Group colour	Цвет группы
 	Note colour	Цвет заметки
 	Text colour	Цвет текста

@@ -186,6 +186,9 @@
 	Select (Esc)	Kijelölés (Esc)
 	Draw lines and shapes	Vonalak és alakzatok rajzolása
 	Stamps	Bélyegzők
+	No Fill	Nincs kitöltés
+	Fill colour	Kitöltőszín
+	Outline colour	Körvonal színe
 	Line colour	Vonal színe
 	Question	Kérdés
 	Seen	Láttam
@@ -199,7 +202,6 @@
 	Drag the corners.	Húzd a sarkokat.
 	Cancel	Mégse
 	Caption colour	Felirat színe
-	Outline colour	Körvonal színe
 	Group colour	Csoport színe
 	Note colour	Jegyzet színe
 	Text colour	Szöveg színe

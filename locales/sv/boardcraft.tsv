@@ -186,6 +186,9 @@
 	Select (Esc)	Markera (Esc)
 	Draw lines and shapes	Rita linjer och former
 	Stamps	Stämplar
+	No Fill	Ingen fyllning
+	Fill colour	Fyllningsfärg
+	Outline colour	Konturfärg
 	Line colour	Linjefärg
 	Question	Fråga
 	Seen	Sett
@@ -199,7 +202,6 @@
 	Drag the corners.	Dra i hörnen.
 	Cancel	Avbryt
 	Caption colour	Bildtextens färg
-	Outline colour	Konturfärg
 	Group colour	Gruppfärg
 	Note colour	Anteckningens färg
 	Text colour	Textfärg

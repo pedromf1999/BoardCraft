@@ -186,6 +186,9 @@
 	Select (Esc)	Seleziona (Esc)
 	Draw lines and shapes	Disegna linee e forme
 	Stamps	Timbri
+	No Fill	Nessun riempimento
+	Fill colour	Colore di riempimento
+	Outline colour	Colore del contorno
 	Line colour	Colore della linea
 	Question	Domanda
 	Seen	Visto
@@ -199,7 +202,6 @@
 	Drag the corners.	Trascina gli angoli.
 	Cancel	Annulla
 	Caption colour	Colore della didascalia
-	Outline colour	Colore del contorno
 	Group colour	Colore del gruppo
 	Note colour	Colore della nota
 	Text colour	Colore del testo

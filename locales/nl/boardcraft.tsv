@@ -186,6 +186,9 @@
 	Select (Esc)	Selecteren (Esc)
 	Draw lines and shapes	Lijnen en vormen tekenen
 	Stamps	Stempels
+	No Fill	Geen vulling
+	Fill colour	Vulkleur
+	Outline colour	Omtrekkleur
 	Line colour	Lijnkleur
 	Question	Vraag
 	Seen	Gezien
@@ -199,7 +202,6 @@
 	Drag the corners.	Sleep de hoeken.
 	Cancel	Annuleren
 	Caption colour	Kleur van het bijschrift
-	Outline colour	Omtrekkleur
 	Group colour	Groepskleur
 	Note colour	Notitiekleur
 	Text colour	Tekstkleur

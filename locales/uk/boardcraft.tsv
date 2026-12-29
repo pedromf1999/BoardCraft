@@ -186,6 +186,9 @@
 	Select (Esc)	Вибір (Esc)
 	Draw lines and shapes	Малювати лінії та фігури
 	Stamps	Штампи
+	No Fill	Без заливки
+	Fill colour	Колір заливки
+	Outline colour	Колір контуру
 	Line colour	Колір лінії
 	Question	Питання
 	Seen	Переглянуто
@@ -199,7 +202,6 @@
 	Drag the corners.	Тягніть за кути.
 	Cancel	Скасувати
 	Caption colour	Колір підпису
-	Outline colour	Колір контуру
 	Group colour	Колір групи
 	Note colour	Колір нотатки
 	Text colour	Колір тексту

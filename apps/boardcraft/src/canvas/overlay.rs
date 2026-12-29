@@ -139,6 +139,7 @@ impl App {
                 lines::way(scene, &points, ends, false)
             };
             let has_arrow = drawing.has_arrow() && points.len() > 1;
+            let fill = self.settings.fill_color.filter(|_| drawing.is_shape());
             let line = (
                 self.settings.line_width * self.touch.thickness(&self.settings) * sight.pixel(),
                 self.settings.line_color,
@@ -146,7 +147,7 @@ impl App {
             let to_screen = sight.camera.to_screen(&Transform::IDENTITY);
             self.doc
                 .painter
-                .paint_line(painter, &points, line, has_arrow, &to_screen);
+                .paint_line(painter, &points, line, fill, has_arrow, &to_screen);
         }
         for end in self.ends_to_show(scene, sight, response) {
             paint_points_of(painter, scene, end, sight);

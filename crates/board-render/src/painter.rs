@@ -100,10 +100,14 @@ impl BoardPainter {
         painter: &Painter,
         points: &[Point],
         (width, color): (f64, Color),
+        fill: Option<Color>,
         has_arrow: bool,
         to_screen: &Transform,
     ) {
         self.with_canvas(painter, |canvas, _| {
+            if let Some(fill) = fill {
+                canvas.polygon(points.iter().copied(), color32(fill), to_screen);
+            }
             if has_arrow {
                 canvas.arrow(points, width, color, to_screen);
             } else {
@@ -262,8 +266,12 @@ impl Canvas<'_> {
                 points,
                 width,
                 color,
+                fill,
                 has_arrow,
             } => {
+                if let Some(fill) = fill {
+                    self.polygon(points.iter().copied(), color32(*fill), to_screen);
+                }
                 if *has_arrow {
                     self.arrow(points, *width, *color, to_screen);
                 } else {
