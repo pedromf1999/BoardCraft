@@ -146,12 +146,15 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	复制此画板上的所有文字并粘贴到 AI 中。图片不包含在内。
 	Copy Board Text	复制画板文字
 	Copied. Paste it in the AI.	已复制。请粘贴到 AI 中。
+	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	AI 应用处理的是已保存的文件。请在提问前保存，并在它更改内容后在此重新加载画板。它读取的内容会发送给该 AI，就像你在那里写的一切。
 	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	AI 应用读取的是已保存的文件，因此请先保存。它无法更改画板。它读取的内容会发送给该 AI，就像您在那里写的任何内容一样。
 	Choose…	选择…
 	No folder chosen	未选择文件夹
 	All boards in this folder, and in the folders inside it.	此文件夹及其子文件夹中的所有画板。
 	The board that is open is not in this folder.	当前打开的画板不在此文件夹中。
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	缺少 BoardCraft 中与 AI 通信的部分。请重新安装 BoardCraft。
+	Let the AI change the boards too	也允许 AI 更改画板
+	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	它可以添加笔记、任务、分组和箭头，更改文字并移动内容。它不能删除任何内容。在此之前，画板的副本会保存在旁边的 {folder} 文件夹中。
 	Other AI apps with MCP	其他支持 MCP 的 AI 应用
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	将此内容粘贴到 AI 应用设置中标有 MCP 的位置。然后完全关闭该应用并重新打开。
 	Copy Settings	复制设置
@@ -161,6 +164,7 @@
 	Remove	删除
 	Add	添加
 	Update	更新
+	Reads and changes {folder}	读取并更改 {folder}
 	Reads {folder}	读取 {folder}
 	Now close {app} completely and open it again.	现在请完全关闭 {app}，然后重新打开。
 	Before each change, a copy of the settings of the app is kept beside them.	每次更改前，都会在应用设置旁保留一份副本。

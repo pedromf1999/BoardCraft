@@ -146,12 +146,15 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	이 보드에 적힌 모든 내용을 복사해 AI에 붙여넣으세요. 그림은 포함되지 않습니다.
 	Copy Board Text	보드 텍스트 복사
 	Copied. Paste it in the AI.	복사했습니다. AI에 붙여넣으세요.
+	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	AI 앱은 저장된 파일로 작업합니다. 요청하기 전에 저장하고, 앱이 무언가를 변경한 뒤에는 여기서 보드를 다시 불러오세요. 읽은 내용은 거기에 쓰는 모든 것처럼 그 AI로 전송됩니다.
 	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	AI 앱은 저장된 파일을 읽으므로 먼저 저장하세요. 보드를 변경할 수는 없습니다. 읽은 내용은 거기에 쓰는 글과 마찬가지로 그 AI로 전송됩니다.
 	Choose…	선택…
 	No folder chosen	선택한 폴더 없음
 	All boards in this folder, and in the folders inside it.	이 폴더와 하위 폴더의 모든 보드.
 	The board that is open is not in this folder.	열려 있는 보드가 이 폴더에 없습니다.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	AI와 통신하는 BoardCraft 구성 요소가 없습니다. BoardCraft를 다시 설치하세요.
+	Let the AI change the boards too	AI가 보드를 변경하는 것도 허용
+	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	메모, 작업, 그룹, 화살표를 추가하고 글자를 바꾸고 항목을 옮길 수 있습니다. 아무것도 삭제할 수 없습니다. 그 전에 보드의 사본이 보드 옆의 {folder} 폴더에 보관됩니다.
 	Other AI apps with MCP	MCP를 지원하는 다른 AI 앱
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	AI 앱 설정에서 MCP라고 적힌 곳에 붙여넣으세요. 그런 다음 앱을 완전히 닫고 다시 여세요.
 	Copy Settings	설정 복사
@@ -161,6 +164,7 @@
 	Remove	제거
 	Add	추가
 	Update	업데이트
+	Reads and changes {folder}	{folder} 읽기 및 변경
 	Reads {folder}	{folder} 읽는 중
 	Now close {app} completely and open it again.	이제 {app}을(를) 완전히 닫고 다시 여세요.
 	Before each change, a copy of the settings of the app is kept beside them.	변경하기 전마다 앱 설정의 사본이 설정 옆에 보관됩니다.

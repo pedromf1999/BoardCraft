@@ -11,7 +11,8 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{Map, Value, json};
 
-use super::{NAME, arguments};
+pub use super::Connection;
+use super::{ALLOW_EDITING, NAME, arguments};
 
 /// A larger file than this is not somebody's settings.
 const LARGEST: u64 = 64 << 20;
@@ -82,13 +83,6 @@ pub struct AiApp {
     pub name: &'static str,
     file: PathBuf,
     shape: Shape,
-}
-
-/// What an app was told about us.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Connection {
-    pub program: PathBuf,
-    pub folder: PathBuf,
 }
 
 #[derive(Debug)]
@@ -325,7 +319,11 @@ fn ours(program: &str, words: &[&str]) -> Option<Connection> {
         .iter()
         .position(|word| *word == "--automation-read-root")?;
     let folder = PathBuf::from(words.get(at + 1)?);
-    is_ours.then_some(Connection { program, folder })
+    is_ours.then_some(Connection {
+        program,
+        folder,
+        can_edit: words.contains(&ALLOW_EDITING),
+    })
 }
 
 fn parse(text: &str) -> Result<Map<String, Value>, Problem> {
@@ -369,7 +367,7 @@ fn put_json(text: &str, list: &str, to: &Connection) -> Result<String, Problem> 
     });
     // What the person added to it, such as being switched off, stays.
     entry["command"] = to.program.to_string_lossy().into();
-    entry["args"] = arguments(&to.folder.to_string_lossy()).as_slice().into();
+    entry["args"] = arguments(to).into();
     Ok(write_json(root))
 }
 
@@ -445,7 +443,7 @@ fn has_ours_as_value(text: &str) -> bool {
 fn put_toml(text: &str, to: &Connection) -> Result<String, Problem> {
     let command = json!(to.program.to_string_lossy());
     let command = format!("command = {command}");
-    let args = json!(arguments(&to.folder.to_string_lossy()));
+    let args = json!(arguments(to));
     let args = format!("args = {args}");
     let lines: Vec<&str> = text.split_inclusive('\n').collect();
     if let Some(at) = our_table(&lines) {

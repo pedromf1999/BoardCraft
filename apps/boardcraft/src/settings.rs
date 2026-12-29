@@ -215,23 +215,7 @@ impl Default for Settings {
     }
 }
 
-/// Where the settings are kept: the usual folder of each system.
-pub fn folder() -> Option<PathBuf> {
-    if let Some(folder) = std::env::var_os("BOARDCRAFT_SETTINGS") {
-        return Some(PathBuf::from(folder));
-    }
-    let home = || std::env::var_os("HOME").map(PathBuf::from);
-    let base = if cfg!(windows) {
-        std::env::var_os("APPDATA").map(PathBuf::from)
-    } else if cfg!(target_os = "macos") {
-        home().map(|home| home.join("Library/Application Support"))
-    } else {
-        std::env::var_os("XDG_CONFIG_HOME")
-            .map(PathBuf::from)
-            .or_else(|| home().map(|home| home.join(".config")))
-    };
-    base.map(|base| base.join("BoardCraft"))
-}
+pub use board_core::unsaved::settings_folder as folder;
 
 impl Settings {
     pub fn load() -> Self {

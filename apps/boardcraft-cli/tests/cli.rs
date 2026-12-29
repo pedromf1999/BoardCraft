@@ -4,6 +4,7 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output, Stdio};
 
+use board_core::unsaved::Sign;
 use serde_json::{Value, json};
 
 const PROGRAM: &str = env!("CARGO_BIN_EXE_boardcraft-cli");
@@ -24,6 +25,7 @@ fn run(folder: &Path, words: &[&str]) -> Output {
         .current_dir(folder)
         // Never the AI apps of whoever runs the tests.
         .env("BOARDCRAFT_AI_HOME", folder.join("home"))
+        .env("BOARDCRAFT_SETTINGS", folder.join("settings"))
         .args(words)
         .output()
         .unwrap()
@@ -176,6 +178,7 @@ fn ask(root: &Path, requests: &[Value]) -> Vec<Value> {
 fn ask_with(words: &[&str], folder: &Path, requests: &[Value]) -> Vec<Value> {
     let mut server = Command::new(PROGRAM)
         .current_dir(folder)
+        .env("BOARDCRAFT_SETTINGS", folder.join("settings"))
         .arg("mcp")
         .args(words)
         .stdin(Stdio::piped())
@@ -403,6 +406,134 @@ fn an_agent_makes_no_files_outside_its_folder() {
     );
     assert_eq!(answers[0]["result"]["isError"], true);
     assert!(!folder.join("Sample pictures").exists());
+}
+
+/// An agent that may change boards.
+fn ask_editor(folder: &Path, requests: &[Value]) -> Vec<Value> {
+    let words = [
+        "--automation-read-root",
+        ".",
+        "--automation-write-root",
+        ".",
+        "--allow-editing",
+    ];
+    ask_with(&words, folder, requests)
+}
+
+fn edit(board: &str, changes: Value) -> Value {
+    call("edit_board", json!({ "board": board, "changes": changes }))
+}
+
+fn copies(folder: &Path) -> Vec<PathBuf> {
+    let Ok(files) = std::fs::read_dir(folder.join("BoardCraft backups")) else {
+        return Vec::new();
+    };
+    files.map(|file| file.unwrap().path()).collect()
+}
+
+#[test]
+fn an_agent_changes_a_board_and_keeps_a_copy_of_it() {
+    let folder = folder("edit");
+    let before = std::fs::read(folder.join("Sample.blk")).unwrap();
+    let add =
+        |title: &str| json!([{ "do": "add_note", "title": title, "text": "[ ] by the agent" }]);
+    let answers = ask_editor(
+        &folder,
+        &[
+            json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/list" }),
+            edit("Sample", add("First new")),
+            edit("Sample", add("Second new")),
+            call("list_boards", json!({})),
+            call("read_board", json!({ "board": "Sample" })),
+        ],
+    );
+    let has = |at: usize, words: &str| answers[at].to_string().contains(words);
+    assert!(has(0, "edit_board"));
+    assert!(
+        has(1, "Changed and saved") && has(1, "First new"),
+        "{}",
+        answers[1]
+    );
+    assert!(has(4, "First new") && has(4, "Second new") && has(4, "[ ] by the agent"));
+    // One copy for both changes, of how it was, and it is no board of theirs.
+    let kept = copies(&folder);
+    assert_eq!(kept.len(), 1);
+    assert_eq!(std::fs::read(&kept[0]).unwrap(), before);
+    assert!(!has(3, "before AI"));
+    assert_eq!(said(&folder, &["list", "Sample.blk"]).lines().count(), 19);
+}
+
+#[test]
+fn an_agent_changes_nothing_without_leave_or_when_one_change_is_wrong() {
+    let folder = folder("edit-not");
+    let before = std::fs::read(folder.join("Sample.blk")).unwrap();
+    let good = json!({ "do": "add_note", "title": "New" });
+    let bad = json!({ "do": "set_title", "id": 9999, "title": "New" });
+    let list = json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/list" });
+    let answers = ask(&folder, &[list, edit("Sample", json!([good]))]);
+    assert!(!answers[0].to_string().contains("edit_board"));
+    assert!(answers[1].to_string().contains("cannot change boards"));
+    let answers = ask_editor(&folder, &[edit("Sample", json!([good, bad]))]);
+    assert_eq!(answers[0]["result"]["isError"], true);
+    assert!(
+        answers[0]
+            .to_string()
+            .contains("change 2: there is no element")
+    );
+    // What a window has not saved yet is not to be lost.
+    let sign = Sign::put_in(&folder.join("settings"), &folder.join("Sample.blk")).unwrap();
+    let answers = ask_editor(&folder, &[edit("Sample", json!([good]))]);
+    assert!(
+        answers[0].to_string().contains("not saved"),
+        "{}",
+        answers[0]
+    );
+    assert_eq!(std::fs::read(folder.join("Sample.blk")).unwrap(), before);
+    assert!(copies(&folder).is_empty());
+    drop(sign);
+    let answers = ask_editor(&folder, &[edit("Sample", json!([good]))]);
+    assert!(answers[0].to_string().contains("Changed and saved"));
+}
+
+#[test]
+fn an_agent_changes_no_board_outside_its_folder() {
+    let folder = folder("edit-outside");
+    let before = std::fs::read(folder.join("Sample.blk")).unwrap();
+    std::fs::create_dir_all(folder.join("elsewhere")).unwrap();
+    let words = [
+        "--automation-read-root",
+        ".",
+        "--automation-write-root",
+        "elsewhere",
+        "--allow-editing",
+    ];
+    let add = json!([{ "do": "add_note", "title": "New" }]);
+    let answers = ask_with(&words, &folder, &[edit("Sample", add)]);
+    assert!(answers[0].to_string().contains("may not be changed"));
+    assert_eq!(std::fs::read(folder.join("Sample.blk")).unwrap(), before);
+}
+
+#[test]
+fn only_the_last_copies_are_kept() {
+    let folder = folder("edit-many");
+    let add = || edit("Sample", json!([{ "do": "add_note", "title": "New" }]));
+    for _ in 0..7 {
+        // Each time an agent of its own, which knows nothing of the others.
+        ask_editor(&folder, &[add()]);
+    }
+    assert_eq!(copies(&folder).len(), 5);
+}
+
+#[test]
+fn a_list_of_changes_is_made_from_the_command_line() {
+    let folder = folder("change");
+    std::fs::write(
+        folder.join("changes.json"),
+        r#"[{"do": "add_note", "title": "Written"}]"#,
+    )
+    .unwrap();
+    assert!(said(&folder, &["change", "Sample.blk", "changes.json"]).contains("Written"));
+    assert!(said(&folder, &["read", "Sample.blk"]).contains("Written"));
 }
 
 #[test]

@@ -1,17 +1,22 @@
 //! Lets an AI agent read the boards in one folder: the Model Context
 //! Protocol, one JSON message on each line of standard input and output.
 //!
-//! It changes no board. Files outside the folders it was given are refused,
-//! also when a link inside a folder leads to them.
+//! It changes no board unless it was started with leave to. Files outside the
+//! folders it was given are refused, also when a link inside a folder leads
+//! to them.
 
+mod editing;
 mod pictures;
 
+use std::cell::RefCell;
+use std::collections::HashMap;
 use std::io::{BufRead, Write};
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
-use board_core::blk::is_named_board;
+use board_core::blk::{FileState, is_named_board};
 use board_core::board::Board;
+use board_core::connect::{ALLOW_EDITING, KEPT};
 use board_core::{APP_NAME, VERSION, tell};
 use serde_json::{Value, json};
 
@@ -26,7 +31,7 @@ const MOST_BOARDS: usize = 200;
 
 const INSTRUCTIONS: &str = "Reads the user's project boards: notes, titles, captions, task \
 lists, tables and pictures, with the page, group and date of each, and which of them arrows and \
-lines connect. It cannot change them. \
+lines connect. \
 Start with board_overview, the map of a board. For questions about why something was done, \
 read the whole board: the answer may not use the words of the question. board_timeline has \
 what was made and edited, day by day; elements without a date often are in a group that has \
@@ -42,12 +47,15 @@ struct Server {
     root: PathBuf,
     /// The only one where files are made, in the same way.
     write_root: PathBuf,
+    can_edit: bool,
+    /// The boards that were changed here, as they were saved then.
+    changed: RefCell<HashMap<PathBuf, FileState>>,
 }
 
 pub fn run(words: &[String]) -> Done {
     const READ: &str = "--automation-read-root";
     const WRITE: &str = "--automation-write-root";
-    let words = Words::read(words, &[READ, WRITE])?;
+    let words = Words::read(words, &[READ, WRITE, ALLOW_EDITING])?;
     let folder = |name: &str| -> Result<PathBuf, Failure> {
         let folder = words.named(name);
         let folder = folder.ok_or_else(|| usage(format!("mcp does not start without {name}")))?;
@@ -62,6 +70,8 @@ pub fn run(words: &[String]) -> Done {
     let server = Server {
         root: folder(READ)?,
         write_root: folder(WRITE)?,
+        can_edit: words.named(ALLOW_EDITING).is_some(),
+        changed: RefCell::default(),
     };
     let mut out = std::io::stdout().lock();
     for line in std::io::stdin().lock().lines() {
@@ -105,11 +115,11 @@ impl Server {
                     "protocolVersion": version.unwrap_or(PROTOCOL),
                     "capabilities": { "tools": {} },
                     "serverInfo": { "name": APP_NAME, "version": VERSION },
-                    "instructions": INSTRUCTIONS,
+                    "instructions": self.instructions(),
                 })
             }
             "ping" => json!({}),
-            "tools/list" => json!({ "tools": tools() }),
+            "tools/list" => json!({ "tools": self.tools() }),
             "tools/call" => {
                 let name = params.get("name").and_then(Value::as_str).unwrap_or("");
                 let arguments = params.get("arguments").unwrap_or(&nothing);
@@ -162,6 +172,7 @@ impl Server {
                 let timeline = timeline_between(&board, text("from"), text("to"))?;
                 Ok(format!("{name}\n\n{timeline}"))
             }
+            "edit_board" => self.edit(arguments),
             other => Err(usage(format!("there is no tool \"{other}\""))),
         }
     }
@@ -178,6 +189,10 @@ impl Server {
                     continue;
                 };
                 let path = entry.path();
+                if entry.file_name() == KEPT {
+                    // Copies of how boards were.
+                    continue;
+                }
                 if kind.is_dir() && depth > 0 {
                     look(&path, depth - 1, found);
                 } else if kind.is_file() && is_named_board(&path) {

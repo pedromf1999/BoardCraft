@@ -1,19 +1,19 @@
 //! The commands that work on one board.
 
-use std::io::Write;
+use std::io::{Read as _, Write};
 use std::path::{Path, PathBuf};
 
-use board_core::blk::{self, SaveOptions};
+use board_core::blk::{self, FileState, SaveOptions};
 use board_core::board::{Board, Color, Item, Page};
-use board_core::connect::{self, apps};
+use board_core::connect::{self, Connection, apps};
 use board_core::edit::Editor;
 use board_core::geom::{Point, Rect};
 use board_core::links::{self, Link};
 use board_core::scene::Scene;
 use board_core::text::{Look, Text};
-use board_core::{ops, picture, svg, tell};
+use board_core::{changes, ops, picture, svg, tell, unsaved};
 use board_render::{FontMeasure, install_fonts};
-use serde_json::json;
+use serde_json::{Value, json};
 
 /// The colours of a new board, as in the window.
 const CANVAS: Color = Color([38, 38, 38, 255]);
@@ -58,6 +58,10 @@ impl Words {
             } else if word.starts_with("--") {
                 if !names.contains(&word.as_str()) {
                     return Err(usage(format!("unknown option {word}")));
+                }
+                if word == connect::ALLOW_EDITING {
+                    read.named.push((word.clone(), String::new()));
+                    continue;
                 }
                 let value = words.next();
                 let value = value.ok_or_else(|| usage(format!("{word} needs a value")))?;
@@ -118,24 +122,42 @@ pub fn run(command: &str, words: &[String]) -> Done {
         "export-pictures" => export_pictures(&read(&["--page"])?),
         "add-note" => add_note(&read(&["--title", "--page", "--at"])?),
         "add-picture" => add_pictures(&read(&["--page", "--at"])?),
+        "change" => {
+            let words = read(&[])?;
+            let [board, file] = words.plain(["BOARD", "CHANGES.json"])?;
+            let mut text = String::new();
+            if file == "-" {
+                std::io::stdin().read_to_string(&mut text).map_err(work)?;
+            } else {
+                text = std::fs::read_to_string(file)
+                    .map_err(|error| work(format!("{file}: {error}")))?;
+            }
+            let wanted: Vec<Value> = serde_json::from_str(&text)
+                .map_err(|error| usage(format!("the changes are not a JSON list: {error}")))?;
+            let done = change(Path::new(board), &wanted, |_| Ok(()))?.1;
+            say(&(done.join("\n") + "\n"))
+        }
         "convert" => convert(&read(&[])?),
         "connect" => {
-            let words = read(&["--app"])?;
+            let words = read(&["--app", connect::ALLOW_EDITING])?;
             let [folder] = words.plain(["FOLDER"])?.map(PathBuf::from);
             if !folder.is_dir() {
                 return Err(work(format!("there is no folder {}", folder.display())));
             }
             let program = connect::ready().map_err(work)?;
             let folder = std::path::absolute(folder).map_err(work)?;
+            let to = Connection {
+                program,
+                folder,
+                can_edit: words.named(connect::ALLOW_EDITING).is_some(),
+            };
             if let Some(name) = words.named("--app") {
-                return ai_app(name)?
-                    .connect(&apps::Connection { program, folder })
-                    .map_err(work);
+                return ai_app(name)?.connect(&to).map_err(work);
             }
             say(&format!(
                 "{}\n\nOr as a command:\n{}\n",
-                connect::settings(&program, &folder),
-                connect::command(&program, &folder)
+                connect::settings(&to),
+                connect::command(&to)
             ))
         }
         "ai-apps" => {
@@ -411,6 +433,52 @@ fn add_pictures(words: &Words) -> Done {
     add(Path::new(board), words, pictures)
 }
 
+/// Whoever has the board open would have to choose between their work and
+/// this.
+fn is_free(path: &Path) -> Done {
+    if blk::has_ending(path, "bee") {
+        return Err(work("a board of BeeRef is not changed: convert it first"));
+    }
+    if unsaved::is_unsaved(path) {
+        return Err(work(
+            "the board is open in BoardCraft with changes that are not saved. It has to be \
+             saved there first (Ctrl+S)",
+        ));
+    }
+    Ok(())
+}
+
+/// Makes the changes that are asked for and saves the board, or leaves it
+/// as it is. `before` is called with nothing changed yet. Says what was
+/// done.
+pub fn change(
+    path: &Path,
+    wanted: &[Value],
+    before: impl FnOnce(&FileState) -> Done,
+) -> Result<(FileState, Vec<String>), Failure> {
+    is_free(path)?;
+    let unreadable = || work("the file of the board cannot be read");
+    // The state first: a save in between shows as a change.
+    let state = FileState::read(path).ok_or_else(unreadable)?;
+    let board = open(path)?;
+    let made = with_measure(|measure| changes::make(board, wanted, measure));
+    let (board, done) = made.map_err(|problem| work(format!("Nothing was changed: {problem}")))?;
+    before(&state)?;
+    is_free(path)?;
+    let now = FileState::read(path).ok_or_else(unreadable)?;
+    if !now.is_same_save(&state) {
+        return Err(work(
+            "Nothing was changed: the board was saved by someone else just now. Read it again",
+        ));
+    }
+    let options = SaveOptions {
+        source: Some(path.to_owned()),
+        ..SaveOptions::default()
+    };
+    let state = blk::save(path, &board, &options).map_err(work)?;
+    Ok((state, done))
+}
+
 /// Puts new elements on a board and saves it.
 fn add(path: &Path, words: &Words, items: Vec<Item>) -> Done {
     let at = words.named("--at").map(|at| {
@@ -421,6 +489,7 @@ fn add(path: &Path, words: &Words, items: Vec<Item>) -> Done {
         numbers.ok_or_else(|| usage("--at needs X,Y"))
     });
     let at = at.transpose()?;
+    is_free(path)?;
     let board = open(path)?;
     let page = page(&board, words)?.id;
     let mut editor = Editor::new(board);

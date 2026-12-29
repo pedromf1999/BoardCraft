@@ -146,12 +146,15 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Skopiuj wszystko, co jest napisane na tej tablicy, i wklej do AI. Obrazy nie są dołączane.
 	Copy Board Text	Kopiuj tekst tablicy
 	Copied. Paste it in the AI.	Skopiowano. Wklej do AI.
+	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	Aplikacja AI pracuje na zapisanym pliku. Zapisz przed zadaniem pytania i wczytaj tablicę tutaj ponownie, gdy coś zmieni. To, co czyta, trafia do tej AI, jak wszystko, co tam piszesz.
 	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Aplikacja AI czyta zapisany plik, więc najpierw zapisz. Nie może zmienić tablicy. To, co przeczyta, trafia do tej AI, tak jak wszystko, co tam piszesz.
 	Choose…	Wybierz…
 	No folder chosen	Nie wybrano folderu
 	All boards in this folder, and in the folders inside it.	Wszystkie tablice w tym folderze i jego podfolderach.
 	The board that is open is not in this folder.	Otwartej tablicy nie ma w tym folderze.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Brakuje części BoardCraft, z którą rozmawia AI. Zainstaluj BoardCraft ponownie.
+	Let the AI change the boards too	Pozwól AI także zmieniać tablice
+	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Może dodawać notatki, zadania, grupy i strzałki, zmieniać słowa i przesuwać elementy. Nie może niczego usunąć. Wcześniej obok tablicy zapisywana jest jej kopia, w folderze {folder}.
 	Other AI apps with MCP	Inne aplikacje AI z MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Wklej to w ustawieniach aplikacji AI, tam gdzie jest MCP. Potem całkowicie zamknij aplikację i otwórz ją ponownie.
 	Copy Settings	Kopiuj ustawienia
@@ -161,6 +164,7 @@
 	Remove	Usuń
 	Add	Dodaj
 	Update	Zaktualizuj
+	Reads and changes {folder}	Czyta i zmienia {folder}
 	Reads {folder}	Czyta {folder}
 	Now close {app} completely and open it again.	Teraz całkowicie zamknij {app} i otwórz ponownie.
 	Before each change, a copy of the settings of the app is kept beside them.	Przed każdą zmianą obok ustawień aplikacji zostaje ich kopia.

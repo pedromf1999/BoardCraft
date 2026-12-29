@@ -146,12 +146,15 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Copia tudo o que está escrito neste quadro e cola-o na IA. As imagens não vão.
 	Copy Board Text	Copiar texto do quadro
 	Copied. Paste it in the AI.	Copiado. Cola-o na IA.
+	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	Uma app de IA trabalha no ficheiro gravado. Grava antes de pedires, e carrega em Recarregar aqui depois de ela alterar alguma coisa. O que ela lê vai para essa IA, como tudo o que lá escreves.
 	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Uma app de IA lê o ficheiro gravado, por isso grava primeiro. Não pode mudar um quadro. O que lê vai para essa IA, como tudo o que lá escreves.
 	Choose…	Escolher…
 	No folder chosen	Nenhuma pasta escolhida
 	All boards in this folder, and in the folders inside it.	Todos os quadros desta pasta e das pastas dentro dela.
 	The board that is open is not in this folder.	O quadro aberto não está nesta pasta.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Falta a parte do BoardCraft com que a IA fala. Instala o BoardCraft outra vez.
+	Let the AI change the boards too	Deixar a IA alterar também os quadros
+	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Pode juntar notas, tarefas, grupos e setas, mudar palavras e mover coisas. Não pode apagar nada. Antes disso, fica uma cópia do quadro ao lado dele, na pasta {folder}.
 	Other AI apps with MCP	Outras apps de IA com MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Cola isto nas definições da app de IA, onde diz MCP. Depois fecha a app por completo e abre-a de novo.
 	Copy Settings	Copiar definições
@@ -161,6 +164,7 @@
 	Remove	Remover
 	Add	Adicionar
 	Update	Atualizar
+	Reads and changes {folder}	Lê e altera {folder}
 	Reads {folder}	Lê {folder}
 	Now close {app} completely and open it again.	Agora fecha {app} por completo e volta a abrir.
 	Before each change, a copy of the settings of the app is kept beside them.	Antes de cada mudança, guarda-se uma cópia das definições da app ao lado delas.

@@ -23,32 +23,50 @@ pub const PROGRAM: &str = if cfg!(windows) {
     "boardcraft-cli"
 };
 
-fn arguments(folder: &str) -> [&str; 5] {
-    [
+/// The folder beside a board with copies of how it was before an AI app
+/// changed it.
+pub const KEPT: &str = "BoardCraft backups";
+
+/// Without this word the program changes no board.
+pub const ALLOW_EDITING: &str = "--allow-editing";
+
+/// What an app is told about us.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Connection {
+    pub program: PathBuf,
+    pub folder: PathBuf,
+    /// Whether it may also change the boards.
+    pub can_edit: bool,
+}
+
+fn arguments(to: &Connection) -> Vec<String> {
+    let folder = to.folder.to_string_lossy();
+    let mut words = vec![
         "mcp",
         "--automation-read-root",
-        folder,
+        &folder,
         "--automation-write-root",
-        folder,
-    ]
+        &folder,
+    ];
+    words.extend(to.can_edit.then_some(ALLOW_EDITING));
+    words.into_iter().map(str::to_owned).collect()
 }
 
 /// The connection in the shape that most apps keep in a settings file.
-pub fn settings(program: &Path, folder: &Path) -> String {
-    let (program, folder) = (program.to_string_lossy(), folder.to_string_lossy());
-    let entry = json!({ "command": program, "args": arguments(&folder) });
+pub fn settings(to: &Connection) -> String {
+    let entry = json!({ "command": to.program.to_string_lossy(), "args": arguments(to) });
     format!("{:#}", json!({ "mcpServers": { NAME: entry } }))
 }
 
 /// The connection as one command, for the apps that ask for that.
-pub fn command(program: &Path, folder: &Path) -> String {
-    let (program, folder) = (program.to_string_lossy(), folder.to_string_lossy());
-    let words = std::iter::once(program.as_ref()).chain(arguments(&folder));
+pub fn command(to: &Connection) -> String {
+    let program = to.program.to_string_lossy().into_owned();
+    let words = std::iter::once(program).chain(arguments(to));
     let quoted = words.map(|word| {
         if word.contains(char::is_whitespace) {
             format!("\"{word}\"")
         } else {
-            word.to_owned()
+            word
         }
     });
     quoted.collect::<Vec<_>>().join(" ")

@@ -146,12 +146,15 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	このボードに書かれているすべてをコピーして AI に貼り付けます。画像は含まれません。
 	Copy Board Text	ボードのテキストをコピー
 	Copied. Paste it in the AI.	コピーしました。AI に貼り付けてください。
+	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	AI アプリは保存されたファイルを扱います。頼む前に保存し、変更された後はここでボードを再読み込みしてください。読み取った内容は、そこに書くものと同じようにその AI に送られます。
 	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	AI アプリは保存済みのファイルを読むので、先に保存してください。ボードを変更することはできません。読み取った内容は、そこに書く文章と同じようにその AI に送られます。
 	Choose…	選ぶ…
 	No folder chosen	フォルダーが選ばれていません
 	All boards in this folder, and in the folders inside it.	このフォルダーとその中のフォルダーにあるすべてのボード。
 	The board that is open is not in this folder.	開いているボードはこのフォルダーにありません。
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	AI とやり取りする BoardCraft の部品がありません。BoardCraft をもう一度インストールしてください。
+	Let the AI change the boards too	AI によるボードの変更も許可する
+	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	メモ、タスク、グループ、矢印の追加、文字の変更、移動ができます。削除は一切できません。変更の前に、ボードのコピーがその隣の {folder} フォルダーに残されます。
 	Other AI apps with MCP	MCP対応のほかのAIアプリ
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	これを AI アプリの設定の MCP の欄に貼り付けてください。その後、アプリを完全に終了して開き直してください。
 	Copy Settings	設定をコピー
@@ -161,6 +164,7 @@
 	Remove	削除
 	Add	追加
 	Update	更新
+	Reads and changes {folder}	{folder} を読み取り、変更します
 	Reads {folder}	{folder} を読み取ります
 	Now close {app} completely and open it again.	{app} を完全に閉じてから、もう一度開いてください。
 	Before each change, a copy of the settings of the app is kept beside them.	変更の前に毎回、アプリの設定のコピーが同じ場所に保存されます。

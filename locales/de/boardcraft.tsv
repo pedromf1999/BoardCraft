@@ -146,12 +146,15 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Kopiere alles, was auf diesem Board steht, und füge es in die KI ein. Die Bilder gehen nicht mit.
 	Copy Board Text	Text des Boards kopieren
 	Copied. Paste it in the AI.	Kopiert. Füge es in die KI ein.
+	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	Eine KI-App arbeitet mit der gespeicherten Datei. Speichern Sie vor der Anfrage und laden Sie das Board hier neu, wenn sie etwas geändert hat. Was sie liest, geht an diese KI, wie alles, was Sie dort schreiben.
 	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Eine KI-App liest die gespeicherte Datei, also speichere zuerst. Sie kann kein Board ändern. Was sie liest, geht an diese KI, wie alles, was du dort schreibst.
 	Choose…	Auswählen…
 	No folder chosen	Kein Ordner gewählt
 	All boards in this folder, and in the folders inside it.	Alle Boards in diesem Ordner und seinen Unterordnern.
 	The board that is open is not in this folder.	Das geöffnete Board liegt nicht in diesem Ordner.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Der Teil von BoardCraft, mit dem die KI spricht, fehlt. Installiere BoardCraft neu.
+	Let the AI change the boards too	Die KI darf die Boards auch ändern
+	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Sie kann Notizen, Aufgaben, Gruppen und Pfeile hinzufügen, Wörter ändern und Dinge verschieben. Löschen kann sie nichts. Vorher wird daneben eine Kopie des Boards aufbewahrt, im Ordner {folder}.
 	Other AI apps with MCP	Andere KI-Apps mit MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Füge dies in den Einstellungen der KI-App ein, wo MCP steht. Schließe die App dann ganz und öffne sie wieder.
 	Copy Settings	Einstellungen kopieren
@@ -161,6 +164,7 @@
 	Remove	Entfernen
 	Add	Hinzufügen
 	Update	Aktualisieren
+	Reads and changes {folder}	Liest und ändert {folder}
 	Reads {folder}	Liest {folder}
 	Now close {app} completely and open it again.	Jetzt {app} vollständig schließen und wieder öffnen.
 	Before each change, a copy of the settings of the app is kept beside them.	Vor jeder Änderung wird neben den Einstellungen der App eine Kopie davon aufbewahrt.

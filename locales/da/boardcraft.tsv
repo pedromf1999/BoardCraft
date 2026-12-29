@@ -146,12 +146,15 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Kopiér alt, hvad der står på denne tavle, og indsæt det i AI’en. Billederne kommer ikke med.
 	Copy Board Text	Kopiér tavlens tekst
 	Copied. Paste it in the AI.	Kopieret. Indsæt det i AI’en.
+	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	En AI-app arbejder på den gemte fil. Gem, før du spørger, og genindlæs tavlen her, når den har ændret noget. Det, den læser, går til den AI, ligesom alt hvad du skriver der.
 	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	En AI-app læser den gemte fil, så gem først. Den kan ikke ændre en tavle. Det, den læser, går til den AI ligesom alt andet, du skriver der.
 	Choose…	Vælg…
 	No folder chosen	Ingen mappe valgt
 	All boards in this folder, and in the folders inside it.	Alle tavler i denne mappe og i mapperne i den.
 	The board that is open is not in this folder.	Den åbne tavle er ikke i denne mappe.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Den del af BoardCraft, som AI’en taler med, mangler. Installer BoardCraft igen.
+	Let the AI change the boards too	Lad AI’en også ændre tavlerne
+	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Den kan tilføje noter, opgaver, grupper og pile, ændre ord og flytte ting. Den kan ikke slette noget. Forinden gemmes en kopi af tavlen ved siden af den, i mappen {folder}.
 	Other AI apps with MCP	Andre AI-apps med MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Indsæt dette i AI-appens indstillinger, hvor der står MCP. Luk derefter appen helt, og åbn den igen.
 	Copy Settings	Kopiér indstillinger
@@ -161,6 +164,7 @@
 	Remove	Fjern
 	Add	Tilføj
 	Update	Opdater
+	Reads and changes {folder}	Læser og ændrer {folder}
 	Reads {folder}	Læser {folder}
 	Now close {app} completely and open it again.	Luk nu {app} helt, og åbn den igen.
 	Before each change, a copy of the settings of the app is kept beside them.	Før hver ændring gemmes en kopi af appens indstillinger ved siden af dem.

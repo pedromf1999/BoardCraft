@@ -146,12 +146,15 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Kopirajte vse, kar piše na tej tabli, in prilepite v AI. Slike niso vključene.
 	Copy Board Text	Kopiraj besedilo table
 	Copied. Paste it in the AI.	Kopirano. Prilepite v AI.
+	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	Aplikacija UI dela s shranjeno datoteko. Shranite, preden vprašate, in tukaj znova naložite tablo, ko nekaj spremeni. Kar prebere, gre tej UI, tako kot vse, kar tam napišete.
 	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Aplikacija AI bere shranjeno datoteko, zato najprej shranite. Table ne more spremeniti. Kar prebere, gre k tej AI, tako kot vse, kar tam napišete.
 	Choose…	Izberi…
 	No folder chosen	Mapa ni izbrana
 	All boards in this folder, and in the folders inside it.	Vse table v tej mapi in v mapah v njej.
 	The board that is open is not in this folder.	Odprte table ni v tej mapi.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Manjka del BoardCrafta, s katerim govori AI. Znova namestite BoardCraft.
+	Let the AI change the boards too	Dovoli UI tudi spreminjanje tabel
+	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Lahko dodaja opombe, opravila, skupine in puščice, spreminja besede in premika stvari. Ničesar ne more izbrisati. Pred tem se kopija table shrani ob njej, v mapo {folder}.
 	Other AI apps with MCP	Druge aplikacije z UI in MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Prilepite to v nastavitve aplikacije AI, kjer piše MCP. Nato aplikacijo povsem zaprite in znova odprite.
 	Copy Settings	Kopiraj nastavitve
@@ -161,6 +164,7 @@
 	Remove	Odstrani
 	Add	Dodaj
 	Update	Posodobi
+	Reads and changes {folder}	Bere in spreminja {folder}
 	Reads {folder}	Bere {folder}
 	Now close {app} completely and open it again.	Zdaj povsem zaprite {app} in znova odprite.
 	Before each change, a copy of the settings of the app is kept beside them.	Pred vsako spremembo se poleg nastavitev aplikacije shrani njihova kopija.

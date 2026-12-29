@@ -348,7 +348,7 @@ boardcraft-cli convert quadro.blk
 O último faz um `quadro.bcraft` ao lado, ou o contrário se lhe deres um
 `.bcraft`. Nunca escreve por cima de um ficheiro que já exista.
 
-Os comandos que mudam um quadro (`add-note`, `add-picture`, `compact`)
+Os comandos que mudam um quadro (`add-note`, `add-picture`, `change`, `compact`)
 pedem que ele esteja fechado em todas as janelas.
 
 ## Perguntar a uma IA
@@ -368,7 +368,8 @@ O **Add** só junta a ligação às definições da app: o resto fica igual, e a
 versão original fica guardada ao lado, num ficheiro que acaba em
 `.before-boardcraft`. As mudanças seguintes guardam a versão anterior noutro,
 que acaba em `.before-boardcraft-2`. **Remove** tira a ligação. **Update**
-aparece quando a app está a ler outra pasta, e muda-a para a que escolheste.
+aparece quando a app está a ler outra pasta, ou quando mudaste a autorização
+para alterar os quadros, e passa-a para o que escolheste.
 
 **Outras apps com MCP.** Se a tua não estiver na lista, carrega em **Copy
 Settings** e cola nas definições dela, onde diz MCP. Se a app pedir antes um
@@ -386,16 +387,43 @@ O que uma app ligada por MCP consegue ver:
 - **Tudo o que está escrito:** notas, títulos, descrições, tarefas, tabelas.
 - **O registo de datas:** o que foi feito e editado, dia a dia, com a hora.
   Os elementos antigos não têm data própria, mas os grupos têm.
+- **As ligações:** o que cada seta e cada linha une. Só são certas as que estão
+  presas aos elementos. Numa seta solta, a IA recebe um palpite, pelo que está
+  mais perto, e sabe que é um palpite.
 - **As imagens**, para as descrever ou ler o que está nelas. Vê até 8 de cada
-  vez, recortadas como no quadro, sem o que foi desenhado por cima.
+  vez, recortadas como no quadro, sem o que foi desenhado por cima. Também se
+  pode aproximar de uma zona, com a resolução original. Mesmo assim pode
+  enganar-se em cotas e letra pequena.
 
-Só lê, e só dentro da pasta escolhida. Lê o ficheiro gravado, por isso grava
-primeiro. O que lê vai para essa IA, como o que lá escreves.
+**Apresentações.** Pede à app uma apresentação sobre o quadro. O BoardCraft
+dá-lhe os textos, as ligações e as imagens, que ficam numa pasta ao lado do
+quadro. Quem faz a apresentação é a app, se souber criar ficheiros.
+
+**Deixar a IA alterar os quadros.** Vem desligado. Marca **Let the AI change
+the boards too**, carrega em **Add** ou **Update** ao lado da app, e volta a
+abri-la. A IA passa a poder:
+
+- juntar notas, tarefas, grupos e setas;
+- mudar títulos e palavras, juntar texto e concluir tarefas;
+- mover e arrumar elementos, sem os pôr por cima de outros.
+
+Não pode apagar elementos, nem mexer no que está num grupo trancado. Antes da
+primeira alteração, fica uma cópia do quadro na pasta **BoardCraft backups**,
+ao lado dele; guardam-se as 5 últimas. Para voltar atrás, abre a cópia:
+**Ctrl+Z** não desfaz o que a IA fez.
+
+A IA trabalha no ficheiro gravado, e não na janela. Se o quadro tiver
+alterações por gravar, ela não lhe mexe e pede-te para gravares. Depois de ela
+o alterar, carrega em **Reload** no aviso que aparece no quadro.
+
+Tudo isto só dentro da pasta escolhida. O que a IA lê vai para a empresa dela,
+como o que lá escreves.
 
 Se colaste a ligação à mão numa app que não está na lista, apaga lá
 "boardcraft" para a desfazer. Pela linha de comandos, `boardcraft-cli ai-apps`
 mostra as apps encontradas, `connect PASTA --app NOME` liga uma,
 `disconnect NOME` desliga-a, e `connect PASTA` mostra o que colar nas outras.
+Com `--allow-editing` no fim, a app também pode alterar os quadros.
 
 No Windows, a app usa uma cópia do `boardcraft-cli.exe`, em
 `%LOCALAPPDATA%\BoardCraft`. Assim não precisa de estar fechada para o

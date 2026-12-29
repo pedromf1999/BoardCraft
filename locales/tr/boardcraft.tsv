@@ -146,12 +146,15 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Bu panoda yazan her şeyi kopyalayıp yapay zekâya yapıştırın. Resimler dahil değildir.
 	Copy Board Text	Pano Metnini Kopyala
 	Copied. Paste it in the AI.	Kopyalandı. Yapay zekâya yapıştırın.
+	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	Yapay zekâ uygulaması kayıtlı dosyayla çalışır. Sormadan önce kaydedin ve bir şey değiştirdikten sonra panoyu burada yeniden yükleyin. Okudukları, oraya yazdığınız her şey gibi o yapay zekâya gider.
 	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Yapay zekâ uygulaması kayıtlı dosyayı okur, bu yüzden önce kaydedin. Panoyu değiştiremez. Okudukları, orada yazdığınız her şey gibi o yapay zekâya gider.
 	Choose…	Seç…
 	No folder chosen	Klasör seçilmedi
 	All boards in this folder, and in the folders inside it.	Bu klasördeki ve içindeki klasörlerdeki tüm panolar.
 	The board that is open is not in this folder.	Açık olan pano bu klasörde değil.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Yapay zekânın konuştuğu BoardCraft parçası eksik. BoardCraft’ı yeniden yükleyin.
+	Let the AI change the boards too	Yapay zekâ panoları değiştirebilsin
+	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Not, görev, grup ve ok ekleyebilir, sözcükleri değiştirebilir ve öğeleri taşıyabilir. Hiçbir şeyi silemez. Bundan önce panonun bir kopyası yanında, {folder} klasöründe saklanır.
 	Other AI apps with MCP	MCP destekli diğer yapay zekâ uygulamaları
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Bunu yapay zekâ uygulamasının ayarlarında MCP yazan yere yapıştırın. Sonra uygulamayı tamamen kapatıp yeniden açın.
 	Copy Settings	Ayarları Kopyala
@@ -161,6 +164,7 @@
 	Remove	Kaldır
 	Add	Ekle
 	Update	Güncelle
+	Reads and changes {folder}	{folder} klasörünü okur ve değiştirir
 	Reads {folder}	Okuduğu klasör: {folder}
 	Now close {app} completely and open it again.	Şimdi {app} uygulamasını tamamen kapatıp yeniden açın.
 	Before each change, a copy of the settings of the app is kept beside them.	Her değişiklikten önce uygulama ayarlarının bir kopyası yanlarında saklanır.

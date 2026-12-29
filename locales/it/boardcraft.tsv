@@ -146,12 +146,15 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Copia tutto ciò che è scritto su questa lavagna e incollalo nell’IA. Le immagini non sono incluse.
 	Copy Board Text	Copia testo della lavagna
 	Copied. Paste it in the AI.	Copiato. Incollalo nell’IA.
+	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	Un'app di IA lavora sul file salvato. Salva prima di chiedere e premi Ricarica qui dopo che ha cambiato qualcosa. Ciò che legge va a quell'IA, come tutto ciò che vi scrivi.
 	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Un’app di IA legge il file salvato, quindi prima salva. Non può modificare una lavagna. Ciò che legge va a quell’IA, come tutto ciò che scrivi lì.
 	Choose…	Scegli…
 	No folder chosen	Nessuna cartella scelta
 	All boards in this folder, and in the folders inside it.	Tutte le lavagne in questa cartella e nelle cartelle al suo interno.
 	The board that is open is not in this folder.	La lavagna aperta non è in questa cartella.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Manca la parte di BoardCraft con cui parla l’IA. Installa di nuovo BoardCraft.
+	Let the AI change the boards too	Permetti all'IA di modificare anche le lavagne
+	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Può aggiungere note, attività, gruppi e frecce, cambiare parole e spostare elementi. Non può eliminare nulla. Prima viene conservata una copia della lavagna accanto a essa, nella cartella {folder}.
 	Other AI apps with MCP	Altre app di IA con MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Incolla questo nelle impostazioni dell’app di IA, dove c’è scritto MCP. Poi chiudi del tutto l’app e riaprila.
 	Copy Settings	Copia impostazioni
@@ -161,6 +164,7 @@
 	Remove	Rimuovi
 	Add	Aggiungi
 	Update	Aggiorna
+	Reads and changes {folder}	Legge e modifica {folder}
 	Reads {folder}	Legge {folder}
 	Now close {app} completely and open it again.	Ora chiudi del tutto {app} e riaprila.
 	Before each change, a copy of the settings of the app is kept beside them.	Prima di ogni modifica, una copia delle impostazioni dell'app viene conservata accanto a esse.

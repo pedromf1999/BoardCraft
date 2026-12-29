@@ -1,9 +1,12 @@
 //! The window: the open board and everything around it.
 
+use std::path::PathBuf;
+
 use board_core::board::{Board, Color};
 use board_core::geom::{Point, Rect};
 use board_core::ops::{self, Arrangement, Match};
 use board_core::text::ListKind;
+use board_core::unsaved::Sign;
 use board_render::{BoardPainter, install_fonts};
 use eframe::egui::{self, Event, Id, Key, Pos2, ViewportCommand};
 use eframe::egui_wgpu::RenderState;
@@ -73,6 +76,8 @@ pub struct App {
     pub links: crate::links::Links,
     pub spelling: crate::spelling::Spelling,
     pub watch: crate::files::Watch,
+    /// Tells AI apps that the board has changes that are not in its file.
+    pub unsaved: Option<(PathBuf, Option<Sign>)>,
     pub autosave: crate::files::Autosave,
     pub dropping: crate::dropped::Dropping,
     may_close: bool,
@@ -163,6 +168,7 @@ impl App {
             links: crate::links::Links::new(ctx),
             spelling: crate::spelling::Spelling::new(is_alone),
             watch: crate::files::Watch::default(),
+            unsaved: None,
             autosave: crate::files::Autosave::default(),
             dropping: crate::dropped::Dropping::default(),
             may_close: is_alone,
@@ -894,10 +900,7 @@ impl eframe::App for App {
         if !is_asked || self.may_close || self.measurement.is_some() {
             return;
         }
-        let may_have_changes = self.doc.editor.has_unsaved_changes()
-            || self.writing.is_some()
-            || self.naming.is_some();
-        if may_have_changes {
+        if self.may_have_changes() {
             self.is_closing = true;
             ctx.send_viewport_cmd(ViewportCommand::CancelClose);
             ctx.send_viewport_cmd(ViewportCommand::Minimized(false));
@@ -921,6 +924,7 @@ impl eframe::App for App {
         self.take_links(&ctx);
         self.keep_spelling(&ctx);
         self.watch_file(&ctx);
+        self.show_unsaved();
         self.take_dropped(&ctx);
 
         if ctx.input(|input| input.key_pressed(Key::Escape))

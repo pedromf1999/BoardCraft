@@ -17,6 +17,8 @@ const WIDTH: f32 = 440.0;
 #[derive(Default)]
 pub struct Assistant {
     pub is_open: bool,
+    /// Whether the apps that are connected now may change boards.
+    can_edit: bool,
     /// What was chosen here.
     folder: Option<PathBuf>,
     /// The AI apps on this computer and what they were told, as it was when
@@ -63,6 +65,12 @@ impl App {
         self.assistant.is_open = !self.assistant.is_open;
         self.assistant.changed = None;
         self.look_for_ai_apps();
+        let mut told = self
+            .assistant
+            .apps
+            .iter()
+            .filter_map(|(_, told)| told.as_ref());
+        self.assistant.can_edit = told.any(|told| told.can_edit);
     }
 
     fn look_for_ai_apps(&mut self) {
@@ -140,10 +148,18 @@ impl App {
         self.assistant_examples(ui);
         ui.add_space(6.0);
         ui.separator();
-        ui.label(faint(tl(
-            "An AI app reads the saved file, so save first. It cannot change a board. What it \
-             reads goes to that AI, like anything you write there.",
-        )));
+        ui.label(faint(if self.assistant.can_edit {
+            tl(
+                "An AI app works on the saved file. Save before you ask, and press Reload here \
+                 after it changed something. What it reads goes to that AI, like anything you \
+                 write there.",
+            )
+        } else {
+            tl(
+                "An AI app reads the saved file, so save first. It cannot change a board. What \
+                 it reads goes to that AI, like anything you write there.",
+            )
+        }));
     }
 
     fn assistant_connection(&mut self, ui: &mut Ui) {
@@ -192,11 +208,24 @@ impl App {
             return;
         };
         let folder = folder.unwrap_or_default();
+        ui.checkbox(
+            &mut self.assistant.can_edit,
+            tl("Let the AI change the boards too"),
+        );
+        if self.assistant.can_edit {
+            ui.label(faint(&fill(
+                "It can add notes, tasks, groups and arrows, change words and move things. It \
+                 cannot delete anything. Before that, a copy of the board is kept beside it, in \
+                 the folder {folder}.",
+                &[("folder", connect::KEPT)],
+            )));
+        }
+        let to = Connection {
+            program,
+            folder,
+            can_edit: self.assistant.can_edit,
+        };
         if !self.assistant.apps.is_empty() {
-            let to = Connection {
-                program: program.clone(),
-                folder: folder.clone(),
-            };
             self.assistant_apps(ui, &to);
             heading(ui, tl("Other AI apps with MCP"));
         }
@@ -205,13 +234,13 @@ impl App {
              completely and open it again.",
         ));
         ui.horizontal(|ui| {
-            let is_ready = !folder.as_os_str().is_empty();
+            let is_ready = !to.folder.as_os_str().is_empty();
             let settings =
                 egui::Button::new(tl("Copy Settings")).fill(theme::accent().gamma_multiply(0.6));
             let command = egui::Button::new(tl("Copy Command"));
             for (button, text) in [
-                (settings, connect::settings(&program, &folder)),
-                (command, connect::command(&program, &folder)),
+                (settings, connect::settings(&to)),
+                (command, connect::command(&to)),
             ] {
                 let button = button.min_size(vec2(120.0, 30.0));
                 let button = ui.add_enabled(is_ready, button).on_hover_text(&text);
@@ -272,7 +301,11 @@ impl App {
                     };
                     let name = now.folder.file_name().unwrap_or(now.folder.as_os_str());
                     let name = name.to_string_lossy();
-                    let words = fill("Reads {folder}", &[("folder", &name)]);
+                    let words = if now.can_edit {
+                        fill("Reads and changes {folder}", &[("folder", &name)])
+                    } else {
+                        fill("Reads {folder}", &[("folder", &name)])
+                    };
                     let label = egui::Label::new(faint(&words)).truncate();
                     ui.add(label)
                         .on_hover_text(now.folder.display().to_string());

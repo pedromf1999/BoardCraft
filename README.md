@@ -21,8 +21,8 @@ code of its own. It opens large boards quickly and stays smooth: a board of
 - **Mouse, pen, touch and 3D mouse.**
 - **30 languages.**
 - **Without the window:** `boardcraft-cli` reads, searches, converts and
-  exports boards, and lets AI assistants read them over MCP. They cannot
-  change a board.
+  exports boards, and lets AI assistants read them over MCP. They
+  change a board only when you switch that on.
 
 ## Install
 

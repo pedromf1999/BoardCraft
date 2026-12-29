@@ -146,12 +146,15 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Kopirajte sve što piše na ovoj ploči i zalijepite to u AI. Slike se ne prenose.
 	Copy Board Text	Kopiraj tekst ploče
 	Copied. Paste it in the AI.	Kopirano. Zalijepite u AI.
+	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	AI aplikacija radi sa sačuvanom datotekom. Sačuvajte prije nego što pitate i ovdje ponovo učitajte ploču kad nešto promijeni. Što pročita, ide toj AI, kao i sve što tamo napišete.
 	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	AI aplikacija čita sačuvanu datoteku, zato prvo sačuvajte. Ne može mijenjati ploču. Ono što pročita ide tom AI-ju, kao i sve što tamo pišete.
 	Choose…	Odaberi…
 	No folder chosen	Folder nije odabran
 	All boards in this folder, and in the folders inside it.	Sve ploče u ovom folderu i u folderima u njemu.
 	The board that is open is not in this folder.	Otvorena ploča nije u ovom folderu.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Nedostaje dio BoardCrafta s kojim AI razgovara. Ponovo instalirajte BoardCraft.
+	Let the AI change the boards too	Dozvoli AI-ju da i mijenja ploče
+	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Može dodavati bilješke, zadatke, grupe i strelice, mijenjati riječi i premještati stvari. Ne može ništa izbrisati. Prije toga se kopija ploče čuva pored nje, u folderu {folder}.
 	Other AI apps with MCP	Druge AI aplikacije s MCP-om
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Zalijepite ovo u postavke AI aplikacije, gdje piše MCP. Zatim potpuno zatvorite aplikaciju i ponovo je otvorite.
 	Copy Settings	Kopiraj postavke
@@ -161,6 +164,7 @@
 	Remove	Ukloni
 	Add	Dodaj
 	Update	Ažuriraj
+	Reads and changes {folder}	Čita i mijenja {folder}
 	Reads {folder}	Čita {folder}
 	Now close {app} completely and open it again.	Sada potpuno zatvorite {app} i ponovo je otvorite.
 	Before each change, a copy of the settings of the app is kept beside them.	Prije svake promjene, kopija postavki aplikacije čuva se pored njih.

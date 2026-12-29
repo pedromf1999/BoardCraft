@@ -146,12 +146,15 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Скопіюйте все, що написано на цій дошці, і вставте в ШІ. Зображення не копіюються.
 	Copy Board Text	Копіювати текст дошки
 	Copied. Paste it in the AI.	Скопійовано. Вставте в ШІ.
+	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	Застосунок зі ШІ працює зі збереженим файлом. Збережіть дошку перед запитом і перезавантажте її тут, коли щось зміниться. Те, що він читає, іде до цього ШІ, як і все, що ви там пишете.
 	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Застосунок ШІ читає збережений файл, тому спершу збережіть. Змінити дошку він не може. Прочитане надходить до цього ШІ, як і все, що ви там пишете.
 	Choose…	Вибрати…
 	No folder chosen	Папку не вибрано
 	All boards in this folder, and in the folders inside it.	Усі дошки в цій папці та вкладених папках.
 	The board that is open is not in this folder.	Відкритої дошки немає в цій папці.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Немає частини BoardCraft, з якою спілкується ШІ. Установіть BoardCraft знову.
+	Let the AI change the boards too	Дозволити ШІ також змінювати дошки
+	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Він може додавати нотатки, завдання, групи та стрілки, змінювати слова й переміщувати об’єкти. Видалити він нічого не може. Перед цим поруч із дошкою зберігається її копія, у папці {folder}.
 	Other AI apps with MCP	Інші застосунки зі ШІ та MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Вставте це в налаштування застосунку ШІ, де вказано MCP. Потім повністю закрийте застосунок і відкрийте його знову.
 	Copy Settings	Копіювати налаштування
@@ -161,6 +164,7 @@
 	Remove	Видалити
 	Add	Додати
 	Update	Оновити
+	Reads and changes {folder}	Читає та змінює {folder}
 	Reads {folder}	Читає {folder}
 	Now close {app} completely and open it again.	Тепер повністю закрийте {app} і відкрийте знову.
 	Before each change, a copy of the settings of the app is kept beside them.	Перед кожною зміною поруч із налаштуваннями застосунку зберігається їхня копія.

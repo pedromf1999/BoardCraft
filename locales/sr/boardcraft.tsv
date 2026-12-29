@@ -146,12 +146,15 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Копирајте све што пише на овој табли и налепите у AI. Слике се не преносе.
 	Copy Board Text	Копирај текст табле
 	Copied. Paste it in the AI.	Копирано. Налепите у AI.
+	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	Апликација ВИ ради са сачуваном датотеком. Сачувајте пре него што питате и овде поново учитајте таблу кад нешто промени. Оно што прочита иде тој ВИ, као и све што тамо напишете.
 	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	AI апликација чита сачувану датотеку, зато прво сачувајте. Не може да мења таблу. Оно што прочита иде том AI, као и све што тамо пишете.
 	Choose…	Изабери…
 	No folder chosen	Фасцикла није изабрана
 	All boards in this folder, and in the folders inside it.	Све табле у овој фасцикли и у фасциклама у њој.
 	The board that is open is not in this folder.	Отворена табла није у овој фасцикли.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Недостаје део BoardCraft-а са којим AI разговара. Поново инсталирајте BoardCraft.
+	Let the AI change the boards too	Дозволи ВИ да и мења табле
+	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Може да додаје белешке, задатке, групе и стрелице, мења речи и помера ствари. Не може ништа да избрише. Пре тога се копија табле чува поред ње, у фасцикли {folder}.
 	Other AI apps with MCP	Друге AI апликације са MCP-ом
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Налепите ово у подешавања AI апликације, где пише MCP. Затим потпуно затворите апликацију и поново је отворите.
 	Copy Settings	Копирај подешавања
@@ -161,6 +164,7 @@
 	Remove	Уклони
 	Add	Додај
 	Update	Ажурирај
+	Reads and changes {folder}	Чита и мења {folder}
 	Reads {folder}	Чита {folder}
 	Now close {app} completely and open it again.	Сада потпуно затворите {app} и поново отворите.
 	Before each change, a copy of the settings of the app is kept beside them.	Пре сваке промене копија подешавања апликације чува се поред њих.

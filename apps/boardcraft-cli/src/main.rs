@@ -26,6 +26,11 @@ Reading a board, which is never changed by it:
 Changing a board. Close it in every window first:
   add-note BOARD TEXT [--title T] [--page NAME] [--at X,Y]
   add-picture BOARD FILE... [--page NAME] [--at X,Y]
+  change BOARD CHANGES.json        makes a list of changes, all or none: new
+                                   notes, groups and arrows, other words, tasks
+                                   done, elements moved. - reads the list from
+                                   standard input. It is what edit_board of the
+                                   server below takes
   convert BOARD [NEW]              the same board as a new file: a .blk for
                                    Blackboard becomes a .bcraft, and back.
                                    The old file stays as it is
@@ -33,14 +38,18 @@ Changing a board. Close it in every window first:
 
 For AI agents:
   mcp --automation-read-root FOLDER --automation-write-root FOLDER
-                                   a server on standard input and output that
-                                   reads the boards in the first folder. It
-                                   changes nothing.
+      [--allow-editing]            a server on standard input and output that
+                                   reads the boards in the first folder, and
+                                   puts pictures of them in the second when it
+                                   is asked to. Only with --allow-editing it
+                                   also changes boards, and keeps a copy of
+                                   each one as it was
   ai-apps                          the AI apps on this computer, and the folder
                                    that each one reads
-  connect FOLDER --app NAME        lets one of them read the boards in a folder.
+  connect FOLDER --app NAME [--allow-editing]
+                                   lets one of them read the boards in a folder.
                                    Its old settings are kept beside the new
-  connect FOLDER                   what to paste in the settings of any other
+  connect FOLDER [--allow-editing] what to paste in the settings of any other
   disconnect NAME                  takes the connection out of an app
 
 Without --at, new elements go under everything else. A day is written

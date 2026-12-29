@@ -33,6 +33,7 @@ fn to(folder: &str) -> Connection {
     Connection {
         program: PathBuf::from(r"C:\My Apps\boardcraft-cli.exe"),
         folder: PathBuf::from(folder),
+        can_edit: false,
     }
 }
 
@@ -220,4 +221,21 @@ fn the_first_settings_are_kept_for_good() {
     let kept = |name: &str| fs::read_to_string(home.join(".codex").join(name)).unwrap();
     assert_eq!(kept("config.toml.before-boardcraft"), "first = 1\n");
     assert!(kept("config.toml.before-boardcraft-2").contains("two"));
+}
+
+#[test]
+fn an_app_may_change_boards_only_when_it_is_told_so() {
+    let home = home("editing");
+    for (name, sign) in [("Cursor", ".cursor"), ("Codex", ".codex")] {
+        fs::create_dir_all(home.join(sign)).unwrap();
+        let app = app(&home, name);
+        for can_edit in [false, true, false] {
+            let wanted = Connection {
+                can_edit,
+                ..to(r"C:\Boards")
+            };
+            app.connect(&wanted).unwrap();
+            assert_eq!(app.connection(), Some(wanted));
+        }
+    }
 }

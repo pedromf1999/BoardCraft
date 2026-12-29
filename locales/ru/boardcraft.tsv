@@ -146,12 +146,15 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Скопируйте всё, что написано на этой доске, и вставьте в ИИ. Изображения не копируются.
 	Copy Board Text	Копировать текст доски
 	Copied. Paste it in the AI.	Скопировано. Вставьте в ИИ.
+	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	Приложение с ИИ работает с сохранённым файлом. Сохраните доску перед запросом и перезагрузите её здесь, когда что-то изменится. То, что оно читает, уходит этому ИИ, как и всё, что вы там пишете.
 	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Приложение ИИ читает сохранённый файл, поэтому сначала сохраните. Изменить доску оно не может. Прочитанное отправляется этому ИИ, как и всё, что вы там пишете.
 	Choose…	Выбрать…
 	No folder chosen	Папка не выбрана
 	All boards in this folder, and in the folders inside it.	Все доски в этой папке и во вложенных папках.
 	The board that is open is not in this folder.	Открытая доска не в этой папке.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Нет части BoardCraft, с которой общается ИИ. Установите BoardCraft заново.
+	Let the AI change the boards too	Разрешить ИИ также изменять доски
+	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Он может добавлять заметки, задачи, группы и стрелки, менять слова и перемещать объекты. Удалить он ничего не может. Перед этим рядом с доской сохраняется её копия, в папке {folder}.
 	Other AI apps with MCP	Другие приложения с ИИ и MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Вставьте это в настройки приложения ИИ, туда, где указано MCP. Затем полностью закройте приложение и откройте его снова.
 	Copy Settings	Копировать настройки
@@ -161,6 +164,7 @@
 	Remove	Удалить
 	Add	Добавить
 	Update	Обновить
+	Reads and changes {folder}	Читает и изменяет {folder}
 	Reads {folder}	Читает {folder}
 	Now close {app} completely and open it again.	Теперь полностью закройте {app} и откройте снова.
 	Before each change, a copy of the settings of the app is kept beside them.	Перед каждым изменением рядом с настройками приложения сохраняется их копия.
