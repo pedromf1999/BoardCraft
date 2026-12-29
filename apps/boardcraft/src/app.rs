@@ -1,12 +1,9 @@
 //! The window: the open board and everything around it.
 
-use std::path::PathBuf;
-
 use board_core::board::{Board, Color};
 use board_core::geom::{Point, Rect};
 use board_core::ops::{self, Arrangement, Match};
 use board_core::text::ListKind;
-use board_core::unsaved::Sign;
 use board_render::{BoardPainter, install_fonts};
 use eframe::egui::{self, Event, Id, Key, Pos2, ViewportCommand};
 use eframe::egui_wgpu::RenderState;
@@ -76,8 +73,8 @@ pub struct App {
     pub links: crate::links::Links,
     pub spelling: crate::spelling::Spelling,
     pub watch: crate::files::Watch,
-    /// Tells AI apps that the board has changes that are not in its file.
-    pub unsaved: Option<(PathBuf, Option<Sign>)>,
+    /// Where AI apps come in.
+    pub agent: crate::agent::Agent,
     pub autosave: crate::files::Autosave,
     pub dropping: crate::dropped::Dropping,
     may_close: bool,
@@ -168,7 +165,7 @@ impl App {
             links: crate::links::Links::new(ctx),
             spelling: crate::spelling::Spelling::new(is_alone),
             watch: crate::files::Watch::default(),
-            unsaved: None,
+            agent: crate::agent::Agent::default(),
             autosave: crate::files::Autosave::default(),
             dropping: crate::dropped::Dropping::default(),
             may_close: is_alone,
@@ -896,6 +893,7 @@ impl eframe::App for App {
         if ctx.input(|input| input.viewport().visible()) == Some(false) {
             self.save_by_itself(ctx, false);
         }
+        self.answer_agents(ctx);
         let is_asked = ctx.input(|input| input.viewport().close_requested());
         if !is_asked || self.may_close || self.measurement.is_some() {
             return;
@@ -924,7 +922,6 @@ impl eframe::App for App {
         self.take_links(&ctx);
         self.keep_spelling(&ctx);
         self.watch_file(&ctx);
-        self.show_unsaved();
         self.take_dropped(&ctx);
 
         if ctx.input(|input| input.key_pressed(Key::Escape))
@@ -1029,6 +1026,7 @@ impl App {
         self.stamp_bar(ctx);
         self.search_bar(ctx);
         self.saved_elsewhere_bar(ctx);
+        self.agent_bar(ctx);
         self.dictionary_bar(ctx);
         self.welcome(ctx);
         self.hints(ctx);

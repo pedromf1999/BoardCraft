@@ -7,6 +7,7 @@ pub mod board;
 pub mod changes;
 pub mod clip;
 pub mod connect;
+pub mod door;
 pub mod edit;
 pub mod find;
 pub mod geom;
@@ -26,7 +27,6 @@ pub mod svg;
 pub mod tell;
 pub mod text;
 pub mod typing;
-pub mod unsaved;
 
 /// The product name, as the user sees it.
 pub const APP_NAME: &str = "BoardCraft";

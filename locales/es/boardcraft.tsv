@@ -122,6 +122,7 @@
 	Mouse	Ratón
 	Pen and Touch	Lápiz y táctil
 	3D Mouse	Ratón 3D
+	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	Una IA ha cambiado este tablero. Nada se guarda hasta que guardes. Ctrl+Z lo deshace.
 	Undone	Deshecho
 	Done again	Rehecho
 	Snapping to the grid.	Ajustando a la cuadrícula.
@@ -146,15 +147,14 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Copia todo lo escrito en este tablero y pégalo en la IA. Las imágenes no se incluyen.
 	Copy Board Text	Copiar texto del tablero
 	Copied. Paste it in the AI.	Copiado. Pégalo en la IA.
-	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	Una app de IA trabaja con el archivo guardado. Guarda antes de pedir y pulsa Recargar aquí cuando haya cambiado algo. Lo que lee va a esa IA, como todo lo que escribes allí.
-	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Una aplicación de IA lee el archivo guardado, así que guarda primero. No puede cambiar un tablero. Lo que lee va a esa IA, como todo lo que escribes allí.
+	An AI app sees the open board as it is now, saved or not. What it reads goes to that AI, like anything you write there.	Una app de IA ve el tablero abierto como está ahora, guardado o no. Lo que lee va a esa IA, como todo lo que escribes allí.
 	Choose…	Elegir…
 	No folder chosen	Ninguna carpeta elegida
 	All boards in this folder, and in the folders inside it.	Todos los tableros de esta carpeta y de las carpetas que contiene.
 	The board that is open is not in this folder.	El tablero abierto no está en esta carpeta.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Falta la parte de BoardCraft con la que habla la IA. Vuelve a instalar BoardCraft.
 	Let the AI change the boards too	Permitir que la IA también cambie los tableros
-	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Puede añadir notas, tareas, grupos y flechas, cambiar palabras y mover cosas. No puede eliminar nada. Antes se guarda una copia del tablero junto a él, en la carpeta {folder}.
+	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	Puede añadir notas, tareas, grupos y flechas, cambiar palabras y mover cosas, en el tablero que está abierto. No puede eliminar nada. Nada se guarda hasta que guardes: si no te gusta, pulsa Ctrl+Z o cierra sin guardar.
 	Other AI apps with MCP	Otras apps de IA con MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Pega esto en los ajustes de la aplicación de IA, donde pone MCP. Después ciérrala del todo y vuelve a abrirla.
 	Copy Settings	Copiar ajustes

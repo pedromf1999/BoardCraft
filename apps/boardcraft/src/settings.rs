@@ -215,7 +215,7 @@ impl Default for Settings {
     }
 }
 
-pub use board_core::unsaved::settings_folder as folder;
+pub use board_core::door::settings_folder as folder;
 
 impl Settings {
     pub fn load() -> Self {

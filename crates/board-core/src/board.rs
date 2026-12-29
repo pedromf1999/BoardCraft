@@ -54,6 +54,13 @@ impl Board {
         id
     }
 
+    /// Has the elements of another state of this board, and gives none of the
+    /// ids that were given there.
+    pub(crate) fn take_items(&mut self, other: Self) {
+        self.items = other.items;
+        self.next_id = self.next_id.max(other.next_id);
+    }
+
     pub fn new_page_id(&self) -> i64 {
         self.pages.iter().map(|page| page.id).max().unwrap_or(0) + 1
     }

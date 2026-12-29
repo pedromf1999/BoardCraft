@@ -1,24 +1,19 @@
 //! Letting an agent change boards, when the person allowed it.
 
-use std::path::Path;
-
-use board_core::blk::{FileState, local_time};
-use board_core::connect::KEPT;
 use serde_json::{Value, json};
 
 use super::{INSTRUCTIONS, Server, tools};
-use crate::commands::{Done, Failure, change, usage, work};
-
-/// How many copies of one board are kept, the last ones.
-const MOST_KEPT: usize = 5;
+use crate::commands::{Failure, usage, windows_with, work};
 
 const CANNOT: &str = "It cannot change boards. If the user wants that, they switch it on in \
 BoardCraft, in Help > Connect to AI.";
 
-const CAN: &str = "edit_board changes a board, only when the user asked for that. Read the board \
+const CAN: &str = "edit_board changes a board, only when the user asked for that. The board has \
+to be open in BoardCraft: the changes show there at once, and nothing is saved until the user \
+saves. They can take them back with Ctrl+Z, or close the board without saving. Read the board \
 first, and use the numbers of its elements. Say beforehand what you are going to change when it \
-is more than was asked for. The user sees it after saving their own changes and reloading the \
-board. It cannot delete anything: when something should go, say so to the user.";
+is more than was asked for. It cannot delete anything: when something should go, say so to the \
+user.";
 
 impl Server {
     pub(super) fn instructions(&self) -> String {
@@ -34,6 +29,7 @@ impl Server {
         tools
     }
 
+    /// The window makes the changes: the file stays as the person saved it.
     pub(super) fn edit(&self, arguments: &Value) -> Result<String, Failure> {
         if !self.can_edit {
             return Err(work(CANNOT));
@@ -50,62 +46,37 @@ impl Server {
         let wanted = wanted.as_array();
         let wanted = wanted.ok_or_else(|| usage("edit_board needs a list of changes"))?;
         let path = self.path_of(name)?;
-        let is_copy = path.parent().is_some_and(|folder| folder.ends_with(KEPT));
-        if !path.starts_with(&self.write_root) || is_copy {
-            return Err(work(format!("{} may not be changed.", self.name(&path))));
-        }
-        let (state, done) = change(&path, wanted, |state| self.keep(&path, state))?;
         let name = self.name(&path);
-        self.changed.borrow_mut().insert(path, state);
-        Ok(format!(
-            "Changed and saved {name}. If it is open in BoardCraft, the user has to press Reload \
-             there.\n{}",
-            done.join("\n")
-        ))
-    }
-
-    /// Copies a board before its first change here, and again when somebody
-    /// else saved it since the last one.
-    fn keep(&self, path: &Path, state: &FileState) -> Done {
-        let changed = self.changed.borrow();
-        if changed
-            .get(path)
-            .is_some_and(|last| last.is_same_save(state))
-        {
-            return Ok(());
+        if !path.starts_with(&self.write_root) {
+            return Err(work(format!("{name} may not be changed.")));
         }
-        let folder = self.folder_beside(path, KEPT)?;
-        let stem = path.file_stem().unwrap_or_default().to_string_lossy();
-        let ending = path.extension().unwrap_or_default().to_string_lossy();
-        let start = format!("{stem} (before AI ");
-        let now = local_time().replace('T', " ").replace(':', ".");
-        let mut copy = folder.join(format!("{start}{now}).{ending}"));
-        // Two in one second: neither takes the place of the other.
-        let mut number = 2;
-        while copy.exists() {
-            copy = folder.join(format!("{start}{now} {number}).{ending}"));
-            number += 1;
-        }
-        std::fs::copy(path, &copy).map_err(|error| {
+        let windows = windows_with(&path);
+        let window = match &windows[..] {
+            [window] => window,
+            [] => {
+                return Err(work(format!(
+                    "Nothing was changed: {name} is not open in BoardCraft. Ask the user to open \
+                     it there, and try again."
+                )));
+            }
+            _ => {
+                return Err(work(format!(
+                    "Nothing was changed: {name} is open in more than one window. Ask the user to \
+                     close the others."
+                )));
+            }
+        };
+        let done = window.change(wanted).map_err(|error| {
             work(format!(
-                "Nothing was changed: no copy could be kept: {error}"
+                "BoardCraft did not answer ({error}). Read the board to see whether it changed."
             ))
         })?;
-        // By name they are also by time.
-        let mut copies: Vec<_> = std::fs::read_dir(&folder)
-            .map_err(work)?
-            .flatten()
-            .map(|file| file.path())
-            .filter(|file| {
-                let name = file.file_name().unwrap_or_default().to_string_lossy();
-                name.starts_with(&start) && name.ends_with(&format!(").{ending}"))
-            })
-            .collect();
-        copies.sort();
-        for old in copies.iter().rev().skip(MOST_KEPT) {
-            let _ = std::fs::remove_file(old);
-        }
-        Ok(())
+        let done = done.map_err(|problem| work(format!("Nothing was changed: {problem}")))?;
+        Ok(format!(
+            "Changed {name} in its window. It is not saved: the user saves it, or takes it back \
+             with Ctrl+Z.\n{}",
+            done.join("\n")
+        ))
     }
 }
 
@@ -127,7 +98,7 @@ fn tool() -> Value {
     json!({
         "name": "edit_board",
         "title": "Change a board",
-        "description": "Changes a board and saves it, all of the changes or none. A copy of the board as it was is kept beside it. Each change is an object with \"do\":\n\
+        "description": "Changes a board that is open in BoardCraft, all of the changes or none. The user sees them at once and decides whether to save. Each change is an object with \"do\":\n\
             - add_note: title and/or text; near (an element) and side say where, or group; without them it goes where there is room, and several in a row. Also color, page, as.\n\
             - add_group: items (elements of one page), title; also color, as.\n\
             - add_arrow: from, to; also color, line (true for one without a head), as.\n\
@@ -183,7 +154,7 @@ fn tool() -> Value {
         },
         "annotations": {
             "readOnlyHint": false,
-            "destructiveHint": true,
+            "destructiveHint": false,
             "idempotentHint": false,
             "openWorldHint": false,
         },

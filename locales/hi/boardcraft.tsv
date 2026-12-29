@@ -122,6 +122,7 @@
 	Mouse	माउस
 	Pen and Touch	पेन और स्पर्श
 	3D Mouse	3D माउस
+	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	एक AI ने यह बोर्ड बदला है। जब तक आप न सहेजें, कुछ नहीं सहेजा जाता। Ctrl+Z से वापस लें।
 	Undone	पूर्ववत किया गया
 	Done again	फिर से किया गया
 	Snapping to the grid.	ग्रिड से मिलाना चालू है।
@@ -146,15 +147,14 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	इस बोर्ड पर लिखा सब कुछ कॉपी करें और AI में चिपकाएँ। चित्र साथ नहीं जाते।
 	Copy Board Text	बोर्ड का टेक्स्ट कॉपी करें
 	Copied. Paste it in the AI.	कॉपी हो गया। इसे AI में चिपकाएँ।
-	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	AI ऐप सहेजी गई फ़ाइल पर काम करता है। पूछने से पहले सहेजें, और उसके कुछ बदलने के बाद यहाँ बोर्ड फिर से लोड करें। वह जो पढ़ता है, वह उस AI के पास जाता है, जैसे वहाँ लिखी हर बात।
-	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	AI ऐप सहेजी गई फ़ाइल पढ़ता है, इसलिए पहले सहेजें। वह बोर्ड बदल नहीं सकता। वह जो पढ़ता है वह उस AI के पास जाता है, जैसे वहाँ लिखी हर बात।
+	An AI app sees the open board as it is now, saved or not. What it reads goes to that AI, like anything you write there.	AI ऐप खुले बोर्ड को वैसा ही देखता है जैसा वह अभी है, सहेजा हुआ हो या नहीं। वह जो पढ़ता है, वह उस AI के पास जाता है, जैसे वहाँ लिखी हर बात।
 	Choose…	चुनें…
 	No folder chosen	कोई फ़ोल्डर नहीं चुना गया
 	All boards in this folder, and in the folders inside it.	इस फ़ोल्डर और इसके अंदर के फ़ोल्डरों के सभी बोर्ड।
 	The board that is open is not in this folder.	खुला हुआ बोर्ड इस फ़ोल्डर में नहीं है।
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	BoardCraft का वह हिस्सा नहीं मिला जिससे AI बात करता है। BoardCraft फिर से इंस्टॉल करें।
 	Let the AI change the boards too	AI को बोर्ड बदलने भी दें
-	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	यह नोट, कार्य, समूह और तीर जोड़ सकता है, शब्द बदल सकता है और चीज़ें खिसका सकता है। यह कुछ भी हटा नहीं सकता। उससे पहले बोर्ड की एक प्रति उसके पास {folder} फ़ोल्डर में रखी जाती है।
+	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	यह खुले हुए बोर्ड पर नोट, कार्य, समूह और तीर जोड़ सकता है, शब्द बदल सकता है और चीज़ें खिसका सकता है। यह कुछ भी हटा नहीं सकता। जब तक आप न सहेजें, कुछ नहीं सहेजा जाता: पसंद न आए तो Ctrl+Z दबाएँ या बिना सहेजे बंद करें।
 	Other AI apps with MCP	MCP वाले दूसरे AI ऐप
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	इसे AI ऐप की सेटिंग में वहाँ चिपकाएँ जहाँ MCP लिखा है। फिर ऐप को पूरी तरह बंद करके दोबारा खोलें।
 	Copy Settings	सेटिंग कॉपी करें

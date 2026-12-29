@@ -401,20 +401,25 @@ quadro. Quem faz a apresentação é a app, se souber criar ficheiros.
 
 **Deixar a IA alterar os quadros.** Vem desligado. Marca **Let the AI change
 the boards too**, carrega em **Add** ou **Update** ao lado da app, e volta a
-abri-la. A IA passa a poder:
+abri-la. O quadro tem de estar aberto no BoardCraft. A IA passa a poder:
 
 - juntar notas, tarefas, grupos e setas;
 - mudar títulos e palavras, juntar texto e concluir tarefas;
 - mover e arrumar elementos, sem os pôr por cima de outros.
 
-Não pode apagar elementos, nem mexer no que está num grupo trancado. Antes da
-primeira alteração, fica uma cópia do quadro na pasta **BoardCraft backups**,
-ao lado dele; guardam-se as 5 últimas. Para voltar atrás, abre a cópia:
-**Ctrl+Z** não desfaz o que a IA fez.
+Não pode apagar elementos, nem mexer no que está num grupo trancado.
 
-A IA trabalha no ficheiro gravado, e não na janela. Se o quadro tiver
-alterações por gravar, ela não lhe mexe e pede-te para gravares. Depois de ela
-o alterar, carrega em **Reload** no aviso que aparece no quadro.
+As alterações aparecem logo no quadro, com um aviso, e **nada fica gravado até
+tu gravares**. Se não gostares, **Ctrl+Z** desfaz cada pedido de uma vez, ou
+fecha o quadro sem gravar. Fechar sem gravar perde também o que tu fizeste
+desde a última gravação, por isso grava antes de pedires.
+
+Enquanto houver alterações da IA por gravar, a gravação automática espera.
+Volta a trabalhar quando gravares ou as desfizeres. Se estiveres a escrever ou
+a arrastar, a IA espera uns segundos e depois pede-te para acabares.
+
+A IA vê o quadro aberto como está na janela, mesmo por gravar. Só as imagens
+acabadas de juntar é que precisam de ser gravadas primeiro.
 
 Tudo isto só dentro da pasta escolhida. O que a IA lê vai para a empresa dela,
 como o que lá escreves.

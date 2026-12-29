@@ -122,6 +122,7 @@
 	Mouse	Maus
 	Pen and Touch	Stift und Touch
 	3D Mouse	3D-Maus
+	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	Eine KI hat dieses Board geändert. Nichts wird gespeichert, bis Sie speichern. Ctrl+Z macht es rückgängig.
 	Undone	Rückgängig gemacht
 	Done again	Wiederholt
 	Snapping to the grid.	Wird am Raster ausgerichtet.
@@ -146,15 +147,14 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Kopiere alles, was auf diesem Board steht, und füge es in die KI ein. Die Bilder gehen nicht mit.
 	Copy Board Text	Text des Boards kopieren
 	Copied. Paste it in the AI.	Kopiert. Füge es in die KI ein.
-	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	Eine KI-App arbeitet mit der gespeicherten Datei. Speichern Sie vor der Anfrage und laden Sie das Board hier neu, wenn sie etwas geändert hat. Was sie liest, geht an diese KI, wie alles, was Sie dort schreiben.
-	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Eine KI-App liest die gespeicherte Datei, also speichere zuerst. Sie kann kein Board ändern. Was sie liest, geht an diese KI, wie alles, was du dort schreibst.
+	An AI app sees the open board as it is now, saved or not. What it reads goes to that AI, like anything you write there.	Eine KI-App sieht das geöffnete Board, wie es jetzt ist, gespeichert oder nicht. Was sie liest, geht an diese KI, wie alles, was Sie dort schreiben.
 	Choose…	Auswählen…
 	No folder chosen	Kein Ordner gewählt
 	All boards in this folder, and in the folders inside it.	Alle Boards in diesem Ordner und seinen Unterordnern.
 	The board that is open is not in this folder.	Das geöffnete Board liegt nicht in diesem Ordner.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Der Teil von BoardCraft, mit dem die KI spricht, fehlt. Installiere BoardCraft neu.
 	Let the AI change the boards too	Die KI darf die Boards auch ändern
-	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Sie kann Notizen, Aufgaben, Gruppen und Pfeile hinzufügen, Wörter ändern und Dinge verschieben. Löschen kann sie nichts. Vorher wird daneben eine Kopie des Boards aufbewahrt, im Ordner {folder}.
+	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	Sie kann auf dem geöffneten Board Notizen, Aufgaben, Gruppen und Pfeile hinzufügen, Wörter ändern und Dinge verschieben. Löschen kann sie nichts. Nichts wird gespeichert, bis Sie speichern: Wenn es Ihnen nicht gefällt, drücken Sie Ctrl+Z oder schließen Sie ohne zu speichern.
 	Other AI apps with MCP	Andere KI-Apps mit MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Füge dies in den Einstellungen der KI-App ein, wo MCP steht. Schließe die App dann ganz und öffne sie wieder.
 	Copy Settings	Einstellungen kopieren

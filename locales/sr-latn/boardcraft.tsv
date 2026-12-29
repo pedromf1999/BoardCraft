@@ -122,6 +122,7 @@
 	Mouse	Miš
 	Pen and Touch	Olovka i dodir
 	3D Mouse	3D miš
+	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	VI je promenila ovu tablu. Ništa se ne čuva dok ne sačuvate. Ctrl+Z poništava.
 	Undone	Opozvano
 	Done again	Ponovljeno
 	Snapping to the grid.	Priljubljivanje uz mrežu je uključeno.
@@ -146,15 +147,14 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Kopirajte sve što piše na ovoj tabli i nalepite u AI. Slike se ne prenose.
 	Copy Board Text	Kopiraj tekst table
 	Copied. Paste it in the AI.	Kopirano. Nalepite u AI.
-	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	Aplikacija VI radi sa sačuvanom datotekom. Sačuvajte pre nego što pitate i ovde ponovo učitajte tablu kad nešto promeni. Ono što pročita ide toj VI, kao i sve što tamo napišete.
-	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	AI aplikacija čita sačuvanu datoteku, zato prvo sačuvajte. Ne može da menja tablu. Ono što pročita ide tom AI, kao i sve što tamo pišete.
+	An AI app sees the open board as it is now, saved or not. What it reads goes to that AI, like anything you write there.	Aplikacija VI vidi otvorenu tablu kakva je sada, sačuvanu ili ne. Ono što pročita ide toj VI, kao i sve što tamo napišete.
 	Choose…	Izaberi…
 	No folder chosen	Fascikla nije izabrana
 	All boards in this folder, and in the folders inside it.	Sve table u ovoj fascikli i u fasciklama u njoj.
 	The board that is open is not in this folder.	Otvorena tabla nije u ovoj fascikli.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Nedostaje deo BoardCraft-a sa kojim AI razgovara. Ponovo instalirajte BoardCraft.
 	Let the AI change the boards too	Dozvoli VI da i menja table
-	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Može da dodaje beleške, zadatke, grupe i strelice, menja reči i pomera stvari. Ne može ništa da izbriše. Pre toga se kopija table čuva pored nje, u fascikli {folder}.
+	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	Na otvorenoj tabli može da dodaje beleške, zadatke, grupe i strelice, menja reči i pomera stvari. Ne može ništa da izbriše. Ništa se ne čuva dok ne sačuvate: ako vam se ne sviđa, pritisnite Ctrl+Z ili zatvorite bez čuvanja.
 	Other AI apps with MCP	Druge AI aplikacije sa MCP-om
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Nalepite ovo u podešavanja AI aplikacije, gde piše MCP. Zatim potpuno zatvorite aplikaciju i ponovo je otvorite.
 	Copy Settings	Kopiraj podešavanja

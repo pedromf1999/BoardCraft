@@ -122,6 +122,7 @@
 	Mouse	Egér
 	Pen and Touch	Toll és érintés
 	3D Mouse	3D egér
+	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	Egy MI módosította ezt a táblát. Semmi sem mentődik, amíg nem ment. A Ctrl+Z visszavonja.
 	Undone	Visszavonva
 	Done again	Újra végrehajtva
 	Snapping to the grid.	Rácshoz igazítás bekapcsolva.
@@ -146,15 +147,14 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Másold ki mindazt, ami erre a táblára van írva, és illeszd be az AI-ba. A képek nem kerülnek bele.
 	Copy Board Text	Tábla szövegének másolása
 	Copied. Paste it in the AI.	Másolva. Illeszd be az AI-ba.
-	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	Az MI-alkalmazás a mentett fájllal dolgozik. Mentsen, mielőtt kérdez, és töltse be itt újra a táblát, ha az valamit módosított. Amit olvas, ahhoz az MI-hez kerül, mint minden, amit oda ír.
-	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Az AI-alkalmazás a mentett fájlt olvassa, ezért előbb ments. A táblát nem tudja módosítani. Amit elolvas, ahhoz az AI-hoz kerül, mint bármi, amit oda írsz.
+	An AI app sees the open board as it is now, saved or not. What it reads goes to that AI, like anything you write there.	Az MI-alkalmazás a megnyitott táblát úgy látja, ahogy most van, mentve vagy mentetlenül. Amit olvas, ahhoz az MI-hez kerül, mint minden, amit oda ír.
 	Choose…	Választás…
 	No folder chosen	Nincs mappa kiválasztva
 	All boards in this folder, and in the folders inside it.	Minden tábla ebben a mappában és a benne lévő mappákban.
 	The board that is open is not in this folder.	A megnyitott tábla nincs ebben a mappában.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Hiányzik a BoardCraft azon része, amellyel az AI beszél. Telepítsd újra a BoardCraftot.
 	Let the AI change the boards too	Az MI módosíthassa is a táblákat
-	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Jegyzeteket, feladatokat, csoportokat és nyilakat adhat hozzá, szavakat módosíthat és dolgokat mozgathat. Semmit sem törölhet. Előtte a tábla másolata megmarad mellette, ebben a mappában: {folder}.
+	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	A megnyitott táblán jegyzeteket, feladatokat, csoportokat és nyilakat adhat hozzá, szavakat módosíthat és dolgokat mozgathat. Semmit sem törölhet. Semmi sem mentődik, amíg nem ment: ha nem tetszik, nyomja meg a Ctrl+Z billentyűket, vagy zárja be mentés nélkül.
 	Other AI apps with MCP	Más MI-alkalmazások MCP-vel
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Illeszd be ezt az AI-alkalmazás beállításaiba, ahol az MCP szerepel. Utána zárd be teljesen az alkalmazást, és nyisd meg újra.
 	Copy Settings	Beállítások másolása

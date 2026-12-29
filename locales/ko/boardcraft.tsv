@@ -122,6 +122,7 @@
 	Mouse	마우스
 	Pen and Touch	펜과 터치
 	3D Mouse	3D 마우스
+	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	AI가 이 보드를 변경했습니다. 저장하기 전에는 아무것도 저장되지 않습니다. Ctrl+Z로 되돌립니다.
 	Undone	실행 취소됨
 	Done again	다시 실행됨
 	Snapping to the grid.	격자에 맞춥니다.
@@ -146,15 +147,14 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	이 보드에 적힌 모든 내용을 복사해 AI에 붙여넣으세요. 그림은 포함되지 않습니다.
 	Copy Board Text	보드 텍스트 복사
 	Copied. Paste it in the AI.	복사했습니다. AI에 붙여넣으세요.
-	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	AI 앱은 저장된 파일로 작업합니다. 요청하기 전에 저장하고, 앱이 무언가를 변경한 뒤에는 여기서 보드를 다시 불러오세요. 읽은 내용은 거기에 쓰는 모든 것처럼 그 AI로 전송됩니다.
-	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	AI 앱은 저장된 파일을 읽으므로 먼저 저장하세요. 보드를 변경할 수는 없습니다. 읽은 내용은 거기에 쓰는 글과 마찬가지로 그 AI로 전송됩니다.
+	An AI app sees the open board as it is now, saved or not. What it reads goes to that AI, like anything you write there.	AI 앱은 열려 있는 보드를 저장 여부와 관계없이 지금 상태 그대로 봅니다. 읽은 내용은 거기에 쓰는 모든 것처럼 그 AI로 전송됩니다.
 	Choose…	선택…
 	No folder chosen	선택한 폴더 없음
 	All boards in this folder, and in the folders inside it.	이 폴더와 하위 폴더의 모든 보드.
 	The board that is open is not in this folder.	열려 있는 보드가 이 폴더에 없습니다.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	AI와 통신하는 BoardCraft 구성 요소가 없습니다. BoardCraft를 다시 설치하세요.
 	Let the AI change the boards too	AI가 보드를 변경하는 것도 허용
-	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	메모, 작업, 그룹, 화살표를 추가하고 글자를 바꾸고 항목을 옮길 수 있습니다. 아무것도 삭제할 수 없습니다. 그 전에 보드의 사본이 보드 옆의 {folder} 폴더에 보관됩니다.
+	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	열려 있는 보드에서 메모, 작업, 그룹, 화살표를 추가하고 글자를 바꾸고 항목을 옮길 수 있습니다. 아무것도 삭제할 수 없습니다. 저장하기 전에는 아무것도 저장되지 않습니다. 마음에 들지 않으면 Ctrl+Z를 누르거나 저장하지 않고 닫으세요.
 	Other AI apps with MCP	MCP를 지원하는 다른 AI 앱
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	AI 앱 설정에서 MCP라고 적힌 곳에 붙여넣으세요. 그런 다음 앱을 완전히 닫고 다시 여세요.
 	Copy Settings	설정 복사

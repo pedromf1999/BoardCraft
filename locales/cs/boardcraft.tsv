@@ -122,6 +122,7 @@
 	Mouse	Myš
 	Pen and Touch	Pero a dotyk
 	3D Mouse	3D myš
+	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	AI změnila tuto nástěnku. Nic se neuloží, dokud neuložíte. Ctrl+Z to vrátí zpět.
 	Undone	Vráceno
 	Done again	Provedeno znovu
 	Snapping to the grid.	Přichytává se k mřížce.
@@ -146,15 +147,14 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Zkopírujte vše, co je na této nástěnce napsáno, a vložte to do AI. Obrázky se nepřenesou.
 	Copy Board Text	Kopírovat text nástěnky
 	Copied. Paste it in the AI.	Zkopírováno. Vložte to do AI.
-	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	Aplikace AI pracuje s uloženým souborem. Před dotazem uložte a po změně zde nástěnku znovu načtěte. Co přečte, jde do této AI, stejně jako vše, co tam napíšete.
-	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Aplikace AI čte uložený soubor, proto nejdřív uložte. Nástěnku měnit nemůže. Co přečte, jde do té AI jako vše, co tam napíšete.
+	An AI app sees the open board as it is now, saved or not. What it reads goes to that AI, like anything you write there.	Aplikace AI vidí otevřenou nástěnku tak, jak je teď, uloženou nebo ne. Co přečte, jde do této AI, stejně jako vše, co tam napíšete.
 	Choose…	Vybrat…
 	No folder chosen	Není vybrána složka
 	All boards in this folder, and in the folders inside it.	Všechny nástěnky v této složce a ve složkách v ní.
 	The board that is open is not in this folder.	Otevřená nástěnka není v této složce.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Chybí část BoardCraftu, se kterou AI mluví. Nainstalujte BoardCraft znovu.
 	Let the AI change the boards too	Povolit AI také měnit nástěnky
-	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Může přidávat poznámky, úkoly, skupiny a šipky, měnit slova a přesouvat věci. Nemůže nic smazat. Předtím se vedle nástěnky uloží její kopie, do složky {folder}.
+	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	Může přidávat poznámky, úkoly, skupiny a šipky, měnit slova a přesouvat věci na otevřené nástěnce. Nemůže nic smazat. Nic se neuloží, dokud neuložíte: pokud se vám to nelíbí, stiskněte Ctrl+Z nebo zavřete bez uložení.
 	Other AI apps with MCP	Další aplikace s AI a MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Vložte to do nastavení aplikace AI, kde je uvedeno MCP. Pak aplikaci úplně zavřete a znovu otevřete.
 	Copy Settings	Kopírovat nastavení

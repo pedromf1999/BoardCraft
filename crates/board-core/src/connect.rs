@@ -23,10 +23,6 @@ pub const PROGRAM: &str = if cfg!(windows) {
     "boardcraft-cli"
 };
 
-/// The folder beside a board with copies of how it was before an AI app
-/// changed it.
-pub const KEPT: &str = "BoardCraft backups";
-
 /// Without this word the program changes no board.
 pub const ALLOW_EDITING: &str = "--allow-editing";
 

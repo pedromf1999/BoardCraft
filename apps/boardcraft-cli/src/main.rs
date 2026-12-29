@@ -42,8 +42,8 @@ For AI agents:
                                    reads the boards in the first folder, and
                                    puts pictures of them in the second when it
                                    is asked to. Only with --allow-editing it
-                                   also changes boards, and keeps a copy of
-                                   each one as it was
+                                   also changes boards, those that are open
+                                   in a window, which does not save them
   ai-apps                          the AI apps on this computer, and the folder
                                    that each one reads
   connect FOLDER --app NAME [--allow-editing]

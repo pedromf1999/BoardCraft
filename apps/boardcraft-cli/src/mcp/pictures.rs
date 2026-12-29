@@ -9,7 +9,7 @@ use board_core::{picture, tell};
 use serde_json::{Value, json};
 
 use super::{Server, number, words};
-use crate::commands::{Failure, open, usage, work};
+use crate::commands::{Failure, open_now, usage, work};
 
 /// How many pictures are shown at once.
 const MOST_PICTURES: usize = 8;
@@ -163,7 +163,7 @@ impl Server {
     pub(super) fn save_pictures(&self, arguments: &Value) -> Result<String, Failure> {
         let name = arguments.get("board").and_then(Value::as_str).unwrap_or("");
         let path = self.path_of(name)?;
-        let board = open(&path)?;
+        let board = open_now(&path)?;
         let (found, missing) = asked_for(&board, arguments)?;
         let mut out: String = missing
             .into_iter()

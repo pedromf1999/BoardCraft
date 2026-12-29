@@ -9,7 +9,6 @@ use board_core::blk::{self, FileState, OpenError};
 use board_core::board::{Board, Item};
 use board_core::ops::{self, Arrangement};
 use board_core::picture;
-use board_core::unsaved::Sign;
 use board_render::{BoardPainter, Camera};
 use eframe::egui;
 
@@ -115,7 +114,10 @@ impl App {
         }
         let path = self.doc.path.clone();
         let path = path.filter(|path| !blk::has_ending(path, "bee"));
-        let is_on = self.settings.autosave && self.measurement.is_none();
+        // What an AI app changed is for the person to save, or to leave by
+        // closing without saving.
+        let is_on =
+            self.settings.autosave && self.measurement.is_none() && !self.has_changes_of_agent();
         let (Some(path), true, true) = (path, is_on, self.doc.editor.has_unsaved_changes()) else {
             self.autosave.since = None;
             return;
@@ -151,18 +153,6 @@ impl App {
     /// before it is finished.
     pub fn may_have_changes(&self) -> bool {
         self.doc.editor.has_unsaved_changes() || self.writing.is_some() || self.naming.is_some()
-    }
-
-    /// An AI app that may change boards leaves this one alone meanwhile.
-    pub fn show_unsaved(&mut self) {
-        // Windows of tests have settings of their own, or show nothing.
-        let is_apart = self.is_alone && std::env::var_os("BOARDCRAFT_SETTINGS").is_none();
-        let path = self.doc.path.as_ref();
-        let path = path.filter(|_| !is_apart && self.may_have_changes());
-        if path == self.unsaved.as_ref().map(|(path, _)| path) {
-            return;
-        }
-        self.unsaved = path.map(|path| (path.clone(), Sign::put(path)));
     }
 
     fn write_to(

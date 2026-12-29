@@ -11,7 +11,7 @@ use board_core::geom::{Point, Rect};
 use board_core::links::{self, Link};
 use board_core::scene::Scene;
 use board_core::text::{Look, Text};
-use board_core::{changes, ops, picture, svg, tell, unsaved};
+use board_core::{changes, door, ops, picture, svg, tell};
 use board_render::{FontMeasure, install_fonts};
 use serde_json::{Value, json};
 
@@ -134,7 +134,7 @@ pub fn run(command: &str, words: &[String]) -> Done {
             }
             let wanted: Vec<Value> = serde_json::from_str(&text)
                 .map_err(|error| usage(format!("the changes are not a JSON list: {error}")))?;
-            let done = change(Path::new(board), &wanted, |_| Ok(()))?.1;
+            let done = change(Path::new(board), &wanted)?;
             say(&(done.join("\n") + "\n"))
         }
         "convert" => convert(&read(&[])?),
@@ -433,13 +433,30 @@ fn add_pictures(words: &Words) -> Done {
     add(Path::new(board), words, pictures)
 }
 
+/// The windows of BoardCraft that have a board open.
+pub fn windows_with(path: &Path) -> Vec<door::Window> {
+    door::settings_folder().map_or_else(Vec::new, |folder| door::windows_with(&folder, path))
+}
+
+/// A board as it is now: in its window when it is open, or else in its
+/// file.
+pub fn open_now(path: &Path) -> Result<Board, Failure> {
+    let saved = open(path)?;
+    match windows_with(path).first() {
+        Some(window) => window.board(&saved).map_err(work),
+        None => Ok(saved),
+    }
+}
+
 /// Whoever has the board open would have to choose between their work and
 /// this.
 fn is_free(path: &Path) -> Done {
     if blk::has_ending(path, "bee") {
         return Err(work("a board of BeeRef is not changed: convert it first"));
     }
-    if unsaved::is_unsaved(path) {
+    // One that does not answer may have some.
+    let mut windows = windows_with(path).into_iter();
+    if windows.any(|window| window.is_unsaved().unwrap_or(true)) {
         return Err(work(
             "the board is open in BoardCraft with changes that are not saved. It has to be \
              saved there first (Ctrl+S)",
@@ -449,13 +466,8 @@ fn is_free(path: &Path) -> Done {
 }
 
 /// Makes the changes that are asked for and saves the board, or leaves it
-/// as it is. `before` is called with nothing changed yet. Says what was
-/// done.
-pub fn change(
-    path: &Path,
-    wanted: &[Value],
-    before: impl FnOnce(&FileState) -> Done,
-) -> Result<(FileState, Vec<String>), Failure> {
+/// as it is. Says what was done.
+fn change(path: &Path, wanted: &[Value]) -> Result<Vec<String>, Failure> {
     is_free(path)?;
     let unreadable = || work("the file of the board cannot be read");
     // The state first: a save in between shows as a change.
@@ -463,7 +475,6 @@ pub fn change(
     let board = open(path)?;
     let made = with_measure(|measure| changes::make(board, wanted, measure));
     let (board, done) = made.map_err(|problem| work(format!("Nothing was changed: {problem}")))?;
-    before(&state)?;
     is_free(path)?;
     let now = FileState::read(path).ok_or_else(unreadable)?;
     if !now.is_same_save(&state) {
@@ -475,8 +486,8 @@ pub fn change(
         source: Some(path.to_owned()),
         ..SaveOptions::default()
     };
-    let state = blk::save(path, &board, &options).map_err(work)?;
-    Ok((state, done))
+    blk::save(path, &board, &options).map_err(work)?;
+    Ok(done)
 }
 
 /// Puts new elements on a board and saves it.

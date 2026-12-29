@@ -903,6 +903,12 @@ fn write_meta(file: &Connection, board: &Board, options: &SaveOptions) -> rusqli
     store("saved_by_app", Some(app))
 }
 
+/// Letters that nobody can guess.
+pub(crate) fn random_word() -> rusqlite::Result<String> {
+    Connection::open_in_memory()?
+        .query_row("SELECT lower(hex(randomblob(16)))", [], |row| row.get(0))
+}
+
 /// The time here and now, the way boards keep it: `2026-12-04T09:30:00`.
 pub fn local_time() -> String {
     // SQLite knows the time zone, which Rust's own library does not.

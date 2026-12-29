@@ -122,6 +122,7 @@
 	Mouse	Mouse
 	Pen and Touch	Caneta e toque
 	3D Mouse	Mouse 3D
+	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	Uma IA alterou este quadro. Nada é salvo até você salvar. Ctrl+Z desfaz.
 	Undone	Desfeito
 	Done again	Refeito
 	Snapping to the grid.	Encaixando na grade.
@@ -146,15 +147,14 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Copie tudo o que está escrito neste quadro e cole na IA. As imagens não vão junto.
 	Copy Board Text	Copiar texto do quadro
 	Copied. Paste it in the AI.	Copiado. Cole na IA.
-	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	Um app de IA trabalha no arquivo salvo. Salve antes de pedir e clique em Recarregar aqui depois que ele alterar algo. O que ele lê vai para essa IA, como tudo o que você escreve lá.
-	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Um app de IA lê o arquivo salvo, por isso salve primeiro. Ele não pode alterar um quadro. O que ele lê vai para essa IA, como tudo o que você escreve lá.
+	An AI app sees the open board as it is now, saved or not. What it reads goes to that AI, like anything you write there.	Um app de IA vê o quadro aberto como está agora, salvo ou não. O que ele lê vai para essa IA, como tudo o que você escreve lá.
 	Choose…	Escolher…
 	No folder chosen	Nenhuma pasta escolhida
 	All boards in this folder, and in the folders inside it.	Todos os quadros desta pasta e das pastas dentro dela.
 	The board that is open is not in this folder.	O quadro aberto não está nesta pasta.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Falta a parte do BoardCraft com que a IA fala. Instale o BoardCraft de novo.
 	Let the AI change the boards too	Permitir que a IA também altere os quadros
-	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Pode adicionar notas, tarefas, grupos e setas, mudar palavras e mover coisas. Não pode excluir nada. Antes disso, uma cópia do quadro fica ao lado dele, na pasta {folder}.
+	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	Pode adicionar notas, tarefas, grupos e setas, mudar palavras e mover coisas, no quadro que está aberto. Não pode excluir nada. Nada é salvo até você salvar: se não gostar, pressione Ctrl+Z ou feche sem salvar.
 	Other AI apps with MCP	Outros apps de IA com MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Cole isto nas configurações do app de IA, onde diz MCP. Depois feche o app por completo e abra-o de novo.
 	Copy Settings	Copiar configurações

@@ -122,6 +122,7 @@
 	Mouse	マウス
 	Pen and Touch	ペンとタッチ
 	3D Mouse	3D マウス
+	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	AI がこのボードを変更しました。保存するまで何も保存されません。Ctrl+Z で元に戻せます。
 	Undone	元に戻しました
 	Done again	やり直しました
 	Snapping to the grid.	グリッドに合わせます。
@@ -146,15 +147,14 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	このボードに書かれているすべてをコピーして AI に貼り付けます。画像は含まれません。
 	Copy Board Text	ボードのテキストをコピー
 	Copied. Paste it in the AI.	コピーしました。AI に貼り付けてください。
-	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	AI アプリは保存されたファイルを扱います。頼む前に保存し、変更された後はここでボードを再読み込みしてください。読み取った内容は、そこに書くものと同じようにその AI に送られます。
-	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	AI アプリは保存済みのファイルを読むので、先に保存してください。ボードを変更することはできません。読み取った内容は、そこに書く文章と同じようにその AI に送られます。
+	An AI app sees the open board as it is now, saved or not. What it reads goes to that AI, like anything you write there.	AI アプリは、開いているボードを保存の有無にかかわらず今の状態で見ます。読み取った内容は、そこに書くものと同じようにその AI に送られます。
 	Choose…	選ぶ…
 	No folder chosen	フォルダーが選ばれていません
 	All boards in this folder, and in the folders inside it.	このフォルダーとその中のフォルダーにあるすべてのボード。
 	The board that is open is not in this folder.	開いているボードはこのフォルダーにありません。
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	AI とやり取りする BoardCraft の部品がありません。BoardCraft をもう一度インストールしてください。
 	Let the AI change the boards too	AI によるボードの変更も許可する
-	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	メモ、タスク、グループ、矢印の追加、文字の変更、移動ができます。削除は一切できません。変更の前に、ボードのコピーがその隣の {folder} フォルダーに残されます。
+	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	開いているボードで、メモ、タスク、グループ、矢印の追加、文字の変更、移動ができます。削除は一切できません。保存するまで何も保存されません。気に入らなければ Ctrl+Z を押すか、保存せずに閉じてください。
 	Other AI apps with MCP	MCP対応のほかのAIアプリ
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	これを AI アプリの設定の MCP の欄に貼り付けてください。その後、アプリを完全に終了して開き直してください。
 	Copy Settings	設定をコピー

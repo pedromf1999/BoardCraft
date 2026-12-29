@@ -4,6 +4,7 @@
 // that errors can be read.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod agent;
 mod app;
 mod assistant;
 mod bars;

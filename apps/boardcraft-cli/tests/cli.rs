@@ -3,8 +3,16 @@
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output, Stdio};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::thread::JoinHandle;
+use std::time::Duration;
 
-use board_core::unsaved::Sign;
+use board_core::blk::open;
+use board_core::changes::make;
+use board_core::door::{Answer, Door, Wanted};
+use board_core::edit::Editor;
+use board_core::layout::{Font, Measure};
 use serde_json::{Value, json};
 
 const PROGRAM: &str = env!("CARGO_BIN_EXE_boardcraft-cli");
@@ -424,17 +432,71 @@ fn edit(board: &str, changes: Value) -> Value {
     call("edit_board", json!({ "board": board, "changes": changes }))
 }
 
-fn copies(folder: &Path) -> Vec<PathBuf> {
-    let Ok(files) = std::fs::read_dir(folder.join("BoardCraft backups")) else {
-        return Vec::new();
-    };
-    files.map(|file| file.unwrap().path()).collect()
+/// Every letter is as wide as the others.
+struct EvenLetters;
+
+impl Measure for EvenLetters {
+    fn ends(&mut self, text: &str, font: Font) -> Vec<f64> {
+        let ends = (1..=text.chars().count()).map(|at| at as f64);
+        ends.map(|at| at * font.em / 2.0).collect()
+    }
+}
+
+/// What the window does, without one: it has the sample open and makes the
+/// changes, until it is dropped.
+struct Window {
+    is_over: Arc<AtomicBool>,
+    works: Option<JoinHandle<Editor>>,
+}
+
+impl Window {
+    fn open(folder: &Path) -> Self {
+        let is_over = Arc::new(AtomicBool::new(false));
+        let (over, folder) = (is_over.clone(), folder.to_owned());
+        let path = folder.join("Sample.blk");
+        let mut door = Door::new(&folder.join("settings"), || ()).unwrap();
+        door.show(Some(&path));
+        let mut editor = Editor::new(open(&path).unwrap());
+        let works = std::thread::spawn(move || {
+            while !over.load(Ordering::Relaxed) {
+                let Some(request) = door.next() else {
+                    std::thread::sleep(Duration::from_millis(5));
+                    continue;
+                };
+                let board = editor.board().clone();
+                let answer = match &request.wanted {
+                    Wanted::State => Answer::IsUnsaved(editor.has_unsaved_changes()),
+                    Wanted::Board => Answer::Board(Box::new(board)),
+                    Wanted::Changes(wanted) => match make(board, wanted, &mut EvenLetters) {
+                        Ok((board, done)) => {
+                            editor.take_over("AI", board);
+                            Answer::Done(done)
+                        }
+                        Err(problem) => Answer::No(problem),
+                    },
+                };
+                request.answer(answer);
+            }
+            editor
+        });
+        Self {
+            is_over,
+            works: Some(works),
+        }
+    }
+
+    fn close(mut self) -> Editor {
+        self.is_over.store(true, Ordering::Relaxed);
+        self.works.take().unwrap().join().unwrap()
+    }
 }
 
 #[test]
-fn an_agent_changes_a_board_and_keeps_a_copy_of_it() {
+fn an_agent_changes_the_open_board_and_not_its_file() {
     let folder = folder("edit");
-    let before = std::fs::read(folder.join("Sample.blk")).unwrap();
+    let file = folder.join("Sample.blk");
+    let before = std::fs::read(&file).unwrap();
+    let window = Window::open(&folder);
     let add =
         |title: &str| json!([{ "do": "add_note", "title": title, "text": "[ ] by the agent" }]);
     let answers = ask_editor(
@@ -443,63 +505,61 @@ fn an_agent_changes_a_board_and_keeps_a_copy_of_it() {
             json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/list" }),
             edit("Sample", add("First new")),
             edit("Sample", add("Second new")),
-            call("list_boards", json!({})),
             call("read_board", json!({ "board": "Sample" })),
+            call("see_pictures", json!({ "board": "Sample", "ids": [2] })),
         ],
     );
     let has = |at: usize, words: &str| answers[at].to_string().contains(words);
     assert!(has(0, "edit_board"));
-    assert!(
-        has(1, "Changed and saved") && has(1, "First new"),
-        "{}",
-        answers[1]
-    );
-    assert!(has(4, "First new") && has(4, "Second new") && has(4, "[ ] by the agent"));
-    // One copy for both changes, of how it was, and it is no board of theirs.
-    let kept = copies(&folder);
-    assert_eq!(kept.len(), 1);
-    assert_eq!(std::fs::read(&kept[0]).unwrap(), before);
-    assert!(!has(3, "before AI"));
-    assert_eq!(said(&folder, &["list", "Sample.blk"]).lines().count(), 19);
+    assert!(has(1, "not saved") && has(1, "First new"), "{}", answers[1]);
+    // It reads what is in the window, with the pictures of the file.
+    assert!(has(3, "First new") && has(3, "Second new") && has(3, "[ ] by the agent"));
+    assert!(has(4, "image/"));
+    // The file is as it was, and nothing was put beside it.
+    assert_eq!(std::fs::read(&file).unwrap(), before);
+    let beside = std::fs::read_dir(&folder).unwrap().count();
+    assert_eq!(beside, 2, "the board and the settings of the test");
+    // Other commands do not get in between.
+    let output = run(&folder, &["add-note", "Sample.blk", "words"]);
+    assert!(String::from_utf8_lossy(&output.stderr).contains("not saved"));
+    // Each request is taken back by itself, and exactly.
+    let mut editor = window.close();
+    assert!(editor.has_unsaved("AI"));
+    editor.undo();
+    assert!(editor.has_unsaved("AI"));
+    editor.undo();
+    assert!(!editor.has_unsaved("AI") && !editor.has_unsaved_changes());
+    assert_eq!(editor.board().items, open(&file).unwrap().items);
 }
 
 #[test]
-fn an_agent_changes_nothing_without_leave_or_when_one_change_is_wrong() {
+fn an_agent_changes_nothing_without_leave_or_an_open_window() {
     let folder = folder("edit-not");
     let before = std::fs::read(folder.join("Sample.blk")).unwrap();
     let good = json!({ "do": "add_note", "title": "New" });
     let bad = json!({ "do": "set_title", "id": 9999, "title": "New" });
+    let answers = ask_editor(&folder, &[edit("Sample", json!([good]))]);
+    assert_eq!(answers[0]["result"]["isError"], true);
+    assert!(answers[0].to_string().contains("not open in BoardCraft"));
+
+    let window = Window::open(&folder);
     let list = json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/list" });
     let answers = ask(&folder, &[list, edit("Sample", json!([good]))]);
     assert!(!answers[0].to_string().contains("edit_board"));
     assert!(answers[1].to_string().contains("cannot change boards"));
     let answers = ask_editor(&folder, &[edit("Sample", json!([good, bad]))]);
     assert_eq!(answers[0]["result"]["isError"], true);
-    assert!(
-        answers[0]
-            .to_string()
-            .contains("change 2: there is no element")
-    );
-    // What a window has not saved yet is not to be lost.
-    let sign = Sign::put_in(&folder.join("settings"), &folder.join("Sample.blk")).unwrap();
-    let answers = ask_editor(&folder, &[edit("Sample", json!([good]))]);
-    assert!(
-        answers[0].to_string().contains("not saved"),
-        "{}",
-        answers[0]
-    );
+    let said = answers[0].to_string();
+    assert!(said.contains("change 2: there is no element"), "{said}");
+    assert!(!window.close().has_unsaved_changes());
     assert_eq!(std::fs::read(folder.join("Sample.blk")).unwrap(), before);
-    assert!(copies(&folder).is_empty());
-    drop(sign);
-    let answers = ask_editor(&folder, &[edit("Sample", json!([good]))]);
-    assert!(answers[0].to_string().contains("Changed and saved"));
 }
 
 #[test]
 fn an_agent_changes_no_board_outside_its_folder() {
     let folder = folder("edit-outside");
-    let before = std::fs::read(folder.join("Sample.blk")).unwrap();
     std::fs::create_dir_all(folder.join("elsewhere")).unwrap();
+    let window = Window::open(&folder);
     let words = [
         "--automation-read-root",
         ".",
@@ -510,18 +570,7 @@ fn an_agent_changes_no_board_outside_its_folder() {
     let add = json!([{ "do": "add_note", "title": "New" }]);
     let answers = ask_with(&words, &folder, &[edit("Sample", add)]);
     assert!(answers[0].to_string().contains("may not be changed"));
-    assert_eq!(std::fs::read(folder.join("Sample.blk")).unwrap(), before);
-}
-
-#[test]
-fn only_the_last_copies_are_kept() {
-    let folder = folder("edit-many");
-    let add = || edit("Sample", json!([{ "do": "add_note", "title": "New" }]));
-    for _ in 0..7 {
-        // Each time an agent of its own, which knows nothing of the others.
-        ask_editor(&folder, &[add()]);
-    }
-    assert_eq!(copies(&folder).len(), 5);
+    assert!(!window.close().has_unsaved_changes());
 }
 
 #[test]

@@ -4,7 +4,7 @@
 //! was. Undo puts those back, so it returns exactly to what there was: there
 //! is no second calculation that could come out a little different.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::Arc;
 
 use crate::board::{Board, Item};
@@ -201,6 +201,67 @@ impl Editor {
         history.undone.clear();
         history.done.push(step);
         true
+    }
+
+    /// Takes over what somebody else made of this board meanwhile, as one
+    /// step of undo on each page where something is different.
+    pub fn take_over(&mut self, name: &'static str, made: Board) {
+        self.finish();
+        let mut steps: BTreeMap<i64, (Before, Before)> = BTreeMap::new();
+        let ids: BTreeSet<i64> = self
+            .board
+            .items
+            .keys()
+            .chain(made.items.keys())
+            .copied()
+            .collect();
+        for id in ids {
+            let (old, new) = (self.board.items.get(&id), made.items.get(&id));
+            if old == new {
+                continue;
+            }
+            let page = new.or(old).map_or(0, |item| item.page);
+            let (before, after) = steps.entry(page).or_default();
+            before.insert(id, old.cloned());
+            after.insert(id, new.cloned());
+        }
+        let open = self.page_id();
+        let selection_before = self.selection.clone();
+        self.board.take_items(made);
+        self.selection
+            .retain(|id| self.board.items.contains_key(id));
+        for (page, (before, after)) in steps {
+            let chosen = |ids: &Vec<i64>| {
+                if page == open {
+                    ids.clone()
+                } else {
+                    Vec::new()
+                }
+            };
+            let step = Step {
+                name,
+                serial: self.next_serial,
+                before,
+                after,
+                selection_before: chosen(&selection_before),
+                selection_after: chosen(&self.selection),
+            };
+            self.next_serial += 1;
+            let history = self.histories.entry(page).or_default();
+            history.undone.clear();
+            history.done.push(step);
+        }
+        self.revision += 1;
+    }
+
+    /// Whether a step of this name was made, not taken back, and is not in
+    /// the file.
+    pub fn has_unsaved(&self, name: &str) -> bool {
+        self.histories.iter().any(|(page, history)| {
+            let saved = self.saved.get(page).copied().unwrap_or(0);
+            let mut steps = history.done.iter();
+            steps.any(|step| step.name == name && step.serial > saved)
+        })
     }
 
     /// Joins the last two steps, when they are one to the person who made

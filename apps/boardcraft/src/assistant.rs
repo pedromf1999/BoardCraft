@@ -9,6 +9,7 @@ use board_render::FontMeasure;
 use eframe::egui::{self, Align, Align2, Layout, RichText, Ui, vec2};
 
 use crate::app::App;
+use crate::commands::with_key_names;
 use crate::language::{fill, tl};
 use crate::theme;
 
@@ -148,18 +149,10 @@ impl App {
         self.assistant_examples(ui);
         ui.add_space(6.0);
         ui.separator();
-        ui.label(faint(if self.assistant.can_edit {
-            tl(
-                "An AI app works on the saved file. Save before you ask, and press Reload here \
-                 after it changed something. What it reads goes to that AI, like anything you \
-                 write there.",
-            )
-        } else {
-            tl(
-                "An AI app reads the saved file, so save first. It cannot change a board. What \
-                 it reads goes to that AI, like anything you write there.",
-            )
-        }));
+        ui.label(faint(tl(
+            "An AI app sees the open board as it is now, saved or not. What it reads goes to that \
+             AI, like anything you write there.",
+        )));
     }
 
     fn assistant_connection(&mut self, ui: &mut Ui) {
@@ -213,12 +206,11 @@ impl App {
             tl("Let the AI change the boards too"),
         );
         if self.assistant.can_edit {
-            ui.label(faint(&fill(
-                "It can add notes, tasks, groups and arrows, change words and move things. It \
-                 cannot delete anything. Before that, a copy of the board is kept beside it, in \
-                 the folder {folder}.",
-                &[("folder", connect::KEPT)],
-            )));
+            ui.label(faint(&with_key_names(tl(
+                "It can add notes, tasks, groups and arrows, change words and move things, on the \
+                 board that is open. It cannot delete anything. Nothing is saved until you save: \
+                 if you do not like it, press Ctrl+Z or close without saving.",
+            ))));
         }
         let to = Connection {
             program,

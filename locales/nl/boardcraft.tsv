@@ -122,6 +122,7 @@
 	Mouse	Muis
 	Pen and Touch	Pen en aanraking
 	3D Mouse	3D-muis
+	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	Een AI heeft dit bord gewijzigd. Er wordt niets opgeslagen tot je opslaat. Ctrl+Z maakt het ongedaan.
 	Undone	Ongedaan gemaakt
 	Done again	Opnieuw gedaan
 	Snapping to the grid.	Wordt uitgelijnd op het raster.
@@ -146,15 +147,14 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Kopieer alles wat op dit bord staat en plak het in de AI. De afbeeldingen gaan niet mee.
 	Copy Board Text	Tekst van het bord kopiëren
 	Copied. Paste it in the AI.	Gekopieerd. Plak het in de AI.
-	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	Een AI-app werkt met het opgeslagen bestand. Sla op voordat je iets vraagt en laad het bord hier opnieuw nadat er iets is gewijzigd. Wat de app leest gaat naar die AI, net als alles wat je daar schrijft.
-	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Een AI-app leest het opgeslagen bestand, dus sla eerst op. Hij kan een bord niet wijzigen. Wat hij leest gaat naar die AI, net als alles wat je daar schrijft.
+	An AI app sees the open board as it is now, saved or not. What it reads goes to that AI, like anything you write there.	Een AI-app ziet het geopende bord zoals het nu is, opgeslagen of niet. Wat de app leest gaat naar die AI, net als alles wat je daar schrijft.
 	Choose…	Kiezen…
 	No folder chosen	Geen map gekozen
 	All boards in this folder, and in the folders inside it.	Alle borden in deze map en in de mappen daarin.
 	The board that is open is not in this folder.	Het geopende bord staat niet in deze map.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Het deel van BoardCraft waarmee de AI praat, ontbreekt. Installeer BoardCraft opnieuw.
 	Let the AI change the boards too	De AI mag de borden ook wijzigen
-	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Hij kan notities, taken, groepen en pijlen toevoegen, woorden wijzigen en dingen verplaatsen. Hij kan niets verwijderen. Vooraf wordt een kopie van het bord ernaast bewaard, in de map {folder}.
+	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	Hij kan notities, taken, groepen en pijlen toevoegen, woorden wijzigen en dingen verplaatsen, op het bord dat open is. Hij kan niets verwijderen. Er wordt niets opgeslagen tot je opslaat: bevalt het niet, druk dan op Ctrl+Z of sluit zonder op te slaan.
 	Other AI apps with MCP	Andere AI-apps met MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Plak dit in de instellingen van de AI-app, waar MCP staat. Sluit de app daarna helemaal en open hem opnieuw.
 	Copy Settings	Instellingen kopiëren

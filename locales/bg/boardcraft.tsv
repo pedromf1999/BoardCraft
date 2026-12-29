@@ -122,6 +122,7 @@
 	Mouse	Мишка
 	Pen and Touch	Писалка и докосване
 	3D Mouse	3D мишка
+	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	ИИ промени това табло. Нищо не се записва, докато не запишете. Ctrl+Z отменя.
 	Undone	Отменено
 	Done again	Повторено
 	Snapping to the grid.	Прилепването към мрежата е включено.
@@ -146,15 +147,14 @@
 	Copy everything written on this board and paste it in the AI. The pictures do not go along.	Копирайте всичко написано на тази дъска и го поставете в ИИ. Картините не се включват.
 	Copy Board Text	Копиране на текста на дъската
 	Copied. Paste it in the AI.	Копирано. Поставете го в ИИ.
-	An AI app works on the saved file. Save before you ask, and press Reload here after it changed something. What it reads goes to that AI, like anything you write there.	Приложението с ИИ работи със записания файл. Запишете, преди да попитате, и презаредете таблото тук, след като промени нещо. Това, което чете, отива при този ИИ, както всичко, което пишете там.
-	An AI app reads the saved file, so save first. It cannot change a board. What it reads goes to that AI, like anything you write there.	Приложението с ИИ чете записания файл, затова първо запишете. То не може да променя дъска. Каквото прочете, отива при този ИИ, както всичко, което пишете там.
+	An AI app sees the open board as it is now, saved or not. What it reads goes to that AI, like anything you write there.	Приложението с ИИ вижда отвореното табло такова, каквото е сега, записано или не. Това, което чете, отива при този ИИ, както всичко, което пишете там.
 	Choose…	Избор…
 	No folder chosen	Няма избрана папка
 	All boards in this folder, and in the folders inside it.	Всички дъски в тази папка и в папките в нея.
 	The board that is open is not in this folder.	Отворената дъска не е в тази папка.
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Липсва частта от BoardCraft, с която говори ИИ. Инсталирайте BoardCraft отново.
 	Let the AI change the boards too	Разреши на ИИ и да променя таблата
-	It can add notes, tasks, groups and arrows, change words and move things. It cannot delete anything. Before that, a copy of the board is kept beside it, in the folder {folder}.	Може да добавя бележки, задачи, групи и стрелки, да променя думи и да мести неща. Не може да изтрива нищо. Преди това до таблото се запазва негово копие, в папката {folder}.
+	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	Може да добавя бележки, задачи, групи и стрелки, да променя думи и да мести неща на отвореното табло. Не може да изтрива нищо. Нищо не се записва, докато не запишете: ако не ви харесва, натиснете Ctrl+Z или затворете без запис.
 	Other AI apps with MCP	Други ИИ приложения с MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Поставете това в настройките на приложението с ИИ, където пише MCP. После затворете приложението напълно и го отворете отново.
 	Copy Settings	Копиране на настройките
