@@ -6,6 +6,7 @@ mod table;
 
 pub use table::{Cells, TableChange};
 
+use crate::board::Color;
 use crate::layout::{Laid, Place};
 use crate::text::{
     Block, Cell, LINE_BREAK, Line, ListEntry, ListKind, Look, Run, Size, Text, byte_of,
@@ -765,7 +766,33 @@ impl Typing {
 
     /// Changes how the selected words look, or the next ones without a
     /// selection.
-    pub fn restyle(&mut self, mut change: impl FnMut(&mut Look)) {
+    pub fn restyle(&mut self, change: impl FnMut(&mut Look)) {
+        self.restyle_lines(|_| (), change);
+    }
+
+    /// Highlights words, or takes the highlight away. A colour behind a
+    /// whole paragraph, which other programs make, goes to its words first,
+    /// so that it can be taken from some or all of them.
+    pub fn highlight(&mut self, color: Option<Color>) {
+        let line = self.cursor.line;
+        let has_color = |line: &Line| line.background.is_some();
+        if !self.has_selection() && color.is_none() && self.line(line).is_some_and(has_color) {
+            self.step(Kind::Other);
+            self.change_line(line, |line| line.background = None);
+            return;
+        }
+        let to_words = |line: &mut Line| {
+            if let Some(behind) = line.background.take() {
+                for run in &mut line.runs {
+                    run.look.background.get_or_insert(behind);
+                }
+            }
+        };
+        self.restyle_lines(to_words, |look| look.background = color);
+    }
+
+    /// `prepare` gets every line with something selected in it.
+    fn restyle_lines(&mut self, prepare: impl Fn(&mut Line), mut change: impl FnMut(&mut Look)) {
         if !self.has_selection() {
             let mut look = self.look();
             change(&mut look);
@@ -782,6 +809,7 @@ impl Typing {
         let has_cells = self.box_of_cells().is_some();
         for at in self.touched_lines() {
             if let Some(line) = self.line_mut(at) {
+                prepare(line);
                 let start = if at == from.line && !has_cells {
                     from.at
                 } else {

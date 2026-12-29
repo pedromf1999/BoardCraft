@@ -537,7 +537,7 @@ impl App {
     /// `None` takes the highlight away.
     pub fn highlight_words(&mut self, ctx: &egui::Context, color: Option<Color>) {
         self.change_words(ctx, "Highlight", |typing| {
-            typing.restyle(|look| look.background = color);
+            typing.highlight(color);
         });
     }
 

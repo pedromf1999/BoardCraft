@@ -82,6 +82,8 @@ fn write_line(html: &mut String, line: &Line, lists: &mut Vec<(ListKind, u32)>) 
     if line.list.is_some() {
         marker = line.end.clone();
         marker.link = None;
+        // It would be read as the colour behind the whole paragraph.
+        marker.background = None;
         if line.runs.iter().any(|run| run.look.color.is_none()) {
             marker.color = None;
         }
@@ -129,7 +131,11 @@ fn write_line(html: &mut String, line: &Line, lists: &mut Vec<(ListKind, u32)>) 
         html.push_str(&format!("{align} style=\"{style}\">"));
     } else {
         if empty {
-            style.push_str(&look_style(&line.end, &Look::default()));
+            let look = Look {
+                background: None,
+                ..line.end.clone()
+            };
+            style.push_str(&look_style(&look, &Look::default()));
         }
         html.push_str(&format!("<p{align} style=\"{style}\">"));
     }

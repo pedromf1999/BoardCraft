@@ -558,3 +558,56 @@ fn a_title_stays_one_line_and_never_becomes_a_list() {
     assert_eq!(words(&title), "");
     assert!(!title.undo());
 }
+
+/// The paragraphs with a colour behind them, and the words that are
+/// highlighted.
+fn highlights(html: &str) -> (usize, String) {
+    let text = Text::from_html(html);
+    let behind = text.lines().filter(|line| line.background.is_some());
+    let runs = text.lines().flat_map(|line| &line.runs);
+    let words = runs.filter(|run| run.look.highlight().is_some());
+    (behind.count(), words.map(|run| &run.text[..]).collect())
+}
+
+#[test]
+fn highlighted_entries_stay_highlighted_words_when_opened_again() {
+    let mut note = typing("");
+    note.toggle_list(ListKind::Task { is_done: false });
+    write(&mut note, "one\ntwo");
+    note.select(place(0, 0), place(0, 3));
+    note.highlight(Some(Color([230, 155, 34, 255])));
+    let html = note.text().to_html();
+    assert_eq!(highlights(&html), (0, "one".to_owned()));
+    let mut again = Typing::new(Text::from_html(&html));
+    again.select_all();
+    again.highlight(None);
+    assert_eq!(highlights(&again.text().to_html()), (0, String::new()));
+}
+
+#[test]
+fn a_colour_behind_the_whole_line_can_be_taken_away() {
+    // As earlier versions, and Blackboard, left it.
+    let html = "<ul><li class=\"unchecked\" style=\" margin-left:20px; \
+                background-color:#e69b22;\"><span style=\" color:#ffffff;\">one two</span></li></ul>";
+    let note = || Typing::new(Text::from_html(html));
+    assert_eq!(highlights(&note().text().to_html()).0, 1);
+
+    let mut all = note();
+    all.select_all();
+    all.highlight(None);
+    assert_eq!(highlights(&all.text().to_html()), (0, String::new()));
+    assert!(all.undo());
+    assert_eq!(all.text(), note().text());
+
+    // From some words only: the others keep it.
+    let mut some = note();
+    some.select(place(0, 0), place(0, 4));
+    some.highlight(None);
+    assert_eq!(highlights(&some.text().to_html()), (0, "two".to_owned()));
+
+    // With only the cursor in it.
+    let mut none = note();
+    none.put_cursor(place(0, 2), false);
+    none.highlight(None);
+    assert_eq!(highlights(&none.text().to_html()), (0, String::new()));
+}
