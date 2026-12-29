@@ -376,7 +376,7 @@
 	One Text Size	文字サイズを統一
 	All text on this board has the size	このボードの文字をすべて次のサイズにする
 	New boards too	新しいボードにも使う
-	Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.	メモ、タイトル、説明文は、どの倍率でも、どの大きさの要素でも、このサイズのままです。オフにすると元の大きさに戻ります。
+	Notes and captions keep it, and titles are twice as large, at any zoom and in elements of any size. Turn it off, and all are as large as before.	メモと説明文はこのサイズのまま、タイトルはその2倍になります。どの倍率でも、どの大きさの要素でも変わりません。オフにすると、すべて元の大きさに戻ります。
 	About	概要
 	Version {number}	バージョン {number}
 	An infinite board for pictures and notes.	画像とメモのための無限のボード。

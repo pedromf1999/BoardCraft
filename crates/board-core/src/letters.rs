@@ -1,5 +1,5 @@
-//! One size for all the letters of a board, for those who want it: notes,
-//! titles and captions, however large the elements are and however close the
+//! One size for all the letters of a board, for those who want it: notes and
+//! captions, with titles twice as large, however large the elements are and however close the
 //! board was seen when they were made.
 //!
 //! A note keeps the scale it had before, so that it comes back when the
@@ -10,6 +10,9 @@ use crate::text::USUAL_POINTS;
 
 /// The smallest and largest size, in points on a board seen at 100 %.
 pub const SIZES: (f64, f64) = (0.1, 1e6);
+
+/// How much larger titles are.
+pub const TITLES: f64 = 2.0;
 
 /// Where a note keeps its own scale.
 const OWN: &str = "own_scale";

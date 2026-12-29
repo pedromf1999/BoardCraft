@@ -7,7 +7,8 @@ use serde_json::json;
 
 use crate::{EvenLetters, board_of, sample};
 
-/// How high the letters of notes, titles and captions are on the board.
+/// How high the letters of notes and captions are on the board, and half of
+/// how high those of titles are.
 fn heights(board: &Board) -> Vec<(i64, f64)> {
     let mut all = Vec::new();
     for page in &board.pages {
@@ -19,8 +20,10 @@ fn heights(board: &Board) -> Vec<(i64, f64)> {
                 all.extend(runs.map(|run| (node.id, run.font.em * scale)));
             }
             if let Some(band) = node.look.band() {
+                let is_caption = matches!(&*node.look, Look::Picture(_));
+                let part = if is_caption { 1.0 } else { 0.5 };
                 let runs = band.words.rows.iter().flat_map(|row| &row.pieces);
-                all.extend(runs.map(|run| (node.id, run.font.em * scale)));
+                all.extend(runs.map(|run| (node.id, run.font.em * scale * part)));
             }
         }
     }

@@ -376,7 +376,7 @@
 	One Text Size	統一文字大小
 	All text on this board has the size	此畫板上的所有文字均為
 	New boards too	新畫板也使用
-	Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.	便條、標題和說明文字在任何縮放比例、任何大小的元素中都保持此大小。關閉後會恢復原來的大小。
+	Notes and captions keep it, and titles are twice as large, at any zoom and in elements of any size. Turn it off, and all are as large as before.	在任何縮放比例、任何大小的元素中，便條和說明文字都保持此大小，標題為其兩倍。關閉後全部恢復原來的大小。
 	About	關於
 	Version {number}	版本 {number}
 	An infinite board for pictures and notes.	用於圖片和便條的無限畫板。

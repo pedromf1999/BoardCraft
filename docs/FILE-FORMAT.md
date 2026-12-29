@@ -402,7 +402,7 @@ with their looks, in the HTML of 4.2.1.
 | `thumbnail` | Base64 PNG of the board as last seen (about 320 px). |
 | `legend` | JSON list of `{"color": RGBA, "text": string}`: the colour legend of the **first** page. |
 | `pins_tab` | JSON `{"corner": [cx, cy], "offset": [x, y], "minimized": bool}`: the Pins panel of the **first** page. |
-| `text_size` | A number, only when all text on the board has one size: that size in points, as seen at 100 %. BoardCraft then keeps the `scale` of every note at `text_size` / 9 on the board, and draws note titles, group titles and captions as large, whatever `title_size`, `band_scale` and the sizes in `html` say. Only BoardCraft writes it; Blackboard shows the notes as large, and titles and captions in their own sizes. |
+| `text_size` | A number, only when all text on the board has one size: that size in points, as seen at 100 %. BoardCraft then keeps the `scale` of every note at `text_size` / 9 on the board, and draws captions as large, and the titles of notes and groups twice as large, whatever `title_size`, `band_scale` and the sizes in `html` say. Only BoardCraft writes it; Blackboard shows the notes as large, and titles and captions in their own sizes. |
 | `sheets` | JSON, only when the board has more than one page. See below. |
 
 `sheets` looks like this:

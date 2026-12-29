@@ -369,12 +369,12 @@ negrito, o realce e os outros estilos das letras não aparecem.
 ## Um só tamanho de texto
 
 Normalmente uma nota nova fica com letras do tamanho em que estás a ver o
-quadro. Se preferires tudo com o mesmo tamanho: **Texto → Um só tamanho de
+quadro. Se preferires tudo com um tamanho certo: **Texto → Um só tamanho de
 texto…**, marca a primeira opção e escreve o tamanho.
 
-- **Vale para** as notas, os títulos das notas e dos grupos e as descrições das
-  imagens, em todas as páginas do quadro. Também para o que colares e para o que
-  uma IA juntar.
+- **Vale para** as notas e as descrições das imagens. Os títulos das notas e
+  dos grupos têm sempre o dobro. É assim em todas as páginas do quadro, e também
+  no que colares e no que uma IA juntar.
 - **Uma nota** só muda de largura, pelos lados. Esticar um grupo ou uma imagem
   não estica as letras. O **A+** e o **A−** desaparecem.
 - **Fica guardado no quadro.** Com **Os quadros novos também**, os próximos

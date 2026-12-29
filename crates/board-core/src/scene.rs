@@ -10,6 +10,7 @@ use base64::engine::general_purpose::STANDARD as BASE64;
 use crate::board::{Board, Color, Item};
 use crate::geom::{Point, Rect, Transform};
 use crate::layout::{self, Font, Laid, Measure, Options};
+use crate::letters::TITLES;
 use crate::lines::fastened;
 use crate::names;
 use crate::picture;
@@ -758,7 +759,9 @@ impl<'a> Builder<'a> {
         let mut body = layout::lay_out(&text, &options, self.measure);
 
         let title = item.text("title");
-        let title_em = self.letters_of(item).unwrap_or_else(|| title_em(item));
+        let title_em = self
+            .letters_of(item)
+            .map_or_else(|| title_em(item), |em| em * TITLES);
         let mut width = set_width.unwrap_or_else(|| {
             let mut widest = body.width;
             if !title.is_empty() {
@@ -820,9 +823,10 @@ impl<'a> Builder<'a> {
             let band_color = item
                 .color("header_color")
                 .unwrap_or_else(|| color.lighter(0.12));
-            let em = self
-                .letters_of(item)
-                .unwrap_or_else(|| body.width() * BAND_EM * band_scale(item));
+            let em = self.letters_of(item).map_or_else(
+                || body.width() * BAND_EM * band_scale(item),
+                |em| em * TITLES,
+            );
             self.band(item, em, band_color, &body)
         });
         let whole = title.as_ref().map_or(body, |b| body.union(b.shape.rect));

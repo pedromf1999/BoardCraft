@@ -774,7 +774,7 @@ impl App {
                 changed |= ui.checkbox(&mut for_new, tl("New boards too")).changed();
                 ui.add_space(4.0);
                 let about = tl(
-                    "Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.",
+                    "Notes and captions keep it, and titles are twice as large, at any zoom and in elements of any size. Turn it off, and all are as large as before.",
                 );
                 ui.label(RichText::new(about).color(theme::faint()));
             });
