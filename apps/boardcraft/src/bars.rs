@@ -935,7 +935,15 @@ impl App {
             let place = match scene.bounds_of_all(&chosen) {
                 // Beside the words, which can be far from the other end.
                 Some(_) if self.naming.is_some() => self.naming_place(&scene, &sight),
-                Some(bounds) => Some(sight.rect(&bounds)),
+                Some(bounds) => {
+                    let mut around = sight.rect(&bounds);
+                    // The handles of a curve can be far beside it.
+                    let pulls = self.frame(&scene).and_then(|frame| frame.pulls);
+                    for pull in pulls.iter().flatten() {
+                        around.extend_with(sight.screen(*pull));
+                    }
+                    Some(around)
+                }
                 None => None,
             };
             let Some(around) = place else {
