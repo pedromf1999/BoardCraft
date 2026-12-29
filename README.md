@@ -19,6 +19,8 @@ code of its own. It opens large boards quickly and stays smooth: a board of
 - **Sketch pages:** paper with layers, blend modes, brushes that feel the
   pressure of a pen, and one button that copies the sketch as a picture.
 - **Groups, pages, a colour legend, pins and stamps.**
+- **At hand:** a library of the PDFs on the board, a calculator that also
+  converts units, and a clock with timer, stopwatch and alarms.
 - **Links and emails** as cards that open the original.
 - **Mouse, pen, touch and 3D mouse.**
 - **30 languages.**
