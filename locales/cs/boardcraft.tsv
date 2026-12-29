@@ -286,7 +286,10 @@
 	Stop	Zastavit
 	Timer	Minutka
 	Stopwatch	Stopky
+	Show Only the Time	Zobrazit jen čas
 	Alarm	Budík
+	Off	Vypnuto
+	Show All of It	Zobrazit vše
 	h	h
 	min	min
 	s	s
@@ -297,7 +300,6 @@
 	Set to Zero	Vynulovat
 	Today	Dnes
 	Tomorrow	Zítra
-	Off	Vypnuto
 	They ring once, and only while BoardCraft is open.	Zazvoní jednou, a jen když je BoardCraft otevřený.
 	The board could not be read.	Nástěnku se nepodařilo přečíst.
 	The last save was cut short. This is the board as it was before it.	Poslední ukládání bylo přerušeno. Toto je nástěnka, jak vypadala před ním.
@@ -450,6 +452,7 @@ kind	Group	Skupina
 	Get the picture of the page	Načíst obrázek stránky
 	Show it	Zobrazit
 	Size of the calculator	Velikost kalkulačky
+	Size of the clock	Velikost hodin
 	New versions	Nové verze
 	Look for one every day	Hledat každý den
 	Theme	Motiv

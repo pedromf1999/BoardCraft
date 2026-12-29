@@ -286,7 +286,10 @@
 	Stop	Stop
 	Timer	Timer
 	Stopwatch	Stopwatch
+	Show Only the Time	Alleen de tijd tonen
 	Alarm	Wekker
+	Off	Uit
+	Show All of It	Alles tonen
 	h	u
 	min	min
 	s	s
@@ -297,7 +300,6 @@
 	Set to Zero	Op nul zetten
 	Today	Vandaag
 	Tomorrow	Morgen
-	Off	Uit
 	They ring once, and only while BoardCraft is open.	Ze gaan één keer af, en alleen als BoardCraft open is.
 	The board could not be read.	Het bord kon niet worden gelezen.
 	The last save was cut short. This is the board as it was before it.	De laatste keer opslaan werd onderbroken. Dit is het bord zoals het daarvoor was.
@@ -450,6 +452,7 @@ kind	Group	Groep
 	Get the picture of the page	De afbeelding van de pagina ophalen
 	Show it	Tonen
 	Size of the calculator	Grootte van de rekenmachine
+	Size of the clock	Grootte van de klok
 	New versions	Nieuwe versies
 	Look for one every day	Elke dag zoeken
 	Theme	Thema

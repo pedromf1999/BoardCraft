@@ -286,7 +286,10 @@
 	Stop	停止
 	Timer	タイマー
 	Stopwatch	ストップウォッチ
+	Show Only the Time	時間だけを表示
 	Alarm	アラーム
+	Off	オフ
+	Show All of It	すべて表示
 	h	時間
 	min	分
 	s	秒
@@ -297,7 +300,6 @@
 	Set to Zero	ゼロに戻す
 	Today	今日
 	Tomorrow	明日
-	Off	オフ
 	They ring once, and only while BoardCraft is open.	BoardCraftを開いている間だけ、一度鳴ります。
 	The board could not be read.	ボードを読み取れませんでした。
 	The last save was cut short. This is the board as it was before it.	前回の保存が途中で中断されました。これはその前のボードです。
@@ -450,6 +452,7 @@ kind	Group	グループ
 	Get the picture of the page	ページの画像を取得する
 	Show it	表示
 	Size of the calculator	電卓の大きさ
+	Size of the clock	時計の大きさ
 	New versions	新しいバージョン
 	Look for one every day	毎日探す
 	Theme	テーマ

@@ -12,6 +12,7 @@ use crate::floater::Floater;
 use crate::icons::Icon;
 use crate::language::{decimal_mark, tl};
 use crate::theme;
+use crate::widgets::enlarge;
 use crate::widgets::sized_icon_button;
 
 /// All of these at its usual size.
@@ -439,21 +440,6 @@ fn unit_row(ui: &mut Ui, number: Option<f64>, sign: &str, by: f32) -> Option<f64
         .on_hover_cursor(egui::CursorIcon::PointingHand)
         .on_hover_text(tl("Copy the Result"));
     number.filter(|_| is_clicked)
-}
-
-/// Words, fields and the room between them as large as the panel is.
-fn enlarge(ui: &mut Ui, by: f32) {
-    let style = ui.style_mut();
-    for font in style.text_styles.values_mut() {
-        font.size *= by;
-    }
-    let spacing = &mut style.spacing;
-    spacing.item_spacing = Vec2::splat(6.0 * by);
-    spacing.button_padding *= by;
-    spacing.interact_size *= by;
-    spacing.icon_width *= by;
-    spacing.icon_width_inner *= by;
-    spacing.icon_spacing *= by;
 }
 
 fn key_button(ui: &mut Ui, name: &str, key: Key, size: Vec2) -> bool {

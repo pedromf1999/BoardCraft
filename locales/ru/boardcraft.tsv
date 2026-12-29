@@ -286,7 +286,10 @@
 	Stop	Стоп
 	Timer	Таймер
 	Stopwatch	Секундомер
+	Show Only the Time	Показывать только время
 	Alarm	Будильник
+	Off	Выключен
+	Show All of It	Показать всё
 	h	ч
 	min	мин
 	s	с
@@ -297,7 +300,6 @@
 	Set to Zero	Обнулить
 	Today	Сегодня
 	Tomorrow	Завтра
-	Off	Выключен
 	They ring once, and only while BoardCraft is open.	Звонят один раз и только пока BoardCraft открыт.
 	The board could not be read.	Не удалось прочитать доску.
 	The last save was cut short. This is the board as it was before it.	Последнее сохранение было прервано. Это доска, какой она была до него.
@@ -450,6 +452,7 @@ kind	Group	Группа
 	Get the picture of the page	Загружать изображение страницы
 	Show it	Показывать
 	Size of the calculator	Размер калькулятора
+	Size of the clock	Размер часов
 	New versions	Новые версии
 	Look for one every day	Искать каждый день
 	Theme	Тема

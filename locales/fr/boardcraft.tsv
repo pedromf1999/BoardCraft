@@ -286,7 +286,10 @@
 	Stop	Arrêter
 	Timer	Minuteur
 	Stopwatch	Chronomètre
+	Show Only the Time	Afficher seulement le temps
 	Alarm	Alarme
+	Off	Désactivée
+	Show All of It	Tout afficher
 	h	h
 	min	min
 	s	s
@@ -297,7 +300,6 @@
 	Set to Zero	Remettre à zéro
 	Today	Aujourd’hui
 	Tomorrow	Demain
-	Off	Désactivée
 	They ring once, and only while BoardCraft is open.	Elles sonnent une fois, et seulement si BoardCraft est ouvert.
 	The board could not be read.	Impossible de lire le tableau.
 	The last save was cut short. This is the board as it was before it.	Le dernier enregistrement a été interrompu. Voici le tableau tel qu'il était avant.
@@ -450,6 +452,7 @@ kind	Group	Groupe
 	Get the picture of the page	Récupérer l’image de la page
 	Show it	Afficher
 	Size of the calculator	Taille de la calculatrice
+	Size of the clock	Taille de l’horloge
 	New versions	Nouvelles versions
 	Look for one every day	Chercher chaque jour
 	Theme	Thème

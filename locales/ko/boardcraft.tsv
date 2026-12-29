@@ -286,7 +286,10 @@
 	Stop	중지
 	Timer	타이머
 	Stopwatch	스톱워치
+	Show Only the Time	시간만 표시
 	Alarm	알람
+	Off	꺼짐
+	Show All of It	모두 표시
 	h	시간
 	min	분
 	s	초
@@ -297,7 +300,6 @@
 	Set to Zero	0으로 되돌리기
 	Today	오늘
 	Tomorrow	내일
-	Off	꺼짐
 	They ring once, and only while BoardCraft is open.	한 번만 울리며, BoardCraft가 열려 있을 때만 울립니다.
 	The board could not be read.	보드를 읽지 못했습니다.
 	The last save was cut short. This is the board as it was before it.	마지막 저장이 중간에 끊겼습니다. 이것은 그 이전의 보드입니다.
@@ -450,6 +452,7 @@ kind	Group	그룹
 	Get the picture of the page	페이지의 이미지 가져오기
 	Show it	표시
 	Size of the calculator	계산기 크기
+	Size of the clock	시계 크기
 	New versions	새 버전
 	Look for one every day	매일 찾기
 	Theme	테마

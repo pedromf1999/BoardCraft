@@ -207,16 +207,24 @@ impl App {
             ui.label(tl("Music Player"));
             ui.checkbox(&mut self.settings.music, tl("Show it"));
             ui.end_row();
-            ui.label(tl("Size of the calculator"));
-            let size = egui::Slider::new(&mut self.settings.calculator_size, 0.7..=2.0)
-                .step_by(0.05)
-                .custom_formatter(|size, _| format!("{:.0} %", size * 100.0))
-                .custom_parser(|text| {
-                    let percent = board_core::calc::read(text.trim_end_matches('%'))?;
-                    Some(percent / 100.0)
-                });
-            ui.add(size);
-            ui.end_row();
+            for (name, size) in [
+                (
+                    tl("Size of the calculator"),
+                    &mut self.settings.calculator_size,
+                ),
+                (tl("Size of the clock"), &mut self.settings.clock_size),
+            ] {
+                ui.label(name);
+                let slider = egui::Slider::new(size, 0.7..=2.0)
+                    .step_by(0.05)
+                    .custom_formatter(|size, _| format!("{:.0} %", size * 100.0))
+                    .custom_parser(|text| {
+                        let percent = board_core::calc::read(text.trim_end_matches('%'))?;
+                        Some(percent / 100.0)
+                    });
+                ui.add(slider);
+                ui.end_row();
+            }
             ui.label(tl("New versions"));
             let mut looks = self.settings.update_looks == Some(true);
             if ui

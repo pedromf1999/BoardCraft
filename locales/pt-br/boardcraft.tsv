@@ -286,7 +286,10 @@
 	Stop	Parar
 	Timer	Timer
 	Stopwatch	Cronômetro
+	Show Only the Time	Mostrar só o tempo
 	Alarm	Alarme
+	Off	Desligado
+	Show All of It	Mostrar tudo
 	h	h
 	min	min
 	s	s
@@ -297,7 +300,6 @@
 	Set to Zero	Zerar
 	Today	Hoje
 	Tomorrow	Amanhã
-	Off	Desligado
 	They ring once, and only while BoardCraft is open.	Tocam uma vez, e só com o BoardCraft aberto.
 	The board could not be read.	Não foi possível ler o quadro.
 	The last save was cut short. This is the board as it was before it.	O último salvamento foi interrompido. Este é o quadro como estava antes dele.
@@ -450,6 +452,7 @@ kind	Group	Grupo
 	Get the picture of the page	Buscar a imagem da página
 	Show it	Mostrar
 	Size of the calculator	Tamanho da calculadora
+	Size of the clock	Tamanho do relógio
 	New versions	Versões novas
 	Look for one every day	Procurar todos os dias
 	Theme	Tema

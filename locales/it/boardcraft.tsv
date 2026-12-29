@@ -286,7 +286,10 @@
 	Stop	Ferma
 	Timer	Timer
 	Stopwatch	Cronometro
+	Show Only the Time	Mostra solo il tempo
 	Alarm	Sveglia
+	Off	Spenta
+	Show All of It	Mostra tutto
 	h	h
 	min	min
 	s	s
@@ -297,7 +300,6 @@
 	Set to Zero	Azzera
 	Today	Oggi
 	Tomorrow	Domani
-	Off	Spenta
 	They ring once, and only while BoardCraft is open.	Suonano una volta, e solo con BoardCraft aperto.
 	The board could not be read.	Impossibile leggere la lavagna.
 	The last save was cut short. This is the board as it was before it.	L'ultimo salvataggio è stato interrotto. Questa è la lavagna com'era prima.
@@ -450,6 +452,7 @@ kind	Group	Gruppo
 	Get the picture of the page	Prendi l’immagine della pagina
 	Show it	Mostra
 	Size of the calculator	Dimensione della calcolatrice
+	Size of the clock	Dimensioni dell’orologio
 	New versions	Nuove versioni
 	Look for one every day	Cerca ogni giorno
 	Theme	Tema

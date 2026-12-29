@@ -286,7 +286,10 @@
 	Stop	Dừng
 	Timer	Hẹn giờ
 	Stopwatch	Bấm giờ
+	Show Only the Time	Chỉ hiện thời gian
 	Alarm	Báo thức
+	Off	Tắt
+	Show All of It	Hiện tất cả
 	h	giờ
 	min	phút
 	s	giây
@@ -297,7 +300,6 @@
 	Set to Zero	Đặt về không
 	Today	Hôm nay
 	Tomorrow	Ngày mai
-	Off	Tắt
 	They ring once, and only while BoardCraft is open.	Chúng reo một lần, và chỉ khi BoardCraft đang mở.
 	The board could not be read.	Không đọc được bảng.
 	The last save was cut short. This is the board as it was before it.	Lần lưu cuối bị gián đoạn. Đây là bảng như trước lần lưu đó.
@@ -450,6 +452,7 @@ kind	Group	Nhóm
 	Get the picture of the page	Lấy ảnh của trang
 	Show it	Hiển thị
 	Size of the calculator	Kích thước máy tính
+	Size of the clock	Kích thước đồng hồ
 	New versions	Phiên bản mới
 	Look for one every day	Tìm mỗi ngày
 	Theme	Giao diện

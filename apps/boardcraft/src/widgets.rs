@@ -54,6 +54,21 @@ pub fn strong_colors() -> impl Iterator<Item = Color> {
     FAMILIES.into_iter().map(|family| opaque(family[2]))
 }
 
+/// Words, fields and the room between them as large as the panel is.
+pub fn enlarge(ui: &mut Ui, by: f32) {
+    let style = ui.style_mut();
+    for font in style.text_styles.values_mut() {
+        font.size *= by;
+    }
+    let spacing = &mut style.spacing;
+    spacing.item_spacing = Vec2::splat(6.0 * by);
+    spacing.button_padding *= by;
+    spacing.interact_size *= by;
+    spacing.icon_width *= by;
+    spacing.icon_width_inner *= by;
+    spacing.icon_spacing *= by;
+}
+
 pub fn icon_button(ui: &mut Ui, icon: Icon, is_on: bool, hint: &str) -> Response {
     let side = button_side(ui);
     sized_icon_button(ui, side, icon, is_on, hint)

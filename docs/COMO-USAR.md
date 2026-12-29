@@ -415,6 +415,13 @@ continua a contar com o painel fechado ou a janela minimizada.
 - **Alarme:** escreve a hora e carrega em **Adicionar**. Podes ter vários, e
   desligar cada um sem o apagar. Tocam uma vez.
 
+**Modo compacto:** o botão **−**, ao lado do de fechar, deixa só o tempo e o
+botão de pausa. Se o temporizador e o cronómetro estiverem os dois a contar,
+aparecem um por baixo do outro. O **+** volta a mostrar tudo.
+
+**Tamanho:** muda-se em **Ficheiro → Definições → Geral**, de 70 a 200 %, e
+também vale para o modo compacto.
+
 Quando o tempo acaba, aparece um aviso a meio do quadro e ouve-se um toque,
 até carregares em **Parar** ou durante um minuto. Com o rato em cima do botão
 da barra, vês quanto falta.

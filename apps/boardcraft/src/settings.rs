@@ -92,6 +92,9 @@ pub struct Settings {
     pub calculator_size: f64,
     /// The same for the clock.
     pub clock: bool,
+    pub clock_size: f64,
+    /// Whether it shows only the time.
+    pub clock_small: bool,
     pub clock_place: [f32; 2],
     /// What the timer was set to last.
     pub timer_seconds: u64,
@@ -227,6 +230,8 @@ impl Default for Settings {
             calculator_place: [1.0, 1.0],
             calculator_size: 1.0,
             clock: false,
+            clock_size: 1.0,
+            clock_small: false,
             clock_place: [0.0, 1.0],
             timer_seconds: 300,
             alarms: Vec::new(),
@@ -351,6 +356,8 @@ impl Settings {
         read!(calculator_place, pair);
         read!(calculator_size, between(0.7, 2.0));
         read!(clock, Value::as_bool);
+        read!(clock_size, between(0.7, 2.0));
+        read!(clock_small, Value::as_bool);
         read!(clock_place, pair);
         read!(timer_seconds, |value| Some(value.as_u64()?.min(359_999)));
         read!(alarms, |value| Some(
@@ -458,6 +465,8 @@ impl Settings {
         map.insert("update_looked".to_owned(), self.update_looked.into());
         map.insert("calculator_size".to_owned(), self.calculator_size.into());
         map.insert("clock".to_owned(), self.clock.into());
+        map.insert("clock_size".to_owned(), self.clock_size.into());
+        map.insert("clock_small".to_owned(), self.clock_small.into());
         map.insert("clock_place".to_owned(), json!(self.clock_place));
         map.insert("timer_seconds".to_owned(), self.timer_seconds.into());
         let alarms = self.alarms.iter();
@@ -565,6 +574,8 @@ impl Settings {
                     calculator,
                     calculator_size,
                     clock,
+                    clock_size,
+                    clock_small,
                     update_looks
                 );
             }
@@ -708,6 +719,8 @@ mod tests {
             calculator_place: [0.25, 0.75],
             calculator_size: 1.5,
             clock: true,
+            clock_size: 0.8,
+            clock_small: true,
             timer_seconds: 90,
             alarms: vec![Alarm::new(7, 5, "2026-12-29T12:00:00"), {
                 let mut off = Alarm::new(18, 0, "");

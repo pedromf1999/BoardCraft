@@ -286,7 +286,10 @@
 	Stop	Peata
 	Timer	Taimer
 	Stopwatch	Stopper
+	Show Only the Time	Näita ainult aega
 	Alarm	Äratus
+	Off	Väljas
+	Show All of It	Näita kõike
 	h	t
 	min	min
 	s	s
@@ -297,7 +300,6 @@
 	Set to Zero	Nulli
 	Today	Täna
 	Tomorrow	Homme
-	Off	Väljas
 	They ring once, and only while BoardCraft is open.	Need helisevad ühe korra ja ainult siis, kui BoardCraft on avatud.
 	The board could not be read.	Tahvlit ei saanud lugeda.
 	The last save was cut short. This is the board as it was before it.	Viimane salvestamine katkes. See on tahvel, nagu see enne seda oli.
@@ -450,6 +452,7 @@ kind	Group	Rühm
 	Get the picture of the page	Too lehe pilt
 	Show it	Näitamine
 	Size of the calculator	Kalkulaatori suurus
+	Size of the clock	Kella suurus
 	New versions	Uued versioonid
 	Look for one every day	Otsi iga päev
 	Theme	Teema

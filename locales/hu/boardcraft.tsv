@@ -286,7 +286,10 @@
 	Stop	Leállítás
 	Timer	Időzítő
 	Stopwatch	Stopper
+	Show Only the Time	Csak az idő mutatása
 	Alarm	Ébresztő
+	Off	Kikapcsolva
+	Show All of It	Minden mutatása
 	h	ó
 	min	perc
 	s	mp
@@ -297,7 +300,6 @@
 	Set to Zero	Nullázás
 	Today	Ma
 	Tomorrow	Holnap
-	Off	Kikapcsolva
 	They ring once, and only while BoardCraft is open.	Egyszer szólnak, és csak amíg a BoardCraft nyitva van.
 	The board could not be read.	A táblát nem sikerült beolvasni.
 	The last save was cut short. This is the board as it was before it.	Az utolsó mentés félbeszakadt. Ez a tábla az azt megelőző állapotában.
@@ -450,6 +452,7 @@ kind	Group	Csoport
 	Get the picture of the page	Az oldal képének letöltése
 	Show it	Megjelenítés
 	Size of the calculator	A számológép mérete
+	Size of the clock	Az óra mérete
 	New versions	Új verziók
 	Look for one every day	Keresés minden nap
 	Theme	Téma

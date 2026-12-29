@@ -286,7 +286,10 @@
 	Stop	बंद करें
 	Timer	टाइमर
 	Stopwatch	स्टॉपवॉच
+	Show Only the Time	केवल समय दिखाएँ
 	Alarm	अलार्म
+	Off	बंद
+	Show All of It	सब कुछ दिखाएँ
 	h	घं
 	min	मिनट
 	s	से
@@ -297,7 +300,6 @@
 	Set to Zero	शून्य करें
 	Today	आज
 	Tomorrow	कल
-	Off	बंद
 	They ring once, and only while BoardCraft is open.	ये एक बार बजते हैं, और केवल जब BoardCraft खुला हो।
 	The board could not be read.	बोर्ड पढ़ा नहीं जा सका।
 	The last save was cut short. This is the board as it was before it.	पिछली बार सहेजना बीच में रुक गया था। यह उससे पहले का बोर्ड है।
@@ -450,6 +452,7 @@ kind	Group	समूह
 	Get the picture of the page	पृष्ठ का चित्र लाएँ
 	Show it	दिखाएँ
 	Size of the calculator	कैलकुलेटर का आकार
+	Size of the clock	घड़ी का आकार
 	New versions	नए संस्करण
 	Look for one every day	हर दिन खोजें
 	Theme	थीम

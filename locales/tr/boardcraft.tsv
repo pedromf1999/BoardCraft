@@ -286,7 +286,10 @@
 	Stop	Durdur
 	Timer	Zamanlayıcı
 	Stopwatch	Kronometre
+	Show Only the Time	Yalnızca süreyi göster
 	Alarm	Alarm
+	Off	Kapalı
+	Show All of It	Tümünü göster
 	h	sa
 	min	dk
 	s	sn
@@ -297,7 +300,6 @@
 	Set to Zero	Sıfırla
 	Today	Bugün
 	Tomorrow	Yarın
-	Off	Kapalı
 	They ring once, and only while BoardCraft is open.	Bir kez ve yalnızca BoardCraft açıkken çalarlar.
 	The board could not be read.	Pano okunamadı.
 	The last save was cut short. This is the board as it was before it.	Son kaydetme yarıda kesildi. Bu, panonun ondan önceki hâli.
@@ -450,6 +452,7 @@ kind	Group	Grup
 	Get the picture of the page	Sayfanın resmini getir
 	Show it	Göster
 	Size of the calculator	Hesap makinesinin boyutu
+	Size of the clock	Saatin boyutu
 	New versions	Yeni sürümler
 	Look for one every day	Her gün ara
 	Theme	Tema

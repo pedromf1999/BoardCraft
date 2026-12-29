@@ -286,7 +286,10 @@
 	Stop	Oprește
 	Timer	Temporizator
 	Stopwatch	Cronometru
+	Show Only the Time	Arată doar timpul
 	Alarm	Alarmă
+	Off	Oprită
+	Show All of It	Arată tot
 	h	h
 	min	min
 	s	s
@@ -297,7 +300,6 @@
 	Set to Zero	Adu la zero
 	Today	Azi
 	Tomorrow	Mâine
-	Off	Oprită
 	They ring once, and only while BoardCraft is open.	Sună o singură dată și doar cât BoardCraft este deschis.
 	The board could not be read.	Tabla nu a putut fi citită.
 	The last save was cut short. This is the board as it was before it.	Ultima salvare a fost întreruptă. Aceasta este tabla așa cum era înainte.
@@ -450,6 +452,7 @@ kind	Group	Grup
 	Get the picture of the page	Preia imaginea paginii
 	Show it	Arată
 	Size of the calculator	Dimensiunea calculatorului
+	Size of the clock	Dimensiunea ceasului
 	New versions	Versiuni noi
 	Look for one every day	Caută în fiecare zi
 	Theme	Temă

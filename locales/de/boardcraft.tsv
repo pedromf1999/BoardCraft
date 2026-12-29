@@ -286,7 +286,10 @@
 	Stop	Stopp
 	Timer	Timer
 	Stopwatch	Stoppuhr
+	Show Only the Time	Nur die Zeit zeigen
 	Alarm	Wecker
+	Off	Aus
+	Show All of It	Alles zeigen
 	h	Std.
 	min	Min.
 	s	Sek.
@@ -297,7 +300,6 @@
 	Set to Zero	Auf null setzen
 	Today	Heute
 	Tomorrow	Morgen
-	Off	Aus
 	They ring once, and only while BoardCraft is open.	Sie klingeln einmal, und nur, solange BoardCraft offen ist.
 	The board could not be read.	Das Board konnte nicht gelesen werden.
 	The last save was cut short. This is the board as it was before it.	Das letzte Speichern wurde unterbrochen. Das ist das Board, wie es davor war.
@@ -450,6 +452,7 @@ kind	Group	Gruppe
 	Get the picture of the page	Bild der Seite holen
 	Show it	Anzeigen
 	Size of the calculator	Größe des Rechners
+	Size of the clock	Größe der Uhr
 	New versions	Neue Versionen
 	Look for one every day	Jeden Tag suchen
 	Theme	Design

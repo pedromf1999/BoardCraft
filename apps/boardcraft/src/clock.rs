@@ -15,11 +15,14 @@ use crate::floater::Floater;
 use crate::icons::{self, Icon};
 use crate::language::{decimal_mark, fill, tl};
 use crate::theme;
-use crate::widgets::icon_button;
+use crate::widgets::{enlarge, sized_icon_button};
 
 const WIDTH: f32 = 236.0;
 const PAGE_HEIGHT: f32 = 168.0;
-const BUTTON: Vec2 = vec2(0.0, 32.0);
+const HEIGHT: f32 = PAGE_HEIGHT + 90.0;
+const BUTTON_HEIGHT: f32 = 32.0;
+/// The side of a button with an icon.
+const SIDE: f32 = 28.0;
 /// Lengths that are set with one click, in minutes.
 const USUAL: [u64; 6] = [1, 5, 10, 15, 30, 60];
 /// The longest timer: a little under a hundred hours.
@@ -35,6 +38,8 @@ enum Page {
 
 #[derive(Default)]
 pub struct Clock {
+    /// How much larger than usual all of it is.
+    scale: f32,
     floater: Floater,
     page: Page,
     timer: Option<Timer>,
@@ -198,13 +203,23 @@ impl App {
         if !self.settings.clock {
             return;
         }
+        let is_small = self.settings.clock_small;
+        // A low window makes it smaller, but only for now.
+        let room = (self.canvas_area.height() / (HEIGHT + 30.0)).max(0.7);
+        let by = (self.settings.clock_size as f32).min(room);
+        self.clock.scale = by;
+        let size = match is_small {
+            true => vec2(170.0, 44.0),
+            false => vec2(WIDTH + 18.0, HEIGHT),
+        };
         let at = self.clock.floater.place(
             self.canvas_area,
-            vec2(WIDTH + 18.0, PAGE_HEIGHT + 90.0),
+            size * by,
             self.settings.clock_place,
             &[self.panels.bars.tools, self.pins.panel],
         );
         let mut closes = false;
+        let mut turns = false;
         let shown = Area::new(Id::unique("clock"))
             .order(egui::Order::Middle)
             .fixed_pos(at)
@@ -213,13 +228,22 @@ impl App {
             .show(ctx, |ui| {
                 let frame = theme::floating().inner_margin(egui::Margin::same(8));
                 frame.show(ui, |ui| {
-                    ui.set_width(WIDTH);
-                    ui.spacing_mut().item_spacing = Vec2::splat(6.0);
+                    enlarge(ui, by);
+                    if is_small {
+                        turns = self.small_clock(ui);
+                        return;
+                    }
+                    ui.set_width(WIDTH * by);
                     ui.horizontal(|ui| {
                         let name = RichText::new(tl("Clock")).color(theme::faint());
                         ui.add(egui::Label::new(name).selectable(false));
                         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                            closes = icon_button(ui, Icon::Close, false, tl("Close")).clicked();
+                            ui.spacing_mut().item_spacing.x = 2.0 * by;
+                            let mut button = |icon, hint| {
+                                sized_icon_button(ui, SIDE * by, icon, false, hint).clicked()
+                            };
+                            closes = button(Icon::Close, tl("Close"));
+                            turns = button(Icon::Minimize, tl("Show Only the Time"));
                         });
                     });
                     ui.horizontal_wrapped(|ui| {
@@ -232,8 +256,12 @@ impl App {
                         }
                     });
                     ui.vertical(|ui| {
-                        ui.set_min_height(PAGE_HEIGHT);
-                        match self.clock.page {
+                        // A timer that runs needs less room than the rest.
+                        let page = self.clock.page;
+                        if page != Page::Timer || self.timer().is_ready() {
+                            ui.set_min_height(PAGE_HEIGHT * by);
+                        }
+                        match page {
                             Page::Timer => self.timer_page(ui),
                             Page::Stopwatch => self.stopwatch_page(ui),
                             Page::Alarm => self.alarm_page(ui),
@@ -251,17 +279,102 @@ impl App {
         if closes {
             self.switch(|settings| settings.clock = false);
         }
+        if turns {
+            self.switch(|settings| settings.clock_small = !is_small);
+        }
+    }
+
+    /// Only the time: of what runs or rests, or of the page that was open.
+    /// Returns whether all of it is wanted again.
+    fn small_clock(&mut self, ui: &mut Ui) -> bool {
+        let now = now();
+        let by = self.clock.scale;
+        let has_timer = !self.timer().is_ready();
+        let has_watch = !self.clock.watch.total(now).is_zero() || self.clock.watch.is_running();
+        let page = self.clock.page;
+        let is_idle = !has_timer && !has_watch;
+        let shows_timer = has_timer || (is_idle && page == Page::Timer);
+        let shows_watch = has_watch || (is_idle && page == Page::Stopwatch);
+        let watch_words = with_tenths(self.clock.watch.total(now));
+        let timer_words = left_written(self.timer().left(now));
+        // One button stands under the other.
+        let letters = [(shows_timer, &timer_words), (shows_watch, &watch_words)]
+            .into_iter()
+            .filter(|(shows, _)| *shows)
+            .map(|(_, words)| words.chars().count());
+        let letters = letters.max().unwrap_or(0);
+        let mut turns = false;
+        ui.horizontal(|ui| {
+            ui.vertical(|ui| {
+                ui.spacing_mut().item_spacing.y = 4.0 * by;
+                if shows_timer {
+                    self.small_timer(ui, now, &timer_words, letters);
+                }
+                if shows_watch {
+                    let watch = &mut self.clock.watch;
+                    let is_running = watch.is_running();
+                    let row = small_row(ui, &watch_words, letters, is_running, has_watch, by);
+                    if row {
+                        match is_running {
+                            true => watch.pause(now),
+                            false => watch.start(now),
+                        }
+                    }
+                    if is_running {
+                        ui.ctx().request_repaint_after(Duration::from_millis(100));
+                    }
+                }
+                if is_idle && page == Page::Alarm {
+                    let alarms = self.settings.alarms.iter();
+                    let next = alarms.filter(|alarm| alarm.due.is_some());
+                    let next = next.min_by_key(|alarm| alarm.due.clone());
+                    let words = next.map_or_else(|| tl("Off").to_owned(), Alarm::time);
+                    ui.horizontal(|ui| {
+                        let side = Vec2::splat(SIDE * by);
+                        let (area, _) = ui.allocate_exact_size(side, Sense::hover());
+                        icons::draw(Icon::Clock, ui.painter(), area, theme::faint());
+                        let words = RichText::new(words).size(20.0 * by).color(theme::strong());
+                        ui.add(egui::Label::new(words).selectable(false));
+                    });
+                }
+            });
+            let hint = tl("Show All of It");
+            turns = sized_icon_button(ui, SIDE * by, Icon::Plus, false, hint).clicked();
+        });
+        turns
+    }
+
+    fn small_timer(&mut self, ui: &mut Ui, now: Duration, words: &str, letters: usize) {
+        let by = self.clock.scale;
+        let timer = self.timer();
+        let (left, length) = (timer.left(now), timer.length());
+        let (is_running, is_ready) = (timer.is_running(), timer.is_ready());
+        let row = ui.scope(|ui| small_row(ui, words, letters, is_running, !is_ready, by));
+        if row.inner {
+            match is_running {
+                true => timer.pause(now),
+                false => timer.start(now),
+            }
+        }
+        if !is_ready {
+            time_line(ui, left, length, vec2(row.response.rect.width(), 4.0 * by));
+        }
+        if is_running {
+            repaint_next_second(ui, left);
+        }
     }
 
     fn timer_page(&mut self, ui: &mut Ui) {
         let now = now();
+        let by = self.clock.scale;
+        let width = WIDTH * by;
         let timer = self.timer().clone();
-        ui.add_space(4.0);
+        ui.add_space(4.0 * by);
         if timer.is_ready() {
             let mut seconds = timer.length().as_secs();
             let mut parts = [seconds / 3600, seconds / 60 % 60, seconds % 60];
-            let gap = 6.0;
-            let each = (WIDTH - 2.0 * gap) / 3.0;
+            let gap = 6.0 * by;
+            let each = (width - 2.0 * gap) / 3.0;
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = gap;
                 for (part, (most, name)) in
@@ -271,7 +384,7 @@ impl App {
                 {
                     ui.vertical(|ui| {
                         ui.set_width(each);
-                        two_digits(ui, part, most, vec2(each, 44.0));
+                        two_digits(ui, part, most, vec2(each, 44.0 * by));
                         ui.vertical_centered(|ui| {
                             ui.label(RichText::new(name).color(theme::faint()));
                         });
@@ -280,41 +393,37 @@ impl App {
             });
             seconds = parts[0] * 3600 + parts[1] * 60 + parts[2];
             ui.horizontal(|ui| {
-                ui.spacing_mut().item_spacing.x = 4.0;
-                let each = (WIDTH - 5.0 * 4.0) / 6.0;
+                ui.spacing_mut().item_spacing.x = 4.0 * by;
+                let each = (width - 5.0 * 4.0 * by) / 6.0;
                 for minutes in USUAL {
                     let hint = format!("{minutes} {}", tl("min"));
                     let is_set = seconds == minutes * 60;
                     let button = egui::Button::selectable(is_set, minutes.to_string())
                         .frame_when_inactive(true)
-                        .min_size(vec2(each, 26.0));
+                        .min_size(vec2(each, 26.0 * by));
                     if ui.add(button).on_hover_text(hint).clicked() {
                         seconds = minutes * 60;
                     }
                 }
             });
-            ui.add_space(4.0);
+            ui.add_space(4.0 * by);
             if seconds != timer.length().as_secs() {
                 self.clock.timer = Some(Timer::new(Duration::from_secs(seconds)));
                 self.switch(|settings| settings.timer_seconds = seconds.min(LONGEST));
             }
             let is_possible = seconds > 0;
-            if wide_button(ui, tl("Start"), WIDTH, true, is_possible) {
+            let high = BUTTON_HEIGHT * by;
+            if wide_button(ui, tl("Start"), vec2(width, high), true, is_possible) {
                 self.timer().start(now);
             }
             return;
         }
         let left = timer.left(now);
-        big_number(ui, &left_written(left), 44.0);
-        let part = left.as_secs_f32() / timer.length().as_secs_f32().max(1.0);
-        let (line, _) = ui.allocate_exact_size(vec2(WIDTH, 6.0), Sense::hover());
-        ui.painter().rect_filled(line, 3.0, theme::tint(26));
-        let mut done = line;
-        done.set_width(line.width() * part.clamp(0.0, 1.0));
-        ui.painter().rect_filled(done, 3.0, theme::accent());
-        ui.add_space(14.0);
+        big_number(ui, &left_written(left), vec2(width, 44.0 * by));
+        time_line(ui, left, timer.length(), vec2(width, 6.0 * by));
+        ui.add_space(8.0 * by);
         ui.horizontal(|ui| {
-            let half = (WIDTH - 6.0) / 2.0;
+            let half = vec2((width - 6.0 * by) / 2.0, BUTTON_HEIGHT * by);
             let (is_running, name) = match timer.is_running() {
                 true => (true, tl("Pause")),
                 false => (false, tl("Continue")),
@@ -330,20 +439,19 @@ impl App {
             }
         });
         if timer.is_running() {
-            // When the next second begins.
-            let rest = left.subsec_millis().max(1);
-            ui.ctx()
-                .request_repaint_after(Duration::from_millis(rest.into()));
+            repaint_next_second(ui, left);
         }
     }
 
     fn stopwatch_page(&mut self, ui: &mut Ui) {
         let now = now();
+        let by = self.clock.scale;
+        let width = WIDTH * by;
         let watch = &mut self.clock.watch;
-        ui.add_space(4.0);
-        big_number(ui, &with_tenths(watch.total(now)), 44.0);
+        ui.add_space(4.0 * by);
+        big_number(ui, &with_tenths(watch.total(now)), vec2(width, 44.0 * by));
         ui.horizontal(|ui| {
-            let half = (WIDTH - 6.0) / 2.0;
+            let half = vec2((width - 6.0 * by) / 2.0, BUTTON_HEIGHT * by);
             let is_running = watch.is_running();
             let has_begun = !watch.total(now).is_zero();
             let name = match (is_running, has_begun) {
@@ -366,17 +474,23 @@ impl App {
             }
         });
         egui::ScrollArea::vertical()
-            .max_height(74.0)
+            .max_height(74.0 * by)
             .auto_shrink(false)
             .show(ui, |ui| {
-                ui.spacing_mut().item_spacing.y = 2.0;
+                ui.spacing_mut().item_spacing.y = 2.0 * by;
                 let laps = watch.laps().enumerate();
                 for (at, (length, end)) in laps.collect::<Vec<_>>().into_iter().rev() {
                     ui.horizontal(|ui| {
                         let faint = |words: String| RichText::new(words).color(theme::faint());
-                        ui.add_sized([26.0, 16.0], egui::Label::new(faint((at + 1).to_string())));
-                        ui.add_sized([90.0, 16.0], egui::Label::new(with_tenths(length)));
-                        ui.add_sized([90.0, 16.0], egui::Label::new(faint(with_tenths(end))));
+                        ui.add_sized(
+                            vec2(26.0, 16.0) * by,
+                            egui::Label::new(faint((at + 1).to_string())),
+                        );
+                        ui.add_sized(vec2(90.0, 16.0) * by, egui::Label::new(with_tenths(length)));
+                        ui.add_sized(
+                            vec2(90.0, 16.0) * by,
+                            egui::Label::new(faint(with_tenths(end))),
+                        );
                     });
                 }
             });
@@ -386,17 +500,18 @@ impl App {
     }
 
     fn alarm_page(&mut self, ui: &mut Ui) {
+        let by = self.clock.scale;
         let here = self.time_here(now());
         let part = |from: usize| here.get(from..from + 2).and_then(|two| two.parse().ok());
         // The next full hour is a start.
         let first = [part(11).map_or(8, |hour: u8| (hour + 1) % 24), 0];
         let [mut hour, mut minute] = self.clock.new_alarm.unwrap_or(first).map(u64::from);
-        ui.add_space(4.0);
+        ui.add_space(4.0 * by);
         ui.horizontal(|ui| {
-            two_digits(ui, &mut hour, 23, vec2(56.0, 36.0));
-            ui.label(RichText::new(":").size(22.0));
-            two_digits(ui, &mut minute, 59, vec2(56.0, 36.0));
-            let room = ui.available_width();
+            two_digits(ui, &mut hour, 23, vec2(56.0, 36.0) * by);
+            ui.label(RichText::new(":").size(22.0 * by));
+            two_digits(ui, &mut minute, 59, vec2(56.0, 36.0) * by);
+            let room = vec2(ui.available_width(), BUTTON_HEIGHT * by);
             if wide_button(ui, tl("Add"), room, true, true) {
                 let alarm = Alarm::new(hour as u8, minute as u8, &here);
                 self.switch(|settings| {
@@ -414,10 +529,10 @@ impl App {
         let mut removed = None;
         let mut switched = None;
         egui::ScrollArea::vertical()
-            .max_height(84.0)
+            .max_height(84.0 * by)
             .auto_shrink(false)
             .show(ui, |ui| {
-                ui.spacing_mut().item_spacing.y = 2.0;
+                ui.spacing_mut().item_spacing.y = 2.0 * by;
                 for (at, alarm) in self.settings.alarms.iter().enumerate() {
                     ui.horizontal(|ui| {
                         let mut is_on = alarm.due.is_some();
@@ -431,10 +546,12 @@ impl App {
                             Some(_) => (theme::strong(), tl("Tomorrow")),
                             None => (theme::faint(), tl("Off")),
                         };
-                        ui.label(RichText::new(alarm.time()).size(17.0).color(color));
+                        ui.label(RichText::new(alarm.time()).size(17.0 * by).color(color));
                         ui.label(RichText::new(day).color(theme::faint()));
                         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                            if icon_button(ui, Icon::Close, false, tl("Remove")).clicked() {
+                            let side = SIDE * by;
+                            let remove = tl("Remove");
+                            if sized_icon_button(ui, side, Icon::Close, false, remove).clicked() {
                                 removed = Some(at);
                             }
                         });
@@ -450,7 +567,7 @@ impl App {
             });
         }
         let words = tl("They ring once, and only while BoardCraft is open.");
-        ui.label(RichText::new(words).size(11.0).color(theme::faint()));
+        ui.label(RichText::new(words).size(11.0 * by).color(theme::faint()));
     }
 }
 
@@ -460,11 +577,53 @@ fn with_tenths(time: Duration) -> String {
     format!("{}{}{tenth}", written(time), decimal_mark())
 }
 
-fn big_number(ui: &mut Ui, words: &str, height: f32) {
-    let (area, response) = ui.allocate_exact_size(vec2(WIDTH, height), Sense::hover());
+/// Asks to be drawn again when the next second begins.
+fn repaint_next_second(ui: &Ui, left: Duration) {
+    let rest = left.subsec_millis().max(1);
+    ui.ctx()
+        .request_repaint_after(Duration::from_millis(rest.into()));
+}
+
+/// How much of the time is left.
+fn time_line(ui: &mut Ui, left: Duration, length: Duration, size: Vec2) {
+    let part = left.as_secs_f32() / length.as_secs_f32().max(1.0);
+    let (line, _) = ui.allocate_exact_size(size, Sense::hover());
+    let round = size.y / 2.0;
+    ui.painter().rect_filled(line, round, theme::tint(26));
+    let mut rest = line;
+    rest.set_width(line.width() * part.clamp(0.0, 1.0));
+    ui.painter().rect_filled(rest, round, theme::accent());
+}
+
+/// A time with room for so many `letters`, and the button that starts and
+/// pauses it. Returns whether that was clicked.
+fn small_row(
+    ui: &mut Ui,
+    words: &str,
+    letters: usize,
+    is_running: bool,
+    has_begun: bool,
+    by: f32,
+) -> bool {
+    let (icon, hint) = match (is_running, has_begun) {
+        (true, _) => (Icon::Pause, tl("Pause")),
+        (false, true) => (Icon::Play, tl("Continue")),
+        (false, false) => (Icon::Play, tl("Start")),
+    };
+    ui.horizontal(|ui| {
+        // As wide as its digits, so that it stays while they change.
+        let width = letters as f32 * 12.0 + 8.0;
+        big_number(ui, words, vec2(width, SIDE) * by);
+        sized_icon_button(ui, SIDE * by, icon, false, hint).clicked()
+    })
+    .inner
+}
+
+fn big_number(ui: &mut Ui, words: &str, size: Vec2) {
+    let (area, response) = ui.allocate_exact_size(size, Sense::hover());
     let middle = area.center();
     // Each letter has its own place, so that nothing trembles.
-    let font = FontId::proportional(34.0);
+    let font = FontId::proportional(size.y * 0.78);
     let measure = |letter: char| {
         let galley = ui
             .painter()
@@ -507,7 +666,7 @@ fn two_digits(ui: &mut Ui, number: &mut u64, most: u64, size: Vec2) {
     });
 }
 
-fn wide_button(ui: &mut Ui, name: &str, width: f32, is_main: bool, is_possible: bool) -> bool {
+fn wide_button(ui: &mut Ui, name: &str, size: Vec2, is_main: bool, is_possible: bool) -> bool {
     let mut words = RichText::new(name);
     if is_main && is_possible {
         words = words.color(egui::Color32::WHITE);
@@ -516,7 +675,6 @@ fn wide_button(ui: &mut Ui, name: &str, width: f32, is_main: bool, is_possible: 
     if is_main && is_possible {
         button = button.fill(theme::accent());
     }
-    let size = vec2(width, BUTTON.y);
     ui.add_enabled_ui(is_possible, |ui| ui.add_sized(size, button).clicked())
         .inner
 }

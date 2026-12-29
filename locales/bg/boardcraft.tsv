@@ -286,7 +286,10 @@
 	Stop	Спри
 	Timer	Таймер
 	Stopwatch	Хронометър
+	Show Only the Time	Показвай само времето
 	Alarm	Аларма
+	Off	Изключена
+	Show All of It	Покажи всичко
 	h	ч
 	min	мин
 	s	с
@@ -297,7 +300,6 @@
 	Set to Zero	Нулирай
 	Today	Днес
 	Tomorrow	Утре
-	Off	Изключена
 	They ring once, and only while BoardCraft is open.	Звънят веднъж и само докато BoardCraft е отворен.
 	The board could not be read.	Дъската не можа да бъде прочетена.
 	The last save was cut short. This is the board as it was before it.	Последното записване беше прекъснато. Това е дъската, каквато беше преди него.
@@ -450,6 +452,7 @@ kind	Group	Група
 	Get the picture of the page	Вземане на изображението на страницата
 	Show it	Показване
 	Size of the calculator	Размер на калкулатора
+	Size of the clock	Размер на часовника
 	New versions	Нови версии
 	Look for one every day	Търсене всеки ден
 	Theme	Тема

@@ -286,7 +286,10 @@
 	Stop	Zaustavi
 	Timer	Odbrojavanje
 	Stopwatch	Štoperica
+	Show Only the Time	Prikaži samo vreme
 	Alarm	Alarm
+	Off	Isključeno
+	Show All of It	Prikaži sve
 	h	č
 	min	min
 	s	s
@@ -297,7 +300,6 @@
 	Set to Zero	Vrati na nulu
 	Today	Danas
 	Tomorrow	Sutra
-	Off	Isključeno
 	They ring once, and only while BoardCraft is open.	Zvone jednom, i samo dok je BoardCraft otvoren.
 	The board could not be read.	Tablu nije bilo moguće pročitati.
 	The last save was cut short. This is the board as it was before it.	Poslednje čuvanje je prekinuto. Ovo je tabla kakva je bila pre njega.
@@ -450,6 +452,7 @@ kind	Group	Grupa
 	Get the picture of the page	Preuzmi sliku stranice
 	Show it	Prikaži
 	Size of the calculator	Veličina kalkulatora
+	Size of the clock	Veličina sata
 	New versions	Nove verzije
 	Look for one every day	Traži svaki dan
 	Theme	Tema

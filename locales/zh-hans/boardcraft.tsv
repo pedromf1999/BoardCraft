@@ -286,7 +286,10 @@
 	Stop	停止
 	Timer	计时器
 	Stopwatch	秒表
+	Show Only the Time	只显示时间
 	Alarm	闹钟
+	Off	关闭
+	Show All of It	全部显示
 	h	时
 	min	分钟
 	s	秒
@@ -297,7 +300,6 @@
 	Set to Zero	归零
 	Today	今天
 	Tomorrow	明天
-	Off	关闭
 	They ring once, and only while BoardCraft is open.	只响一次，并且仅在 BoardCraft 打开时响铃。
 	The board could not be read.	无法读取画板。
 	The last save was cut short. This is the board as it was before it.	上次保存被中断。这是那次保存之前的画板。
@@ -450,6 +452,7 @@ kind	Group	组
 	Get the picture of the page	获取网页图片
 	Show it	显示
 	Size of the calculator	计算器大小
+	Size of the clock	时钟大小
 	New versions	新版本
 	Look for one every day	每天查找
 	Theme	主题

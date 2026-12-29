@@ -286,7 +286,10 @@
 	Stop	Stoppa
 	Timer	Timer
 	Stopwatch	Stoppur
+	Show Only the Time	Visa bara tiden
 	Alarm	Alarm
+	Off	Av
+	Show All of It	Visa allt
 	h	h
 	min	min
 	s	s
@@ -297,7 +300,6 @@
 	Set to Zero	Nollställ
 	Today	I dag
 	Tomorrow	I morgon
-	Off	Av
 	They ring once, and only while BoardCraft is open.	De ringer en gång, och bara medan BoardCraft är öppet.
 	The board could not be read.	Tavlan kunde inte läsas.
 	The last save was cut short. This is the board as it was before it.	Den senaste lagringen avbröts. Det här är tavlan som den var innan.
@@ -450,6 +452,7 @@ kind	Group	Grupp
 	Get the picture of the page	Hämta sidans bild
 	Show it	Visa
 	Size of the calculator	Miniräknarens storlek
+	Size of the clock	Klockans storlek
 	New versions	Nya versioner
 	Look for one every day	Sök varje dag
 	Theme	Tema
