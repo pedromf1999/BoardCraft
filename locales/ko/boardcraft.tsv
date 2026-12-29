@@ -83,6 +83,7 @@
 	Strikethrough	취소선
 	Larger	크게
 	Smaller	작게
+	One Text Size…	글자 크기 통일…
 	Align Left	왼쪽 정렬
 	Align to the Middle	가운데 맞춤
 	Align Right	오른쪽 정렬
@@ -372,6 +373,10 @@
 	Out of a group	그룹에서 빼기
 	Open a link	링크 열기
 	Space	스페이스
+	One Text Size	글자 크기 통일
+	All text on this board has the size	이 보드의 모든 글자 크기를 통일
+	New boards too	새 보드에도 적용
+	Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.	메모, 제목, 설명은 어떤 배율에서도, 어떤 크기의 요소에서도 이 크기를 유지합니다. 끄면 이전 크기로 돌아갑니다.
 	About	정보
 	Version {number}	버전 {number}
 	An infinite board for pictures and notes.	이미지와 메모를 위한 무한 보드.

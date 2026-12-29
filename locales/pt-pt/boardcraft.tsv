@@ -83,6 +83,7 @@
 	Strikethrough	Rasurado
 	Larger	Maior
 	Smaller	Menor
+	One Text Size…	Um só tamanho de texto…
 	Align Left	Alinhar à esquerda
 	Align to the Middle	Alinhar ao meio
 	Align Right	Alinhar à direita
@@ -372,6 +373,10 @@
 	Out of a group	Tirar de um grupo
 	Open a link	Abrir uma ligação
 	Space	Espaço
+	One Text Size	Um só tamanho de texto
+	All text on this board has the size	Todo o texto deste quadro tem o tamanho
+	New boards too	Os quadros novos também
+	Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.	As notas, os títulos e as descrições mantêm-no, com qualquer zoom e em elementos de qualquer tamanho. Se o desligares, voltam ao tamanho que tinham.
 	About	Acerca de
 	Version {number}	Versão {number}
 	An infinite board for pictures and notes.	Um quadro infinito para imagens e notas.

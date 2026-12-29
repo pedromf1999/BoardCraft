@@ -148,6 +148,7 @@ commands! {
     Strike, "text.strike", "Strikethrough", Text 0, [];
     Larger, "text.larger", "Larger", Text 1, [];
     Smaller, "text.smaller", "Smaller", Text 1, [];
+    TextSize, "text.one_size", "One Text Size…", Text 1, [];
     AlignLeft, "text.left", "Align Left", Text 2, [];
     AlignCenter, "text.center", "Align to the Middle", Text 2, [];
     AlignRight, "text.right", "Align Right", Text 2, [];

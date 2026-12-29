@@ -14,7 +14,7 @@ use crate::lines::fastened;
 use crate::names;
 use crate::picture;
 use crate::pins;
-use crate::text::{Align, Block, LINE_BREAK, Line, Look as Letters, Run, Size, Text};
+use crate::text::{Align, Block, LINE_BREAK, Line, Look as Letters, Run, Size, Text, USUAL_POINTS};
 
 /// The space between a note's edge and its words.
 pub const NOTE_MARGIN: f64 = 4.0;
@@ -172,6 +172,7 @@ struct Kept {
     inside: Option<Rect>,
     behind: Color,
     has_open_band: bool,
+    letters: Option<f64>,
     /// Only of what is pinned.
     room: Option<pins::Room>,
     look: Arc<Look>,
@@ -393,6 +394,10 @@ struct Builder<'a> {
     /// What is seen through an element that is clear: the board, or the
     /// group it is in.
     behind: Color,
+    /// The scale of notes, if all letters of the board have one size.
+    letters: Option<f64>,
+    /// How large the element being built is on the board.
+    size: f64,
     /// The bottom one first.
     roots: Vec<&'a Arc<Item>>,
     children: HashMap<i64, Vec<&'a Arc<Item>>>,
@@ -434,6 +439,8 @@ impl<'a> Builder<'a> {
         Self {
             measure,
             behind: looks.board.unwrap_or(BOARD),
+            letters: board.text_size.map(crate::letters::scale_for),
+            size: 1.0,
             looks,
             roots,
             children,
@@ -446,6 +453,14 @@ impl<'a> Builder<'a> {
         if !item.to_parent().is_finite() {
             return None;
         }
+        let outside = self.size;
+        self.size *= item.to_parent().scale();
+        let built = self.build_inside(item);
+        self.size = outside;
+        built
+    }
+
+    fn build_inside(&mut self, item: &'a Arc<Item>) -> Option<Built> {
         let held = self.children.remove(&item.id).unwrap_or_default();
         let behind = self.behind;
         self.behind = through(item, behind);
@@ -482,6 +497,20 @@ impl<'a> Builder<'a> {
         })
     }
 
+    /// How high the letters of this element are, in its own units, if all of
+    /// the board have one size. In the panel, pictures have their own.
+    fn letters_of(&self, item: &Item) -> Option<f64> {
+        let em = USUAL_POINTS * 96.0 / 72.0;
+        match item.kind.as_str() {
+            "text" => self.letters.map(|_| em),
+            _ if item.is_pinned() => None,
+            _ => self
+                .letters
+                .map(|scale| em * scale / self.size)
+                .filter(|em| em.is_finite() && *em > 0.0),
+        }
+    }
+
     fn look(&mut self, item: &Arc<Item>, inside: Option<Rect>) -> (Arc<Look>, Rect) {
         if let Some(kept) = self.looks.kept.get(&item.id) {
             let same_picture = match (&kept.item.picture, &item.picture) {
@@ -495,6 +524,7 @@ impl<'a> Builder<'a> {
                 && kept.inside == inside
                 && kept.behind == self.behind
                 && kept.has_open_band == self.is_open(item)
+                && kept.letters == self.letters_of(item)
                 && kept.room == self.room_of(item)
             {
                 return (kept.look.clone(), kept.bounds);
@@ -509,6 +539,7 @@ impl<'a> Builder<'a> {
                 inside,
                 behind: self.behind,
                 has_open_band: self.is_open(item),
+                letters: self.letters_of(item),
                 room: self.room_of(item),
                 look: look.clone(),
                 bounds,
@@ -603,7 +634,9 @@ impl<'a> Builder<'a> {
             return None;
         }
         let color = item.color("caption_color").unwrap_or(USUAL_BAND);
-        let em = crop.width() * BAND_EM * band_scale(item);
+        let em = self
+            .letters_of(item)
+            .unwrap_or_else(|| crop.width() * BAND_EM * band_scale(item));
         let mut band = self.band(item, em, color, crop);
         let height = band.shape.rect.height();
         let down = crop.bottom - band.shape.rect.top;
@@ -692,6 +725,14 @@ impl<'a> Builder<'a> {
 
     fn note(&mut self, item: &Item) -> (Look, Rect) {
         let mut text = text_of(item);
+        if self.letters.is_some() {
+            for line in text.lines_mut() {
+                for run in &mut line.runs {
+                    run.look.size = None;
+                }
+                line.end.size = None;
+            }
+        }
         let color = item.color("box_color").unwrap_or(Color::BLACK);
         let behind = color.over(self.behind);
         // Blackboard writes its white letters as if they were chosen. Where
@@ -712,11 +753,12 @@ impl<'a> Builder<'a> {
             shows_finished: item.data.get("tasks_collapsed") == Some(&false.into()),
             margin: NOTE_MARGIN,
             whole_units: true,
+            exact_letters: false,
         };
         let mut body = layout::lay_out(&text, &options, self.measure);
 
         let title = item.text("title");
-        let title_em = title_em(item);
+        let title_em = self.letters_of(item).unwrap_or_else(|| title_em(item));
         let mut width = set_width.unwrap_or_else(|| {
             let mut widest = body.width;
             if !title.is_empty() {
@@ -778,7 +820,9 @@ impl<'a> Builder<'a> {
             let band_color = item
                 .color("header_color")
                 .unwrap_or_else(|| color.lighter(0.12));
-            let em = body.width() * BAND_EM * band_scale(item);
+            let em = self
+                .letters_of(item)
+                .unwrap_or_else(|| body.width() * BAND_EM * band_scale(item));
             self.band(item, em, band_color, &body)
         });
         let whole = title.as_ref().map_or(body, |b| body.union(b.shape.rect));
@@ -804,7 +848,7 @@ impl<'a> Builder<'a> {
             let ends = self.measure.ends(item.text("title"), font);
             return ends.last().copied().unwrap_or(0.0);
         }
-        name(self.measure, text, em, BOARD, None, Align::Left).width
+        name(self.measure, text, em, &BAND, Align::Left).width
     }
 
     /// The title or caption of an element, in a band as wide as `body` and
@@ -814,7 +858,13 @@ impl<'a> Builder<'a> {
         let room = (body.width() - 2.0 * padding).max(em);
         let (text, align) = (names::name_of(item), names::side_of(item));
         let behind = color.over(self.behind);
-        let mut words = name(self.measure, text, em, behind, Some(room), align);
+        let options = Options {
+            wrap: Some(room),
+            behind,
+            exact_letters: self.letters.is_some(),
+            ..BAND
+        };
+        let mut words = name(self.measure, text, em, &options, align);
         let height = words.height + 2.0 * padding;
         let rect = Rect::new(body.left, body.top - height, body.right, body.top);
         words.shift(Point::new(rect.left + padding, rect.top + padding));
@@ -1101,8 +1151,7 @@ fn name(
     measure: &mut dyn Measure,
     mut text: Text,
     em: f64,
-    behind: Color,
-    wrap: Option<f64>,
+    options: &Options,
     align: Align,
 ) -> Laid {
     let size = Some(Size::Points(em * 0.75));
@@ -1114,7 +1163,7 @@ fn name(
         line.margins = [0.0; 4];
         line.align = align;
     }
-    lay_out_band(measure, &text, behind, wrap)
+    layout::lay_out(&text, options, measure)
 }
 
 /// Words that all look the same.
@@ -1145,20 +1194,24 @@ fn plain(
     let text = Text {
         blocks: vec![Block::Line(line)],
     };
-    lay_out_band(measure, &text, color, wrap)
-}
-
-fn lay_out_band(measure: &mut dyn Measure, text: &Text, behind: Color, wrap: Option<f64>) -> Laid {
     let options = Options {
         wrap,
-        behind,
-        tasks_numbered: false,
-        shows_finished: false,
-        margin: 0.0,
-        whole_units: false,
+        behind: color,
+        ..BAND
     };
-    layout::lay_out(text, &options, measure)
+    layout::lay_out(&text, &options, measure)
 }
+
+/// How titles, captions and the words of stamps are laid out.
+const BAND: Options = Options {
+    wrap: None,
+    behind: BOARD,
+    tasks_numbered: false,
+    shows_finished: false,
+    margin: 0.0,
+    whole_units: false,
+    exact_letters: false,
+};
 
 /// The words of a word stamp, around the middle of the stamp.
 pub fn stamp_words(words: &str, measure: &mut dyn Measure) -> Laid {

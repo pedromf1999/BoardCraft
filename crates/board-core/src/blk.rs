@@ -299,6 +299,9 @@ pub fn open(path: &Path) -> Result<Board, OpenError> {
         .filter(|words| !words.is_empty())
         .map(str::to_owned)
         .collect();
+    board.text_size = meta
+        .get("text_size")
+        .and_then(|size| crate::letters::valid(size.parse().ok()?));
     Ok(board)
 }
 
@@ -893,6 +896,7 @@ fn write_meta(file: &Connection, board: &Board, options: &SaveOptions) -> rusqli
         "stamp_words",
         (!words.is_empty()).then(|| json!(words).to_string()),
     )?;
+    store("text_size", board.text_size.map(|size| size.to_string()))?;
     if options.thumbnail.is_some() {
         store("thumbnail", options.thumbnail.clone())?;
     }

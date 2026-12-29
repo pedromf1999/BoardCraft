@@ -83,6 +83,7 @@
 	Strikethrough	Přeškrtnuté
 	Larger	Větší
 	Smaller	Menší
+	One Text Size…	Jedna velikost textu…
 	Align Left	Zarovnat vlevo
 	Align to the Middle	Zarovnat na střed
 	Align Right	Zarovnat vpravo
@@ -372,6 +373,10 @@
 	Out of a group	Vyjmout ze skupiny
 	Open a link	Otevřít odkaz
 	Space	Mezera
+	One Text Size	Jedna velikost textu
+	All text on this board has the size	Veškerý text na této nástěnce má velikost
+	New boards too	I nové nástěnky
+	Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.	Poznámky, názvy a popisky si ji zachovají při každém přiblížení a v prvcích jakékoli velikosti. Po vypnutí budou velké jako dřív.
 	About	O aplikaci
 	Version {number}	Verze {number}
 	An infinite board for pictures and notes.	Nekonečná nástěnka na obrázky a poznámky.

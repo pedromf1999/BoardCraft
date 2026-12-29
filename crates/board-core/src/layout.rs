@@ -168,6 +168,8 @@ pub struct Options {
     pub margin: f64,
     /// Rows are as high as whole units, as in notes. Titles are not.
     pub whole_units: bool,
+    /// Letters are as high as they say, and not of whole units.
+    pub exact_letters: bool,
 }
 
 impl Default for Options {
@@ -179,6 +181,7 @@ impl Default for Options {
             shows_finished: true,
             margin: 0.0,
             whole_units: true,
+            exact_letters: false,
         }
     }
 }
@@ -299,7 +302,7 @@ impl Layouter<'_> {
             if let Block::Line(line) = block
                 && line.is_task()
             {
-                largest = largest.max(first_look(line).em());
+                largest = largest.max(self.em(first_look(line)));
                 count = count.max(*number);
             }
         }
@@ -350,7 +353,7 @@ impl Layouter<'_> {
             Some(_) => step + INDENT * level + before.max(MARKER_ROOM),
         };
         let look = first_look(line);
-        let em = look.em();
+        let em = self.em(look);
         let room = wrap.map(|wrap| (wrap - start - after).max(em));
         let top = self.y;
         self.align = line.align;
@@ -444,13 +447,21 @@ impl Layouter<'_> {
         }
     }
 
+    fn em(&self, look: &Look) -> f64 {
+        if self.options.exact_letters {
+            look.points() * 96.0 / 72.0
+        } else {
+            look.em()
+        }
+    }
+
     /// Breaks a paragraph into rows from `self.y` on.
     fn rows(&mut self, line: &Line, left: f64, room: Option<f64>) {
         let mut letters: Vec<Letter<'_>> = Vec::new();
         let links = find_links(&line.text());
         for run in &line.runs {
             let font = Font {
-                em: run.look.em(),
+                em: self.em(&run.look),
                 bold: run.look.is_bold(),
                 italic: run.look.italic,
             };
@@ -473,7 +484,7 @@ impl Layouter<'_> {
             }
         }
         if letters.is_empty() {
-            let (up, down) = self.extent(line.end.em());
+            let (up, down) = self.extent(self.em(&line.end));
             self.push_row(0, left, up + down, up, &[], &links);
             return;
         }
@@ -483,7 +494,7 @@ impl Layouter<'_> {
             let row = &letters[start..end];
             // An empty row in the middle is as high as an empty line.
             let em = if row.len() == 1 && row[0].c == LINE_BREAK {
-                line.end.em()
+                self.em(&line.end)
             } else {
                 row.iter().map(|letter| letter.font.em).fold(0.0, f64::max)
             };
@@ -492,7 +503,7 @@ impl Layouter<'_> {
             start = end;
         }
         if letters.last().is_some_and(|last| last.c == LINE_BREAK) {
-            let (up, down) = self.extent(line.end.em());
+            let (up, down) = self.extent(self.em(&line.end));
             self.push_row(letters.len(), left, up + down, up, &[], &links);
         }
     }

@@ -369,7 +369,7 @@ impl App {
                 );
             }
         }
-        for corner in around {
+        for corner in around.into_iter().filter(|_| frame.corners) {
             handle(painter, corner, false);
         }
     }

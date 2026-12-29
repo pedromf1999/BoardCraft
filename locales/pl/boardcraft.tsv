@@ -83,6 +83,7 @@
 	Strikethrough	Przekreślenie
 	Larger	Większe
 	Smaller	Mniejsze
+	One Text Size…	Jeden rozmiar tekstu…
 	Align Left	Wyrównaj do lewej
 	Align to the Middle	Wyrównaj do środka
 	Align Right	Wyrównaj do prawej
@@ -372,6 +373,10 @@
 	Out of a group	Wyjmij z grupy
 	Open a link	Otwórz link
 	Space	Odstęp
+	One Text Size	Jeden rozmiar tekstu
+	All text on this board has the size	Cały tekst na tej tablicy ma rozmiar
+	New boards too	Nowe tablice też
+	Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.	Notatki, tytuły i podpisy zachowują go przy każdym powiększeniu i w elementach każdej wielkości. Po wyłączeniu są tak duże jak wcześniej.
 	About	Informacje
 	Version {number}	Wersja {number}
 	An infinite board for pictures and notes.	Nieskończona tablica na obrazy i notatki.

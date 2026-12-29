@@ -76,6 +76,8 @@ pub struct Settings {
     pub languages: [String; 2],
     /// The size of words in the Pins panel, in points.
     pub pin_points: f64,
+    /// The one size of all text on new boards, if they have one.
+    pub text_size: Option<f64>,
     /// Where the toolbar is: which corner is closest, and how far it is
     /// from it.
     pub bar_corner: [f32; 2],
@@ -221,6 +223,7 @@ impl Default for Settings {
             corrects_slips: true,
             languages: ["pt-pt".to_owned(), "en".to_owned()],
             pin_points: 14.0,
+            text_size: None,
             bar_corner: [0.0, 0.0],
             bar_offset: [12.0, 12.0],
             bar_upright: false,
@@ -347,6 +350,9 @@ impl Settings {
             language(&id(0)?).map(|first| [first.id.to_owned(), id(1).unwrap_or_default()])
         });
         read!(pin_points, between(6.0, 48.0));
+        read!(text_size, |value| Some(
+            value.as_f64().and_then(board_core::letters::valid)
+        ));
         read!(bar_corner, pair);
         read!(bar_offset, pair);
         read!(bar_upright, Value::as_bool);
@@ -386,6 +392,13 @@ impl Settings {
         ));
         settings.extra = stored;
         settings
+    }
+
+    /// An empty board, as they are to be.
+    pub fn new_board(&self) -> board_core::board::Board {
+        let mut board = board_core::board::Board::default();
+        board.set_text_size(self.text_size);
+        board
     }
 
     fn to_map(&self) -> Map<String, Value> {
@@ -435,6 +448,7 @@ impl Settings {
             "corrects_slips": self.corrects_slips,
             "languages": self.languages,
             "pin_points": self.pin_points,
+            "text_size": self.text_size,
             "bar_corner": self.bar_corner,
             "bar_offset": self.bar_offset,
             "bar_upright": self.bar_upright,
@@ -589,6 +603,7 @@ impl Settings {
                 fill_color,
                 gap,
                 pin_points,
+                text_size,
                 sketch_brushes,
                 sketch_color
             ),
@@ -711,6 +726,16 @@ mod tests {
     }
 
     #[test]
+    fn new_boards_have_the_text_size_that_was_chosen() {
+        let mut settings = Settings::default();
+        assert_eq!(settings.new_board().text_size, None);
+        settings.text_size = Some(20.0);
+        assert_eq!(settings.new_board().text_size, Some(20.0));
+        settings.reset(Some(Tab::Elements));
+        assert_eq!(settings.text_size, None);
+    }
+
+    #[test]
     fn settings_come_back_as_they_were_written() {
         let mut settings = Settings {
             language: "pt-pt".to_owned(),
@@ -731,6 +756,7 @@ mod tests {
             autosave: false,
             autosave_minutes: 12.0,
             interface_size: Some(1.25),
+            text_size: Some(24.0),
             wheel_pulls: false,
             line_width: 7.5,
             fill_color: Some(Color([1, 2, 3, 200])),

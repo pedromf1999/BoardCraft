@@ -396,7 +396,12 @@ fn to_json(board: &Board) -> Value {
             })
         })
         .collect();
-    json!({ "pages": pages, "current": board.current_page, "items": items })
+    json!({
+        "pages": pages,
+        "current": board.current_page,
+        "text_size": board.text_size,
+        "items": items,
+    })
 }
 
 /// A picture that is in no file: that of a whole sketch.
@@ -458,7 +463,9 @@ fn from_json(value: &Value, saved: &Board) -> Option<Board> {
         return None;
     }
     let current = value["current"].as_u64()? as usize;
-    Some(Board::new(items, pages, current))
+    let mut board = Board::new(items, pages, current);
+    board.text_size = value["text_size"].as_f64();
+    Some(board)
 }
 
 #[cfg(test)]

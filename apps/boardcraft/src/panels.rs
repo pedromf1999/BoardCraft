@@ -4,8 +4,10 @@
 use std::collections::HashSet;
 
 use board_core::board::{Board, Color, LegendEntry};
+use board_core::letters;
 use board_core::ops::{self, Beside};
 use board_core::scene::drawing_order;
+use board_core::text::USUAL_POINTS;
 use eframe::egui::{
     self, Align2, Area, FontId, Id, Key, Order, RichText, Sense, Stroke, StrokeKind, Ui, pos2, vec2,
 };
@@ -47,6 +49,8 @@ pub struct Panels {
     /// Whether the letters of every language are there, to choose one.
     pub has_every_letter: bool,
     pub about: bool,
+    /// The size in the window for one text size, while it is open.
+    pub text_size: Option<f64>,
     pub layers: bool,
     pub legend: bool,
     pub pdfs: bool,
@@ -90,6 +94,7 @@ impl Default for Panels {
             settings_tab: crate::settings_window::Tab::default(),
             has_every_letter: false,
             about: false,
+            text_size: None,
             layers: false,
             legend: false,
             pdfs: false,
@@ -706,6 +711,85 @@ impl App {
                 });
             });
         self.panels.hints &= is_open;
+    }
+
+    pub fn has_one_size(&self) -> bool {
+        self.doc.editor.board().text_size.is_some()
+    }
+
+    /// Opens the window with the size of the chosen note, or else the one
+    /// that most notes of the page have.
+    pub fn open_text_size(&mut self, ctx: &egui::Context) {
+        if self.panels.text_size.take().is_some() {
+            return;
+        }
+        self.finish_naming();
+        self.finish_writing(ctx);
+        let editor = &self.doc.editor;
+        let (board, page) = (editor.board(), editor.page_id());
+        let chosen = self.chosen_of("text").first().copied();
+        let mut sizes: Vec<f64> = board
+            .items
+            .values()
+            .filter(|item| item.page == page && item.kind == "text" && !item.is_pinned())
+            .map(|item| board.size_of_note(item.id))
+            .filter(|size| size.is_finite())
+            .collect();
+        sizes.sort_by(f64::total_cmp);
+        let size = board
+            .text_size
+            .or(chosen.map(|id| board.size_of_note(id)))
+            .or(sizes.get(sizes.len() / 2).copied())
+            .unwrap_or(USUAL_POINTS);
+        let (least, most) = letters::SIZES;
+        self.panels.text_size = Some(((size * 10.0).round() / 10.0).clamp(least, most));
+    }
+
+    /// Where all letters of the board get one size.
+    pub fn text_size_window(&mut self, ctx: &egui::Context) {
+        let Some(mut size) = self.panels.text_size.filter(|_| !self.doc.is_sketch()) else {
+            return;
+        };
+        let mut is_on = self.has_one_size();
+        let mut for_new = self.settings.text_size.is_some();
+        let (mut stays_open, mut changed) = (true, false);
+        egui::Window::new(tl("One Text Size"))
+            .open(&mut stays_open)
+            .collapsible(false)
+            .resizable(false)
+            .pivot(Align2::CENTER_CENTER)
+            .default_pos(self.canvas_area.center())
+            .show(ctx, |ui| {
+                ui.set_max_width(340.0);
+                ui.horizontal(|ui| {
+                    let all = ui.checkbox(&mut is_on, tl("All text on this board has the size"));
+                    let speed = size / 100.0;
+                    let field = egui::DragValue::new(&mut size)
+                        .range(letters::SIZES.0..=letters::SIZES.1)
+                        .speed(speed)
+                        .max_decimals(1)
+                        .suffix(" pt");
+                    changed = ui.add(field).changed() || all.changed();
+                });
+                changed |= ui.checkbox(&mut for_new, tl("New boards too")).changed();
+                ui.add_space(4.0);
+                let about = tl(
+                    "Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.",
+                );
+                ui.label(RichText::new(about).color(theme::faint()));
+            });
+        if changed {
+            self.finish_naming();
+            self.finish_writing(ctx);
+            let wanted = is_on.then_some(size);
+            if self.doc.editor.board().text_size != wanted {
+                let editor = &mut self.doc.editor;
+                editor.change_pages(|board| board.set_text_size(wanted));
+            }
+            self.settings.text_size = for_new.then_some(size);
+            self.settings_changed = true;
+        }
+        self.panels.text_size = stays_open.then_some(size);
     }
 
     pub fn about_window(&mut self, ctx: &egui::Context) {

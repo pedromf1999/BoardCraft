@@ -83,6 +83,7 @@
 	Strikethrough	Doorhalen
 	Larger	Groter
 	Smaller	Kleiner
+	One Text Size…	Eén tekstgrootte…
 	Align Left	Links uitlijnen
 	Align to the Middle	Midden uitlijnen
 	Align Right	Rechts uitlijnen
@@ -372,6 +373,10 @@
 	Out of a group	Uit een groep halen
 	Open a link	Link openen
 	Space	Spatie
+	One Text Size	Eén tekstgrootte
+	All text on this board has the size	Alle tekst op dit bord heeft de grootte
+	New boards too	Nieuwe borden ook
+	Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.	Notities, titels en bijschriften houden die, bij elke zoom en in elementen van elke grootte. Zet het uit en ze zijn weer zo groot als eerst.
 	About	Over
 	Version {number}	Versie {number}
 	An infinite board for pictures and notes.	Een oneindig bord voor afbeeldingen en notities.

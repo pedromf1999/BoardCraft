@@ -288,12 +288,14 @@ fn pages_and_legends_come_back() {
             text: "to do".to_owned(),
         }];
         board.stamp_words = vec!["OK".to_owned()];
+        board.set_text_size(Some(24.5));
     });
     save_over(&file.0, editor.board());
     let again = blk::open(&file.0).unwrap();
     assert_eq!(again.pages, editor.board().pages);
     assert_eq!(again.current_page, editor.board().current_page);
     assert_eq!(again.stamp_words, ["OK"]);
+    assert_eq!(again.text_size, Some(24.5));
     assert_eq!(again.items, editor.board().items);
 }
 

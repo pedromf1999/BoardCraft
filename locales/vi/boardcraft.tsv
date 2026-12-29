@@ -83,6 +83,7 @@
 	Strikethrough	Gạch ngang
 	Larger	Lớn hơn
 	Smaller	Nhỏ hơn
+	One Text Size…	Một cỡ chữ duy nhất…
 	Align Left	Căn trái
 	Align to the Middle	Căn giữa
 	Align Right	Căn phải
@@ -372,6 +373,10 @@
 	Out of a group	Đưa ra khỏi nhóm
 	Open a link	Mở liên kết
 	Space	Dấu cách
+	One Text Size	Một cỡ chữ duy nhất
+	All text on this board has the size	Mọi chữ trên bảng này có cỡ
+	New boards too	Cả các bảng mới
+	Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.	Ghi chú, tiêu đề và chú thích giữ nguyên cỡ này ở mọi mức thu phóng và trong phần tử lớn nhỏ bất kỳ. Tắt đi thì chúng trở lại cỡ như trước.
 	About	Giới thiệu
 	Version {number}	Phiên bản {number}
 	An infinite board for pictures and notes.	Một bảng vô tận cho ảnh và ghi chú.

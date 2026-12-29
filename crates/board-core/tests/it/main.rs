@@ -9,6 +9,7 @@ mod edit;
 mod find;
 mod geom;
 mod hit;
+mod letters;
 mod mail;
 mod ops;
 mod picture;

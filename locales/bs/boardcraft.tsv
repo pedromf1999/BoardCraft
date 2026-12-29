@@ -83,6 +83,7 @@
 	Strikethrough	Precrtano
 	Larger	Veće
 	Smaller	Manje
+	One Text Size…	Jedna veličina teksta…
 	Align Left	Poravnaj lijevo
 	Align to the Middle	Poravnaj po sredini
 	Align Right	Poravnaj desno
@@ -372,6 +373,10 @@
 	Out of a group	Izvan grupe
 	Open a link	Otvori link
 	Space	Razmak
+	One Text Size	Jedna veličina teksta
+	All text on this board has the size	Sav tekst na ovoj ploči ima veličinu
+	New boards too	I nove ploče
+	Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.	Bilješke, naslovi i opisi je zadržavaju pri svakom zumu i u elementima svake veličine. Isključite je i bit će veliki kao prije.
 	About	O programu
 	Version {number}	Verzija {number}
 	An infinite board for pictures and notes.	Beskonačna ploča za slike i bilješke.

@@ -8,6 +8,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::Arc;
 
 use crate::board::{Board, Item};
+use crate::letters;
 
 /// Elements before a change. `None` for one that did not exist.
 type Before = BTreeMap<i64, Option<Arc<Item>>>;
@@ -152,6 +153,11 @@ impl Editor {
             selection: &mut self.selection,
         };
         let result = make(&mut edit);
+        let is_locked = edit.board.text_size.is_some();
+        for (id, scale) in letters::due(edit.board, Some(edit.page)) {
+            let is_new = matches!(edit.before.get(&id), Some(None));
+            edit.update(id, |item| letters::settle(item, scale, is_locked, is_new));
+        }
         let mut before = edit.before;
         before.retain(|id, before| before.as_ref() != self.board.items.get(id));
         let after = before
@@ -336,6 +342,8 @@ impl Editor {
         let history = self.histories.entry(page).or_default();
         let step = history.done.pop()?;
         put_back(&mut self.board, &step.before);
+        // The sizes may have been locked, or not, since then.
+        self.board.settle_letters(Some(page));
         if is_open {
             self.selection.clone_from(&step.selection_before);
         }
@@ -353,6 +361,7 @@ impl Editor {
         self.selection.clone_from(&step.selection_after);
         let name = step.name;
         history.done.push(step);
+        self.board.settle_letters(Some(self.page_id()));
         self.revision += 1;
         Some(name)
     }

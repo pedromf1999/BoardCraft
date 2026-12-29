@@ -257,7 +257,7 @@ impl App {
 
     pub fn go_on(&mut self, ctx: &egui::Context, after: After) {
         match after {
-            After::New => self.show_board(ctx, Board::default()),
+            After::New => self.show_board(ctx, self.settings.new_board()),
             After::ChooseFile if self.is_alone => {}
             After::ChooseFile => {
                 let dialog = rfd::FileDialog::new()

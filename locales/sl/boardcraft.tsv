@@ -83,6 +83,7 @@
 	Strikethrough	Prečrtanje
 	Larger	Večje
 	Smaller	Manjše
+	One Text Size…	Ena velikost besedila…
 	Align Left	Poravnaj levo
 	Align to the Middle	Poravnaj na sredino
 	Align Right	Poravnaj desno
@@ -372,6 +373,10 @@
 	Out of a group	Iz skupine
 	Open a link	Odpri povezavo
 	Space	Presledek
+	One Text Size	Ena velikost besedila
+	All text on this board has the size	Vse besedilo na tej tabli ima velikost
+	New boards too	Tudi nove table
+	Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.	Zapiski, naslovi in napisi jo ohranijo pri vsaki povečavi in v elementih vseh velikosti. Izklopite jo in spet bodo veliki kot prej.
 	About	O programu
 	Version {number}	Različica {number}
 	An infinite board for pictures and notes.	Neskončna tabla za slike in opombe.

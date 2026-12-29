@@ -101,6 +101,7 @@ fn lay(text: &Text, wrap: Option<f64>) -> Laid {
         shows_finished: false,
         margin: 0.0,
         whole_units: true,
+        exact_letters: false,
     };
     lay_out(text, &options, &mut EvenLetters)
 }

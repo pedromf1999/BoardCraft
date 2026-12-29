@@ -83,6 +83,7 @@
 	Strikethrough	Прецртано
 	Larger	Веће
 	Smaller	Мање
+	One Text Size…	Једна величина текста…
 	Align Left	Лево поравнање
 	Align to the Middle	Поравнај по средини
 	Align Right	Десно поравнање
@@ -372,6 +373,10 @@
 	Out of a group	Изван групе
 	Open a link	Отвори везу
 	Space	Размак
+	One Text Size	Једна величина текста
+	All text on this board has the size	Сав текст на овој табли има величину
+	New boards too	И нове табле
+	Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.	Белешке, наслови и описи је задржавају при сваком зуму и у елементима сваке величине. Искључите је и биће велики као пре.
 	About	О програму
 	Version {number}	Верзија {number}
 	An infinite board for pictures and notes.	Бесконачна табла за слике и белешке.

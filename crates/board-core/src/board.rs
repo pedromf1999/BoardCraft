@@ -20,6 +20,9 @@ pub struct Board {
     pub current_page: usize,
     /// The words kept for word stamps, the same on every page.
     pub stamp_words: Vec<String>,
+    /// All letters have this size, in points. `None`: every element has its
+    /// own.
+    pub text_size: Option<f64>,
     /// No element has ever had this id, or a higher one.
     next_id: i64,
 }
@@ -38,6 +41,7 @@ impl Board {
             pages,
             current_page,
             stamp_words: Vec::new(),
+            text_size: None,
             next_id,
         }
     }
@@ -309,6 +313,7 @@ impl Item {
         self.rotation = if rounded >= 360.0 { 0.0 } else { rounded };
         self.flip = flip;
         self.position = Point::new(to.x0, to.y0);
+        let before = self.scale;
         let (sx, sy) = self.stretch();
         let (sx, sy) = (sx.abs(), sy.abs());
         self.set_stretch((sx, sy));
@@ -319,6 +324,7 @@ impl Item {
             self.scale = (across * down).sqrt();
             self.set_stretch((across / self.scale, down / self.scale));
         }
+        crate::letters::follow(self, before);
     }
 
     /// Stores a value, or takes the key away.

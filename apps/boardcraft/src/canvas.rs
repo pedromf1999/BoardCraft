@@ -169,6 +169,8 @@ pub struct Frame {
     pub body: Rect,
     /// Which sides can be dragged: left and right, top and bottom.
     pub sides: [bool; 2],
+    /// A note has none while all letters of the board have one size.
+    pub corners: bool,
     pub turns: bool,
     /// A line shows its ends instead.
     pub ends: Option<[Point; 2]>,
@@ -549,6 +551,7 @@ impl App {
                 to_board: node.to_board,
                 body,
                 sides: ops::has_sides(board, id),
+                corners: kind != "text" || board.text_size.is_none(),
                 turns: kind != "stamp" && ends.is_none(),
                 ends,
                 pulls: curve.map(|curve| [curve[1], curve[2]]),
@@ -560,6 +563,7 @@ impl App {
             to_board: Transform::IDENTITY,
             body,
             sides: [false; 2],
+            corners: true,
             turns: true,
             ends: None,
             pulls: None,
@@ -1582,7 +1586,7 @@ impl Frame {
         let near = Handle::CORNERS
             .into_iter()
             .find(|corner| self.on_screen(*corner, sight).distance(at) <= HANDLE_REACH * reach);
-        if let Some(corner) = near {
+        if let Some(corner) = near.filter(|_| self.corners) {
             return Some(Grip::Corner(corner));
         }
         for side in Handle::SIDES {

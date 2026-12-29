@@ -229,6 +229,7 @@ impl App {
             Command::Grid => settings.grid,
             Command::SnapToGrid => settings.snap_to_grid,
             Command::Reading => settings.reading,
+            Command::TextSize => self.has_one_size(),
             Command::Layers => self.panels.layers,
             Command::Legend => self.panels.legend,
             Command::Pdfs => self.panels.pdfs,
@@ -308,6 +309,7 @@ impl App {
             Command::NextPdfPage | Command::PreviousPdfPage => self.chosen_pdf().is_some(),
             Command::SaveOriginal => self.chosen_file().is_some(),
             Command::LinkPreview => !self.chosen_link_notes().is_empty(),
+            Command::Larger | Command::Smaller if self.has_one_size() => !writes && has("pixmap"),
             Command::Larger | Command::Smaller => writes || has("text") || has("pixmap"),
             Command::Bold
             | Command::Italic
@@ -1097,6 +1099,9 @@ impl App {
     /// A button for each command. The one pressed goes into `run`.
     fn icon_buttons(&self, ui: &mut Ui, run: &mut Option<Command>, list: &[(Icon, Command)]) {
         for (icon, command) in list {
+            if matches!(command, Command::Larger | Command::Smaller) && !self.can_run(*command) {
+                continue;
+            }
             let is_on = self.is_on(*command);
             if icon_button(ui, *icon, is_on, &self.hint(*command)).clicked() {
                 *run = Some(*command);
@@ -1300,6 +1305,9 @@ impl App {
             (Icon::Larger, Command::Larger, false),
         ];
         for (icon, command, is_on) in states {
+            if !self.can_run(command) {
+                continue;
+            }
             if icon_button(ui, icon, is_on, &self.hint(command)).clicked() {
                 *run = Some(command);
             }

@@ -83,6 +83,7 @@
 	Strikethrough	Üstü Çizili
 	Larger	Daha Büyük
 	Smaller	Daha Küçük
+	One Text Size…	Tek Metin Boyutu…
 	Align Left	Sola Hizala
 	Align to the Middle	Ortaya Hizala
 	Align Right	Sağa Hizala
@@ -372,6 +373,10 @@
 	Out of a group	Gruptan çıkar
 	Open a link	Bağlantı aç
 	Space	Boşluk
+	One Text Size	Tek Metin Boyutu
+	All text on this board has the size	Bu panodaki tüm metnin boyutu
+	New boards too	Yeni panolar da
+	Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.	Notlar, başlıklar ve açıklamalar bunu her yakınlaştırmada ve her boyuttaki öğede korur. Kapatırsanız eski boyutlarına dönerler.
 	About	Hakkında
 	Version {number}	Sürüm {number}
 	An infinite board for pictures and notes.	Resimler ve notlar için sonsuz bir pano.

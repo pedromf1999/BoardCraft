@@ -83,6 +83,7 @@
 	Strikethrough	Gennemstreget
 	Larger	Større
 	Smaller	Mindre
+	One Text Size…	Én tekststørrelse…
 	Align Left	Juster venstre
 	Align to the Middle	Centrér
 	Align Right	Juster højre
@@ -372,6 +373,10 @@
 	Out of a group	Ud af en gruppe
 	Open a link	Åbn et link
 	Space	Mellemrum
+	One Text Size	Én tekststørrelse
+	All text on this board has the size	Al tekst på denne tavle har størrelsen
+	New boards too	Også nye tavler
+	Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.	Noter, titler og billedtekster beholder den ved enhver zoom og i elementer af enhver størrelse. Slå det fra, og de er så store som før.
 	About	Om
 	Version {number}	Version {number}
 	An infinite board for pictures and notes.	En uendelig tavle til billeder og noter.

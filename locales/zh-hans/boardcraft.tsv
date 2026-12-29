@@ -83,6 +83,7 @@
 	Strikethrough	删除线
 	Larger	放大
 	Smaller	缩小
+	One Text Size…	统一文字大小…
 	Align Left	左对齐
 	Align to the Middle	居中对齐
 	Align Right	右对齐
@@ -372,6 +373,10 @@
 	Out of a group	移出组
 	Open a link	打开链接
 	Space	空格
+	One Text Size	统一文字大小
+	All text on this board has the size	此画板上的所有文字均为
+	New boards too	新画板也使用
+	Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.	便笺、标题和说明文字在任何缩放比例、任何大小的元素中都保持此大小。关闭后会恢复原来的大小。
 	About	关于
 	Version {number}	版本 {number}
 	An infinite board for pictures and notes.	用于图片和便笺的无限画板。

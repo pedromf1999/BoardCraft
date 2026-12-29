@@ -15,6 +15,7 @@ pub mod find;
 pub mod geom;
 pub mod hit;
 pub mod layout;
+pub mod letters;
 pub mod lines;
 pub mod links;
 pub mod mail;

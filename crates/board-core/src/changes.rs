@@ -528,6 +528,9 @@ impl Maker<'_> {
     fn scale_of_notes(&mut self, beside: Option<i64>, holder: Option<i64>) -> f64 {
         let page = self.editor.page_id();
         let board = self.board();
+        if let Some(size) = board.text_size {
+            return crate::letters::scale_for(size);
+        }
         let scale = |id: i64| board.to_board(id).scale();
         let is_note = |id: i64| board.item(id).is_some_and(|item| item.kind == "text");
         if let Some(note) = beside.filter(|id| is_note(*id)) {

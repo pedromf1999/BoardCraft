@@ -1,6 +1,6 @@
 //! The window: the open board and everything around it.
 
-use board_core::board::{Board, Color};
+use board_core::board::Color;
 use board_core::geom::{Point, Rect};
 use board_core::ops::{self, Arrangement, Match};
 use board_core::text::ListKind;
@@ -134,7 +134,7 @@ impl App {
         }
         let mut app = Self {
             shortcuts: Shortcuts::new(&settings.shortcuts),
-            doc: Document::new(Board::default(), BoardPainter::new(&render, ctx)),
+            doc: Document::new(settings.new_board(), BoardPainter::new(&render, ctx)),
             settings,
             settings_changed: false,
             render,
@@ -352,6 +352,9 @@ impl App {
     /// There are words chosen to make larger or smaller: some of those being
     /// written, a title or caption, or whole notes.
     fn has_words(&self) -> bool {
+        if self.has_one_size() {
+            return false;
+        }
         match &self.writing {
             Some(writing) => writing.typing.has_selection(),
             None => self.naming.is_some() || !self.chosen_of("text").is_empty(),
@@ -528,6 +531,7 @@ impl App {
             Command::Export => self.export(ctx),
             Command::ExportPictures => self.export_pictures(),
             Command::SaveOriginal => self.save_original(),
+            Command::TextSize => self.open_text_size(ctx),
             Command::Settings => self.panels.settings = !self.panels.settings,
             Command::Quit => ctx.send_viewport_cmd(ViewportCommand::Close),
 
@@ -1112,6 +1116,7 @@ impl App {
         self.pdf_window(ctx);
         self.settings_window(ctx);
         self.about_window(ctx);
+        self.text_size_window(ctx);
         self.assistant_window(ctx);
         self.update_bar(ctx);
         self.over_bar(ctx);

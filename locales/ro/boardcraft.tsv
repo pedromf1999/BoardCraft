@@ -83,6 +83,7 @@
 	Strikethrough	Tăiere cu o linie
 	Larger	Mai mare
 	Smaller	Mai mic
+	One Text Size…	O singură mărime a textului…
 	Align Left	Aliniere la stânga
 	Align to the Middle	Aliniază la centru
 	Align Right	Aliniere la dreapta
@@ -372,6 +373,10 @@
 	Out of a group	Scoate dintr-un grup
 	Open a link	Deschide un link
 	Space	Spațiu
+	One Text Size	O singură mărime a textului
+	All text on this board has the size	Tot textul de pe această tablă are mărimea
+	New boards too	Și tablele noi
+	Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.	Notele, titlurile și descrierile o păstrează la orice zoom și în elemente de orice mărime. Dezactivați-o și revin la mărimea dinainte.
 	About	Despre
 	Version {number}	Versiunea {number}
 	An infinite board for pictures and notes.	O tablă nesfârșită pentru imagini și note.

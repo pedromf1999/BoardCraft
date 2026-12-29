@@ -83,6 +83,7 @@
 	Strikethrough	Barré
 	Larger	Plus grand
 	Smaller	Plus petit
+	One Text Size…	Une seule taille de texte…
 	Align Left	Aligner à gauche
 	Align to the Middle	Aligner au centre
 	Align Right	Aligner à droite
@@ -372,6 +373,10 @@
 	Out of a group	Sortir d’un groupe
 	Open a link	Ouvrir un lien
 	Space	Espace
+	One Text Size	Une seule taille de texte
+	All text on this board has the size	Tout le texte de ce tableau a la taille
+	New boards too	Les nouveaux tableaux aussi
+	Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.	Les notes, les titres et les légendes la gardent, quel que soit le zoom ou la taille de l’élément. Désactivez-la et ils retrouvent leur taille d’avant.
 	About	À propos
 	Version {number}	Version {number}
 	An infinite board for pictures and notes.	Un tableau infini pour les images et les notes.

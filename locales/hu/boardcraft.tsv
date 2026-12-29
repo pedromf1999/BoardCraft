@@ -83,6 +83,7 @@
 	Strikethrough	Áthúzott
 	Larger	Nagyobb
 	Smaller	Kisebb
+	One Text Size…	Egyetlen szövegméret…
 	Align Left	Balra igazítás
 	Align to the Middle	Igazítás középre
 	Align Right	Jobbra igazítás
@@ -372,6 +373,10 @@
 	Out of a group	Kivétel a csoportból
 	Open a link	Hivatkozás megnyitása
 	Space	Szóköz
+	One Text Size	Egyetlen szövegméret
+	All text on this board has the size	A tábla minden szövegének mérete
+	New boards too	Az új táblák is
+	Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.	A jegyzetek, címek és feliratok minden nagyításnál és bármekkora elemben megtartják. Kikapcsolva újra akkorák, mint előtte.
 	About	Névjegy
 	Version {number}	{number} verzió
 	An infinite board for pictures and notes.	Végtelen tábla képeknek és jegyzeteknek.

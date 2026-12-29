@@ -83,6 +83,7 @@
 	Strikethrough	स्ट्राइकथ्रू
 	Larger	बड़ा
 	Smaller	छोटा
+	One Text Size…	पाठ का एक ही आकार…
 	Align Left	बाएँ संरेखित करें
 	Align to the Middle	बीच में रखें
 	Align Right	दाएँ संरेखित करें
@@ -372,6 +373,10 @@
 	Out of a group	समूह से बाहर
 	Open a link	लिंक खोलें
 	Space	स्पेस
+	One Text Size	पाठ का एक ही आकार
+	All text on this board has the size	इस बोर्ड के सारे पाठ का आकार
+	New boards too	नए बोर्ड भी
+	Notes, titles and captions keep it, at any zoom and in elements of any size. Turn it off, and they are as large as before.	नोट, शीर्षक और विवरण किसी भी ज़ूम पर और किसी भी आकार की वस्तु में यही आकार रखते हैं। इसे बंद करें और वे पहले जितने बड़े हो जाएँगे।
 	About	के बारे में
 	Version {number}	संस्करण {number}
 	An infinite board for pictures and notes.	चित्रों और नोट के लिए अनंत बोर्ड।

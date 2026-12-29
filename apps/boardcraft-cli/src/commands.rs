@@ -507,6 +507,9 @@ fn export_pictures(words: &Words) -> Done {
 fn add_note(words: &Words) -> Done {
     let [board, text] = words.plain(["BOARD", "TEXT"])?;
     let mut note = ops::new_note(NOTE);
+    if let Some(size) = open(Path::new(board))?.text_size {
+        note.scale = board_core::letters::scale_for(size);
+    }
     // Windows shells have no simple way to write a new line.
     let text = Text::plain(&text.replace("\\n", "\n"), &Look::default());
     note.set("text", Some(text.to_plain().into()));
