@@ -1,7 +1,7 @@
 //! Where everything on a page goes: from the elements in the file to a list
 //! of things to draw, bottom one first, each with its place on the board.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
 use base64::Engine;
@@ -188,19 +188,14 @@ impl Scene {
         let mut builder = Builder::new(board, page, measure, looks);
         let roots = std::mem::take(&mut builder.roots);
         let mut scene = Self::default();
+        let mut around = Vec::new();
         for root in roots {
             let Some(built) = builder.build(root) else {
                 continue;
             };
             let to_board = root.to_parent();
             if let Some(extent) = built.extent {
-                let around = to_board.bounds_of(&extent);
-                if around.is_finite() {
-                    scene.bounds = Some(match scene.bounds {
-                        Some(bounds) => bounds.union(around),
-                        None => around,
-                    });
-                }
+                around.push((root.id, to_board.bounds_of(&extent)));
             }
             scene.place(built, None, &to_board);
         }
@@ -235,7 +230,16 @@ impl Scene {
             .enumerate()
             .map(|(at, node)| (node.id, at))
             .collect();
-        scene.fasten_lines(board);
+        let fastened = scene.fasten_lines(board);
+        // Where a line was before what it holds on to moved does not count.
+        let boxes = around.into_iter().filter_map(|(id, own)| {
+            if fastened.contains(&id) {
+                scene.bounds_of(id)
+            } else {
+                Some(own).filter(Rect::is_finite)
+            }
+        });
+        scene.bounds = boxes.reduce(Rect::union);
         scene
     }
 
@@ -278,16 +282,20 @@ impl Scene {
         }
     }
 
-    /// Gives lines that hold on to something the way they take now.
-    fn fasten_lines(&mut self, board: &Board) {
+    /// Gives lines that hold on to something the way they take now. Says
+    /// which ones do.
+    fn fasten_lines(&mut self, board: &Board) -> HashSet<i64> {
+        let mut found = HashSet::new();
         for at in 0..self.nodes.len() {
             let node = &self.nodes[at];
             let item = board.item(node.id).filter(|item| item.kind == "draw");
             if let Some((look, bounds)) = item.and_then(|item| fastened(self, node, item)) {
                 self.nodes[at].look = Arc::new(look);
                 self.nodes[at].bounds = bounds;
+                found.insert(self.nodes[at].id);
             }
         }
+        found
     }
 }
 

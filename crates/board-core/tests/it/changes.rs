@@ -406,3 +406,19 @@ fn pictures_come_with_where_they_are_from_and_on_nothing_else() {
     let bad = json!({ "do": "add_picture", "picture": WIDE, "source": "javascript:x" });
     assert!(refused(two(), bad).contains("source"));
 }
+
+#[test]
+fn a_page_is_as_large_as_what_shows_and_not_as_where_an_arrow_was() {
+    let far = json!([
+        { "do": "add_note", "title": "Far", "near": 2, "as": "far" },
+        { "do": "add_arrow", "from": 1, "to": "far" },
+    ]);
+    let mut board = made(two(), far);
+    let id = titled(&board, "Far");
+    let mut moved = board.item(id).unwrap().clone();
+    moved.position = Point::new(0.0, 200.0);
+    board.items.insert(id, Arc::new(moved));
+    let scene = Scene::new(&board, 1, &mut EvenLetters);
+    let shown = scene.bounds_of_all(&[1, 2, id]).unwrap();
+    assert!(scene.bounds.unwrap().right <= shown.right + 1.0);
+}
