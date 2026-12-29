@@ -39,6 +39,7 @@
 	PDF Library	PDFライブラリ
 	Music Player	音楽プレーヤー
 	Calculator	電卓
+	Clock	時計
 	Fold the Pins Away	ピンをたたむ
 	Full Screen	フルスクリーン
 	Always on Top	常に手前に表示
@@ -279,6 +280,25 @@
 	Move Line End	移動
 	Bend Curve	曲線を曲げる
 	Stamp	スタンプ
+	The timer of {time} is over.	{time} のタイマーが終わりました。
+	The alarm of {time} came while BoardCraft was closed.	BoardCraftを閉じている間に {time} のアラームが過ぎました。
+	Alarm: {time}	アラーム: {time}
+	Stop	停止
+	Timer	タイマー
+	Stopwatch	ストップウォッチ
+	Alarm	アラーム
+	h	時間
+	min	分
+	s	秒
+	Start	開始
+	Pause	一時停止
+	Continue	再開
+	Lap	ラップ
+	Set to Zero	ゼロに戻す
+	Today	今日
+	Tomorrow	明日
+	Off	オフ
+	They ring once, and only while BoardCraft is open.	BoardCraftを開いている間だけ、一度鳴ります。
 	The board could not be read.	ボードを読み取れませんでした。
 	The last save was cut short. This is the board as it was before it.	前回の保存が途中で中断されました。これはその前のボードです。
 	Boards	ボード
@@ -321,7 +341,6 @@
 	Open Spotify	Spotify を開く
 	Hide Music Player	音楽プレーヤーを隠す
 	Nothing is playing.	何も再生していません。
-	Pause	一時停止
 	Play	再生
 	Next song	次の曲
 	Previous song	前の曲
@@ -422,7 +441,6 @@ kind	Group	グループ
 	Size of buttons and menus	ボタンとメニューの大きさ
 	Automatic saving	自動保存
 	Save every	保存の間隔
-	min	分
 	Window	ウィンドウ
 	Always on top	常に手前に表示
 	Hide the menu	メニューを隠す

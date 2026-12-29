@@ -39,6 +39,7 @@
 	PDF Library	Библиотека с PDF
 	Music Player	Музикален плейър
 	Calculator	Калкулатор
+	Clock	Часовник
 	Fold the Pins Away	Сгъване на закачените
 	Full Screen	Цял екран
 	Always on Top	Винаги най-отгоре
@@ -279,6 +280,25 @@
 	Move Line End	Преместване
 	Bend Curve	Огъване на кривата
 	Stamp	Печат
+	The timer of {time} is over.	Таймерът от {time} изтече.
+	The alarm of {time} came while BoardCraft was closed.	Алармата за {time} мина, докато BoardCraft беше затворен.
+	Alarm: {time}	Аларма: {time}
+	Stop	Спри
+	Timer	Таймер
+	Stopwatch	Хронометър
+	Alarm	Аларма
+	h	ч
+	min	мин
+	s	с
+	Start	Старт
+	Pause	Пауза
+	Continue	Продължи
+	Lap	Обиколка
+	Set to Zero	Нулирай
+	Today	Днес
+	Tomorrow	Утре
+	Off	Изключена
+	They ring once, and only while BoardCraft is open.	Звънят веднъж и само докато BoardCraft е отворен.
 	The board could not be read.	Дъската не можа да бъде прочетена.
 	The last save was cut short. This is the board as it was before it.	Последното записване беше прекъснато. Това е дъската, каквато беше преди него.
 	Boards	Дъски
@@ -321,7 +341,6 @@
 	Open Spotify	Отваряне на Spotify
 	Hide Music Player	Скриване на музикалния плейър
 	Nothing is playing.	Нищо не се възпроизвежда.
-	Pause	Пауза
 	Play	Възпроизвеждане
 	Next song	Следваща песен
 	Previous song	Предишна песен
@@ -422,7 +441,6 @@ kind	Group	Група
 	Size of buttons and menus	Размер на бутоните и менютата
 	Automatic saving	Автоматично запазване
 	Save every	Запазване на всеки
-	min	мин
 	Window	Прозорец
 	Always on top	Винаги най-отгоре
 	Hide the menu	Скриване на менюто

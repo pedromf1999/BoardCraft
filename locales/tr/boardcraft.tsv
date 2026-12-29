@@ -39,6 +39,7 @@
 	PDF Library	PDF Kitaplığı
 	Music Player	Müzik Çalar
 	Calculator	Hesap makinesi
+	Clock	Saat
 	Fold the Pins Away	İğnelenenleri Daralt
 	Full Screen	Tam ekran
 	Always on Top	Her Zaman Üstte
@@ -279,6 +280,25 @@
 	Move Line End	Taşı
 	Bend Curve	Eğriyi bük
 	Stamp	Damga
+	The timer of {time} is over.	{time} zamanlayıcısı doldu.
+	The alarm of {time} came while BoardCraft was closed.	{time} alarmı BoardCraft kapalıyken geçti.
+	Alarm: {time}	Alarm: {time}
+	Stop	Durdur
+	Timer	Zamanlayıcı
+	Stopwatch	Kronometre
+	Alarm	Alarm
+	h	sa
+	min	dk
+	s	sn
+	Start	Başlat
+	Pause	Duraklat
+	Continue	Devam et
+	Lap	Tur
+	Set to Zero	Sıfırla
+	Today	Bugün
+	Tomorrow	Yarın
+	Off	Kapalı
+	They ring once, and only while BoardCraft is open.	Bir kez ve yalnızca BoardCraft açıkken çalarlar.
 	The board could not be read.	Pano okunamadı.
 	The last save was cut short. This is the board as it was before it.	Son kaydetme yarıda kesildi. Bu, panonun ondan önceki hâli.
 	Boards	Panolar
@@ -321,7 +341,6 @@
 	Open Spotify	Spotify’ı Aç
 	Hide Music Player	Müzik çaları gizle
 	Nothing is playing.	Hiçbir şey çalmıyor.
-	Pause	Duraklat
 	Play	Çal
 	Next song	Sonraki şarkı
 	Previous song	Önceki şarkı
@@ -422,7 +441,6 @@ kind	Group	Grup
 	Size of buttons and menus	Düğme ve menü boyutu
 	Automatic saving	Otomatik kaydetme
 	Save every	Kaydetme aralığı
-	min	dk
 	Window	Pencere
 	Always on top	Her Zaman Üstte
 	Hide the menu	Menüyü Gizle

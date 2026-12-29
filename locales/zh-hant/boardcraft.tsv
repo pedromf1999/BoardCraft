@@ -39,6 +39,7 @@
 	PDF Library	PDF 庫
 	Music Player	音樂播放器
 	Calculator	計算機
+	Clock	時鐘
 	Fold the Pins Away	收合釘選項目
 	Full Screen	全螢幕
 	Always on Top	永遠在最上層
@@ -279,6 +280,25 @@
 	Move Line End	移動
 	Bend Curve	彎曲曲線
 	Stamp	圖章
+	The timer of {time} is over.	{time} 的計時已結束。
+	The alarm of {time} came while BoardCraft was closed.	{time} 的鬧鐘在 BoardCraft 關閉期間已過。
+	Alarm: {time}	鬧鐘：{time}
+	Stop	停止
+	Timer	計時器
+	Stopwatch	碼錶
+	Alarm	鬧鐘
+	h	時
+	min	分鐘
+	s	秒
+	Start	開始
+	Pause	暫停
+	Continue	繼續
+	Lap	計圈
+	Set to Zero	歸零
+	Today	今天
+	Tomorrow	明天
+	Off	關閉
+	They ring once, and only while BoardCraft is open.	只響一次，且僅在 BoardCraft 開啟時響鈴。
 	The board could not be read.	無法讀取畫板。
 	The last save was cut short. This is the board as it was before it.	上次儲存被中斷。這是那次儲存之前的畫板。
 	Boards	畫板
@@ -321,7 +341,6 @@
 	Open Spotify	開啟 Spotify
 	Hide Music Player	隱藏音樂播放器
 	Nothing is playing.	沒有正在播放的內容。
-	Pause	暫停
 	Play	播放
 	Next song	下一首
 	Previous song	上一首
@@ -422,7 +441,6 @@ kind	Group	群組
 	Size of buttons and menus	按鈕和選單的大小
 	Automatic saving	自動儲存
 	Save every	儲存間隔
-	min	分鐘
 	Window	視窗
 	Always on top	永遠在最上層
 	Hide the menu	隱藏選單

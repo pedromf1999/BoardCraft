@@ -39,6 +39,7 @@
 	PDF Library	Бібліотека PDF
 	Music Player	Музичний плеєр
 	Calculator	Калькулятор
+	Clock	Годинник
 	Fold the Pins Away	Згорнути закріплене
 	Full Screen	Повний екран
 	Always on Top	Поверх усіх вікон
@@ -279,6 +280,25 @@
 	Move Line End	Перемістити
 	Bend Curve	Зігнути криву
 	Stamp	Штамп
+	The timer of {time} is over.	Таймер на {time} завершився.
+	The alarm of {time} came while BoardCraft was closed.	Будильник на {time} минув, коли BoardCraft був закритий.
+	Alarm: {time}	Будильник: {time}
+	Stop	Стоп
+	Timer	Таймер
+	Stopwatch	Секундомір
+	Alarm	Будильник
+	h	год
+	min	хв
+	s	с
+	Start	Старт
+	Pause	Пауза
+	Continue	Продовжити
+	Lap	Коло
+	Set to Zero	Обнулити
+	Today	Сьогодні
+	Tomorrow	Завтра
+	Off	Вимкнено
+	They ring once, and only while BoardCraft is open.	Дзвонять один раз і лише поки BoardCraft відкритий.
 	The board could not be read.	Не вдалося прочитати дошку.
 	The last save was cut short. This is the board as it was before it.	Останнє збереження було перервано. Це дошка, якою вона була до нього.
 	Boards	Дошки
@@ -321,7 +341,6 @@
 	Open Spotify	Відкрити Spotify
 	Hide Music Player	Сховати музичний плеєр
 	Nothing is playing.	Нічого не грає.
-	Pause	Пауза
 	Play	Відтворити
 	Next song	Наступна пісня
 	Previous song	Попередня пісня
@@ -422,7 +441,6 @@ kind	Group	Група
 	Size of buttons and menus	Розмір кнопок і меню
 	Automatic saving	Автозбереження
 	Save every	Зберігати кожні
-	min	хв
 	Window	Вікно
 	Always on top	Поверх усіх вікон
 	Hide the menu	Сховати меню

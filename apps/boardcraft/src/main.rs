@@ -13,6 +13,7 @@ mod bars;
 mod calculator;
 mod canvas;
 mod clipboard;
+mod clock;
 mod commands;
 mod document;
 mod dropped;

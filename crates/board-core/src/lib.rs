@@ -7,6 +7,7 @@ pub mod board;
 pub mod calc;
 pub mod changes;
 pub mod clip;
+pub mod clock;
 pub mod connect;
 pub mod door;
 pub mod edit;

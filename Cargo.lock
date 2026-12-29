@@ -515,6 +515,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "board-bell"
+version = "0.3.5"
+dependencies = [
+ "windows",
+ "windows-core",
+]
+
+[[package]]
 name = "board-core"
 version = "0.3.5"
 dependencies = [
@@ -574,6 +582,7 @@ dependencies = [
  "arboard",
  "aws-lc-rs",
  "base64 0.22.1",
+ "board-bell",
  "board-core",
  "board-music",
  "board-pen",

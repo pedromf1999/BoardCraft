@@ -5,6 +5,7 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use board_core::board::Color;
+use board_core::clock::Alarm;
 use board_core::spelling::language;
 use board_sketch::brush::{Brush, Kind, LARGEST, SMALLEST};
 use serde_json::{Map, Value, json};
@@ -89,6 +90,12 @@ pub struct Settings {
     pub calculator_place: [f32; 2],
     /// 1 is its usual size.
     pub calculator_size: f64,
+    /// The same for the clock.
+    pub clock: bool,
+    pub clock_place: [f32; 2],
+    /// What the timer was set to last.
+    pub timer_seconds: u64,
+    pub alarms: Vec<Alarm>,
     /// The panel at the side, and the legend under the layers in it.
     pub side_width: f32,
     pub legend_height: f32,
@@ -219,6 +226,10 @@ impl Default for Settings {
             calculator: false,
             calculator_place: [1.0, 1.0],
             calculator_size: 1.0,
+            clock: false,
+            clock_place: [0.0, 1.0],
+            timer_seconds: 300,
+            alarms: Vec::new(),
             side_width: 260.0,
             legend_height: 220.0,
             pdfs_height: 300.0,
@@ -339,6 +350,12 @@ impl Settings {
         read!(calculator, Value::as_bool);
         read!(calculator_place, pair);
         read!(calculator_size, between(0.7, 2.0));
+        read!(clock, Value::as_bool);
+        read!(clock_place, pair);
+        read!(timer_seconds, |value| Some(value.as_u64()?.min(359_999)));
+        read!(alarms, |value| Some(
+            value.as_array()?.iter().filter_map(alarm).collect()
+        ));
         read!(side_width, |value| between(180.0, 600.0)(value)
             .map(|size| size as f32));
         read!(legend_height, |value| between(90.0, 4000.0)(value)
@@ -440,6 +457,12 @@ impl Settings {
         map.insert("update_looks".to_owned(), self.update_looks.into());
         map.insert("update_looked".to_owned(), self.update_looked.into());
         map.insert("calculator_size".to_owned(), self.calculator_size.into());
+        map.insert("clock".to_owned(), self.clock.into());
+        map.insert("clock_place".to_owned(), json!(self.clock_place));
+        map.insert("timer_seconds".to_owned(), self.timer_seconds.into());
+        let alarms = self.alarms.iter();
+        let alarms = alarms.map(|alarm| json!({"time": alarm.time(), "due": alarm.due}));
+        map.insert("alarms".to_owned(), alarms.collect());
         map.insert("side_width".to_owned(), self.side_width.into());
         map.insert("legend_height".to_owned(), self.legend_height.into());
         map.insert("pdfs_height".to_owned(), self.pdfs_height.into());
@@ -516,6 +539,7 @@ impl Settings {
         let mut new = Self::default();
         let Some(tab) = only else {
             new.recent = std::mem::take(&mut self.recent);
+            new.alarms = std::mem::take(&mut self.alarms);
             new.extra = std::mem::take(&mut self.extra);
             new.file = self.file.take();
             *self = new;
@@ -540,6 +564,7 @@ impl Settings {
                     music,
                     calculator,
                     calculator_size,
+                    clock,
                     update_looks
                 );
             }
@@ -583,6 +608,17 @@ impl Settings {
         self.recent.insert(0, path.to_owned());
         self.recent.truncate(RECENT_BOARDS);
     }
+}
+
+/// `{"time": "07:05", "due": "2026-12-30T07:05:00"}`
+fn alarm(value: &Value) -> Option<Alarm> {
+    let (hour, minute) = value["time"].as_str()?.split_once(':')?;
+    let part = |text: &str, most: u8| text.parse().ok().filter(|part| *part <= most);
+    Some(Alarm {
+        hour: part(hour, 23)?,
+        minute: part(minute, 59)?,
+        due: value["due"].as_str().map(str::to_owned),
+    })
 }
 
 fn colors<const N: usize>(value: &Value) -> Option<[Color; N]> {
@@ -670,6 +706,15 @@ mod tests {
             grid: false,
             calculator: true,
             calculator_place: [0.25, 0.75],
+            calculator_size: 1.5,
+            clock: true,
+            timer_seconds: 90,
+            alarms: vec![Alarm::new(7, 5, "2026-12-29T12:00:00"), {
+                let mut off = Alarm::new(18, 0, "");
+                off.switch(false, "");
+                off
+            }],
+            pdfs_height: 410.0,
             autosave: false,
             autosave_minutes: 12.0,
             interface_size: Some(1.25),
@@ -731,12 +776,15 @@ mod tests {
 
     #[test]
     fn nonsense_in_the_file_is_ignored() {
-        let stored = json!({ "grid": 3, "gap": -5, "canvas": "red", "recent": {} });
+        let stored = json!({ "grid": 3, "gap": -5, "canvas": "red", "recent": {},
+            "alarms": [3, { "time": "25:00" }, { "time": "7" }, { "time": "07:05", "due": 1 }] });
         let Value::Object(stored) = stored else {
             panic!()
         };
         let settings = Settings::from_map(stored);
         assert_eq!(settings.gap, 0.0);
+        let alarms: Vec<_> = settings.alarms.iter().map(Alarm::time).collect();
+        assert_eq!(alarms, ["07:05"]);
         assert_eq!(settings.canvas, Settings::default().canvas);
     }
 }

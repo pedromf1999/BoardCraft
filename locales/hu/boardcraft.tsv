@@ -39,6 +39,7 @@
 	PDF Library	PDF-könyvtár
 	Music Player	Zenelejátszó
 	Calculator	Számológép
+	Clock	Óra
 	Fold the Pins Away	Kitűzöttek összecsukása
 	Full Screen	Teljes képernyő
 	Always on Top	Mindig felül
@@ -279,6 +280,25 @@
 	Move Line End	Mozgatás
 	Bend Curve	Görbe hajlítása
 	Stamp	Bélyegző
+	The timer of {time} is over.	A(z) {time} időzítő lejárt.
+	The alarm of {time} came while BoardCraft was closed.	A(z) {time} ébresztő akkor járt le, amikor a BoardCraft zárva volt.
+	Alarm: {time}	Ébresztő: {time}
+	Stop	Leállítás
+	Timer	Időzítő
+	Stopwatch	Stopper
+	Alarm	Ébresztő
+	h	ó
+	min	perc
+	s	mp
+	Start	Indítás
+	Pause	Szünet
+	Continue	Folytatás
+	Lap	Kör
+	Set to Zero	Nullázás
+	Today	Ma
+	Tomorrow	Holnap
+	Off	Kikapcsolva
+	They ring once, and only while BoardCraft is open.	Egyszer szólnak, és csak amíg a BoardCraft nyitva van.
 	The board could not be read.	A táblát nem sikerült beolvasni.
 	The last save was cut short. This is the board as it was before it.	Az utolsó mentés félbeszakadt. Ez a tábla az azt megelőző állapotában.
 	Boards	Táblák
@@ -321,7 +341,6 @@
 	Open Spotify	A Spotify megnyitása
 	Hide Music Player	Zenelejátszó elrejtése
 	Nothing is playing.	Nem szól semmi.
-	Pause	Szünet
 	Play	Lejátszás
 	Next song	Következő szám
 	Previous song	Előző szám
@@ -422,7 +441,6 @@ kind	Group	Csoport
 	Size of buttons and menus	Gombok és menük mérete
 	Automatic saving	Automatikus mentés
 	Save every	Mentés ennyi időnként:
-	min	perc
 	Window	Ablak
 	Always on top	Mindig felül
 	Hide the menu	Menü elrejtése

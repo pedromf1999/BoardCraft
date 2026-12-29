@@ -39,6 +39,7 @@
 	PDF Library	PDF-bibliotheek
 	Music Player	Muziekspeler
 	Calculator	Rekenmachine
+	Clock	Klok
 	Fold the Pins Away	Pins inklappen
 	Full Screen	Volledig scherm
 	Always on Top	Altijd bovenop
@@ -279,6 +280,25 @@
 	Move Line End	Verplaatsen
 	Bend Curve	Kromme buigen
 	Stamp	Stempel
+	The timer of {time} is over.	De timer van {time} is afgelopen.
+	The alarm of {time} came while BoardCraft was closed.	De wekker van {time} kwam terwijl BoardCraft gesloten was.
+	Alarm: {time}	Wekker: {time}
+	Stop	Stop
+	Timer	Timer
+	Stopwatch	Stopwatch
+	Alarm	Wekker
+	h	u
+	min	min
+	s	s
+	Start	Start
+	Pause	Pauze
+	Continue	Doorgaan
+	Lap	Ronde
+	Set to Zero	Op nul zetten
+	Today	Vandaag
+	Tomorrow	Morgen
+	Off	Uit
+	They ring once, and only while BoardCraft is open.	Ze gaan één keer af, en alleen als BoardCraft open is.
 	The board could not be read.	Het bord kon niet worden gelezen.
 	The last save was cut short. This is the board as it was before it.	De laatste keer opslaan werd onderbroken. Dit is het bord zoals het daarvoor was.
 	Boards	Borden
@@ -321,7 +341,6 @@
 	Open Spotify	Spotify openen
 	Hide Music Player	Muziekspeler verbergen
 	Nothing is playing.	Er speelt niets.
-	Pause	Pauze
 	Play	Afspelen
 	Next song	Volgend nummer
 	Previous song	Vorig nummer
@@ -422,7 +441,6 @@ kind	Group	Groep
 	Size of buttons and menus	Grootte van knoppen en menu's
 	Automatic saving	Automatisch opslaan
 	Save every	Opslaan om de
-	min	min
 	Window	Venster
 	Always on top	Altijd bovenop
 	Hide the menu	Menu verbergen

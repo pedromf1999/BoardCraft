@@ -39,6 +39,7 @@
 	PDF Library	Thư viện PDF
 	Music Player	Trình phát nhạc
 	Calculator	Máy tính
+	Clock	Đồng hồ
 	Fold the Pins Away	Thu gọn mục đã ghim
 	Full Screen	Toàn màn hình
 	Always on Top	Luôn ở trên cùng
@@ -279,6 +280,25 @@
 	Move Line End	Di chuyển
 	Bend Curve	Uốn đường cong
 	Stamp	Con dấu
+	The timer of {time} is over.	Đã hết giờ hẹn {time}.
+	The alarm of {time} came while BoardCraft was closed.	Báo thức lúc {time} đã qua khi BoardCraft đang đóng.
+	Alarm: {time}	Báo thức: {time}
+	Stop	Dừng
+	Timer	Hẹn giờ
+	Stopwatch	Bấm giờ
+	Alarm	Báo thức
+	h	giờ
+	min	phút
+	s	giây
+	Start	Bắt đầu
+	Pause	Tạm dừng
+	Continue	Tiếp tục
+	Lap	Vòng
+	Set to Zero	Đặt về không
+	Today	Hôm nay
+	Tomorrow	Ngày mai
+	Off	Tắt
+	They ring once, and only while BoardCraft is open.	Chúng reo một lần, và chỉ khi BoardCraft đang mở.
 	The board could not be read.	Không đọc được bảng.
 	The last save was cut short. This is the board as it was before it.	Lần lưu cuối bị gián đoạn. Đây là bảng như trước lần lưu đó.
 	Boards	Các bảng
@@ -321,7 +341,6 @@
 	Open Spotify	Mở Spotify
 	Hide Music Player	Ẩn trình phát nhạc
 	Nothing is playing.	Không có gì đang phát.
-	Pause	Tạm dừng
 	Play	Phát
 	Next song	Bài sau
 	Previous song	Bài trước
@@ -422,7 +441,6 @@ kind	Group	Nhóm
 	Size of buttons and menus	Cỡ nút và menu
 	Automatic saving	Tự động lưu
 	Save every	Lưu mỗi
-	min	phút
 	Window	Cửa sổ
 	Always on top	Luôn ở trên cùng
 	Hide the menu	Ẩn menu

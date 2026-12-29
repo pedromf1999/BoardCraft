@@ -403,6 +403,26 @@ Terra.
 **Tamanho:** muda-se em **Ficheiro → Definições → Geral**, de 70 a 200 %. Numa
 janela baixa, encolhe até caber.
 
+## Relógio
+
+**Ver → Relógio**, ou o botão do relógio na barra, abre um painel com três
+separadores. Arrasta-se para qualquer sítio, como a calculadora, e tudo
+continua a contar com o painel fechado ou a janela minimizada.
+
+- **Temporizador:** escreve as horas, os minutos e os segundos, ou escolhe um
+  dos tempos prontos, e carrega em **Iniciar**. Podes pôr em pausa.
+- **Cronómetro:** **Volta** aponta o tempo de cada volta sem parar a contagem.
+- **Alarme:** escreve a hora e carrega em **Adicionar**. Podes ter vários, e
+  desligar cada um sem o apagar. Tocam uma vez.
+
+Quando o tempo acaba, aparece um aviso a meio do quadro e ouve-se um toque,
+até carregares em **Parar** ou durante um minuto. Com o rato em cima do botão
+da barra, vês quanto falta.
+
+Só tocam com o BoardCraft aberto e o computador acordado. O temporizador e o
+cronómetro perdem-se ao fechar o programa; os alarmes ficam guardados, e se um
+passar com o programa fechado, ele avisa-te quando voltares a abrir.
+
 ## SpaceMouse
 
 Liga o SpaceMouse ao computador; o BoardCraft encontra-o sozinho, mesmo já

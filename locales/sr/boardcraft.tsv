@@ -39,6 +39,7 @@
 	PDF Library	Библиотека PDF-ова
 	Music Player	Плејер музике
 	Calculator	Калкулатор
+	Clock	Сат
 	Fold the Pins Away	Склопи чиоде
 	Full Screen	Цео екран
 	Always on Top	Увек на врху
@@ -279,6 +280,25 @@
 	Move Line End	Помери
 	Bend Curve	Савиј криву
 	Stamp	Печат
+	The timer of {time} is over.	Одбројавање {time} је завршено.
+	The alarm of {time} came while BoardCraft was closed.	Аларм у {time} је прошао док је BoardCraft био затворен.
+	Alarm: {time}	Аларм: {time}
+	Stop	Заустави
+	Timer	Одбројавање
+	Stopwatch	Штоперица
+	Alarm	Аларм
+	h	ч
+	min	мин
+	s	с
+	Start	Покрени
+	Pause	Пауза
+	Continue	Настави
+	Lap	Круг
+	Set to Zero	Врати на нулу
+	Today	Данас
+	Tomorrow	Сутра
+	Off	Искључено
+	They ring once, and only while BoardCraft is open.	Звоне једном, и само док је BoardCraft отворен.
 	The board could not be read.	Таблу није било могуће прочитати.
 	The last save was cut short. This is the board as it was before it.	Последње чување је прекинуто. Ово је табла каква је била пре њега.
 	Boards	Табле
@@ -321,7 +341,6 @@
 	Open Spotify	Отвори Spotify
 	Hide Music Player	Сакриј плејер музике
 	Nothing is playing.	Ништа не свира.
-	Pause	Пауза
 	Play	Пусти
 	Next song	Следећа песма
 	Previous song	Претходна песма
@@ -422,7 +441,6 @@ kind	Group	Група
 	Size of buttons and menus	Величина дугмади и менија
 	Automatic saving	Аутоматско чување
 	Save every	Сачувај сваких
-	min	мин
 	Window	Прозор
 	Always on top	Увек на врху
 	Hide the menu	Сакриј мени

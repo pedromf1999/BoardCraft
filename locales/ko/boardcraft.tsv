@@ -39,6 +39,7 @@
 	PDF Library	PDF 라이브러리
 	Music Player	음악 플레이어
 	Calculator	계산기
+	Clock	시계
 	Fold the Pins Away	고정 항목 접기
 	Full Screen	전체 화면
 	Always on Top	항상 위에
@@ -279,6 +280,25 @@
 	Move Line End	이동
 	Bend Curve	곡선 구부리기
 	Stamp	도장
+	The timer of {time} is over.	{time} 타이머가 끝났습니다.
+	The alarm of {time} came while BoardCraft was closed.	BoardCraft가 닫혀 있는 동안 {time} 알람이 지나갔습니다.
+	Alarm: {time}	알람: {time}
+	Stop	중지
+	Timer	타이머
+	Stopwatch	스톱워치
+	Alarm	알람
+	h	시간
+	min	분
+	s	초
+	Start	시작
+	Pause	일시 정지
+	Continue	계속
+	Lap	랩
+	Set to Zero	0으로 되돌리기
+	Today	오늘
+	Tomorrow	내일
+	Off	꺼짐
+	They ring once, and only while BoardCraft is open.	한 번만 울리며, BoardCraft가 열려 있을 때만 울립니다.
 	The board could not be read.	보드를 읽지 못했습니다.
 	The last save was cut short. This is the board as it was before it.	마지막 저장이 중간에 끊겼습니다. 이것은 그 이전의 보드입니다.
 	Boards	보드
@@ -321,7 +341,6 @@
 	Open Spotify	Spotify 열기
 	Hide Music Player	음악 플레이어 숨기기
 	Nothing is playing.	재생 중인 항목이 없습니다.
-	Pause	일시 정지
 	Play	재생
 	Next song	다음 곡
 	Previous song	이전 곡
@@ -422,7 +441,6 @@ kind	Group	그룹
 	Size of buttons and menus	버튼과 메뉴 크기
 	Automatic saving	자동 저장
 	Save every	저장 간격
-	min	분
 	Window	창
 	Always on top	항상 위에
 	Hide the menu	메뉴 숨기기

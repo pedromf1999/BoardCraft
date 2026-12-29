@@ -10,6 +10,7 @@ license = "MIT OR Apache-2.0"
 publish = false
 
 [workspace.dependencies]
+board-bell = { path = "crates/board-bell" }
 board-core = { path = "crates/board-core" }
 board-music = { path = "crates/board-music" }
 board-pen = { path = "crates/board-pen" }
@@ -63,9 +64,9 @@ craft-i18n-build = { git = "https://github.com/storytold/craft-libs", rev = "3e6
 craft-proof = { git = "https://github.com/storytold/craft-libs", rev = "3e6760c4aa2a2e13ed8c1b7de4a9a31d346046ea" }
 
 # What music plays, how a 3D mouse is pushed and what touches the screen,
-# asked of Windows.
-# Microsoft's, and already in the tree through wgpu. Only board-music,
-# board-puck and board-pen use it, and only its safe part.
+# asked of Windows, and the sound of an alarm.
+# Microsoft's, and already in the tree through wgpu. Only board-bell,
+# board-music, board-puck and board-pen use it, and only its safe part.
 windows = "0.62"
 windows-core = "0.62"
 

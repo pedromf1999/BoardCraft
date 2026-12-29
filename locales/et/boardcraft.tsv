@@ -39,6 +39,7 @@
 	PDF Library	PDF-ide kogu
 	Music Player	Muusikamängija
 	Calculator	Kalkulaator
+	Clock	Kell
 	Fold the Pins Away	Voldi kinnitatud kokku
 	Full Screen	Täisekraan
 	Always on Top	Alati pealmine
@@ -279,6 +280,25 @@
 	Move Line End	Liiguta
 	Bend Curve	Painuta kõverat
 	Stamp	Tempel
+	The timer of {time} is over.	Taimer {time} sai läbi.
+	The alarm of {time} came while BoardCraft was closed.	Äratus kell {time} möödus, kui BoardCraft oli suletud.
+	Alarm: {time}	Äratus: {time}
+	Stop	Peata
+	Timer	Taimer
+	Stopwatch	Stopper
+	Alarm	Äratus
+	h	t
+	min	min
+	s	s
+	Start	Alusta
+	Pause	Paus
+	Continue	Jätka
+	Lap	Ring
+	Set to Zero	Nulli
+	Today	Täna
+	Tomorrow	Homme
+	Off	Väljas
+	They ring once, and only while BoardCraft is open.	Need helisevad ühe korra ja ainult siis, kui BoardCraft on avatud.
 	The board could not be read.	Tahvlit ei saanud lugeda.
 	The last save was cut short. This is the board as it was before it.	Viimane salvestamine katkes. See on tahvel, nagu see enne seda oli.
 	Boards	Tahvlid
@@ -321,7 +341,6 @@
 	Open Spotify	Ava Spotify
 	Hide Music Player	Peida muusikamängija
 	Nothing is playing.	Midagi ei mängi.
-	Pause	Paus
 	Play	Esita
 	Next song	Järgmine lugu
 	Previous song	Eelmine lugu
@@ -422,7 +441,6 @@ kind	Group	Rühm
 	Size of buttons and menus	Nuppude ja menüüde suurus
 	Automatic saving	Automaatne salvestamine
 	Save every	Salvesta iga
-	min	min
 	Window	Aken
 	Always on top	Alati pealmine
 	Hide the menu	Peida menüü

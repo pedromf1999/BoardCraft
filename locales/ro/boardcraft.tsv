@@ -39,6 +39,7 @@
 	PDF Library	Biblioteca PDF
 	Music Player	Player de muzică
 	Calculator	Calculator
+	Clock	Ceas
 	Fold the Pins Away	Restrânge elementele fixate
 	Full Screen	Ecran complet
 	Always on Top	Mereu deasupra
@@ -279,6 +280,25 @@
 	Move Line End	Mută
 	Bend Curve	Îndoaie curba
 	Stamp	Ștampilă
+	The timer of {time} is over.	Temporizatorul de {time} s-a terminat.
+	The alarm of {time} came while BoardCraft was closed.	Alarma de la {time} a trecut cât BoardCraft era închis.
+	Alarm: {time}	Alarmă: {time}
+	Stop	Oprește
+	Timer	Temporizator
+	Stopwatch	Cronometru
+	Alarm	Alarmă
+	h	h
+	min	min
+	s	s
+	Start	Pornește
+	Pause	Pauză
+	Continue	Continuă
+	Lap	Tur
+	Set to Zero	Adu la zero
+	Today	Azi
+	Tomorrow	Mâine
+	Off	Oprită
+	They ring once, and only while BoardCraft is open.	Sună o singură dată și doar cât BoardCraft este deschis.
 	The board could not be read.	Tabla nu a putut fi citită.
 	The last save was cut short. This is the board as it was before it.	Ultima salvare a fost întreruptă. Aceasta este tabla așa cum era înainte.
 	Boards	Table
@@ -321,7 +341,6 @@
 	Open Spotify	Deschide Spotify
 	Hide Music Player	Ascunde playerul de muzică
 	Nothing is playing.	Nu se redă nimic.
-	Pause	Pauză
 	Play	Redare
 	Next song	Melodia următoare
 	Previous song	Melodia anterioară
@@ -422,7 +441,6 @@ kind	Group	Grup
 	Size of buttons and menus	Dimensiunea butoanelor și meniurilor
 	Automatic saving	Salvare automată
 	Save every	Salvează la fiecare
-	min	min
 	Window	Fereastră
 	Always on top	Mereu deasupra
 	Hide the menu	Ascunde meniul

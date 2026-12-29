@@ -101,6 +101,7 @@ commands! {
     Pdfs, "view.pdfs", "PDF Library", View 2, [];
     Music, "view.music", "Music Player", View 2, [CTRL_SHIFT + M];
     Calculator, "view.calculator", "Calculator", View 2, [];
+    Clock, "view.clock", "Clock", View 2, [];
     PinsPanel, "view.pins", "Fold the Pins Away", View 2, [CTRL_SHIFT + P];
     FullScreen, "view.full_screen", "Full Screen", View 3, [NONE + F11];
     OnTop, "view.on_top", "Always on Top", View 3, [];
@@ -251,6 +252,7 @@ pub fn is_on_sketches(command: Command) -> bool {
                 | C::Layers
                 | C::Music
                 | C::Calculator
+                | C::Clock
                 | C::FullScreen
                 | C::OnTop
                 | C::HideMenu

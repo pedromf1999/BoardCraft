@@ -87,6 +87,7 @@ pub struct App {
     pub pins: crate::pins::Pins,
     pub music: crate::music::Music,
     pub library: crate::library::Library,
+    pub clock: crate::clock::Clock,
     pub calculator: crate::calculator::Panel,
     pub puck: crate::puck::Mouse,
     pub touch: crate::touch::Touch,
@@ -180,6 +181,7 @@ impl App {
             pins: crate::pins::Pins::default(),
             music: crate::music::Music::default(),
             library: crate::library::Library::default(),
+            clock: crate::clock::Clock::default(),
             calculator: crate::calculator::Panel::default(),
             puck: crate::puck::Mouse::default(),
             touch: crate::touch::Touch::default(),
@@ -586,6 +588,7 @@ impl App {
             Command::Legend => self.panels.legend = !self.panels.legend,
             Command::Music => self.switch(|settings| settings.music = !settings.music),
             Command::Calculator => self.switch_calculator(),
+            Command::Clock => self.switch(|settings| settings.clock = !settings.clock),
             Command::Pdfs => self.panels.pdfs = !self.panels.pdfs,
             Command::PinsPanel => self.fold_pins(),
             Command::FullScreen => {
@@ -937,6 +940,7 @@ impl eframe::App for App {
             self.save_by_itself(ctx, false);
         }
         self.answer_agents(ctx);
+        self.keep_time(ctx);
         let is_asked = ctx.input(|input| input.viewport().close_requested());
         if !is_asked || self.may_close || self.measurement.is_some() {
             return;
@@ -1086,6 +1090,7 @@ impl App {
     /// Everything that floats over the board.
     fn floating(&mut self, ctx: &egui::Context) {
         self.music_player(ctx);
+        self.clock_panel(ctx);
         self.calculator_panel(ctx);
         if !self.doc.is_sketch() {
             self.tool_bar(ctx);
@@ -1103,6 +1108,7 @@ impl App {
         self.about_window(ctx);
         self.assistant_window(ctx);
         self.update_bar(ctx);
+        self.over_bar(ctx);
     }
 }
 

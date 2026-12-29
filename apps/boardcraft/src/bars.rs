@@ -228,6 +228,7 @@ impl App {
             Command::EditText => self.tool == Tool::Text,
             Command::Music => settings.music,
             Command::Calculator => settings.calculator,
+            Command::Clock => settings.clock,
             Command::Assistant => self.assistant.is_open,
             Command::OnTop => settings.always_on_top,
             Command::HideMenu => settings.hide_menu,
@@ -588,13 +589,15 @@ impl App {
                     } else {
                         egui::Layout::left_to_right(egui::Align::Center)
                     };
-                    // As small as what is in it.
+                    // What a small window has no room for goes on beside it.
                     let side = button_side(ui);
+                    let most = window.size() - Vec2::splat(24.0);
                     let room = if is_upright {
-                        vec2(side, 20.0)
+                        vec2(side, most.y.max(side))
                     } else {
-                        vec2(20.0, side)
+                        vec2(most.x.max(side), side)
                     };
+                    let layout = layout.with_main_wrap(true);
                     ui.allocate_ui_with_layout(room, layout, |ui| self.tool_buttons(ui));
                 });
             });
@@ -685,6 +688,11 @@ impl App {
         .clicked()
         {
             run = Some(Command::Calculator);
+        }
+        let hint = self.hint(Command::Clock);
+        let hint = self.clock_hint(hint);
+        if icon_button(ui, Icon::Clock, self.is_on(Command::Clock), &hint).clicked() {
+            run = Some(Command::Clock);
         }
         let asks = self.is_on(Command::Assistant);
         if icon_button(ui, Icon::Assistant, asks, &self.hint(Command::Assistant)).clicked() {

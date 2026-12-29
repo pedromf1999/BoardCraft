@@ -39,6 +39,7 @@
 	PDF Library	Libreria PDF
 	Music Player	Lettore musicale
 	Calculator	Calcolatrice
+	Clock	Orologio
 	Fold the Pins Away	Ripiega i pin
 	Full Screen	Schermo intero
 	Always on Top	Sempre in primo piano
@@ -279,6 +280,25 @@
 	Move Line End	Sposta
 	Bend Curve	Piega la curva
 	Stamp	Timbro
+	The timer of {time} is over.	Il timer di {time} è finito.
+	The alarm of {time} came while BoardCraft was closed.	La sveglia delle {time} è passata con BoardCraft chiuso.
+	Alarm: {time}	Sveglia: {time}
+	Stop	Ferma
+	Timer	Timer
+	Stopwatch	Cronometro
+	Alarm	Sveglia
+	h	h
+	min	min
+	s	s
+	Start	Avvia
+	Pause	Pausa
+	Continue	Continua
+	Lap	Giro
+	Set to Zero	Azzera
+	Today	Oggi
+	Tomorrow	Domani
+	Off	Spenta
+	They ring once, and only while BoardCraft is open.	Suonano una volta, e solo con BoardCraft aperto.
 	The board could not be read.	Impossibile leggere la lavagna.
 	The last save was cut short. This is the board as it was before it.	L'ultimo salvataggio è stato interrotto. Questa è la lavagna com'era prima.
 	Boards	Lavagne
@@ -321,7 +341,6 @@
 	Open Spotify	Apri Spotify
 	Hide Music Player	Nascondi il lettore musicale
 	Nothing is playing.	Nessun brano in riproduzione.
-	Pause	Pausa
 	Play	Riproduci
 	Next song	Brano successivo
 	Previous song	Brano precedente
@@ -422,7 +441,6 @@ kind	Group	Gruppo
 	Size of buttons and menus	Dimensione di pulsanti e menu
 	Automatic saving	Salvataggio automatico
 	Save every	Salva ogni
-	min	min
 	Window	Finestra
 	Always on top	Sempre in primo piano
 	Hide the menu	Nascondi il menu

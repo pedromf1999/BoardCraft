@@ -39,6 +39,7 @@
 	PDF Library	PDF-bibliotek
 	Music Player	Musikspelare
 	Calculator	Miniräknare
+	Clock	Klocka
 	Fold the Pins Away	Fäll ihop nålarna
 	Full Screen	Helskärm
 	Always on Top	Alltid överst
@@ -279,6 +280,25 @@
 	Move Line End	Flytta
 	Bend Curve	Böj kurva
 	Stamp	Stämpel
+	The timer of {time} is over.	Timern på {time} är slut.
+	The alarm of {time} came while BoardCraft was closed.	Alarmet kl. {time} kom medan BoardCraft var stängt.
+	Alarm: {time}	Alarm: {time}
+	Stop	Stoppa
+	Timer	Timer
+	Stopwatch	Stoppur
+	Alarm	Alarm
+	h	h
+	min	min
+	s	s
+	Start	Starta
+	Pause	Paus
+	Continue	Fortsätt
+	Lap	Varv
+	Set to Zero	Nollställ
+	Today	I dag
+	Tomorrow	I morgon
+	Off	Av
+	They ring once, and only while BoardCraft is open.	De ringer en gång, och bara medan BoardCraft är öppet.
 	The board could not be read.	Tavlan kunde inte läsas.
 	The last save was cut short. This is the board as it was before it.	Den senaste lagringen avbröts. Det här är tavlan som den var innan.
 	Boards	Tavlor
@@ -321,7 +341,6 @@
 	Open Spotify	Öppna Spotify
 	Hide Music Player	Dölj musikspelaren
 	Nothing is playing.	Inget spelas.
-	Pause	Paus
 	Play	Spela upp
 	Next song	Nästa låt
 	Previous song	Föregående låt
@@ -422,7 +441,6 @@ kind	Group	Grupp
 	Size of buttons and menus	Storlek på knappar och menyer
 	Automatic saving	Spara automatiskt
 	Save every	Spara var
-	min	min
 	Window	Fönster
 	Always on top	Alltid överst
 	Hide the menu	Dölj menyn

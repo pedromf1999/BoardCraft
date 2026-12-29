@@ -39,6 +39,7 @@
 	PDF Library	Knihovna PDF
 	Music Player	Přehrávač hudby
 	Calculator	Kalkulačka
+	Clock	Hodiny
 	Fold the Pins Away	Sbalit připnuté
 	Full Screen	Celá obrazovka
 	Always on Top	Vždy navrchu
@@ -279,6 +280,25 @@
 	Move Line End	Přesunout
 	Bend Curve	Ohnout křivku
 	Stamp	Razítko
+	The timer of {time} is over.	Minutka {time} skončila.
+	The alarm of {time} came while BoardCraft was closed.	Budík na {time} proběhl, když byl BoardCraft zavřený.
+	Alarm: {time}	Budík: {time}
+	Stop	Zastavit
+	Timer	Minutka
+	Stopwatch	Stopky
+	Alarm	Budík
+	h	h
+	min	min
+	s	s
+	Start	Spustit
+	Pause	Pozastavit
+	Continue	Pokračovat
+	Lap	Kolo
+	Set to Zero	Vynulovat
+	Today	Dnes
+	Tomorrow	Zítra
+	Off	Vypnuto
+	They ring once, and only while BoardCraft is open.	Zazvoní jednou, a jen když je BoardCraft otevřený.
 	The board could not be read.	Nástěnku se nepodařilo přečíst.
 	The last save was cut short. This is the board as it was before it.	Poslední ukládání bylo přerušeno. Toto je nástěnka, jak vypadala před ním.
 	Boards	Nástěnky
@@ -321,7 +341,6 @@
 	Open Spotify	Otevřít Spotify
 	Hide Music Player	Skrýt přehrávač hudby
 	Nothing is playing.	Nic nehraje.
-	Pause	Pozastavit
 	Play	Přehrát
 	Next song	Další skladba
 	Previous song	Předchozí skladba
@@ -422,7 +441,6 @@ kind	Group	Skupina
 	Size of buttons and menus	Velikost tlačítek a nabídek
 	Automatic saving	Automatické ukládání
 	Save every	Ukládat každých
-	min	min
 	Window	Okno
 	Always on top	Vždy navrchu
 	Hide the menu	Skrýt nabídku

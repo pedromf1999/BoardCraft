@@ -39,6 +39,7 @@
 	PDF Library	PDF लाइब्रेरी
 	Music Player	संगीत प्लेयर
 	Calculator	कैलकुलेटर
+	Clock	घड़ी
 	Fold the Pins Away	पिन समेटें
 	Full Screen	फ़ुल स्क्रीन
 	Always on Top	हमेशा सबसे ऊपर
@@ -279,6 +280,25 @@
 	Move Line End	खिसकाएँ
 	Bend Curve	वक्र मोड़ें
 	Stamp	मुहर
+	The timer of {time} is over.	{time} का टाइमर पूरा हुआ।
+	The alarm of {time} came while BoardCraft was closed.	{time} का अलार्म तब बीता जब BoardCraft बंद था।
+	Alarm: {time}	अलार्म: {time}
+	Stop	बंद करें
+	Timer	टाइमर
+	Stopwatch	स्टॉपवॉच
+	Alarm	अलार्म
+	h	घं
+	min	मिनट
+	s	से
+	Start	शुरू करें
+	Pause	रोकें
+	Continue	जारी रखें
+	Lap	लैप
+	Set to Zero	शून्य करें
+	Today	आज
+	Tomorrow	कल
+	Off	बंद
+	They ring once, and only while BoardCraft is open.	ये एक बार बजते हैं, और केवल जब BoardCraft खुला हो।
 	The board could not be read.	बोर्ड पढ़ा नहीं जा सका।
 	The last save was cut short. This is the board as it was before it.	पिछली बार सहेजना बीच में रुक गया था। यह उससे पहले का बोर्ड है।
 	Boards	बोर्ड
@@ -321,7 +341,6 @@
 	Open Spotify	Spotify खोलें
 	Hide Music Player	संगीत प्लेयर छिपाएँ
 	Nothing is playing.	कुछ नहीं बज रहा।
-	Pause	रोकें
 	Play	चलाएँ
 	Next song	अगला गाना
 	Previous song	पिछला गाना
@@ -422,7 +441,6 @@ kind	Group	समूह
 	Size of buttons and menus	बटन और मेन्यू का आकार
 	Automatic saving	अपने आप सहेजना
 	Save every	सहेजें हर
-	min	मिनट
 	Window	विंडो
 	Always on top	हमेशा सबसे ऊपर
 	Hide the menu	मेन्यू छिपाएँ
