@@ -58,6 +58,7 @@
 	Pentagon	Femhörning
 	Hexagon	Sexhörning
 	Page	Sida
+	Sketch Page	Skissida
 	Crop	Beskär
 	Grey	Grå
 	Caption	Bildtext
@@ -105,6 +106,35 @@
 	Same Height	Samma höjd
 	Same Width	Samma bredd
 	Same Size	Samma storlek
+	Copy the Sketch	Kopiera skissen
+	Copy This Layer	Kopiera det här lagret
+	Pencil	Blyertspenna
+	Pen	Penna
+	Marker	Märkpenna
+	Brush	Pensel
+	Airbrush	Airbrush
+	Smudge	Smeta ut
+	Eraser	Suddgummi
+	Fill	Fyllning
+	Pick a Colour	Hämta en färg
+	Straight Line	Rak linje
+	Rectangle	Rektangel
+	Ellipse	Ellips
+	Select a Rectangle	Markera en rektangel
+	Lasso	Lasso
+	Invert the Selection	Invertera markeringen
+	Move and Resize	Flytta och ändra storlek
+	Smaller Brush	Mindre pensel
+	Larger Brush	Större pensel
+	Paint Both Sides	Måla på båda sidor
+	New Layer	Nytt lager
+	Duplicate Layer	Duplicera lager
+	Merge with the Layer Below	Slå ihop med lagret under
+	Delete Layer	Radera lager
+	Turn the Paper Left	Vrid papperet åt vänster
+	Turn the Paper Right	Vrid papperet åt höger
+	See It Mirrored	Se det spegelvänt
+	Paper Upright	Papperet rakt
 	Connect to AI…	Anslut till AI…
 	Look for a New Version	Sök efter en ny version
 	Shortcuts	Kortkommandon
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Inställningarna för {app} kunde inte ändras och är som de var. Använd "Kopiera inställningar".
 	Then ask, for example	Fråga sedan till exempel
 	Page {count}	Sida {count}
+	Sketch {count}	Skiss {count}
+	Page for notes and pictures	Sida för anteckningar och bilder
 	Unlock Group	Lås upp grupp
 	Open Recent	Öppna senaste
 	Rename	Byt namn
@@ -305,6 +337,7 @@
 	Snap to others	Fäst mot andra
 	Out of a group	Ut ur en grupp
 	Open a link	Öppna en länk
+	Space	Blanksteg
 	About	Om
 	Version {number}	Version {number}
 	An infinite board for pictures and notes.	En oändlig tavla för bilder och anteckningar.
@@ -420,10 +453,54 @@ kind	Group	Grupp
 	{keys} was for "{name}", which has no keys now.	{keys} hörde till "{name}", som nu saknar tangenter.
 	To fit the window	Efter fönstret
 	Same as the computer	Samma som datorn
+	This layer is hidden.	Det här lagret är dolt.
+	This layer is locked.	Det här lagret är låst.
+	There is nothing here on this layer.	Det finns inget här på det här lagret.
+	The selected part is copied. Paste it wherever you like.	Den markerade delen är kopierad. Klistra in den var du vill.
+	The sketch is copied. Paste it wherever you like.	Skissen är kopierad. Klistra in den var du vill.
+	The layer is copied.	Lagret är kopierat.
+	Only pictures can be pasted on a sketch.	Bara bilder kan klistras in på en skiss.
+	Exported {name}.	{name} har exporterats.
+	Copy the Selection	Kopiera markeringen
+	As a picture, to paste in any program or AI app	Som bild, att klistra in i vilket program eller vilken AI-app som helst
+	Size	Storlek
+	Similar colours	Liknande färger
+	Hardness	Hårdhet
+	Steady hand	Stadig hand
+	Pressing the pen harder makes the line wider	Trycker du hårdare med pennan blir linjen bredare
+	Pressing the pen harder makes the colour stronger	Trycker du hårdare med pennan blir färgen starkare
+	Click the colour you want.	Klicka på färgen du vill ha.
+	Drag to move. The corners resize it, and just outside them it turns.	Dra för att flytta. Hörnen ändrar storleken, och strax utanför dem vrids det.
+	Drag around what you want. Shift adds to it, Alt takes away.	Dra runt det du vill ha. Skift lägger till, Alt tar bort.
+	Layer {count}	Lager {count}
+	Normal	Normal
+	Darken	Mörkare
+	Multiply	Multiplicera
+	Colour Burn	Färgefterbelysning
+	Linear Burn	Linjär efterbelysning
+	Lighten	Ljusare
+	Screen	Skärm
+	Colour Dodge	Färgskugga
+	Add Light	Lägg till ljus
+	Overlay	Överlägg
+	Soft Light	Mjukt ljus
+	Hard Light	Hårt ljus
+	Difference	Differens
+	Hue	Nyans
+	Saturation	Mättnad
+	Brightness	Ljusstyrka
+	How the layer mixes with those below	Hur lagret blandas med dem under
+	Lock the layer, so that nothing on it changes	Lås lagret så att inget på det ändras
+	Paint only where there is something already	Måla bara där det redan finns något
+	Show it only where the layer below has something	Visa det bara där lagret under har något
+	Colour of the paper	Papperets färg
+	Paper	Papper
+	Transparent	Transparent
+	Show Layer	Visa lager
+	Hide Layer	Dölj lager
 	PNG picture	PNG-bild
 	SVG drawing	SVG-teckning
 	There is nothing to export on this page.	Det finns inget att exportera på den här sidan.
-	Exported {name}.	{name} har exporterats.
 	Exporting…	Exporterar…
 	the graphics card could not draw it	grafikkortet kunde inte rita det
 	It could not be exported: {error}.	Det gick inte att exportera: {error}.
@@ -479,7 +556,6 @@ kind	Group	Grupp
 	With fingers too, not only the pen	Även med fingrarna, inte bara med pennan
 	Buttons	Knappar
 	Larger, easier to touch	Större och lättare att träffa
-	Pen	Penna
 	Pressing harder	Trycka hårdare
 	Draws thicker lines	Ritar tjockare linjer
 	Button on the pen	Knapp på pennan
@@ -513,3 +589,12 @@ kind	Group	Grupp
 	Larger Text	Större
 	Smaller Text	Mindre
 	Align	Justera
+	A4 Landscape	A4 liggande
+	A4 Portrait	A4 stående
+	4K Screen	4K-skärm
+	Full HD Screen	Full HD-skärm
+	Merge Layers	Sammanfoga lager
+	Blend Mode	Blandningsläge
+	Lock Layer	Lås lager
+	Lock Transparency	Lås genomskinlighet
+	Clip Layer	Beskär efter lagret under

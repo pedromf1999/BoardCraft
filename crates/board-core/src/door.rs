@@ -18,11 +18,15 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use base64::Engine;
 use serde_json::{Map, Value, json};
 
 use crate::blk::random_word;
 use crate::board::{Board, Color, Item, LegendEntry, Page};
 use crate::geom::Point;
+
+/// In the data of a picture that shows a whole sketch.
+pub const OF_SKETCH: &str = "of_sketch";
 
 /// How long the window may take for an answer. It waits a while itself, for
 /// the person to finish what they are doing.
@@ -346,10 +350,19 @@ fn to_json(board: &Board) -> Value {
                 "data": item.data,
                 "picture": item.picture.as_ref().map(|bytes| bytes.len()),
                 "picture_name": item.picture_name,
+                "file": is_made_now(item).then(|| {
+                    let bytes = item.picture.as_deref().unwrap_or_default();
+                    base64::engine::general_purpose::STANDARD.encode(bytes)
+                }),
             })
         })
         .collect();
     json!({ "pages": pages, "current": board.current_page, "items": items })
+}
+
+/// A picture that is in no file: that of a whole sketch.
+fn is_made_now(item: &Item) -> bool {
+    item.data.get(OF_SKETCH) == Some(&Value::Bool(true))
 }
 
 fn from_json(value: &Value, saved: &Board) -> Option<Board> {
@@ -382,6 +395,11 @@ fn from_json(value: &Value, saved: &Board) -> Option<Board> {
             .item(id)
             .and_then(|item| item.picture.clone())
             .filter(|bytes| Some(bytes.len() as u64) == length);
+        let own = stored["file"].as_str().and_then(|file| {
+            let bytes = base64::engine::general_purpose::STANDARD.decode(file);
+            Some(Arc::from(bytes.ok()?))
+        });
+        let picture = own.or(picture);
         let item = Item {
             id,
             position: Point::new(x, y),

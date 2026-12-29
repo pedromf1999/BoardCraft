@@ -58,6 +58,7 @@
 	Pentagon	Pentagone
 	Hexagon	Hexagone
 	Page	Page
+	Sketch Page	Page de croquis
 	Crop	Recadrer
 	Grey	Gris
 	Caption	Légende
@@ -105,6 +106,35 @@
 	Same Height	Même hauteur
 	Same Width	Même largeur
 	Same Size	Même taille
+	Copy the Sketch	Copier le croquis
+	Copy This Layer	Copier ce calque
+	Pencil	Crayon
+	Pen	Stylet
+	Marker	Marqueur
+	Brush	Pinceau
+	Airbrush	Aérographe
+	Smudge	Doigt
+	Eraser	Gomme
+	Fill	Remplissage
+	Pick a Colour	Prélever une couleur
+	Straight Line	Ligne droite
+	Rectangle	Rectangle
+	Ellipse	Ellipse
+	Select a Rectangle	Sélectionner un rectangle
+	Lasso	Lasso
+	Invert the Selection	Inverser la sélection
+	Move and Resize	Déplacer et redimensionner
+	Smaller Brush	Pinceau plus petit
+	Larger Brush	Pinceau plus grand
+	Paint Both Sides	Peindre des deux côtés
+	New Layer	Nouveau calque
+	Duplicate Layer	Dupliquer le calque
+	Merge with the Layer Below	Fusionner avec le calque du dessous
+	Delete Layer	Supprimer le calque
+	Turn the Paper Left	Tourner le papier à gauche
+	Turn the Paper Right	Tourner le papier à droite
+	See It Mirrored	Voir en miroir
+	Paper Upright	Papier droit
 	Connect to AI…	Connecter à une IA…
 	Look for a New Version	Chercher une nouvelle version
 	Shortcuts	Raccourcis
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Les réglages de {app} n'ont pas pu être modifiés et sont restés tels quels. Utilisez « Copier les réglages ».
 	Then ask, for example	Demandez ensuite, par exemple
 	Page {count}	Page {count}
+	Sketch {count}	Croquis {count}
+	Page for notes and pictures	Page pour notes et images
 	Unlock Group	Déverrouiller le groupe
 	Open Recent	Ouvrir un fichier récent
 	Rename	Renommer
@@ -305,6 +337,7 @@
 	Snap to others	Aligner sur les autres
 	Out of a group	Sortir d’un groupe
 	Open a link	Ouvrir un lien
+	Space	Espace
 	About	À propos
 	Version {number}	Version {number}
 	An infinite board for pictures and notes.	Un tableau infini pour les images et les notes.
@@ -420,10 +453,54 @@ kind	Group	Groupe
 	{keys} was for "{name}", which has no keys now.	{keys} servait à "{name}", qui n’a plus de touches.
 	To fit the window	Selon la fenêtre
 	Same as the computer	Celle de l’ordinateur
+	This layer is hidden.	Ce calque est masqué.
+	This layer is locked.	Ce calque est verrouillé.
+	There is nothing here on this layer.	Il n’y a rien ici sur ce calque.
+	The selected part is copied. Paste it wherever you like.	La partie sélectionnée est copiée. Collez-la où vous voulez.
+	The sketch is copied. Paste it wherever you like.	Le croquis est copié. Collez-le où vous voulez.
+	The layer is copied.	Le calque est copié.
+	Only pictures can be pasted on a sketch.	Seules des images peuvent être collées sur un croquis.
+	Exported {name}.	{name} exporté.
+	Copy the Selection	Copier la sélection
+	As a picture, to paste in any program or AI app	Comme image, à coller dans tout programme ou app d’IA
+	Size	Taille
+	Similar colours	Couleurs proches
+	Hardness	Dureté
+	Steady hand	Main stable
+	Pressing the pen harder makes the line wider	Appuyer plus fort sur le stylet élargit le trait
+	Pressing the pen harder makes the colour stronger	Appuyer plus fort sur le stylet renforce la couleur
+	Click the colour you want.	Cliquez sur la couleur voulue.
+	Drag to move. The corners resize it, and just outside them it turns.	Glissez pour déplacer. Les coins redimensionnent et, juste à l’extérieur, on fait tourner.
+	Drag around what you want. Shift adds to it, Alt takes away.	Glissez autour de ce que vous voulez. Maj ajoute, Alt retire.
+	Layer {count}	Calque {count}
+	Normal	Normal
+	Darken	Obscurcir
+	Multiply	Produit
+	Colour Burn	Densité couleur +
+	Linear Burn	Assombrissement linéaire
+	Lighten	Éclaircir
+	Screen	Écran
+	Colour Dodge	Densité couleur -
+	Add Light	Ajouter une lumière
+	Overlay	Incrustation
+	Soft Light	Lumière tamisée
+	Hard Light	Lumière crue
+	Difference	Différence
+	Hue	Teinte
+	Saturation	Saturation
+	Brightness	Luminosité
+	How the layer mixes with those below	Comment le calque se mélange à ceux du dessous
+	Lock the layer, so that nothing on it changes	Verrouiller le calque, pour que rien n’y change
+	Paint only where there is something already	Peindre seulement là où il y a déjà quelque chose
+	Show it only where the layer below has something	Afficher seulement là où le calque du dessous a quelque chose
+	Colour of the paper	Couleur du papier
+	Paper	Papier
+	Transparent	Transparent
+	Show Layer	Afficher le calque
+	Hide Layer	Masquer le calque
 	PNG picture	Image PNG
 	SVG drawing	Dessin SVG
 	There is nothing to export on this page.	Il n’y a rien à exporter sur cette page.
-	Exported {name}.	{name} exporté.
 	Exporting…	Exportation…
 	the graphics card could not draw it	la carte graphique n’a pas pu le dessiner
 	It could not be exported: {error}.	Impossible d’exporter : {error}.
@@ -479,7 +556,6 @@ kind	Group	Groupe
 	With fingers too, not only the pen	Aussi avec les doigts, pas seulement le stylet
 	Buttons	Boutons
 	Larger, easier to touch	Plus grands, plus faciles à toucher
-	Pen	Stylet
 	Pressing harder	Appuyer plus fort
 	Draws thicker lines	Trace des lignes plus épaisses
 	Button on the pen	Bouton du stylet
@@ -513,3 +589,12 @@ kind	Group	Groupe
 	Larger Text	Plus grand
 	Smaller Text	Plus petit
 	Align	Aligner
+	A4 Landscape	A4 paysage
+	A4 Portrait	A4 portrait
+	4K Screen	Écran 4K
+	Full HD Screen	Écran Full HD
+	Merge Layers	Fusionner les calques
+	Blend Mode	Mode de fusion
+	Lock Layer	Verrouiller le calque
+	Lock Transparency	Verrouiller la transparence
+	Clip Layer	Écrêter avec le calque du dessous

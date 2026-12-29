@@ -33,6 +33,8 @@ pub struct Document {
     /// The element whose title or caption is being written: it has room for
     /// one, even without words.
     pub open_band: Option<i64>,
+    /// The sketch pages that are open, the last one last.
+    pub(crate) sketches: Vec<(i64, crate::sketching::Session)>,
     /// What is seen through clear notes.
     pub board_color: Color,
     scene: Arc<Scene>,
@@ -80,6 +82,7 @@ impl Document {
             looks: Looks::default(),
             pins_room: None,
             open_band: None,
+            sketches: Vec::new(),
             board_color: board_core::scene::BOARD,
             scene: Arc::default(),
             seen: None,
@@ -143,6 +146,9 @@ impl Document {
         {
             camera.zoom *= factor;
         }
+        for (_, session) in &mut self.sketches {
+            session.zoom_whole(factor);
+        }
     }
 
     pub fn look_at(&mut self, camera: Camera) {
@@ -185,6 +191,7 @@ impl Document {
         thumbnail: Option<String>,
     ) -> Result<(), SaveError> {
         let page = self.editor.page();
+        self.write_sketches();
         self.editor.finish();
         let mut board = self.editor.board().clone();
         board.current_page = page;

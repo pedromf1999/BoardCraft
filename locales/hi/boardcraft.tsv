@@ -58,6 +58,7 @@
 	Pentagon	पंचभुज
 	Hexagon	षट्भुज
 	Page	पृष्ठ
+	Sketch Page	स्केच पृष्ठ
 	Crop	क्रॉप करें
 	Grey	स्लेटी
 	Caption	विवरण
@@ -105,6 +106,35 @@
 	Same Height	समान ऊँचाई
 	Same Width	समान चौड़ाई
 	Same Size	समान आकार
+	Copy the Sketch	स्केच कॉपी करें
+	Copy This Layer	यह परत कॉपी करें
+	Pencil	पेंसिल
+	Pen	पेन
+	Marker	मार्कर
+	Brush	ब्रश
+	Airbrush	एयरब्रश
+	Smudge	फैलाएँ
+	Eraser	इरेज़र
+	Fill	भरें
+	Pick a Colour	रंग उठाएँ
+	Straight Line	सीधी रेखा
+	Rectangle	आयत
+	Ellipse	दीर्घवृत्त
+	Select a Rectangle	आयत चुनें
+	Lasso	लैसो
+	Invert the Selection	चयन उलटें
+	Move and Resize	ले जाएँ और आकार बदलें
+	Smaller Brush	छोटा ब्रश
+	Larger Brush	बड़ा ब्रश
+	Paint Both Sides	दोनों ओर रंगें
+	New Layer	नई लेयर
+	Duplicate Layer	परत की प्रति बनाएँ
+	Merge with the Layer Below	नीचे की परत में मिलाएँ
+	Delete Layer	लेयर हटाएँ
+	Turn the Paper Left	काग़ज़ बाएँ घुमाएँ
+	Turn the Paper Right	काग़ज़ दाएँ घुमाएँ
+	See It Mirrored	दर्पण में देखें
+	Paper Upright	काग़ज़ सीधा
 	Connect to AI…	AI से जोड़ें…
 	Look for a New Version	नया संस्करण खोजें
 	Shortcuts	शॉर्टकट
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	{app} की सेटिंग बदली नहीं जा सकी और पहले जैसी ही है। "सेटिंग कॉपी करें" का उपयोग करें।
 	Then ask, for example	फिर पूछें, उदाहरण के लिए
 	Page {count}	पृष्ठ {count}
+	Sketch {count}	स्केच {count}
+	Page for notes and pictures	नोट और चित्रों का पृष्ठ
 	Unlock Group	समूह अनलॉक करें
 	Open Recent	हाल के खोलें
 	Rename	नाम बदलें
@@ -305,6 +337,7 @@
 	Snap to others	दूसरों से मिलाएँ
 	Out of a group	समूह से बाहर
 	Open a link	लिंक खोलें
+	Space	स्पेस
 	About	के बारे में
 	Version {number}	संस्करण {number}
 	An infinite board for pictures and notes.	चित्रों और नोट के लिए अनंत बोर्ड।
@@ -420,10 +453,54 @@ kind	Group	समूह
 	{keys} was for "{name}", which has no keys now.	{keys} "{name}" की थी, जिसकी अब कोई कुंजी नहीं है।
 	To fit the window	विंडो के अनुसार
 	Same as the computer	कंप्यूटर जैसी
+	This layer is hidden.	यह परत छिपी है।
+	This layer is locked.	यह परत लॉक है।
+	There is nothing here on this layer.	इस परत पर यहाँ कुछ नहीं है।
+	The selected part is copied. Paste it wherever you like.	चुना हुआ भाग कॉपी हो गया। जहाँ चाहें चिपकाएँ।
+	The sketch is copied. Paste it wherever you like.	स्केच कॉपी हो गया। जहाँ चाहें चिपकाएँ।
+	The layer is copied.	परत कॉपी हो गई।
+	Only pictures can be pasted on a sketch.	स्केच पर केवल चित्र चिपकाए जा सकते हैं।
+	Exported {name}.	{name} निर्यात हो गया।
+	Copy the Selection	चयन कॉपी करें
+	As a picture, to paste in any program or AI app	चित्र के रूप में, किसी भी प्रोग्राम या AI ऐप में चिपकाने के लिए
+	Size	आकार
+	Similar colours	मिलते-जुलते रंग
+	Hardness	कठोरता
+	Steady hand	स्थिर हाथ
+	Pressing the pen harder makes the line wider	पेन ज़ोर से दबाने पर रेखा चौड़ी होती है
+	Pressing the pen harder makes the colour stronger	पेन ज़ोर से दबाने पर रंग गहरा होता है
+	Click the colour you want.	मनचाहे रंग पर क्लिक करें।
+	Drag to move. The corners resize it, and just outside them it turns.	ले जाने के लिए खींचें। कोने आकार बदलते हैं, और उनके ठीक बाहर से घूमता है।
+	Drag around what you want. Shift adds to it, Alt takes away.	मनचाही चीज़ के चारों ओर खींचें। Shift जोड़ता है, Alt हटाता है।
+	Layer {count}	परत {count}
+	Normal	सामान्य
+	Darken	गहरा करें
+	Multiply	मल्टीप्लाई
+	Colour Burn	रंग बर्न
+	Linear Burn	लीनियर बर्न
+	Lighten	लाइटन
+	Screen	स्क्रीन
+	Colour Dodge	रंग डॉज
+	Add Light	प्रकाश जोड़ें
+	Overlay	ओवरले
+	Soft Light	सॉफ़्ट लाइट
+	Hard Light	हार्ड लाइट
+	Difference	अंतर
+	Hue	ह्यू
+	Saturation	सैचुरेशन
+	Brightness	ब्राइटनेस
+	How the layer mixes with those below	परत नीचे की परतों से कैसे मिलती है
+	Lock the layer, so that nothing on it changes	परत लॉक करें, ताकि उस पर कुछ न बदले
+	Paint only where there is something already	केवल वहीं रंगें जहाँ पहले से कुछ है
+	Show it only where the layer below has something	केवल वहीं दिखाएँ जहाँ नीचे की परत पर कुछ है
+	Colour of the paper	काग़ज़ का रंग
+	Paper	पेपर
+	Transparent	पारदर्शी
+	Show Layer	परत दिखाएँ
+	Hide Layer	परत छिपाएँ
 	PNG picture	PNG चित्र
 	SVG drawing	SVG आरेखण
 	There is nothing to export on this page.	इस पृष्ठ पर निर्यात करने के लिए कुछ नहीं है।
-	Exported {name}.	{name} निर्यात हो गया।
 	Exporting…	निर्यात हो रहा है…
 	the graphics card could not draw it	ग्राफ़िक्स कार्ड इसे नहीं बना सका
 	It could not be exported: {error}.	निर्यात नहीं हो सका: {error}.
@@ -479,7 +556,6 @@ kind	Group	समूह
 	With fingers too, not only the pen	उँगलियों से भी, केवल पेन से नहीं
 	Buttons	बटन
 	Larger, easier to touch	बड़े, छूने में आसान
-	Pen	पेन
 	Pressing harder	ज़ोर से दबाना
 	Draws thicker lines	मोटी रेखाएँ बनाता है
 	Button on the pen	पेन का बटन
@@ -513,3 +589,12 @@ kind	Group	समूह
 	Larger Text	बड़ा
 	Smaller Text	छोटा
 	Align	संरेखित करें
+	A4 Landscape	A4 आड़ा
+	A4 Portrait	A4 खड़ा
+	4K Screen	4K स्क्रीन
+	Full HD Screen	Full HD स्क्रीन
+	Merge Layers	लेयर्स मर्ज करें
+	Blend Mode	ब्लेंड मोड
+	Lock Layer	परत लॉक करें
+	Lock Transparency	पारदर्शिता लॉक करें
+	Clip Layer	नीचे की परत से काटें

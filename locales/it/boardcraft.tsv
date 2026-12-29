@@ -58,6 +58,7 @@
 	Pentagon	Pentagono
 	Hexagon	Esagono
 	Page	Pagina
+	Sketch Page	Pagina di schizzo
 	Crop	Ritaglia
 	Grey	Grigio
 	Caption	Didascalia
@@ -105,6 +106,35 @@
 	Same Height	Stessa altezza
 	Same Width	Stessa larghezza
 	Same Size	Stessa dimensione
+	Copy the Sketch	Copia lo schizzo
+	Copy This Layer	Copia questo livello
+	Pencil	Matita
+	Pen	Penna
+	Marker	Pennarello
+	Brush	Pennello
+	Airbrush	Aerografo
+	Smudge	Sfumino
+	Eraser	Gomma
+	Fill	Riempimento
+	Pick a Colour	Preleva un colore
+	Straight Line	Linea retta
+	Rectangle	Rettangolo
+	Ellipse	Ellisse
+	Select a Rectangle	Seleziona un rettangolo
+	Lasso	Lazo
+	Invert the Selection	Inverti la selezione
+	Move and Resize	Sposta e ridimensiona
+	Smaller Brush	Pennello più piccolo
+	Larger Brush	Pennello più grande
+	Paint Both Sides	Dipingi su entrambi i lati
+	New Layer	Nuovo livello
+	Duplicate Layer	Duplica livello
+	Merge with the Layer Below	Unisci al livello sotto
+	Delete Layer	Elimina livello
+	Turn the Paper Left	Ruota il foglio a sinistra
+	Turn the Paper Right	Ruota il foglio a destra
+	See It Mirrored	Vedi allo specchio
+	Paper Upright	Foglio dritto
 	Connect to AI…	Collega a un’IA…
 	Look for a New Version	Cerca una nuova versione
 	Shortcuts	Scorciatoie
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Non è stato possibile modificare le impostazioni di {app}, che sono rimaste com'erano. Usa "Copia impostazioni".
 	Then ask, for example	Poi chiedi, per esempio
 	Page {count}	Pagina {count}
+	Sketch {count}	Schizzo {count}
+	Page for notes and pictures	Pagina per note e immagini
 	Unlock Group	Sblocca gruppo
 	Open Recent	Apri recenti
 	Rename	Rinomina
@@ -305,6 +337,7 @@
 	Snap to others	Aggancia agli altri
 	Out of a group	Fuori da un gruppo
 	Open a link	Apri un link
+	Space	Barra spaziatrice
 	About	Informazioni
 	Version {number}	Versione {number}
 	An infinite board for pictures and notes.	Una lavagna infinita per immagini e note.
@@ -420,10 +453,54 @@ kind	Group	Gruppo
 	{keys} was for "{name}", which has no keys now.	{keys} era di "{name}", che ora non ha tasti.
 	To fit the window	In base alla finestra
 	Same as the computer	Quella del computer
+	This layer is hidden.	Questo livello è nascosto.
+	This layer is locked.	Questo livello è bloccato.
+	There is nothing here on this layer.	Non c’è nulla qui su questo livello.
+	The selected part is copied. Paste it wherever you like.	La parte selezionata è copiata. Incollala dove vuoi.
+	The sketch is copied. Paste it wherever you like.	Lo schizzo è copiato. Incollalo dove vuoi.
+	The layer is copied.	Il livello è copiato.
+	Only pictures can be pasted on a sketch.	Su uno schizzo si possono incollare solo immagini.
+	Exported {name}.	{name} esportato.
+	Copy the Selection	Copia la selezione
+	As a picture, to paste in any program or AI app	Come immagine, da incollare in qualsiasi programma o app di IA
+	Size	Dimensione
+	Similar colours	Colori simili
+	Hardness	Durezza
+	Steady hand	Mano ferma
+	Pressing the pen harder makes the line wider	Premere di più la penna rende la linea più spessa
+	Pressing the pen harder makes the colour stronger	Premere di più la penna rende il colore più intenso
+	Click the colour you want.	Fai clic sul colore che vuoi.
+	Drag to move. The corners resize it, and just outside them it turns.	Trascina per spostare. Gli angoli ridimensionano e, appena fuori, si ruota.
+	Drag around what you want. Shift adds to it, Alt takes away.	Trascina attorno a ciò che vuoi. Maiusc aggiunge, Alt toglie.
+	Layer {count}	Livello {count}
+	Normal	Normale
+	Darken	Scurisci
+	Multiply	Moltiplica
+	Colour Burn	Colore brucia
+	Linear Burn	Brucia lineare
+	Lighten	Schiarisci
+	Screen	Schermo
+	Colour Dodge	Colore scherma
+	Add Light	Aggiungi luce
+	Overlay	Sovrapponi
+	Soft Light	Luce soffusa
+	Hard Light	Luce intensa
+	Difference	Differenza
+	Hue	Tonalità
+	Saturation	Saturazione
+	Brightness	Luminosità
+	How the layer mixes with those below	Come il livello si fonde con quelli sotto
+	Lock the layer, so that nothing on it changes	Blocca il livello, così nulla vi cambia
+	Paint only where there is something already	Dipingi solo dove c’è già qualcosa
+	Show it only where the layer below has something	Mostra solo dove il livello sotto ha qualcosa
+	Colour of the paper	Colore del foglio
+	Paper	Carta
+	Transparent	Trasparente
+	Show Layer	Mostra livello
+	Hide Layer	Nascondi livello
 	PNG picture	Immagine PNG
 	SVG drawing	Disegno SVG
 	There is nothing to export on this page.	Non c’è nulla da esportare in questa pagina.
-	Exported {name}.	{name} esportato.
 	Exporting…	Esportazione…
 	the graphics card could not draw it	la scheda grafica non è riuscita a disegnarlo
 	It could not be exported: {error}.	Impossibile esportare: {error}.
@@ -479,7 +556,6 @@ kind	Group	Gruppo
 	With fingers too, not only the pen	Anche con le dita, non solo con la penna
 	Buttons	Pulsanti
 	Larger, easier to touch	Più grandi, più facili da toccare
-	Pen	Penna
 	Pressing harder	Premere più forte
 	Draws thicker lines	Disegna linee più spesse
 	Button on the pen	Pulsante della penna
@@ -513,3 +589,12 @@ kind	Group	Gruppo
 	Larger Text	Più grande
 	Smaller Text	Più piccolo
 	Align	Allinea
+	A4 Landscape	A4 orizzontale
+	A4 Portrait	A4 verticale
+	4K Screen	Schermo 4K
+	Full HD Screen	Schermo Full HD
+	Merge Layers	Unisci livelli
+	Blend Mode	Metodo di fusione
+	Lock Layer	Blocca layer
+	Lock Transparency	Blocca trasparenza
+	Clip Layer	Ritaglia con il livello sotto

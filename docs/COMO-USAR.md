@@ -256,6 +256,61 @@ entrou, sem o corte nem as alterações que lhe fizeste no quadro.
 **Para tirares todos os da página:** **Ficheiro → Exportar imagens para uma
 pasta**.
 
+## Página de sketch
+
+É uma folha para desenhar à mão, com camadas, dentro do mesmo quadro. Carrega
+no **+** ao lado dos separadores e escolhe o tamanho da folha. As páginas de
+sketch têm um lápis no separador.
+
+**Para passar o desenho a uma IA ou a outro programa:** carrega em **Copiar o
+sketch**, em cima à direita, ou em **Ctrl+C**, e cola lá. Vai a folha inteira,
+como a vês, com o tamanho verdadeiro. Se houver uma parte selecionada, vai só
+essa. **Ctrl+Shift+C** copia só a camada em que estás, sem fundo.
+
+**Ferramentas**, à esquerda:
+
+| Tecla | Ferramenta | Tecla | Ferramenta |
+|---|---|---|---|
+| **P** | Lápis | **G** | Encher |
+| **N** | Caneta | **I** | Apanhar uma cor |
+| **K** | Marcador | **L** | Linha reta |
+| **B** | Pincel | **U** | Retângulo |
+| **A** | Aerógrafo | **O** | Elipse |
+| **S** | Esbater | **M** | Selecionar um retângulo |
+| **E** | Borracha | **Q** | Laço |
+| **V** | Mover e redimensionar | **Y** | Pintar dos dois lados |
+
+- **Em cima** mudas a cor, o tamanho, a opacidade, a dureza e a mão firme, que
+  alisa a linha. **[** e **]** mudam o tamanho do pincel. Cada pincel lembra-se
+  do que escolheste.
+- **Pressão da caneta:** os dois últimos botões dizem se carregar mais torna a
+  linha mais grossa e a cor mais forte. A ponta de trás da caneta apaga.
+- **Shift** faz linhas direitas, quadrados e círculos. **Alt** e um clique
+  apanham uma cor da folha.
+- **Espaço** e arrastar movem a folha; um toque no **Espaço** volta à
+  ferramenta anterior. **vírgula** e **ponto** rodam a folha, **F** mostra-a ao
+  espelho e **0** endireita-a. O desenho não muda.
+
+**Camadas**, à direita:
+
+- Clica numa para a usares, arrasta para mudar a ordem, dois cliques mudam o
+  nome. O olho esconde-a.
+- Por cima da lista escolhes o **modo de mesclagem** (Multiplicar, Ecrã,
+  Sobrepor, Luz suave e outros) e a **opacidade**.
+- Os três botões trancam a camada, deixam pintar só onde já há alguma coisa, e
+  mostram a camada só onde a de baixo tem alguma coisa.
+- Em baixo mudas a cor do papel, ou tornas o fundo transparente.
+
+**Imagens de referência:** cola-as, arrasta-as para a folha ou usa o botão da
+imagem nas camadas. Cada uma fica numa camada nova. Com **V**, arrasta para
+mover; os cantos redimensionam e, logo fora deles, roda. Com **Shift**, um
+canto estica à vontade. Enquanto não pintares nela, podes mudar-lhe o tamanho
+as vezes que quiseres sem perder qualidade.
+
+**Ficheiro → Exportar o quadro como imagem** guarda a folha como PNG. Cada página de sketch tem o
+seu próprio **Ctrl+Z**, que só dura enquanto o quadro está aberto. No
+Blackboard, cada camada aparece como uma imagem solta.
+
 ## Listas de tarefas
 
 Ao passar com o rato por uma tarefa, aparecem **seis pontos** antes do

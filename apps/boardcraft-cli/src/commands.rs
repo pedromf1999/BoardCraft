@@ -4,7 +4,7 @@ use std::io::{Read as _, Write};
 use std::path::{Path, PathBuf};
 
 use board_core::blk::{self, FileState, SaveOptions};
-use board_core::board::{Board, Color, Item, Page};
+use board_core::board::{Board, Color, Item, LARGEST_PAPER, Page, Paper};
 use board_core::calc::{self, Calculator};
 use board_core::connect::{self, Connection, apps};
 use board_core::edit::Editor;
@@ -14,6 +14,8 @@ use board_core::scene::Scene;
 use board_core::text::{Look, Text};
 use board_core::{changes, door, ops, picture, svg, tell};
 use board_render::{FontMeasure, install_fonts};
+use board_sketch::placed::Picture;
+use board_sketch::{Sketch, store};
 use serde_json::{Value, json};
 
 /// The colours of a new board, as in the window.
@@ -116,23 +118,24 @@ pub fn run(command: &str, words: &[String]) -> Done {
         "list" => list(&read(&["--page"])?),
         "read" => {
             let [board] = read(&[])?.plain(["BOARD"])?.map(PathBuf::from);
-            let board = open(&board)?;
+            let board = open_flat(&board)?;
             say(&tell::read(&board, &links_on(&board)))
         }
         "overview" => {
             let [board] = read(&[])?.plain(["BOARD"])?.map(PathBuf::from);
-            let board = open(&board)?;
+            let board = open_flat(&board)?;
             say(&tell::overview(&board, &links_on(&board)))
         }
         "find" => find(&read(&[])?),
         "timeline" => {
             let words = read(&["--from", "--to"])?;
             let [board] = words.plain(["BOARD"])?;
-            say(&timeline(&open(Path::new(board))?, &words)?)
+            say(&timeline(&open_flat(Path::new(board))?, &words)?)
         }
         "export" => export(&read(&["--page"])?),
         "export-pictures" => export_pictures(&read(&["--page", "--only"])?),
         "add-note" => add_note(&read(&["--title", "--page", "--at"])?),
+        "add-sketch" => add_sketch(&read(&["--size"])?),
         "add-picture" => add_pictures(&read(&["--page", "--at"])?),
         "change" => {
             let words = read(&[])?;
@@ -227,7 +230,7 @@ pub fn run(command: &str, words: &[String]) -> Done {
             };
             let before = size()?;
             // Opening it first makes sure that it is a board.
-            open(&board)?;
+            open_flat(&board)?;
             blk::compact(&board).map_err(work)?;
             say(&format!("{before} bytes before, {} after\n", size()?))
         }
@@ -274,6 +277,11 @@ pub fn open(path: &Path) -> Result<Board, Failure> {
     blk::open(path).map_err(work)
 }
 
+/// For reading: each sketch is one picture, and not its layers.
+fn open_flat(path: &Path) -> Result<Board, Failure> {
+    open(path).map(store::flattened)
+}
+
 /// The page that was asked for, or the first.
 fn page<'a>(board: &'a Board, words: &Words) -> Result<&'a Page, Failure> {
     let Some(name) = words.named("--page") else {
@@ -290,7 +298,7 @@ fn page<'a>(board: &'a Board, words: &Words) -> Result<&'a Page, Failure> {
 
 fn pages(words: &Words) -> Done {
     let [board] = words.plain(["BOARD"])?;
-    let board = open(Path::new(board))?;
+    let board = open_flat(Path::new(board))?;
     let mut out = String::new();
     for page in &board.pages {
         let count = board
@@ -305,7 +313,7 @@ fn pages(words: &Words) -> Done {
 
 fn list(words: &Words) -> Done {
     let [board] = words.plain(["BOARD"])?;
-    let board = open(Path::new(board))?;
+    let board = open_flat(Path::new(board))?;
     let only = match words.named("--page") {
         Some(_) => Some(page(&board, words)?.id),
         None => None,
@@ -340,7 +348,7 @@ fn find(words: &Words) -> Done {
     else {
         return Err(usage("wanted: BOARD WORDS"));
     };
-    say(&found(&open(Path::new(board))?, &wanted.join(" ")))
+    say(&found(&open_flat(Path::new(board))?, &wanted.join(" ")))
 }
 
 pub fn found(board: &Board, words: &str) -> String {
@@ -404,11 +412,26 @@ fn with_measure<R>(run: impl FnOnce(&mut FontMeasure<'_>) -> R) -> R {
 }
 
 fn export(words: &Words) -> Done {
-    let [board, out] = words.plain(["BOARD", "OUT.svg"])?;
-    if !out.to_ascii_lowercase().ends_with(".svg") {
-        return Err(usage("without a window, pages are exported only as .svg"));
+    let [board, out] = words.plain(["BOARD", "OUT"])?;
+    let is_png = out.to_ascii_lowercase().ends_with(".png");
+    let sketch = if is_png {
+        let board = open(Path::new(board))?;
+        Sketch::read(&board, page(&board, words)?.id)
+    } else {
+        None
+    };
+    if let Some(sketch) = sketch {
+        let (size, pixels) = sketch.picture(false);
+        let file = picture::as_png(&pixels, size);
+        let file = file.ok_or_else(|| work("the sketch could not be made a picture"))?;
+        return std::fs::write(out, file).map_err(work);
     }
-    let board = open(Path::new(board))?;
+    if !out.to_ascii_lowercase().ends_with(".svg") {
+        return Err(usage(
+            "without a window, pages are exported only as .svg, and sketch pages also as .png",
+        ));
+    }
+    let board = open_flat(Path::new(board))?;
     let page = page(&board, words)?.id;
     let drawing = with_measure(|measure| {
         let scene = Scene::new(&board, page, measure);
@@ -419,7 +442,7 @@ fn export(words: &Words) -> Done {
 
 fn export_pictures(words: &Words) -> Done {
     let [board, folder] = words.plain(["BOARD", "FOLDER"])?;
-    let board = open(Path::new(board))?;
+    let board = open_flat(Path::new(board))?;
     let only = match words.named("--page") {
         Some(_) => Some(page(&board, words)?.id),
         None => None,
@@ -468,6 +491,67 @@ fn add_note(words: &Words) -> Done {
     add(Path::new(board), words, vec![note])
 }
 
+/// A new page to paint on.
+fn add_sketch(words: &Words) -> Done {
+    let [path, name] = words.plain(["BOARD", "NAME"])?;
+    let path = Path::new(path);
+    let (width, height) = match words.named("--size") {
+        None => (3508, 2480),
+        Some(size) => size
+            .split_once(',')
+            .and_then(|(x, y)| Some((x.trim().parse().ok()?, y.trim().parse().ok()?)))
+            .filter(|(x, y)| {
+                [x, y]
+                    .iter()
+                    .all(|side| (1..=LARGEST_PAPER).contains(*side))
+            })
+            .ok_or_else(|| usage(format!("--size needs W,H, up to {LARGEST_PAPER} each")))?,
+    };
+    is_free(path)?;
+    let mut board = open(path)?;
+    if board.pages.iter().any(|page| page.name == name) {
+        return Err(work(format!("there is a page \"{name}\" already")));
+    }
+    let mut page = Page::new(board.new_page_id(), name);
+    page.set_sketch(Paper {
+        width,
+        height,
+        color: [255; 3],
+        is_clear: false,
+    });
+    board.pages.push(page);
+    save(path, &board)
+}
+
+/// Each on a layer of its own, on top of the others.
+fn add_layers(path: &Path, words: &Words, files: &[String]) -> Done {
+    let at = place(words)?;
+    is_free(path)?;
+    let mut board = open(path)?;
+    let page = page(&board, words)?.id;
+    let mut sketch = Sketch::read(&board, page).ok_or_else(|| work("there is no such sketch"))?;
+    let paper = sketch.paper();
+    let middle = Point::new(f64::from(paper.width) / 2.0, f64::from(paper.height) / 2.0);
+    for file in files {
+        let bytes = std::fs::read(file).map_err(|error| work(format!("{file}: {error}")))?;
+        let name = Path::new(file).file_name().unwrap_or_default();
+        let picture = Picture::open(bytes.into(), &name.to_string_lossy())
+            .ok_or_else(|| work(format!("{file} cannot be read as a picture")))?;
+        sketch.add_picture("Add", picture, at.unwrap_or(middle));
+    }
+    sketch.write(&mut board, page);
+    save(path, &board)
+}
+
+fn save(path: &Path, board: &Board) -> Done {
+    let options = SaveOptions {
+        source: Some(path.to_owned()),
+        ..SaveOptions::default()
+    };
+    blk::save(path, board, &options).map_err(work)?;
+    Ok(())
+}
+
 fn add_pictures(words: &Words) -> Done {
     let Some((board, files)) = words
         .plain
@@ -476,6 +560,10 @@ fn add_pictures(words: &Words) -> Done {
     else {
         return Err(usage("wanted: BOARD FILE..."));
     };
+    let opened = open(Path::new(board))?;
+    if page(&opened, words)?.sketch().is_some() {
+        return add_layers(Path::new(board), words, files);
+    }
     let mut pictures = Vec::new();
     for file in files {
         let path = Path::new(file);
@@ -498,7 +586,7 @@ pub fn open_now(path: &Path) -> Result<Board, Failure> {
     let saved = open(path)?;
     match windows_with(path).first() {
         Some(window) => window.board(&saved).map_err(work),
-        None => Ok(saved),
+        None => Ok(store::flattened(saved)),
     }
 }
 
@@ -544,8 +632,8 @@ fn change(path: &Path, wanted: &[Value]) -> Result<Vec<String>, Failure> {
     Ok(done)
 }
 
-/// Puts new elements on a board and saves it.
-fn add(path: &Path, words: &Words, items: Vec<Item>) -> Done {
+/// Where `--at` says.
+fn place(words: &Words) -> Result<Option<Point>, Failure> {
     let at = words.named("--at").map(|at| {
         let numbers = at.split_once(',').and_then(|(x, y)| {
             let (x, y): (f64, f64) = (x.trim().parse().ok()?, y.trim().parse().ok()?);
@@ -553,10 +641,22 @@ fn add(path: &Path, words: &Words, items: Vec<Item>) -> Done {
         });
         numbers.ok_or_else(|| usage("--at needs X,Y"))
     });
-    let at = at.transpose()?;
+    at.transpose()
+}
+
+/// Puts new elements on a board and saves it.
+fn add(path: &Path, words: &Words, items: Vec<Item>) -> Done {
+    let at = place(words)?;
     is_free(path)?;
     let board = open(path)?;
-    let page = page(&board, words)?.id;
+    let page = page(&board, words)?;
+    if page.sketch().is_some() {
+        return Err(work(format!(
+            "\"{}\" is a sketch page: only pictures go on it",
+            page.name
+        )));
+    }
+    let page = page.id;
     let mut editor = Editor::new(board);
     let ids = with_measure(|measure| {
         let scene = Scene::new(editor.board(), page, measure);
@@ -583,11 +683,7 @@ fn add(path: &Path, words: &Words, items: Vec<Item>) -> Done {
             ids
         })
     });
-    let options = SaveOptions {
-        source: Some(path.to_owned()),
-        ..SaveOptions::default()
-    };
-    blk::save(path, editor.board(), &options).map_err(work)?;
+    save(path, editor.board())?;
     for id in ids {
         say(&format!("{id}\n"))?;
     }

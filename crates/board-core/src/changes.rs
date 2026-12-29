@@ -77,7 +77,14 @@ pub fn make(
     };
     let mut done = Vec::new();
     for (at, change) in changes.iter().enumerate() {
-        let made = maker.make(change);
+        let mut made = maker.make(change);
+        let page = &maker.board().pages[maker.editor.page()];
+        if made.is_ok() && page.sketch().is_some() {
+            made = Err(format!(
+                "\"{}\" is a sketch page, which only the user paints on. Say another page",
+                page.name
+            ));
+        }
         done.push(made.map_err(|problem| format!("change {}: {problem}", at + 1))?);
     }
     // A group that got more in it can have grown over what is beside it.

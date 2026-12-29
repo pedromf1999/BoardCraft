@@ -101,6 +101,12 @@ impl Clipboard {
         }
     }
 
+    /// A picture alone.
+    pub fn set_image(&mut self, image: Image) {
+        self.set_elements(Clip::default(), Some(image), "", "");
+        self.mark = None;
+    }
+
     /// Elements, with what other programs get instead: a picture, or words.
     pub fn set_elements(&mut self, clip: Clip, image: Option<Image>, html: &str, text: &str) {
         self.clip = clip;

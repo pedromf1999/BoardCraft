@@ -19,7 +19,8 @@ Reading a board, which is never changed by it:
   timeline BOARD [--from DAY] [--to DAY]
                                    what was made and changed, the latest first
   export BOARD OUT.svg [--page NAME]
-                                   a page as a drawing
+                                   a page as a drawing. A sketch page also as
+                                   OUT.png
   export-pictures BOARD FOLDER [--page NAME] [--only NUMBER]
                                    its pictures and PDFs, as they came, or one
                                    of them, with its number in the list
@@ -27,6 +28,9 @@ Reading a board, which is never changed by it:
 Changing a board. Close it in every window first:
   add-note BOARD TEXT [--title T] [--page NAME] [--at X,Y]
   add-picture BOARD FILE... [--page NAME] [--at X,Y]
+                                   on a sketch page, each is a new layer
+  add-sketch BOARD NAME [--size W,H]
+                                   a new page to paint on, in pixels
   change BOARD CHANGES.json        makes a list of changes, all or none: new
                                    notes, groups and arrows, other words, tasks
                                    done, elements moved. - reads the list from

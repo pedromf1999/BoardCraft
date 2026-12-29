@@ -81,20 +81,8 @@ pub fn detail(bytes: &[u8]) -> u32 {
 /// `None` when it cannot be read.
 pub fn open(bytes: &[u8], page: u32, skip: u32, grayscale: bool) -> Option<Pyramid> {
     // A PDF is drawn at the size that is wanted, not larger and halved.
-    let is_pdf = is_pdf(bytes);
-    let (skip, [width, height], mut pixels) = if is_pdf {
-        let (size, pixels) = pdf::draw(bytes, page, skip)?;
-        (0, size, pixels)
-    } else {
-        let decoder = ImageReader::new(Cursor::new(bytes))
-            .with_guessed_format()
-            .ok()?
-            .into_decoder()
-            .ok()?;
-        let (width, height) = decoder.dimensions();
-        let picture = image::DynamicImage::from_decoder(decoder).ok()?;
-        (skip, [width, height], picture.into_rgba8().into_raw())
-    };
+    let ([width, height], mut pixels) = pixels_of(bytes, page, skip)?;
+    let skip = if is_pdf(bytes) { 0 } else { skip };
     for pixel in pixels.as_chunks_mut::<4>().0 {
         if grayscale {
             let gray =
@@ -128,6 +116,22 @@ pub fn open(bytes: &[u8], page: u32, skip: u32, grayscale: bool) -> Option<Pyram
         }
     }
     Some(Pyramid { full_size, levels })
+}
+
+/// The size and the pixels of a picture as its file has them: the colours
+/// are not multiplied by the opacity. `skip` is only for PDFs.
+pub fn pixels_of(bytes: &[u8], page: u32, skip: u32) -> Option<([u32; 2], Vec<u8>)> {
+    if is_pdf(bytes) {
+        return pdf::draw(bytes, page, skip);
+    }
+    let decoder = ImageReader::new(Cursor::new(bytes))
+        .with_guessed_format()
+        .ok()?
+        .into_decoder()
+        .ok()?;
+    let (width, height) = decoder.dimensions();
+    let picture = image::DynamicImage::from_decoder(decoder).ok()?;
+    Some(([width, height], picture.into_rgba8().into_raw()))
 }
 
 /// Half the size, each pixel the average of the four it replaces.

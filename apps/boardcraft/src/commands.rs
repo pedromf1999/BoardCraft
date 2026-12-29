@@ -12,11 +12,13 @@ pub enum Menu {
     Images,
     Text,
     Arrange,
+    /// Only on sketch pages, where most of the others are not.
+    Sketch,
     Help,
 }
 
 impl Menu {
-    pub const ALL: [(Self, &'static str); 8] = [
+    pub const ALL: [(Self, &'static str); 9] = [
         (Self::File, "File"),
         (Self::Edit, "Edit"),
         (Self::View, "View"),
@@ -24,6 +26,7 @@ impl Menu {
         (Self::Images, "Images"),
         (Self::Text, "Text"),
         (Self::Arrange, "Arrange"),
+        (Self::Sketch, "Sketch Page"),
         (Self::Help, "Help"),
     ];
 }
@@ -118,6 +121,7 @@ commands! {
     Pentagon, "insert.pentagon", "Pentagon", Insert 2, [];
     Hexagon, "insert.hexagon", "Hexagon", Insert 2, [];
     NewPage, "insert.page", "Page", Insert 3, [CTRL_SHIFT + N];
+    NewSketch, "insert.sketch_page", "Sketch Page", Insert 3, [];
 
     Crop, "images.crop", "Crop", Images 0, [SHIFT + C];
     Gray, "images.gray", "Grey", Images 0, [NONE + G];
@@ -169,6 +173,36 @@ commands! {
     SameWidth, "arrange.same_width", "Same Width", Arrange 4, [SHIFT + W];
     SameSize, "arrange.same_size", "Same Size", Arrange 4, [SHIFT + S];
 
+    CopySketch, "sketch.copy", "Copy the Sketch", Sketch 0, [];
+    CopyLayer, "sketch.copy_layer", "Copy This Layer", Sketch 0, [CTRL_SHIFT + C];
+    Pencil, "sketch.pencil", "Pencil", Sketch 1, [NONE + P];
+    Pen, "sketch.pen", "Pen", Sketch 1, [NONE + N];
+    Marker, "sketch.marker", "Marker", Sketch 1, [NONE + K];
+    Paint, "sketch.brush", "Brush", Sketch 1, [NONE + B];
+    Airbrush, "sketch.airbrush", "Airbrush", Sketch 1, [NONE + A];
+    Smudge, "sketch.smudge", "Smudge", Sketch 1, [NONE + S];
+    Eraser, "sketch.eraser", "Eraser", Sketch 1, [NONE + E];
+    Fill, "sketch.fill", "Fill", Sketch 2, [NONE + G];
+    PickColor, "sketch.pick", "Pick a Colour", Sketch 2, [NONE + I];
+    PaintLine, "sketch.line", "Straight Line", Sketch 2, [NONE + L];
+    PaintBox, "sketch.rectangle", "Rectangle", Sketch 2, [NONE + U];
+    PaintOval, "sketch.ellipse", "Ellipse", Sketch 2, [NONE + O];
+    ChooseBox, "sketch.select", "Select a Rectangle", Sketch 3, [NONE + M];
+    Lasso, "sketch.lasso", "Lasso", Sketch 3, [NONE + Q];
+    TurnChoice, "sketch.invert", "Invert the Selection", Sketch 3, [CTRL_SHIFT + I];
+    MoveLayer, "sketch.move", "Move and Resize", Sketch 3, [NONE + V];
+    ThinnerBrush, "sketch.smaller", "Smaller Brush", Sketch 4, [NONE + OpenBracket];
+    ThickerBrush, "sketch.larger", "Larger Brush", Sketch 4, [NONE + CloseBracket];
+    Mirror, "sketch.mirror", "Paint Both Sides", Sketch 4, [NONE + Y];
+    NewLayer, "sketch.new_layer", "New Layer", Sketch 5, [CTRL_SHIFT + L];
+    DuplicateLayer, "sketch.duplicate_layer", "Duplicate Layer", Sketch 5, [CTRL + D];
+    MergeLayer, "sketch.merge_layer", "Merge with the Layer Below", Sketch 5, [CTRL + E];
+    DeleteLayer, "sketch.delete_layer", "Delete Layer", Sketch 5, [];
+    TurnViewLeft, "sketch.view_left", "Turn the Paper Left", Sketch 6, [NONE + Comma];
+    TurnViewRight, "sketch.view_right", "Turn the Paper Right", Sketch 6, [NONE + Period];
+    FlipView, "sketch.view_mirrored", "See It Mirrored", Sketch 6, [NONE + F];
+    UprightView, "sketch.view_upright", "Paper Upright", Sketch 6, [NONE + Num0];
+
     Assistant, "help.assistant", "Connect to AI…", Help 0, [];
     Updates, "help.updates", "Look for a New Version", Help 1, [];
     Hints, "help.hints", "Shortcuts", Help 0, [NONE + F1];
@@ -185,6 +219,50 @@ pub fn entry(command: Command) -> &'static Entry {
         .iter()
         .find(|entry| entry.command == command)
         .unwrap_or(&COMMANDS[0])
+}
+
+/// Whether two commands can be asked for on the same page. Those of sketch
+/// pages have their keys there before all others.
+pub fn meet(one: Command, other: Command) -> bool {
+    let is_sketch = |command| entry(command).menu == Menu::Sketch;
+    is_sketch(one) == is_sketch(other)
+}
+
+/// Commands that also do something on a sketch page.
+pub fn is_on_sketches(command: Command) -> bool {
+    use Command as C;
+    entry(command).menu == Menu::Sketch
+        || matches!(entry(command).menu, Menu::File | Menu::Help)
+        || matches!(
+            command,
+            C::Undo
+                | C::Redo
+                | C::Cut
+                | C::Copy
+                | C::Paste
+                | C::Delete
+                | C::SelectAll
+                | C::SelectNone
+                | C::LastTool
+                | C::SeeAll
+                | C::ZoomIn
+                | C::ZoomOut
+                | C::Layers
+                | C::Music
+                | C::Calculator
+                | C::FullScreen
+                | C::OnTop
+                | C::HideMenu
+                | C::InsertPictures
+                | C::NewPage
+                | C::NewSketch
+                | C::ToTop
+                | C::ToBottom
+                | C::FlipHorizontal
+                | C::FlipVertical
+                | C::TurnLeft
+                | C::TurnRight
+        )
 }
 
 pub fn by_id(id: &str) -> Option<Command> {
@@ -238,15 +316,30 @@ impl Shortcuts {
     }
 
     pub fn text(&self, command: Command) -> String {
-        // The keys that zoom change words while there are some to change.
+        // The keys that zoom change words while there are some to change, and
+        // copying on a sketch page copies the sketch.
         let shared = match command {
             Command::Larger => Some(Command::ZoomIn),
             Command::Smaller => Some(Command::ZoomOut),
+            Command::CopySketch => Some(Command::Copy),
             _ => None,
         };
         let keys = self.of(command);
         let keys = keys.or_else(|| self.of(shared?));
         keys.map(write_keys).unwrap_or_default()
+    }
+
+    /// The same, or nothing where a command of sketch pages has these keys.
+    pub fn text_on_page(&self, command: Command, is_sketch: bool) -> String {
+        let mine = self.of(command);
+        let is_taken = is_sketch
+            && self.keys.iter().any(|(keys, other)| {
+                Some(*keys) == mine && *other != command && entry(*other).menu == Menu::Sketch
+            });
+        if is_taken && entry(command).menu != Menu::Sketch {
+            return String::new();
+        }
+        self.text(command)
     }
 }
 
@@ -285,6 +378,8 @@ pub fn write_keys(keys: KeyboardShortcut) -> String {
         Key::Delete => "Del",
         Key::PageUp => "PgUp",
         Key::PageDown => "PgDown",
+        Key::OpenBracket => "[",
+        Key::CloseBracket => "]",
         key => key.name(),
     });
     text
@@ -311,6 +406,8 @@ pub fn read_keys(text: &str) -> Option<KeyboardShortcut> {
         "Del" => Key::Delete,
         "PgUp" => Key::PageUp,
         "PgDown" => Key::PageDown,
+        "[" => Key::OpenBracket,
+        "]" => Key::CloseBracket,
         name => Key::from_name(name)?,
     };
     Some(KeyboardShortcut::new(modifiers, key))
@@ -326,10 +423,38 @@ mod tests {
         let ids: HashSet<&str> = COMMANDS.iter().map(|entry| entry.id).collect();
         assert_eq!(ids.len(), COMMANDS.len());
         let mut seen = HashSet::new();
-        for (modifiers, key) in COMMANDS.iter().flat_map(|entry| entry.keys) {
-            let text = write_keys(KeyboardShortcut::new(*modifiers, *key));
-            assert!(seen.insert(text.clone()), "{text} is there twice");
+        for entry in COMMANDS {
+            for (modifiers, key) in entry.keys {
+                let text = write_keys(KeyboardShortcut::new(*modifiers, *key));
+                let place = (text.clone(), entry.menu == Menu::Sketch);
+                assert!(seen.insert(place), "{text} is there twice");
+            }
         }
+    }
+
+    #[test]
+    fn keys_of_sketch_pages_hide_nothing_that_is_needed_there() {
+        let keys = |entry: &Entry| -> Vec<String> {
+            let keys = entry.keys.iter();
+            keys.map(|(modifiers, key)| write_keys(KeyboardShortcut::new(*modifiers, *key)))
+                .collect()
+        };
+        let (own, others): (Vec<_>, Vec<_>) = COMMANDS
+            .iter()
+            .filter(|entry| is_on_sketches(entry.command))
+            .partition(|entry| entry.menu == Menu::Sketch);
+        let own: HashSet<String> = own.into_iter().flat_map(keys).collect();
+        for entry in others {
+            let hidden = keys(entry).into_iter().find(|keys| own.contains(keys));
+            // V moves there, as in every painting program. Turning a layer
+            // upside down has its button beside it.
+            let expected = (entry.command == Command::FlipVertical).then(|| "V".to_owned());
+            assert_eq!(hidden, expected, "{}", entry.name);
+        }
+        let shortcuts = Shortcuts::new(&[]);
+        assert_eq!(shortcuts.text_on_page(Command::FlipVertical, true), "");
+        assert_eq!(shortcuts.text_on_page(Command::FlipVertical, false), "V");
+        assert_eq!(shortcuts.text_on_page(Command::MoveLayer, true), "V");
     }
 
     #[test]

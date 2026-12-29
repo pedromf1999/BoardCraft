@@ -58,6 +58,7 @@
 	Pentagon	П’ятикутник
 	Hexagon	Шестикутник
 	Page	Сторінка
+	Sketch Page	Сторінка для ескізу
 	Crop	Обрізати
 	Grey	Відтінки сірого
 	Caption	Підпис
@@ -105,6 +106,35 @@
 	Same Height	Однакова висота
 	Same Width	Однакова ширина
 	Same Size	Однаковий розмір
+	Copy the Sketch	Копіювати ескіз
+	Copy This Layer	Копіювати цей шар
+	Pencil	Олівець
+	Pen	Перо
+	Marker	Маркер
+	Brush	Пензель
+	Airbrush	Аерограф
+	Smudge	Розмазування
+	Eraser	Гумка
+	Fill	Заливка
+	Pick a Colour	Взяти колір
+	Straight Line	Пряма лінія
+	Rectangle	Прямокутник
+	Ellipse	Еліпс
+	Select a Rectangle	Виділити прямокутник
+	Lasso	Ласо
+	Invert the Selection	Обернути виділення
+	Move and Resize	Перемістити й змінити розмір
+	Smaller Brush	Менший пензель
+	Larger Brush	Більший пензель
+	Paint Both Sides	Малювати з обох боків
+	New Layer	Новий шар
+	Duplicate Layer	Дублювати шар
+	Merge with the Layer Below	Об’єднати із шаром нижче
+	Delete Layer	Видалити шар
+	Turn the Paper Left	Повернути аркуш ліворуч
+	Turn the Paper Right	Повернути аркуш праворуч
+	See It Mirrored	Показати дзеркально
+	Paper Upright	Аркуш прямо
 	Connect to AI…	Під’єднати до ШІ…
 	Look for a New Version	Знайти нову версію
 	Shortcuts	Сполучення клавіш
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Налаштування {app} не вдалося змінити, вони залишилися такими, як були. Скористайтеся «Копіювати налаштування».
 	Then ask, for example	Потім запитайте, наприклад
 	Page {count}	Сторінка {count}
+	Sketch {count}	Ескіз {count}
+	Page for notes and pictures	Сторінка для нотаток і зображень
 	Unlock Group	Розблокувати групу
 	Open Recent	Відкрити нещодавні
 	Rename	Перейменувати
@@ -305,6 +337,7 @@
 	Snap to others	Прив’язка до інших
 	Out of a group	Вийняти з групи
 	Open a link	Відкрити посилання
+	Space	Пробіл
 	About	Про застосунок
 	Version {number}	Версія {number}
 	An infinite board for pictures and notes.	Нескінченна дошка для зображень і нотаток.
@@ -420,10 +453,54 @@ kind	Group	Група
 	{keys} was for "{name}", which has no keys now.	{keys} належало до "{name}", тепер там немає клавіш.
 	To fit the window	За розміром вікна
 	Same as the computer	Як на комп’ютері
+	This layer is hidden.	Цей шар приховано.
+	This layer is locked.	Цей шар заблоковано.
+	There is nothing here on this layer.	Тут на цьому шарі нічого немає.
+	The selected part is copied. Paste it wherever you like.	Виділену частину скопійовано. Вставте її будь-де.
+	The sketch is copied. Paste it wherever you like.	Ескіз скопійовано. Вставте його будь-де.
+	The layer is copied.	Шар скопійовано.
+	Only pictures can be pasted on a sketch.	На ескіз можна вставляти лише зображення.
+	Exported {name}.	Експортовано: {name}.
+	Copy the Selection	Копіювати виділення
+	As a picture, to paste in any program or AI app	Як зображення, щоб вставити в будь-яку програму чи застосунок ШІ
+	Size	Розмір
+	Similar colours	Схожі кольори
+	Hardness	Жорсткість
+	Steady hand	Тверда рука
+	Pressing the pen harder makes the line wider	Що сильніший натиск пера, то товща лінія
+	Pressing the pen harder makes the colour stronger	Що сильніший натиск пера, то насиченіший колір
+	Click the colour you want.	Клацніть потрібний колір.
+	Drag to move. The corners resize it, and just outside them it turns.	Перетягніть, щоб перемістити. Кути змінюють розмір, а одразу за ними можна повернути.
+	Drag around what you want. Shift adds to it, Alt takes away.	Обведіть те, що потрібно. Shift додає, Alt прибирає.
+	Layer {count}	Шар {count}
+	Normal	Звичайний
+	Darken	Затемнення
+	Multiply	Множення
+	Colour Burn	Затемнення кольору
+	Linear Burn	Лінійне затемнення
+	Lighten	Освітлення
+	Screen	Екран
+	Colour Dodge	Освітлення кольору
+	Add Light	Додати світло
+	Overlay	Накладання
+	Soft Light	М’яке світло
+	Hard Light	Жорстке світло
+	Difference	Різниця
+	Hue	Відтінок
+	Saturation	Насиченість
+	Brightness	Яскравість
+	How the layer mixes with those below	Як шар змішується з тими, що нижче
+	Lock the layer, so that nothing on it changes	Заблокувати шар, щоб на ньому нічого не змінювалося
+	Paint only where there is something already	Малювати лише там, де вже щось є
+	Show it only where the layer below has something	Показувати лише там, де на шарі нижче щось є
+	Colour of the paper	Колір аркуша
+	Paper	Папір
+	Transparent	Прозорий
+	Show Layer	Показати шар
+	Hide Layer	Приховати шар
 	PNG picture	Зображення PNG
 	SVG drawing	Малюнок SVG
 	There is nothing to export on this page.	На цій сторінці немає чого експортувати.
-	Exported {name}.	Експортовано: {name}.
 	Exporting…	Експорт…
 	the graphics card could not draw it	відеокарта не змогла це намалювати
 	It could not be exported: {error}.	Не вдалося експортувати: {error}.
@@ -479,7 +556,6 @@ kind	Group	Група
 	With fingers too, not only the pen	І пальцями, а не лише пером
 	Buttons	Кнопки
 	Larger, easier to touch	Більші, легше влучити
-	Pen	Перо
 	Pressing harder	Сильніший натиск
 	Draws thicker lines	Малює товстіші лінії
 	Button on the pen	Кнопка на пері
@@ -513,3 +589,12 @@ kind	Group	Група
 	Larger Text	Більше
 	Smaller Text	Менше
 	Align	Вирівняти
+	A4 Landscape	A4 горизонтально
+	A4 Portrait	A4 вертикально
+	4K Screen	Екран 4K
+	Full HD Screen	Екран Full HD
+	Merge Layers	Об’єднати шари
+	Blend Mode	Режим накладання
+	Lock Layer	Заблокувати шар
+	Lock Transparency	Заблокувати прозорість
+	Clip Layer	Обрізати за шаром нижче

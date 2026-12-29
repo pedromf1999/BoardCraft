@@ -58,6 +58,7 @@
 	Pentagon	Пятиугольник
 	Hexagon	Шестиугольник
 	Page	Страница
+	Sketch Page	Страница для эскиза
 	Crop	Обрезать
 	Grey	Оттенки серого
 	Caption	Подпись
@@ -105,6 +106,35 @@
 	Same Height	Одинаковая высота
 	Same Width	Одинаковая ширина
 	Same Size	Одинаковый размер
+	Copy the Sketch	Копировать эскиз
+	Copy This Layer	Копировать этот слой
+	Pencil	Карандаш
+	Pen	Перо
+	Marker	Маркер
+	Brush	Кисть
+	Airbrush	Аэрограф
+	Smudge	Палец
+	Eraser	Ластик
+	Fill	Заливка
+	Pick a Colour	Взять цвет
+	Straight Line	Прямая линия
+	Rectangle	Прямоугольник
+	Ellipse	Эллипс
+	Select a Rectangle	Выделить прямоугольник
+	Lasso	Лассо
+	Invert the Selection	Обратить выделение
+	Move and Resize	Переместить и изменить размер
+	Smaller Brush	Кисть меньше
+	Larger Brush	Кисть больше
+	Paint Both Sides	Рисовать с двух сторон
+	New Layer	Новый слой
+	Duplicate Layer	Дублировать слой
+	Merge with the Layer Below	Объединить со слоем ниже
+	Delete Layer	Удалить слой
+	Turn the Paper Left	Повернуть лист влево
+	Turn the Paper Right	Повернуть лист вправо
+	See It Mirrored	Показать зеркально
+	Paper Upright	Лист прямо
 	Connect to AI…	Подключить к ИИ…
 	Look for a New Version	Найти новую версию
 	Shortcuts	Сочетания клавиш
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Настройки {app} изменить не удалось, они остались прежними. Используйте «Копировать настройки».
 	Then ask, for example	Затем спросите, например
 	Page {count}	Страница {count}
+	Sketch {count}	Эскиз {count}
+	Page for notes and pictures	Страница для заметок и картинок
 	Unlock Group	Разблокировать группу
 	Open Recent	Открыть недавние
 	Rename	Переименовать
@@ -305,6 +337,7 @@
 	Snap to others	Привязка к другим
 	Out of a group	Вынуть из группы
 	Open a link	Открыть ссылку
+	Space	Пробел
 	About	О программе
 	Version {number}	Версия {number}
 	An infinite board for pictures and notes.	Бесконечная доска для изображений и заметок.
@@ -420,10 +453,54 @@ kind	Group	Группа
 	{keys} was for "{name}", which has no keys now.	{keys} относилось к "{name}", теперь там нет клавиш.
 	To fit the window	По размеру окна
 	Same as the computer	Как на компьютере
+	This layer is hidden.	Этот слой скрыт.
+	This layer is locked.	Этот слой заблокирован.
+	There is nothing here on this layer.	Здесь на этом слое ничего нет.
+	The selected part is copied. Paste it wherever you like.	Выделенная часть скопирована. Вставьте её куда угодно.
+	The sketch is copied. Paste it wherever you like.	Эскиз скопирован. Вставьте его куда угодно.
+	The layer is copied.	Слой скопирован.
+	Only pictures can be pasted on a sketch.	На эскиз можно вставлять только картинки.
+	Exported {name}.	Экспортировано: {name}.
+	Copy the Selection	Копировать выделение
+	As a picture, to paste in any program or AI app	Как картинку, чтобы вставить в любую программу или приложение ИИ
+	Size	Размер
+	Similar colours	Похожие цвета
+	Hardness	Жёсткость
+	Steady hand	Твёрдая рука
+	Pressing the pen harder makes the line wider	Чем сильнее нажим пера, тем толще линия
+	Pressing the pen harder makes the colour stronger	Чем сильнее нажим пера, тем насыщеннее цвет
+	Click the colour you want.	Щёлкните нужный цвет.
+	Drag to move. The corners resize it, and just outside them it turns.	Перетащите, чтобы переместить. Углы меняют размер, а сразу за ними можно повернуть.
+	Drag around what you want. Shift adds to it, Alt takes away.	Обведите то, что нужно. Shift добавляет, Alt убирает.
+	Layer {count}	Слой {count}
+	Normal	Обычный
+	Darken	Замена тёмным
+	Multiply	Умножение
+	Colour Burn	Затемнение основы
+	Linear Burn	Линейный затемнитель
+	Lighten	Замена светлым
+	Screen	Растр
+	Colour Dodge	Осветление основы
+	Add Light	Добавить свет
+	Overlay	Перекрытие
+	Soft Light	Мягкий свет
+	Hard Light	Жёсткий свет
+	Difference	Разница
+	Hue	Оттенок
+	Saturation	Насыщенность
+	Brightness	Яркость
+	How the layer mixes with those below	Как слой смешивается с теми, что ниже
+	Lock the layer, so that nothing on it changes	Заблокировать слой, чтобы на нём ничего не менялось
+	Paint only where there is something already	Рисовать только там, где уже что-то есть
+	Show it only where the layer below has something	Показывать только там, где на слое ниже что-то есть
+	Colour of the paper	Цвет листа
+	Paper	Бумага
+	Transparent	Прозрачный
+	Show Layer	Показать слой
+	Hide Layer	Скрыть слой
 	PNG picture	Изображение PNG
 	SVG drawing	Рисунок SVG
 	There is nothing to export on this page.	На этой странице нечего экспортировать.
-	Exported {name}.	Экспортировано: {name}.
 	Exporting…	Экспорт…
 	the graphics card could not draw it	видеокарта не смогла это нарисовать
 	It could not be exported: {error}.	Не удалось экспортировать: {error}.
@@ -479,7 +556,6 @@ kind	Group	Группа
 	With fingers too, not only the pen	И пальцами, а не только пером
 	Buttons	Кнопки
 	Larger, easier to touch	Крупнее, легче попасть
-	Pen	Перо
 	Pressing harder	Сильный нажим
 	Draws thicker lines	Рисует линии толще
 	Button on the pen	Кнопка на пере
@@ -513,3 +589,12 @@ kind	Group	Группа
 	Larger Text	Крупнее
 	Smaller Text	Мельче
 	Align	Выровнять
+	A4 Landscape	A4 альбомный
+	A4 Portrait	A4 книжный
+	4K Screen	Экран 4K
+	Full HD Screen	Экран Full HD
+	Merge Layers	Объединить слои
+	Blend Mode	Режим наложения
+	Lock Layer	Заблокировать слой
+	Lock Transparency	Заблокировать прозрачность
+	Clip Layer	Обрезать по слою ниже

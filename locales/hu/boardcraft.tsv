@@ -58,6 +58,7 @@
 	Pentagon	Ötszög
 	Hexagon	Hatszög
 	Page	Oldal
+	Sketch Page	Vázlatoldal
 	Crop	Körülvágás
 	Grey	Szürke
 	Caption	Felirat
@@ -105,6 +106,35 @@
 	Same Height	Azonos magasság
 	Same Width	Azonos szélesség
 	Same Size	Azonos méret
+	Copy the Sketch	Vázlat másolása
+	Copy This Layer	Réteg másolása
+	Pencil	Ceruza
+	Pen	Toll
+	Marker	Filctoll
+	Brush	Ecset
+	Airbrush	Festékszóró
+	Smudge	Maszatoló
+	Eraser	Radír
+	Fill	Kitöltés
+	Pick a Colour	Szín felvétele
+	Straight Line	Egyenes vonal
+	Rectangle	Téglalap
+	Ellipse	Ellipszis
+	Select a Rectangle	Téglalap kijelölése
+	Lasso	Lasszó
+	Invert the Selection	Kijelölés megfordítása
+	Move and Resize	Áthelyezés és átméretezés
+	Smaller Brush	Kisebb ecset
+	Larger Brush	Nagyobb ecset
+	Paint Both Sides	Festés mindkét oldalon
+	New Layer	Új réteg
+	Duplicate Layer	Réteg kettőzése
+	Merge with the Layer Below	Egyesítés az alatta lévő réteggel
+	Delete Layer	Réteg törlése
+	Turn the Paper Left	Papír forgatása balra
+	Turn the Paper Right	Papír forgatása jobbra
+	See It Mirrored	Tükrözött nézet
+	Paper Upright	Papír egyenesen
 	Connect to AI…	Kapcsolódás AI-hoz…
 	Look for a New Version	Új verzió keresése
 	Shortcuts	Gyorsbillentyűk
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	A(z) {app} beállításait nem sikerült módosítani, változatlanok maradtak. Használja ezt: „Beállítások másolása”.
 	Then ask, for example	Utána kérdezd például
 	Page {count}	{count}. oldal
+	Sketch {count}	Vázlat {count}
+	Page for notes and pictures	Oldal jegyzeteknek és képeknek
 	Unlock Group	Csoport feloldása
 	Open Recent	Legutóbbiak megnyitása
 	Rename	Átnevezés
@@ -305,6 +337,7 @@
 	Snap to others	Igazítás a többihez
 	Out of a group	Kivétel a csoportból
 	Open a link	Hivatkozás megnyitása
+	Space	Szóköz
 	About	Névjegy
 	Version {number}	{number} verzió
 	An infinite board for pictures and notes.	Végtelen tábla képeknek és jegyzeteknek.
@@ -420,10 +453,54 @@ kind	Group	Csoport
 	{keys} was for "{name}", which has no keys now.	{keys} ehhez tartozott: "{name}", amelynek most nincs billentyűje.
 	To fit the window	Az ablakhoz igazítva
 	Same as the computer	Mint a számítógépé
+	This layer is hidden.	Ez a réteg rejtett.
+	This layer is locked.	Ez a réteg zárolt.
+	There is nothing here on this layer.	Itt nincs semmi ezen a rétegen.
+	The selected part is copied. Paste it wherever you like.	A kijelölt rész a vágólapon van. Illessze be bárhová.
+	The sketch is copied. Paste it wherever you like.	A vázlat a vágólapon van. Illessze be bárhová.
+	The layer is copied.	A réteg a vágólapon van.
+	Only pictures can be pasted on a sketch.	Vázlatra csak képek illeszthetők be.
+	Exported {name}.	{name} exportálva.
+	Copy the Selection	Kijelölés másolása
+	As a picture, to paste in any program or AI app	Képként, bármely programba vagy MI-alkalmazásba beilleszthető
+	Size	Méret
+	Similar colours	Hasonló színek
+	Hardness	Keménység
+	Steady hand	Biztos kéz
+	Pressing the pen harder makes the line wider	A toll erősebb nyomása szélesebb vonalat ad
+	Pressing the pen harder makes the colour stronger	A toll erősebb nyomása erősebb színt ad
+	Click the colour you want.	Kattintson a kívánt színre.
+	Drag to move. The corners resize it, and just outside them it turns.	Húzással mozgatható. A sarkok átméretezik, közvetlenül rajtuk kívül pedig forog.
+	Drag around what you want. Shift adds to it, Alt takes away.	Húzza körbe, amit szeretne. A Shift hozzáad, az Alt elvesz.
+	Layer {count}	Réteg {count}
+	Normal	Normál
+	Darken	Sötétítés
+	Multiply	Szorzás
+	Colour Burn	Színégetés
+	Linear Burn	Lineáris égetés
+	Lighten	Világosítás
+	Screen	Képernyő
+	Colour Dodge	Színfakítás
+	Add Light	Fény hozzáadása
+	Overlay	Átfedés
+	Soft Light	Lágy fény
+	Hard Light	Kemény fény
+	Difference	Különbség
+	Hue	Színárnyalat
+	Saturation	Telítettség
+	Brightness	Fényesség
+	How the layer mixes with those below	Hogyan keveredik a réteg az alatta lévőkkel
+	Lock the layer, so that nothing on it changes	Réteg zárolása, hogy semmi ne változzon rajta
+	Paint only where there is something already	Festés csak ott, ahol már van valami
+	Show it only where the layer below has something	Csak ott látszik, ahol az alatta lévő rétegen van valami
+	Colour of the paper	A papír színe
+	Paper	Papír
+	Transparent	Átlátszó
+	Show Layer	Réteg megjelenítése
+	Hide Layer	Réteg elrejtése
 	PNG picture	PNG-kép
 	SVG drawing	SVG-rajz
 	There is nothing to export on this page.	Ezen az oldalon nincs mit exportálni.
-	Exported {name}.	{name} exportálva.
 	Exporting…	Exportálás…
 	the graphics card could not draw it	a videokártya nem tudta kirajzolni
 	It could not be exported: {error}.	Nem sikerült exportálni: {error}.
@@ -479,7 +556,6 @@ kind	Group	Csoport
 	With fingers too, not only the pen	Ujjal is, nem csak tollal
 	Buttons	Gombok
 	Larger, easier to touch	Nagyobbak, könnyebb eltalálni
-	Pen	Toll
 	Pressing harder	Erősebb nyomás
 	Draws thicker lines	Vastagabb vonalat rajzol
 	Button on the pen	Gomb a tollon
@@ -513,3 +589,12 @@ kind	Group	Csoport
 	Larger Text	Nagyobb
 	Smaller Text	Kisebb
 	Align	Igazítás
+	A4 Landscape	A4 fekvő
+	A4 Portrait	A4 álló
+	4K Screen	4K képernyő
+	Full HD Screen	Full HD képernyő
+	Merge Layers	Rétegek egyesítése
+	Blend Mode	Keverési mód
+	Lock Layer	Réteg zárolása
+	Lock Transparency	Átlátszóság zárolása
+	Clip Layer	Vágás az alatta lévő réteghez

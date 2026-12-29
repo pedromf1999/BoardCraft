@@ -58,6 +58,7 @@
 	Pentagon	Петоугао
 	Hexagon	Шестоугао
 	Page	Страница
+	Sketch Page	Страница за скицу
 	Crop	Опсеци
 	Grey	Сиво
 	Caption	Опис
@@ -105,6 +106,35 @@
 	Same Height	Иста висина
 	Same Width	Иста ширина
 	Same Size	Иста величина
+	Copy the Sketch	Копирај скицу
+	Copy This Layer	Копирај овај слој
+	Pencil	Оловка
+	Pen	Оловка
+	Marker	Фломастер
+	Brush	Четкица
+	Airbrush	Ваздушна четкица
+	Smudge	Размажи
+	Eraser	Гумица
+	Fill	Испуна
+	Pick a Colour	Узми боју
+	Straight Line	Права линија
+	Rectangle	Правоугаоник
+	Ellipse	Елипса
+	Select a Rectangle	Изабери правоугаоник
+	Lasso	Ласо
+	Invert the Selection	Обрни избор
+	Move and Resize	Помери и промени величину
+	Smaller Brush	Мања четкица
+	Larger Brush	Већа четкица
+	Paint Both Sides	Сликај са обе стране
+	New Layer	Нови слој
+	Duplicate Layer	Дуплирај слој
+	Merge with the Layer Below	Споји са слојем испод
+	Delete Layer	Избриши слој
+	Turn the Paper Left	Окрени папир улево
+	Turn the Paper Right	Окрени папир удесно
+	See It Mirrored	Погледај као у огледалу
+	Paper Upright	Папир усправно
 	Connect to AI…	Повежи са AI…
 	Look for a New Version	Потражи нову верзију
 	Shortcuts	Пречице
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Подешавања за {app} није било могуће променити и остала су иста. Користите „Копирај подешавања“.
 	Then ask, for example	Затим питајте, на пример
 	Page {count}	Страница {count}
+	Sketch {count}	Скица {count}
+	Page for notes and pictures	Страница за белешке и слике
 	Unlock Group	Откључај групу
 	Open Recent	Отвори недавно
 	Rename	Преименуј
@@ -305,6 +337,7 @@
 	Snap to others	Приљуби уз друге
 	Out of a group	Изван групе
 	Open a link	Отвори везу
+	Space	Размак
 	About	О програму
 	Version {number}	Верзија {number}
 	An infinite board for pictures and notes.	Бесконачна табла за слике и белешке.
@@ -420,10 +453,54 @@ kind	Group	Група
 	{keys} was for "{name}", which has no keys now.	{keys} је припадало команди "{name}", која сада нема тастере.
 	To fit the window	Према прозору
 	Same as the computer	Као на рачунару
+	This layer is hidden.	Овај слој је сакривен.
+	This layer is locked.	Овај слој је закључан.
+	There is nothing here on this layer.	На овом слоју овде нема ничега.
+	The selected part is copied. Paste it wherever you like.	Изабрани део је копиран. Налепите га где желите.
+	The sketch is copied. Paste it wherever you like.	Скица је копирана. Налепите је где желите.
+	The layer is copied.	Слој је копиран.
+	Only pictures can be pasted on a sketch.	На скицу се могу налепити само слике.
+	Exported {name}.	{name} је извезено.
+	Copy the Selection	Копирај избор
+	As a picture, to paste in any program or AI app	Као слику, за лепљење у било који програм или апликацију за вештачку интелигенцију
+	Size	Величина папира
+	Similar colours	Сличне боје
+	Hardness	Тврдоћа
+	Steady hand	Мирна рука
+	Pressing the pen harder makes the line wider	Јачи притисак оловке подебљава линију
+	Pressing the pen harder makes the colour stronger	Јачи притисак оловке појачава боју
+	Click the colour you want.	Кликните на боју коју желите.
+	Drag to move. The corners resize it, and just outside them it turns.	Превуците за померање. Углови мењају величину, а одмах изван њих се окреће.
+	Drag around what you want. Shift adds to it, Alt takes away.	Превуците око онога што желите. Shift додаје, Alt одузима.
+	Layer {count}	Слој {count}
+	Normal	Нормално
+	Darken	Затамни
+	Multiply	Помножи
+	Colour Burn	Затамњење боје
+	Linear Burn	Линеарно затамњење
+	Lighten	Посветли
+	Screen	Екран
+	Colour Dodge	Посветљење боје
+	Add Light	Додај светлост
+	Overlay	Преклапање
+	Soft Light	Мека светлост
+	Hard Light	Оштра светлост
+	Difference	Разлика
+	Hue	Нијанса
+	Saturation	Засићеност
+	Brightness	Осветљеност
+	How the layer mixes with those below	Како се слој меша са онима испод
+	Lock the layer, so that nothing on it changes	Закључај слој да се на њему ништа не мења
+	Paint only where there is something already	Сликај само где већ нешто постоји
+	Show it only where the layer below has something	Прикажи само где слој испод нешто има
+	Colour of the paper	Боја папира
+	Paper	Папир
+	Transparent	Провидно
+	Show Layer	Прикажи слој
+	Hide Layer	Сакриј слој
 	PNG picture	PNG слика
 	SVG drawing	SVG цртеж
 	There is nothing to export on this page.	На овој страници нема ничега за извоз.
-	Exported {name}.	{name} је извезено.
 	Exporting…	Извози се…
 	the graphics card could not draw it	графичка картица то није могла да нацрта
 	It could not be exported: {error}.	Није било могуће извести: {error}.
@@ -479,7 +556,6 @@ kind	Group	Група
 	With fingers too, not only the pen	И прстима, не само оловком
 	Buttons	Дугмад
 	Larger, easier to touch	Већа, лакша за додир
-	Pen	Оловка
 	Pressing harder	Јачи притисак
 	Draws thicker lines	Црта дебље линије
 	Button on the pen	Дугме на оловци
@@ -513,3 +589,12 @@ kind	Group	Група
 	Larger Text	Веће
 	Smaller Text	Мање
 	Align	Поравнање
+	A4 Landscape	A4 водоравно
+	A4 Portrait	A4 усправно
+	4K Screen	Екран 4K
+	Full HD Screen	Екран Full HD
+	Merge Layers	Споји слојеве
+	Blend Mode	Начин мешања
+	Lock Layer	Закључај слој
+	Lock Transparency	Закључај провидност
+	Clip Layer	Исеци према слоју испод

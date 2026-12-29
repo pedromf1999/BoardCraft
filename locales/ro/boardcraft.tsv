@@ -58,6 +58,7 @@
 	Pentagon	Pentagon
 	Hexagon	Hexagon
 	Page	Pagina
+	Sketch Page	Pagină de schiță
 	Crop	Decupare
 	Grey	Gri
 	Caption	Descriere
@@ -105,6 +106,35 @@
 	Same Height	Aceeași înălțime
 	Same Width	Aceeași lățime
 	Same Size	Aceeași dimensiune
+	Copy the Sketch	Copiază schița
+	Copy This Layer	Copiază acest strat
+	Pencil	Creion
+	Pen	Stilou
+	Marker	Marker
+	Brush	Pensulă
+	Airbrush	Aerograf
+	Smudge	Deget
+	Eraser	Radieră
+	Fill	Completare
+	Pick a Colour	Preia o culoare
+	Straight Line	Linie dreaptă
+	Rectangle	Dreptunghi
+	Ellipse	Elipsă
+	Select a Rectangle	Selectează un dreptunghi
+	Lasso	Lasou
+	Invert the Selection	Inversează selecția
+	Move and Resize	Mută și redimensionează
+	Smaller Brush	Pensulă mai mică
+	Larger Brush	Pensulă mai mare
+	Paint Both Sides	Pictează pe ambele părți
+	New Layer	Strat nou
+	Duplicate Layer	Duplicare strat
+	Merge with the Layer Below	Îmbină cu stratul de dedesubt
+	Delete Layer	Ștergere strat
+	Turn the Paper Left	Rotește foaia la stânga
+	Turn the Paper Right	Rotește foaia la dreapta
+	See It Mirrored	Vezi în oglindă
+	Paper Upright	Foaia dreaptă
 	Connect to AI…	Conectează la o IA…
 	Look for a New Version	Caută o versiune nouă
 	Shortcuts	Scurtături
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Setările {app} nu au putut fi modificate și au rămas la fel. Folosiți „Copiază setările”.
 	Then ask, for example	Apoi întreabă, de exemplu
 	Page {count}	Pagina {count}
+	Sketch {count}	Schiță {count}
+	Page for notes and pictures	Pagină pentru note și imagini
 	Unlock Group	Deblochează grupul
 	Open Recent	Deschide recente
 	Rename	Redenumire
@@ -305,6 +337,7 @@
 	Snap to others	Aliniază la celelalte
 	Out of a group	Scoate dintr-un grup
 	Open a link	Deschide un link
+	Space	Spațiu
 	About	Despre
 	Version {number}	Versiunea {number}
 	An infinite board for pictures and notes.	O tablă nesfârșită pentru imagini și note.
@@ -420,10 +453,54 @@ kind	Group	Grup
 	{keys} was for "{name}", which has no keys now.	{keys} era pentru "{name}", care acum nu are taste.
 	To fit the window	După fereastră
 	Same as the computer	Ca pe computer
+	This layer is hidden.	Acest strat este ascuns.
+	This layer is locked.	Acest strat este blocat.
+	There is nothing here on this layer.	Nu este nimic aici pe acest strat.
+	The selected part is copied. Paste it wherever you like.	Partea selectată este copiată. Lipește-o unde vrei.
+	The sketch is copied. Paste it wherever you like.	Schița este copiată. Lipește-o unde vrei.
+	The layer is copied.	Stratul este copiat.
+	Only pictures can be pasted on a sketch.	Pe o schiță se pot lipi doar imagini.
+	Exported {name}.	{name} a fost exportat.
+	Copy the Selection	Copiază selecția
+	As a picture, to paste in any program or AI app	Ca imagine, de lipit în orice program sau aplicație IA
+	Size	Dimensiune
+	Similar colours	Culori asemănătoare
+	Hardness	Duritate
+	Steady hand	Mână sigură
+	Pressing the pen harder makes the line wider	Apăsarea mai tare a stiloului îngroașă linia
+	Pressing the pen harder makes the colour stronger	Apăsarea mai tare a stiloului întărește culoarea
+	Click the colour you want.	Dă clic pe culoarea dorită.
+	Drag to move. The corners resize it, and just outside them it turns.	Trage pentru a muta. Colțurile redimensionează, iar chiar în afara lor se rotește.
+	Drag around what you want. Shift adds to it, Alt takes away.	Trage în jurul a ceea ce vrei. Shift adaugă, Alt scoate.
+	Layer {count}	Strat {count}
+	Normal	Normală
+	Darken	Întunecare
+	Multiply	Multiplicare
+	Colour Burn	Ardere culoare
+	Linear Burn	Întunecare liniară
+	Lighten	Luminare
+	Screen	Ecran
+	Colour Dodge	Diluare culoare
+	Add Light	Adaugă lumină
+	Overlay	Suprapunere
+	Soft Light	Lumină slabă
+	Hard Light	Lumină puternică
+	Difference	Diferență
+	Hue	Nuanță
+	Saturation	Saturație
+	Brightness	Brightness
+	How the layer mixes with those below	Cum se amestecă stratul cu cele de dedesubt
+	Lock the layer, so that nothing on it changes	Blochează stratul, ca să nu se schimbe nimic pe el
+	Paint only where there is something already	Pictează doar unde există deja ceva
+	Show it only where the layer below has something	Arată doar unde stratul de dedesubt are ceva
+	Colour of the paper	Culoarea foii
+	Paper	Hârtie
+	Transparent	Transparent
+	Show Layer	Arată stratul
+	Hide Layer	Ascunde stratul
 	PNG picture	Imagine PNG
 	SVG drawing	Desen SVG
 	There is nothing to export on this page.	Nu este nimic de exportat pe această pagină.
-	Exported {name}.	{name} a fost exportat.
 	Exporting…	Se exportă…
 	the graphics card could not draw it	placa grafică nu a putut să deseneze
 	It could not be exported: {error}.	Nu s-a putut exporta: {error}.
@@ -479,7 +556,6 @@ kind	Group	Grup
 	With fingers too, not only the pen	Și cu degetele, nu numai cu stiloul
 	Buttons	Butoane
 	Larger, easier to touch	Mai mari, mai ușor de atins
-	Pen	Stilou
 	Pressing harder	Apăsare mai tare
 	Draws thicker lines	Desenează linii mai groase
 	Button on the pen	Butonul de pe stilou
@@ -513,3 +589,12 @@ kind	Group	Grup
 	Larger Text	Mai mare
 	Smaller Text	Mai mic
 	Align	Aliniere
+	A4 Landscape	A4 orizontal
+	A4 Portrait	A4 vertical
+	4K Screen	Ecran 4K
+	Full HD Screen	Ecran Full HD
+	Merge Layers	Combinare straturi
+	Blend Mode	Mod de amestecare
+	Lock Layer	Blochează stratul
+	Lock Transparency	Blochează transparența
+	Clip Layer	Decupează după stratul de dedesubt

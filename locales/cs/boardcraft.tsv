@@ -58,6 +58,7 @@
 	Pentagon	Pětiúhelník
 	Hexagon	Šestiúhelník
 	Page	Stránka
+	Sketch Page	Stránka skici
 	Crop	Oříznout
 	Grey	Šedá
 	Caption	Popisek
@@ -105,6 +106,35 @@
 	Same Height	Stejná výška
 	Same Width	Stejná šířka
 	Same Size	Stejná velikost
+	Copy the Sketch	Kopírovat skicu
+	Copy This Layer	Kopírovat tuto vrstvu
+	Pencil	Tužka
+	Pen	Pero
+	Marker	Fix
+	Brush	Štětec
+	Airbrush	Airbrush
+	Smudge	Rozmazání
+	Eraser	Guma
+	Fill	Výplň
+	Pick a Colour	Nabrat barvu
+	Straight Line	Rovná čára
+	Rectangle	Obdélník
+	Ellipse	Elipsa
+	Select a Rectangle	Vybrat obdélník
+	Lasso	Laso
+	Invert the Selection	Obrátit výběr
+	Move and Resize	Přesunout a změnit velikost
+	Smaller Brush	Menší štětec
+	Larger Brush	Větší štětec
+	Paint Both Sides	Malovat na obou stranách
+	New Layer	Nová vrstva
+	Duplicate Layer	Duplikovat vrstvu
+	Merge with the Layer Below	Sloučit s vrstvou pod ní
+	Delete Layer	Odstranit vrstvu
+	Turn the Paper Left	Otočit papír doleva
+	Turn the Paper Right	Otočit papír doprava
+	See It Mirrored	Zobrazit zrcadlově
+	Paper Upright	Papír rovně
 	Connect to AI…	Připojit k AI…
 	Look for a New Version	Vyhledat novou verzi
 	Shortcuts	Zkratky
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Nastavení {app} se nepodařilo změnit a zůstalo stejné. Použijte „Kopírovat nastavení“.
 	Then ask, for example	Pak se zeptejte třeba
 	Page {count}	Stránka {count}
+	Sketch {count}	Skica {count}
+	Page for notes and pictures	Stránka pro poznámky a obrázky
 	Unlock Group	Odemknout skupinu
 	Open Recent	Otevřít nedávné
 	Rename	Přejmenovat
@@ -305,6 +337,7 @@
 	Snap to others	Přichytit k ostatním
 	Out of a group	Vyjmout ze skupiny
 	Open a link	Otevřít odkaz
+	Space	Mezera
 	About	O aplikaci
 	Version {number}	Verze {number}
 	An infinite board for pictures and notes.	Nekonečná nástěnka na obrázky a poznámky.
@@ -420,10 +453,54 @@ kind	Group	Skupina
 	{keys} was for "{name}", which has no keys now.	{keys} patřilo k "{name}", který teď nemá klávesy.
 	To fit the window	Podle okna
 	Same as the computer	Podle počítače
+	This layer is hidden.	Tato vrstva je skrytá.
+	This layer is locked.	Tato vrstva je zamčená.
+	There is nothing here on this layer.	Na této vrstvě tu nic není.
+	The selected part is copied. Paste it wherever you like.	Vybraná část je zkopírovaná. Vložte ji, kam chcete.
+	The sketch is copied. Paste it wherever you like.	Skica je zkopírovaná. Vložte ji, kam chcete.
+	The layer is copied.	Vrstva je zkopírovaná.
+	Only pictures can be pasted on a sketch.	Do skici lze vkládat jen obrázky.
+	Exported {name}.	{name} exportováno.
+	Copy the Selection	Kopírovat výběr
+	As a picture, to paste in any program or AI app	Jako obrázek, k vložení do libovolného programu nebo aplikace AI
+	Size	Velikost
+	Similar colours	Podobné barvy
+	Hardness	Tvrdost
+	Steady hand	Klidná ruka
+	Pressing the pen harder makes the line wider	Silnější přítlak pera rozšíří čáru
+	Pressing the pen harder makes the colour stronger	Silnější přítlak pera zesílí barvu
+	Click the colour you want.	Klikněte na barvu, kterou chcete.
+	Drag to move. The corners resize it, and just outside them it turns.	Tažením přesunete. Rohy mění velikost a těsně za nimi se otáčí.
+	Drag around what you want. Shift adds to it, Alt takes away.	Táhněte kolem toho, co chcete. Shift přidá, Alt ubere.
+	Layer {count}	Vrstva {count}
+	Normal	Normální
+	Darken	Ztmavit
+	Multiply	Násobit
+	Colour Burn	Ztmavení barvy
+	Linear Burn	Lineárně ztmavit
+	Lighten	Zesvětlit
+	Screen	Závoj
+	Colour Dodge	Zesvětlení barvy
+	Add Light	Přidat světlo
+	Overlay	Překrýt
+	Soft Light	Měkké světlo
+	Hard Light	Tvrdé světlo
+	Difference	Rozdíl
+	Hue	Odstín
+	Saturation	Sytost
+	Brightness	Jas
+	How the layer mixes with those below	Jak se vrstva mísí s těmi pod ní
+	Lock the layer, so that nothing on it changes	Zamknout vrstvu, aby se na ní nic nezměnilo
+	Paint only where there is something already	Malovat jen tam, kde už něco je
+	Show it only where the layer below has something	Zobrazit jen tam, kde vrstva pod ní něco má
+	Colour of the paper	Barva papíru
+	Paper	Papír
+	Transparent	Průhledné
+	Show Layer	Zobrazit vrstvu
+	Hide Layer	Skrýt vrstvu
 	PNG picture	Obrázek PNG
 	SVG drawing	Kresba SVG
 	There is nothing to export on this page.	Na této stránce není co exportovat.
-	Exported {name}.	{name} exportováno.
 	Exporting…	Exportuje se…
 	the graphics card could not draw it	grafická karta to nedokázala vykreslit
 	It could not be exported: {error}.	Nepodařilo se exportovat: {error}.
@@ -479,7 +556,6 @@ kind	Group	Skupina
 	With fingers too, not only the pen	I prsty, nejen perem
 	Buttons	Tlačítka
 	Larger, easier to touch	Větší, snáze se na ně klepe
-	Pen	Pero
 	Pressing harder	Silnější přítlak
 	Draws thicker lines	Kreslí silnější čáry
 	Button on the pen	Tlačítko na peru
@@ -513,3 +589,12 @@ kind	Group	Skupina
 	Larger Text	Větší
 	Smaller Text	Menší
 	Align	Zarovnat
+	A4 Landscape	A4 na šířku
+	A4 Portrait	A4 na výšku
+	4K Screen	Obrazovka 4K
+	Full HD Screen	Obrazovka Full HD
+	Merge Layers	Sloučit vrstvy
+	Blend Mode	Režim prolnutí
+	Lock Layer	Zamknout hladinu
+	Lock Transparency	Zamknout průhlednost
+	Clip Layer	Oříznout podle vrstvy pod ní

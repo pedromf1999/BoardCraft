@@ -58,6 +58,7 @@
 	Pentagon	Beşgen
 	Hexagon	Altıgen
 	Page	Sayfa
+	Sketch Page	Eskiz sayfası
 	Crop	Kırp
 	Grey	Gri
 	Caption	Açıklama
@@ -105,6 +106,35 @@
 	Same Height	Aynı Yükseklik
 	Same Width	Aynı Genişlik
 	Same Size	Aynı Boyut
+	Copy the Sketch	Eskizi kopyala
+	Copy This Layer	Bu katmanı kopyala
+	Pencil	Kalem
+	Pen	Kalem
+	Marker	Keçeli kalem
+	Brush	Fırça
+	Airbrush	Hava fırçası
+	Smudge	Bulaştır
+	Eraser	Silgi
+	Fill	Doldur
+	Pick a Colour	Renk al
+	Straight Line	Düz çizgi
+	Rectangle	Dikdörtgen
+	Ellipse	Elips
+	Select a Rectangle	Dikdörtgen seç
+	Lasso	Kement
+	Invert the Selection	Seçimi tersine çevir
+	Move and Resize	Taşı ve boyutlandır
+	Smaller Brush	Daha küçük fırça
+	Larger Brush	Daha büyük fırça
+	Paint Both Sides	İki tarafa birden boya
+	New Layer	Yeni Katman
+	Duplicate Layer	Katmanı Çoğalt
+	Merge with the Layer Below	Alttaki katmanla birleştir
+	Delete Layer	Katmanı Sil
+	Turn the Paper Left	Kâğıdı sola döndür
+	Turn the Paper Right	Kâğıdı sağa döndür
+	See It Mirrored	Aynadaki gibi gör
+	Paper Upright	Kâğıdı düzelt
 	Connect to AI…	Yapay Zekâya Bağlan…
 	Look for a New Version	Yeni sürüm ara
 	Shortcuts	Kısayollar
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	{app} ayarları değiştirilemedi ve olduğu gibi kaldı. "Ayarları Kopyala" düğmesini kullanın.
 	Then ask, for example	Sonra örneğin şunu sorun
 	Page {count}	Sayfa {count}
+	Sketch {count}	Eskiz {count}
+	Page for notes and pictures	Notlar ve resimler için sayfa
 	Unlock Group	Grubun Kilidini Aç
 	Open Recent	Son Kullanılanı Aç
 	Rename	Yeniden adlandır
@@ -305,6 +337,7 @@
 	Snap to others	Diğerlerine yapış
 	Out of a group	Gruptan çıkar
 	Open a link	Bağlantı aç
+	Space	Boşluk
 	About	Hakkında
 	Version {number}	Sürüm {number}
 	An infinite board for pictures and notes.	Resimler ve notlar için sonsuz bir pano.
@@ -420,10 +453,54 @@ kind	Group	Grup
 	{keys} was for "{name}", which has no keys now.	{keys} "{name}" komutunundu, şimdi onun tuşu yok.
 	To fit the window	Pencereye göre
 	Same as the computer	Bilgisayarla aynı
+	This layer is hidden.	Bu katman gizli.
+	This layer is locked.	Bu katman kilitli.
+	There is nothing here on this layer.	Bu katmanda burada bir şey yok.
+	The selected part is copied. Paste it wherever you like.	Seçilen bölüm kopyalandı. İstediğiniz yere yapıştırın.
+	The sketch is copied. Paste it wherever you like.	Eskiz kopyalandı. İstediğiniz yere yapıştırın.
+	The layer is copied.	Katman kopyalandı.
+	Only pictures can be pasted on a sketch.	Eskize yalnızca resim yapıştırılabilir.
+	Exported {name}.	{name} dışa aktarıldı.
+	Copy the Selection	Seçimi kopyala
+	As a picture, to paste in any program or AI app	Resim olarak, herhangi bir programa veya yapay zekâ uygulamasına yapıştırmak için
+	Size	Boyut
+	Similar colours	Benzer renkler
+	Hardness	Sertlik
+	Steady hand	Sabit el
+	Pressing the pen harder makes the line wider	Kaleme daha sert basmak çizgiyi kalınlaştırır
+	Pressing the pen harder makes the colour stronger	Kaleme daha sert basmak rengi güçlendirir
+	Click the colour you want.	İstediğiniz renge tıklayın.
+	Drag to move. The corners resize it, and just outside them it turns.	Taşımak için sürükleyin. Köşeler boyutlandırır, hemen dışlarında döndürülür.
+	Drag around what you want. Shift adds to it, Alt takes away.	İstediğiniz şeyin çevresinde sürükleyin. Shift ekler, Alt çıkarır.
+	Layer {count}	Katman {count}
+	Normal	Normal
+	Darken	Koyulaştır
+	Multiply	Çoğalt
+	Colour Burn	Renk yakma
+	Linear Burn	Doğrusal Yanma
+	Lighten	Açıklaştır
+	Screen	Ekran
+	Colour Dodge	Renk soldurma
+	Add Light	Işık ekle
+	Overlay	Kaplama
+	Soft Light	Yumuşak Işık
+	Hard Light	Sert Işık
+	Difference	Fark
+	Hue	Renk Tonu
+	Saturation	Doygunluk
+	Brightness	Parlaklık
+	How the layer mixes with those below	Katmanın alttakilerle nasıl karıştığı
+	Lock the layer, so that nothing on it changes	Üzerinde hiçbir şey değişmesin diye katmanı kilitle
+	Paint only where there is something already	Yalnızca zaten bir şey olan yere boya
+	Show it only where the layer below has something	Yalnızca alttaki katmanda bir şey olan yerde göster
+	Colour of the paper	Kâğıdın rengi
+	Paper	Kağıt
+	Transparent	Şeffaf
+	Show Layer	Katmanı göster
+	Hide Layer	Katmanı gizle
 	PNG picture	PNG resmi
 	SVG drawing	SVG çizimi
 	There is nothing to export on this page.	Bu sayfada dışa aktarılacak bir şey yok.
-	Exported {name}.	{name} dışa aktarıldı.
 	Exporting…	Dışa aktarılıyor…
 	the graphics card could not draw it	ekran kartı bunu çizemedi
 	It could not be exported: {error}.	Dışa aktarılamadı: {error}.
@@ -479,7 +556,6 @@ kind	Group	Grup
 	With fingers too, not only the pen	Yalnız kalemle değil, parmakla da
 	Buttons	Düğmeler
 	Larger, easier to touch	Daha büyük, dokunması daha kolay
-	Pen	Kalem
 	Pressing harder	Daha sert bastırma
 	Draws thicker lines	Daha kalın çizgiler çizer
 	Button on the pen	Kalemdeki düğme
@@ -513,3 +589,12 @@ kind	Group	Grup
 	Larger Text	Daha Büyük
 	Smaller Text	Daha Küçük
 	Align	Hizala
+	A4 Landscape	A4 yatay
+	A4 Portrait	A4 dikey
+	4K Screen	4K ekran
+	Full HD Screen	Full HD ekran
+	Merge Layers	Katmanları Birleştir
+	Blend Mode	Karışım Modu
+	Lock Layer	Katmanı Kilitle
+	Lock Transparency	Saydamlığı kilitle
+	Clip Layer	Alttaki katmana göre kırp

@@ -237,7 +237,8 @@ impl Play {
                 self.steps.push_back(Step::Puck(push));
             }
             // A touch, from place to place: `finger 9,9 50,9`. A pen says how
-            // hard it presses first: `pen 0.8 9,9 50,9`.
+            // hard it presses first: `pen 0.8 9,9 50,9`, or `0.1..0.9` for more
+            // and more.
             "finger" => self.touch(board_pen::Tip::Finger, 0.5, &places?),
             "pen" | "penbutton" | "eraser" => {
                 let (force, rest) = rest.split_once(' ').unwrap_or((rest, ""));
@@ -247,7 +248,8 @@ impl Play {
                     "penbutton" => board_pen::Tip::PenWithButton,
                     _ => board_pen::Tip::Eraser,
                 };
-                self.touch(tip, force.parse().ok()?, &places?);
+                let (from, to) = force.split_once("..").unwrap_or((force, force));
+                self.press(tip, [from.parse().ok()?, to.parse().ok()?], &places?);
             }
             // A finger that stays down for a second.
             "hold" => {
@@ -273,6 +275,19 @@ impl Play {
                 self.finger(1, TouchPhase::End, c, 0.5);
                 self.finger(2, TouchPhase::End, d, 0.5);
             }
+            // Down and up apart, to do something in between: `holdkey Space`.
+            "holdkey" | "letkey" => {
+                let keys = commands::read_keys(rest)?;
+                let event = Event::Key {
+                    key: keys.logical_key,
+                    physical_key: None,
+                    pressed: word == "holdkey",
+                    repeat: false,
+                    modifiers: keys.modifiers,
+                };
+                self.steps
+                    .push_back(Step::Events(vec![event], keys.modifiers));
+            }
             "wait" => self.steps.push_back(Step::Wait(rest.parse().ok()?)),
             "print" => self.steps.push_back(Step::Print),
             "export" => self.steps.push_back(Step::Export(rest.into())),
@@ -285,18 +300,24 @@ impl Play {
     }
 
     fn touch(&mut self, tip: board_pen::Tip, force: f32, places: &[Pos2]) {
+        self.press(tip, [force; 2], places);
+    }
+
+    fn press(&mut self, tip: board_pen::Tip, [soft, hard]: [f32; 2], places: &[Pos2]) {
         let (Some(first), Some(last)) = (places.first(), places.last()) else {
             return;
         };
         self.steps.push_back(Step::Tip(tip));
-        self.finger(1, TouchPhase::Start, *first, force);
-        for pair in places.windows(2) {
+        self.finger(1, TouchPhase::Start, *first, soft);
+        let count = (places.len() - 1) as f32 * 8.0;
+        for (pair, places) in places.windows(2).enumerate() {
             for step in 1..=8 {
-                let at = pair[0].lerp(pair[1], step as f32 / 8.0);
+                let at = places[0].lerp(places[1], step as f32 / 8.0);
+                let force = soft + (hard - soft) * (pair * 8 + step) as f32 / count;
                 self.finger(1, TouchPhase::Move, at, force);
             }
         }
-        self.finger(1, TouchPhase::End, *last, force);
+        self.finger(1, TouchPhase::End, *last, 0.0);
     }
 
     /// The events the window library makes of a touch: the first finger is
@@ -493,6 +514,32 @@ impl App {
     fn print_state(&self) {
         let editor = &self.doc.editor;
         println!("chosen {:?}", editor.selection());
+        if let Some(session) = self.doc.sketch() {
+            let sketch = &session.sketch;
+            println!("tool {:?}, steps {:?}", self.hand.tool, sketch.next_steps());
+            for (at, layer) in sketch.layers().iter().enumerate() {
+                println!(
+                    "{}{at} {:?} {:?} {:.2} on {:?}{}{}{}{}{}",
+                    if at == sketch.active() { "*" } else { " " },
+                    layer.name,
+                    layer.blend,
+                    layer.opacity,
+                    layer.pixels.bounds(),
+                    if layer.placed.is_some() {
+                        " placed"
+                    } else {
+                        ""
+                    },
+                    if layer.is_hidden { " hidden" } else { "" },
+                    if layer.is_locked { " locked" } else { "" },
+                    if layer.keeps_alpha { " alpha" } else { "" },
+                    if layer.clips { " clips" } else { "" },
+                );
+            }
+            let choice = sketch.choice().and_then(board_sketch::Choice::bounds);
+            println!("chosen part {choice:?}");
+            println!("side {}", self.settings.side_width);
+        }
         if let Some(sight) = &self.sight {
             let camera = sight.camera;
             println!(

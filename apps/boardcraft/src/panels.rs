@@ -156,7 +156,7 @@ impl App {
     }
 
     /// Remembers how large a part of the side was made.
-    fn keep_side(&mut self, part: fn(&mut crate::settings::Settings) -> &mut f32, size: f32) {
+    pub fn keep_side(&mut self, part: fn(&mut crate::settings::Settings) -> &mut f32, size: f32) {
         let kept = part(&mut self.settings);
         if (*kept - size).abs() >= 1.0 {
             *kept = size;
@@ -517,7 +517,12 @@ impl App {
             || self.panels.settings
             || self.panels.about
             || self.assistant.is_open;
-        if !is_first || self.writing.is_some() || has_window || self.tool.is_busy() {
+        if self.doc.is_sketch()
+            || !is_first
+            || self.writing.is_some()
+            || has_window
+            || self.tool.is_busy()
+        {
             return;
         }
         let mut open = None;
@@ -569,6 +574,7 @@ impl App {
         if !self.panels.hints {
             return;
         }
+        let on_sketch = self.doc.is_sketch();
         let commands = [
             Command::Open,
             Command::Save,
@@ -614,15 +620,42 @@ impl App {
             (tl("Out of a group"), format!("Alt+{drag}")),
             (tl("Open a link"), format!("{CTRL_NAME}+{click}")),
         ];
+        let on_paper = [
+            (tl("Zoom"), wheel.to_owned()),
+            (tl("Move around"), format!("{}+{drag}", tl("Space"))),
+            (tl("Pick a Colour"), format!("Alt+{click}")),
+            (tl("Straight Line"), format!("Shift+{drag}")),
+        ];
+        let sketches = crate::commands::COMMANDS.iter().map(|entry| entry.command);
+        let commands: Vec<Command> = if on_sketch {
+            let own = sketches.filter(|other| entry(*other).menu == crate::commands::Menu::Sketch);
+            let first = [
+                Command::Undo,
+                Command::Redo,
+                Command::Paste,
+                Command::SeeAll,
+            ];
+            first.into_iter().chain(own).collect()
+        } else {
+            commands.to_vec()
+        };
+        let mouse: &[(&str, String)] = if on_sketch { &on_paper } else { &mouse };
         let mut lines: Vec<(String, String)> = commands
             .into_iter()
             .map(|command| {
                 let name = tl(entry(command).name).trim_end_matches('…').to_owned();
-                (name, self.shortcuts.text(command))
+                (
+                    name,
+                    self.shortcuts.text_on_page(command, self.doc.is_sketch()),
+                )
             })
             .filter(|(_, keys)| !keys.is_empty())
             .collect();
-        lines.extend(mouse.map(|(name, keys)| (name.to_owned(), keys)));
+        lines.extend(
+            mouse
+                .iter()
+                .map(|(name, keys)| ((*name).to_owned(), keys.clone())),
+        );
         let mut is_open = true;
         egui::Window::new(tl("Shortcuts"))
             .open(&mut is_open)
@@ -673,7 +706,7 @@ impl App {
     }
 }
 
-fn panel_head(ui: &mut Ui, name: &str, is_open: &mut bool) {
+pub fn panel_head(ui: &mut Ui, name: &str, is_open: &mut bool) {
     ui.add_space(4.0);
     ui.horizontal(|ui| {
         ui.label(RichText::new(name).strong());

@@ -58,6 +58,7 @@
 	Pentagon	오각형
 	Hexagon	육각형
 	Page	페이지
+	Sketch Page	스케치 페이지
 	Crop	자르기
 	Grey	회색
 	Caption	설명
@@ -105,6 +106,35 @@
 	Same Height	같은 높이
 	Same Width	같은 너비
 	Same Size	같은 크기
+	Copy the Sketch	스케치 복사
+	Copy This Layer	이 레이어 복사
+	Pencil	연필
+	Pen	펜
+	Marker	마커
+	Brush	브러시
+	Airbrush	에어브러시
+	Smudge	손가락
+	Eraser	지우개
+	Fill	칠
+	Pick a Colour	색 가져오기
+	Straight Line	직선
+	Rectangle	직사각형
+	Ellipse	타원
+	Select a Rectangle	사각형 선택
+	Lasso	올가미
+	Invert the Selection	선택 반전
+	Move and Resize	이동 및 크기 조절
+	Smaller Brush	작은 브러시
+	Larger Brush	큰 브러시
+	Paint Both Sides	양쪽에 칠하기
+	New Layer	새 레이어
+	Duplicate Layer	레이어 복제
+	Merge with the Layer Below	아래 레이어와 병합
+	Delete Layer	레이어 삭제
+	Turn the Paper Left	종이를 왼쪽으로 돌리기
+	Turn the Paper Right	종이를 오른쪽으로 돌리기
+	See It Mirrored	좌우 반전해서 보기
+	Paper Upright	종이 바로 놓기
 	Connect to AI…	AI에 연결…
 	Look for a New Version	새 버전 찾기
 	Shortcuts	단축키
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	{app}의 설정을 변경할 수 없었으며 이전 그대로입니다. "설정 복사"를 사용하세요.
 	Then ask, for example	그런 다음 예를 들어 이렇게 물어보세요
 	Page {count}	페이지 {count}
+	Sketch {count}	스케치 {count}
+	Page for notes and pictures	메모와 그림용 페이지
 	Unlock Group	그룹 잠금 해제
 	Open Recent	최근 항목 열기
 	Rename	이름 바꾸기
@@ -305,6 +337,7 @@
 	Snap to others	다른 요소에 맞추기
 	Out of a group	그룹에서 빼기
 	Open a link	링크 열기
+	Space	스페이스
 	About	정보
 	Version {number}	버전 {number}
 	An infinite board for pictures and notes.	이미지와 메모를 위한 무한 보드.
@@ -420,10 +453,54 @@ kind	Group	그룹
 	{keys} was for "{name}", which has no keys now.	{keys}은(는) "{name}"의 키였으며, 이제 그 명령에는 키가 없습니다.
 	To fit the window	창에 맞춤
 	Same as the computer	컴퓨터와 같게
+	This layer is hidden.	이 레이어는 숨겨져 있습니다.
+	This layer is locked.	이 레이어는 잠겨 있습니다.
+	There is nothing here on this layer.	이 레이어의 여기에는 아무것도 없습니다.
+	The selected part is copied. Paste it wherever you like.	선택한 부분을 복사했습니다. 원하는 곳에 붙여넣으세요.
+	The sketch is copied. Paste it wherever you like.	스케치를 복사했습니다. 원하는 곳에 붙여넣으세요.
+	The layer is copied.	레이어를 복사했습니다.
+	Only pictures can be pasted on a sketch.	스케치에는 그림만 붙여넣을 수 있습니다.
+	Exported {name}.	{name} 내보냄.
+	Copy the Selection	선택 영역 복사
+	As a picture, to paste in any program or AI app	그림으로, 어떤 프로그램이나 AI 앱에도 붙여넣을 수 있습니다
+	Size	크기
+	Similar colours	비슷한 색
+	Hardness	경도
+	Steady hand	손떨림 보정
+	Pressing the pen harder makes the line wider	펜을 세게 누르면 선이 굵어집니다
+	Pressing the pen harder makes the colour stronger	펜을 세게 누르면 색이 진해집니다
+	Click the colour you want.	원하는 색을 클릭하세요.
+	Drag to move. The corners resize it, and just outside them it turns.	끌어서 옮깁니다. 모서리로 크기를 바꾸고, 바로 바깥에서 돌립니다.
+	Drag around what you want. Shift adds to it, Alt takes away.	원하는 것 둘레로 끄세요. Shift는 더하고 Alt는 뺍니다.
+	Layer {count}	레이어 {count}
+	Normal	표준
+	Darken	어둡게 하기
+	Multiply	곱하기
+	Colour Burn	색상 번
+	Linear Burn	선형 번
+	Lighten	밝게 하기
+	Screen	스크린
+	Colour Dodge	색상 닷지
+	Add Light	광원 추가
+	Overlay	오버레이
+	Soft Light	소프트 라이트
+	Hard Light	하드 라이트
+	Difference	차이
+	Hue	색조
+	Saturation	채도
+	Brightness	밝기
+	How the layer mixes with those below	아래 레이어와 섞이는 방식
+	Lock the layer, so that nothing on it changes	레이어를 잠가 아무것도 바뀌지 않게 하기
+	Paint only where there is something already	이미 무언가 있는 곳에만 칠하기
+	Show it only where the layer below has something	아래 레이어에 무언가 있는 곳에만 보이기
+	Colour of the paper	종이 색
+	Paper	용지
+	Transparent	투명
+	Show Layer	레이어 보이기
+	Hide Layer	레이어 숨기기
 	PNG picture	PNG 이미지
 	SVG drawing	SVG 그림
 	There is nothing to export on this page.	이 페이지에는 내보낼 것이 없습니다.
-	Exported {name}.	{name} 내보냄.
 	Exporting…	내보내는 중…
 	the graphics card could not draw it	그래픽 카드가 그리지 못했습니다
 	It could not be exported: {error}.	내보내지 못했습니다: {error}.
@@ -479,7 +556,6 @@ kind	Group	그룹
 	With fingers too, not only the pen	펜뿐 아니라 손가락으로도
 	Buttons	버튼
 	Larger, easier to touch	더 크고 누르기 쉽게
-	Pen	펜
 	Pressing harder	더 세게 누르기
 	Draws thicker lines	더 굵은 선을 그림
 	Button on the pen	펜의 버튼
@@ -513,3 +589,12 @@ kind	Group	그룹
 	Larger Text	크게
 	Smaller Text	작게
 	Align	맞춤
+	A4 Landscape	A4 가로
+	A4 Portrait	A4 세로
+	4K Screen	4K 화면
+	Full HD Screen	Full HD 화면
+	Merge Layers	레이어 병합
+	Blend Mode	혼합 모드
+	Lock Layer	도면층 잠금
+	Lock Transparency	투명도 잠그기
+	Clip Layer	아래 레이어로 자르기

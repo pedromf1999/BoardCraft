@@ -19,6 +19,7 @@ board-music.workspace = true
 board-pen.workspace = true
 board-puck.workspace = true
 board-render.workspace = true
+board-sketch.workspace = true
 craft-i18n.workspace = true
 eframe.workspace = true
 image.workspace = true

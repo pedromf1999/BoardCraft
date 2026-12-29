@@ -241,7 +241,7 @@ impl App {
 
     /// The wheel zooms, or moves the board with Shift; the middle button
     /// moves it, or zooms with Ctrl.
-    fn look_around(&mut self, ui: &egui::Ui, response: &Response) {
+    pub fn look_around(&mut self, ui: &egui::Ui, response: &Response) {
         self.follow_puck(ui);
         let middle = response.rect.center();
         let from_middle = |p: Pos2| Point::new((p.x - middle.x).into(), (p.y - middle.y).into());
@@ -1508,7 +1508,7 @@ impl App {
         Some((sight.board(self.beside_pins(at, sight.area)), sight))
     }
 
-    fn is_over_canvas(&self, ctx: &egui::Context, at: Pos2) -> bool {
+    pub fn is_over_canvas(&self, ctx: &egui::Context, at: Pos2) -> bool {
         ctx.layer_id_at(at)
             .is_none_or(|layer| layer.order == egui::Order::Background)
     }

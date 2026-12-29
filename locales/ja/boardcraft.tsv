@@ -58,6 +58,7 @@
 	Pentagon	五角形
 	Hexagon	六角形
 	Page	ページ
+	Sketch Page	スケッチページ
 	Crop	切り抜き
 	Grey	グレー
 	Caption	説明文
@@ -105,6 +106,35 @@
 	Same Height	高さを揃える
 	Same Width	幅を揃える
 	Same Size	サイズを揃える
+	Copy the Sketch	スケッチをコピー
+	Copy This Layer	このレイヤーをコピー
+	Pencil	鉛筆
+	Pen	ペン
+	Marker	マーカー
+	Brush	ブラシ
+	Airbrush	エアブラシ
+	Smudge	指先
+	Eraser	消しゴム
+	Fill	塗り
+	Pick a Colour	色を拾う
+	Straight Line	直線
+	Rectangle	長方形
+	Ellipse	楕円形
+	Select a Rectangle	長方形を選択
+	Lasso	投げ縄
+	Invert the Selection	選択を反転
+	Move and Resize	移動とサイズ変更
+	Smaller Brush	ブラシを小さく
+	Larger Brush	ブラシを大きく
+	Paint Both Sides	左右対称に描く
+	New Layer	新規レイヤー
+	Duplicate Layer	レイヤーを複製
+	Merge with the Layer Below	下のレイヤーと結合
+	Delete Layer	レイヤーを削除
+	Turn the Paper Left	用紙を左に回す
+	Turn the Paper Right	用紙を右に回す
+	See It Mirrored	左右反転で見る
+	Paper Upright	用紙をまっすぐに
 	Connect to AI…	AI に接続…
 	Look for a New Version	新しいバージョンを探す
 	Shortcuts	ショートカット
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	{app} の設定を変更できませんでした。設定は元のままです。「設定をコピー」を使ってください。
 	Then ask, for example	次に、たとえばこう質問します
 	Page {count}	ページ {count}
+	Sketch {count}	スケッチ {count}
+	Page for notes and pictures	メモと画像のページ
 	Unlock Group	グループのロックを解除
 	Open Recent	最近使ったファイルを開く
 	Rename	名前を変更
@@ -305,6 +337,7 @@
 	Snap to others	ほかの要素に合わせる
 	Out of a group	グループから出す
 	Open a link	リンクを開く
+	Space	スペース
 	About	概要
 	Version {number}	バージョン {number}
 	An infinite board for pictures and notes.	画像とメモのための無限のボード。
@@ -420,10 +453,54 @@ kind	Group	グループ
 	{keys} was for "{name}", which has no keys now.	{keys} は "{name}" のものでした。そちらのキーはなくなりました。
 	To fit the window	ウィンドウに合わせる
 	Same as the computer	コンピューターと同じ
+	This layer is hidden.	このレイヤーは非表示です。
+	This layer is locked.	このレイヤーはロックされています。
+	There is nothing here on this layer.	このレイヤーのここには何もありません。
+	The selected part is copied. Paste it wherever you like.	選択した部分をコピーしました。好きな場所に貼り付けられます。
+	The sketch is copied. Paste it wherever you like.	スケッチをコピーしました。好きな場所に貼り付けられます。
+	The layer is copied.	レイヤーをコピーしました。
+	Only pictures can be pasted on a sketch.	スケッチに貼り付けられるのは画像だけです。
+	Exported {name}.	{name} を書き出しました。
+	Copy the Selection	選択範囲をコピー
+	As a picture, to paste in any program or AI app	画像として、どのプログラムや AI アプリにも貼り付けられます
+	Size	サイズ
+	Similar colours	似た色
+	Hardness	硬さ
+	Steady hand	手ぶれ補正
+	Pressing the pen harder makes the line wider	ペンを強く押すと線が太くなる
+	Pressing the pen harder makes the colour stronger	ペンを強く押すと色が濃くなる
+	Click the colour you want.	使いたい色をクリックしてください。
+	Drag to move. The corners resize it, and just outside them it turns.	ドラッグで移動します。角でサイズを変え、角のすぐ外で回します。
+	Drag around what you want. Shift adds to it, Alt takes away.	囲むようにドラッグします。Shift で追加、Alt で除外します。
+	Layer {count}	レイヤー {count}
+	Normal	通常
+	Darken	比較 (暗)
+	Multiply	乗算
+	Colour Burn	焼き込みカラー
+	Linear Burn	焼き込み (リニア)
+	Lighten	比較 (明)
+	Screen	スクリーン
+	Colour Dodge	覆い焼きカラー
+	Add Light	ライトを追加
+	Overlay	オーバーレイ
+	Soft Light	ソフトライト
+	Hard Light	ハードライト
+	Difference	差の絶対値
+	Hue	色相
+	Saturation	彩度
+	Brightness	明るさ
+	How the layer mixes with those below	下のレイヤーとの混ざり方
+	Lock the layer, so that nothing on it changes	レイヤーをロックして何も変わらないようにする
+	Paint only where there is something already	すでに何かある所だけに描く
+	Show it only where the layer below has something	下のレイヤーに何かある所だけに表示する
+	Colour of the paper	用紙の色
+	Paper	用紙
+	Transparent	透明
+	Show Layer	レイヤーを表示
+	Hide Layer	レイヤーを隠す
 	PNG picture	PNG 画像
 	SVG drawing	SVG 描画
 	There is nothing to export on this page.	このページには書き出すものがありません。
-	Exported {name}.	{name} を書き出しました。
 	Exporting…	書き出しています…
 	the graphics card could not draw it	グラフィックカードが描画できませんでした
 	It could not be exported: {error}.	書き出せませんでした: {error}。
@@ -479,7 +556,6 @@ kind	Group	グループ
 	With fingers too, not only the pen	ペンだけでなく指でも
 	Buttons	ボタン
 	Larger, easier to touch	大きくて触りやすい
-	Pen	ペン
 	Pressing harder	強く押す
 	Draws thicker lines	太い線を描く
 	Button on the pen	ペンのボタン
@@ -513,3 +589,12 @@ kind	Group	グループ
 	Larger Text	大きく
 	Smaller Text	小さく
 	Align	整列
+	A4 Landscape	A4 横
+	A4 Portrait	A4 縦
+	4K Screen	4K 画面
+	Full HD Screen	Full HD 画面
+	Merge Layers	レイヤーを統合
+	Blend Mode	描画モード
+	Lock Layer	レイヤーをロック
+	Lock Transparency	透明部分をロック
+	Clip Layer	下のレイヤーで切り抜く

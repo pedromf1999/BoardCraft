@@ -131,6 +131,20 @@ impl Board {
     }
 }
 
+/// The longest side of the paper of a sketch, in pixels.
+pub const LARGEST_PAPER: u32 = 8192;
+
+/// What a sketch is painted on.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Paper {
+    /// In pixels.
+    pub width: u32,
+    pub height: u32,
+    pub color: [u8; 3],
+    /// It is not seen, and pictures of the sketch are see-through.
+    pub is_clear: bool,
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct Page {
     pub id: i64,
@@ -154,6 +168,46 @@ impl Page {
             pins: PinsPlace::default(),
             extra: Map::new(),
         }
+    }
+
+    /// The paper, when this is a page to paint on. Its pictures are the
+    /// layers then, and there are no other elements.
+    pub fn sketch(&self) -> Option<Paper> {
+        let sketch = self.extra.get("sketch")?;
+        let side = |at: usize| {
+            let side = sketch["size"][at].as_u64()?;
+            u32::try_from(side)
+                .ok()
+                .filter(|side| (1..=LARGEST_PAPER).contains(side))
+        };
+        let part = |at: usize| {
+            let part = sketch["paper"][at]
+                .as_u64()
+                .and_then(|part| part.try_into().ok());
+            part.unwrap_or(255)
+        };
+        Some(Paper {
+            width: side(0)?,
+            height: side(1)?,
+            color: [part(0), part(1), part(2)],
+            is_clear: sketch["clear"].as_bool() == Some(true),
+        })
+    }
+
+    pub fn set_sketch(&mut self, paper: Paper) {
+        let mut sketch = match self.extra.get("sketch") {
+            Some(Value::Object(sketch)) => sketch.clone(),
+            _ => Map::new(),
+        };
+        sketch.insert("size".to_owned(), json!([paper.width, paper.height]));
+        sketch.insert("paper".to_owned(), json!(paper.color));
+        if paper.is_clear {
+            sketch.insert("clear".to_owned(), json!(true));
+        } else {
+            sketch.shift_remove("clear");
+        }
+        self.extra
+            .insert("sketch".to_owned(), Value::Object(sketch));
     }
 }
 

@@ -220,9 +220,20 @@ impl App {
     /// Saving then writes them, and gives the free space back.
     fn compact(&mut self) {
         let small: Vec<(i64, Vec<u8>)> = {
-            let items = self.doc.editor.board().items.values();
+            let board = self.doc.editor.board();
+            let sketches: Vec<i64> = board
+                .pages
+                .iter()
+                .filter(|page| page.sketch().is_some())
+                .map(|page| page.id)
+                .collect();
+            let items = board.items.values();
             let mut found = Vec::new();
             for item in items {
+                // Layers of sketches are kept as they are.
+                if sketches.contains(&item.page) {
+                    continue;
+                }
                 if let Some(bytes) = &item.picture
                     && let Some(smaller) = board_core::picture::as_jpeg(bytes)
                 {
@@ -245,7 +256,7 @@ impl App {
             }
         });
         let megabytes = saved as f64 / 1e6;
-        if !self.doc.editor.has_unsaved_changes()
+        if !self.doc.has_unsaved_changes()
             && let Some(path) = &self.doc.path
             && !self.is_saved_elsewhere(path)
         {

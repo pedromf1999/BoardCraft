@@ -58,6 +58,7 @@
 	Pentagon	五边形
 	Hexagon	六边形
 	Page	页面
+	Sketch Page	草图页
 	Crop	裁剪
 	Grey	灰度
 	Caption	说明文字
@@ -105,6 +106,35 @@
 	Same Height	高度相同
 	Same Width	宽度相同
 	Same Size	大小相同
+	Copy the Sketch	复制草图
+	Copy This Layer	复制此图层
+	Pencil	铅笔
+	Pen	笔
+	Marker	马克笔
+	Brush	画笔
+	Airbrush	喷枪
+	Smudge	涂抹
+	Eraser	橡皮擦
+	Fill	填充
+	Pick a Colour	拾取颜色
+	Straight Line	直线
+	Rectangle	矩形
+	Ellipse	椭圆
+	Select a Rectangle	选择矩形
+	Lasso	套索
+	Invert the Selection	反转选区
+	Move and Resize	移动和调整大小
+	Smaller Brush	更小的画笔
+	Larger Brush	更大的画笔
+	Paint Both Sides	两侧对称绘画
+	New Layer	新建图层
+	Duplicate Layer	复制图层
+	Merge with the Layer Below	与下方图层合并
+	Delete Layer	删除图层
+	Turn the Paper Left	向左旋转纸张
+	Turn the Paper Right	向右旋转纸张
+	See It Mirrored	镜像查看
+	Paper Upright	纸张摆正
 	Connect to AI…	连接 AI…
 	Look for a New Version	查找新版本
 	Shortcuts	快捷键
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	无法更改 {app} 的设置，设置保持原样。请使用“复制设置”。
 	Then ask, for example	然后提问，例如
 	Page {count}	第 {count} 页
+	Sketch {count}	草图 {count}
+	Page for notes and pictures	笔记和图片页
 	Unlock Group	解锁组
 	Open Recent	打开最近的文件
 	Rename	重命名
@@ -305,6 +337,7 @@
 	Snap to others	对齐其他元素
 	Out of a group	移出组
 	Open a link	打开链接
+	Space	空格
 	About	关于
 	Version {number}	版本 {number}
 	An infinite board for pictures and notes.	用于图片和便笺的无限画板。
@@ -420,10 +453,54 @@ kind	Group	组
 	{keys} was for "{name}", which has no keys now.	{keys} 原属于 "{name}"，它现在没有按键。
 	To fit the window	适应窗口
 	Same as the computer	与电脑相同
+	This layer is hidden.	此图层已隐藏。
+	This layer is locked.	此图层已锁定。
+	There is nothing here on this layer.	此图层的这里没有内容。
+	The selected part is copied. Paste it wherever you like.	所选部分已复制。可粘贴到任何地方。
+	The sketch is copied. Paste it wherever you like.	草图已复制。可粘贴到任何地方。
+	The layer is copied.	图层已复制。
+	Only pictures can be pasted on a sketch.	草图上只能粘贴图片。
+	Exported {name}.	{name} 已导出。
+	Copy the Selection	复制选区
+	As a picture, to paste in any program or AI app	作为图片，可粘贴到任何程序或 AI 应用
+	Size	尺寸
+	Similar colours	相近颜色
+	Hardness	硬度
+	Steady hand	稳定手抖
+	Pressing the pen harder makes the line wider	用力按笔使线条更粗
+	Pressing the pen harder makes the colour stronger	用力按笔使颜色更浓
+	Click the colour you want.	点击想要的颜色。
+	Drag to move. The corners resize it, and just outside them it turns.	拖动可移动。拖动角可调整大小，紧靠角外侧可旋转。
+	Drag around what you want. Shift adds to it, Alt takes away.	围绕想要的内容拖动。Shift 添加，Alt 去除。
+	Layer {count}	图层 {count}
+	Normal	正常
+	Darken	变暗
+	Multiply	正片叠底
+	Colour Burn	颜色加深
+	Linear Burn	线性加深
+	Lighten	变亮
+	Screen	滤色
+	Colour Dodge	颜色减淡
+	Add Light	添加光源
+	Overlay	叠加
+	Soft Light	柔光
+	Hard Light	强光
+	Difference	差值
+	Hue	色相
+	Saturation	饱和度
+	Brightness	亮度
+	How the layer mixes with those below	图层与下方图层的混合方式
+	Lock the layer, so that nothing on it changes	锁定图层，使其内容不会改变
+	Paint only where there is something already	只在已有内容的地方绘画
+	Show it only where the layer below has something	只在下方图层有内容的地方显示
+	Colour of the paper	纸张颜色
+	Paper	纸张
+	Transparent	透明
+	Show Layer	显示图层
+	Hide Layer	隐藏图层
 	PNG picture	PNG 图片
 	SVG drawing	SVG 绘图
 	There is nothing to export on this page.	此页面没有可导出的内容。
-	Exported {name}.	{name} 已导出。
 	Exporting…	正在导出…
 	the graphics card could not draw it	显卡无法绘制
 	It could not be exported: {error}.	无法导出：{error}。
@@ -479,7 +556,6 @@ kind	Group	组
 	With fingers too, not only the pen	手指也可以，不只是笔
 	Buttons	按钮
 	Larger, easier to touch	更大，更容易点到
-	Pen	笔
 	Pressing harder	用力按压
 	Draws thicker lines	画出更粗的线条
 	Button on the pen	笔上的按钮
@@ -513,3 +589,12 @@ kind	Group	组
 	Larger Text	放大
 	Smaller Text	缩小
 	Align	对齐
+	A4 Landscape	A4 横向
+	A4 Portrait	A4 纵向
+	4K Screen	4K 屏幕
+	Full HD Screen	Full HD 屏幕
+	Merge Layers	合并图层
+	Blend Mode	混合模式
+	Lock Layer	锁定图层
+	Lock Transparency	锁定透明度
+	Clip Layer	按下方图层剪切

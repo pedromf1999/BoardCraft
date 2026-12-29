@@ -58,6 +58,7 @@
 	Pentagon	Pentágono
 	Hexagon	Hexágono
 	Page	Página
+	Sketch Page	Página de boceto
 	Crop	Recortar
 	Grey	Gris
 	Caption	Descripción
@@ -105,6 +106,35 @@
 	Same Height	Misma altura
 	Same Width	Misma anchura
 	Same Size	Mismo tamaño
+	Copy the Sketch	Copiar el boceto
+	Copy This Layer	Copiar esta capa
+	Pencil	Lápiz
+	Pen	Lápiz
+	Marker	Marcador
+	Brush	Pincel
+	Airbrush	Aerógrafo
+	Smudge	Dedo
+	Eraser	Borrador
+	Fill	Relleno
+	Pick a Colour	Tomar un color
+	Straight Line	Línea recta
+	Rectangle	Rectángulo
+	Ellipse	Elipse
+	Select a Rectangle	Seleccionar un rectángulo
+	Lasso	Lazo
+	Invert the Selection	Invertir la selección
+	Move and Resize	Mover y redimensionar
+	Smaller Brush	Pincel más pequeño
+	Larger Brush	Pincel más grande
+	Paint Both Sides	Pintar a ambos lados
+	New Layer	Nueva capa
+	Duplicate Layer	Duplicar capa
+	Merge with the Layer Below	Combinar con la capa de abajo
+	Delete Layer	Eliminar capa
+	Turn the Paper Left	Girar el papel a la izquierda
+	Turn the Paper Right	Girar el papel a la derecha
+	See It Mirrored	Ver en espejo
+	Paper Upright	Papel derecho
 	Connect to AI…	Conectar con una IA…
 	Look for a New Version	Buscar una versión nueva
 	Shortcuts	Atajos
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	No se pudieron cambiar los ajustes de {app} y siguen como estaban. Usa «Copiar ajustes».
 	Then ask, for example	Después pregunta, por ejemplo
 	Page {count}	Página {count}
+	Sketch {count}	Boceto {count}
+	Page for notes and pictures	Página para notas e imágenes
 	Unlock Group	Desbloquear grupo
 	Open Recent	Abrir reciente
 	Rename	Cambiar nombre
@@ -305,6 +337,7 @@
 	Snap to others	Ajustar a otros
 	Out of a group	Sacar de un grupo
 	Open a link	Abrir un enlace
+	Space	Espacio
 	About	Acerca de
 	Version {number}	Versión {number}
 	An infinite board for pictures and notes.	Un tablero infinito para imágenes y notas.
@@ -420,10 +453,54 @@ kind	Group	Grupo
 	{keys} was for "{name}", which has no keys now.	{keys} era de "{name}", que ahora no tiene teclas.
 	To fit the window	Según la ventana
 	Same as the computer	El del ordenador
+	This layer is hidden.	Esta capa está oculta.
+	This layer is locked.	Esta capa está bloqueada.
+	There is nothing here on this layer.	No hay nada aquí en esta capa.
+	The selected part is copied. Paste it wherever you like.	La parte seleccionada está copiada. Pégala donde quieras.
+	The sketch is copied. Paste it wherever you like.	El boceto está copiado. Pégalo donde quieras.
+	The layer is copied.	La capa está copiada.
+	Only pictures can be pasted on a sketch.	En un boceto solo se pueden pegar imágenes.
+	Exported {name}.	{name} exportado.
+	Copy the Selection	Copiar la selección
+	As a picture, to paste in any program or AI app	Como imagen, para pegar en cualquier programa o app de IA
+	Size	Tamaño
+	Similar colours	Colores parecidos
+	Hardness	Dureza
+	Steady hand	Pulso firme
+	Pressing the pen harder makes the line wider	Apretar más el lápiz hace la línea más gruesa
+	Pressing the pen harder makes the colour stronger	Apretar más el lápiz hace el color más intenso
+	Click the colour you want.	Haz clic en el color que quieras.
+	Drag to move. The corners resize it, and just outside them it turns.	Arrastra para mover. Las esquinas cambian el tamaño y, justo fuera de ellas, gira.
+	Drag around what you want. Shift adds to it, Alt takes away.	Arrastra alrededor de lo que quieras. Shift añade, Alt quita.
+	Layer {count}	Capa {count}
+	Normal	Normal
+	Darken	Oscurecer
+	Multiply	Multiplicar
+	Colour Burn	Subexposición de color
+	Linear Burn	Subexposición lineal
+	Lighten	Aclarar
+	Screen	Trama
+	Colour Dodge	Sobreexposición de color
+	Add Light	Añadir luz
+	Overlay	Superponer
+	Soft Light	Luz suave
+	Hard Light	Luz fuerte
+	Difference	Diferencia
+	Hue	Tono
+	Saturation	Saturación
+	Brightness	Brillo
+	How the layer mixes with those below	Cómo se mezcla la capa con las de abajo
+	Lock the layer, so that nothing on it changes	Bloquear la capa para que nada cambie en ella
+	Paint only where there is something already	Pintar solo donde ya hay algo
+	Show it only where the layer below has something	Mostrar solo donde la capa de abajo tiene algo
+	Colour of the paper	Color del papel
+	Paper	Papel
+	Transparent	Transparente
+	Show Layer	Mostrar capa
+	Hide Layer	Ocultar capa
 	PNG picture	Imagen PNG
 	SVG drawing	Dibujo SVG
 	There is nothing to export on this page.	No hay nada que exportar en esta página.
-	Exported {name}.	{name} exportado.
 	Exporting…	Exportando…
 	the graphics card could not draw it	la tarjeta gráfica no pudo dibujarlo
 	It could not be exported: {error}.	No se pudo exportar: {error}.
@@ -479,7 +556,6 @@ kind	Group	Grupo
 	With fingers too, not only the pen	También con los dedos, no solo con el lápiz
 	Buttons	Botones
 	Larger, easier to touch	Más grandes, más fáciles de tocar
-	Pen	Lápiz
 	Pressing harder	Presionar más fuerte
 	Draws thicker lines	Dibuja líneas más gruesas
 	Button on the pen	Botón del lápiz
@@ -513,3 +589,12 @@ kind	Group	Grupo
 	Larger Text	Más grande
 	Smaller Text	Más pequeño
 	Align	Alinear
+	A4 Landscape	A4 horizontal
+	A4 Portrait	A4 vertical
+	4K Screen	Pantalla 4K
+	Full HD Screen	Pantalla Full HD
+	Merge Layers	Combinar capas
+	Blend Mode	Modo de fusión
+	Lock Layer	Bloquear capa
+	Lock Transparency	Bloquear transparencia
+	Clip Layer	Recortar con la capa de abajo

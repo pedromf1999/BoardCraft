@@ -16,6 +16,8 @@ code of its own. It opens large boards quickly and stays smooth: a board of
 - **Notes:** formatted text, lists, tables, and task lists that reorder by
   dragging. Spelling in seven languages.
 - **Drawings and arrows** whose ends stay fastened to what they point at.
+- **Sketch pages:** paper with layers, blend modes, brushes that feel the
+  pressure of a pen, and one button that copies the sketch as a picture.
 - **Groups, pages, a colour legend, pins and stamps.**
 - **Links and emails** as cards that open the original.
 - **Mouse, pen, touch and 3D mouse.**

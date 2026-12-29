@@ -15,6 +15,7 @@ board-music = { path = "crates/board-music" }
 board-pen = { path = "crates/board-pen" }
 board-puck = { path = "crates/board-puck" }
 board-render = { path = "crates/board-render" }
+board-sketch = { path = "crates/board-sketch" }
 # The window. Same egui version as the ArtCraft apps (docs/ARTCRAFT.md §4).
 eframe = { version = "0.37", default-features = false, features = [
     "accesskit",
@@ -79,6 +80,10 @@ unsafe_code = "forbid"
 [profile.dev.package."*"]
 opt-level = 2
 debug = false
+
+# Painting goes over every pixel, and its tests with it.
+[profile.dev.package.board-sketch]
+opt-level = 2
 
 [profile.dev]
 opt-level = 1

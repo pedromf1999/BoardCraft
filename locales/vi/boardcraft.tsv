@@ -58,6 +58,7 @@
 	Pentagon	Hình ngũ giác
 	Hexagon	Hình lục giác
 	Page	Trang
+	Sketch Page	Trang phác thảo
 	Crop	Cắt xén
 	Grey	Màu xám
 	Caption	Chú thích
@@ -105,6 +106,35 @@
 	Same Height	Cùng chiều cao
 	Same Width	Cùng chiều rộng
 	Same Size	Cùng kích thước
+	Copy the Sketch	Sao chép bản phác thảo
+	Copy This Layer	Sao chép lớp này
+	Pencil	Bút chì
+	Pen	Bút
+	Marker	Bút dạ
+	Brush	Cọ
+	Airbrush	Súng phun màu
+	Smudge	Bôi nhòe
+	Eraser	Cục tẩy
+	Fill	Tô
+	Pick a Colour	Lấy màu
+	Straight Line	Đường thẳng
+	Rectangle	Hình chữ nhật
+	Ellipse	Hình elip
+	Select a Rectangle	Chọn hình chữ nhật
+	Lasso	Dây mềm
+	Invert the Selection	Đảo vùng chọn
+	Move and Resize	Di chuyển và đổi kích thước
+	Smaller Brush	Cọ nhỏ hơn
+	Larger Brush	Cọ lớn hơn
+	Paint Both Sides	Vẽ cả hai bên
+	New Layer	Lớp mới
+	Duplicate Layer	Nhân bản lớp
+	Merge with the Layer Below	Gộp với lớp bên dưới
+	Delete Layer	Xóa lớp
+	Turn the Paper Left	Xoay giấy sang trái
+	Turn the Paper Right	Xoay giấy sang phải
+	See It Mirrored	Xem đối xứng gương
+	Paper Upright	Giấy thẳng
 	Connect to AI…	Kết nối với AI…
 	Look for a New Version	Tìm phiên bản mới
 	Shortcuts	Phím tắt
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Không thể thay đổi cài đặt của {app}, chúng vẫn như cũ. Hãy dùng "Sao chép cài đặt".
 	Then ask, for example	Sau đó hãy hỏi, ví dụ
 	Page {count}	Trang {count}
+	Sketch {count}	Phác thảo {count}
+	Page for notes and pictures	Trang cho ghi chú và hình ảnh
 	Unlock Group	Mở khóa nhóm
 	Open Recent	Mở gần đây
 	Rename	Đổi tên
@@ -305,6 +337,7 @@
 	Snap to others	Bám vào phần tử khác
 	Out of a group	Đưa ra khỏi nhóm
 	Open a link	Mở liên kết
+	Space	Dấu cách
 	About	Giới thiệu
 	Version {number}	Phiên bản {number}
 	An infinite board for pictures and notes.	Một bảng vô tận cho ảnh và ghi chú.
@@ -420,10 +453,54 @@ kind	Group	Nhóm
 	{keys} was for "{name}", which has no keys now.	{keys} từng thuộc về "{name}", lệnh này giờ không có phím.
 	To fit the window	Theo cửa sổ
 	Same as the computer	Giống máy tính
+	This layer is hidden.	Lớp này đang ẩn.
+	This layer is locked.	Lớp này đang khóa.
+	There is nothing here on this layer.	Không có gì ở đây trên lớp này.
+	The selected part is copied. Paste it wherever you like.	Đã sao chép phần được chọn. Dán vào nơi bạn muốn.
+	The sketch is copied. Paste it wherever you like.	Đã sao chép bản phác thảo. Dán vào nơi bạn muốn.
+	The layer is copied.	Đã sao chép lớp.
+	Only pictures can be pasted on a sketch.	Chỉ có thể dán hình ảnh vào bản phác thảo.
+	Exported {name}.	Đã xuất {name}.
+	Copy the Selection	Sao chép vùng chọn
+	As a picture, to paste in any program or AI app	Dưới dạng hình ảnh, để dán vào bất kỳ chương trình hay ứng dụng AI nào
+	Size	Kích thước
+	Similar colours	Màu tương tự
+	Hardness	Độ cứng
+	Steady hand	Tay vững
+	Pressing the pen harder makes the line wider	Ấn bút mạnh hơn làm nét rộng hơn
+	Pressing the pen harder makes the colour stronger	Ấn bút mạnh hơn làm màu đậm hơn
+	Click the colour you want.	Bấm vào màu bạn muốn.
+	Drag to move. The corners resize it, and just outside them it turns.	Kéo để di chuyển. Các góc đổi kích thước, ngay bên ngoài chúng thì xoay.
+	Drag around what you want. Shift adds to it, Alt takes away.	Kéo quanh thứ bạn muốn. Shift thêm vào, Alt bớt ra.
+	Layer {count}	Lớp {count}
+	Normal	Thường
+	Darken	Làm tối
+	Multiply	Nhân
+	Colour Burn	Làm cháy màu
+	Linear Burn	Đốt tuyến tính
+	Lighten	Làm sáng
+	Screen	Màn hình
+	Colour Dodge	Làm sáng màu
+	Add Light	Thêm đèn
+	Overlay	Phủ lên
+	Soft Light	Ánh sáng mềm
+	Hard Light	Ánh sáng mạnh
+	Difference	Hiệu
+	Hue	Sắc độ
+	Saturation	Độ bão hòa
+	Brightness	Độ sáng
+	How the layer mixes with those below	Cách lớp hòa trộn với các lớp bên dưới
+	Lock the layer, so that nothing on it changes	Khóa lớp để không gì trên đó thay đổi
+	Paint only where there is something already	Chỉ vẽ ở nơi đã có gì đó
+	Show it only where the layer below has something	Chỉ hiện ở nơi lớp bên dưới có gì đó
+	Colour of the paper	Màu giấy
+	Paper	Giấy
+	Transparent	Trong suốt
+	Show Layer	Hiện lớp
+	Hide Layer	Ẩn lớp
 	PNG picture	Ảnh PNG
 	SVG drawing	Hình vẽ SVG
 	There is nothing to export on this page.	Trang này không có gì để xuất.
-	Exported {name}.	Đã xuất {name}.
 	Exporting…	Đang xuất…
 	the graphics card could not draw it	card đồ họa không vẽ được
 	It could not be exported: {error}.	Không xuất được: {error}.
@@ -479,7 +556,6 @@ kind	Group	Nhóm
 	With fingers too, not only the pen	Cả bằng ngón tay, không chỉ bằng bút
 	Buttons	Nút
 	Larger, easier to touch	Lớn hơn, dễ chạm hơn
-	Pen	Bút
 	Pressing harder	Ấn mạnh hơn
 	Draws thicker lines	Vẽ đường dày hơn
 	Button on the pen	Nút trên bút
@@ -513,3 +589,12 @@ kind	Group	Nhóm
 	Larger Text	Lớn hơn
 	Smaller Text	Nhỏ hơn
 	Align	Căn chỉnh
+	A4 Landscape	A4 ngang
+	A4 Portrait	A4 dọc
+	4K Screen	Màn hình 4K
+	Full HD Screen	Màn hình Full HD
+	Merge Layers	Hợp nhất lớp
+	Blend Mode	Chế độ hòa trộn
+	Lock Layer	Khóa layer
+	Lock Transparency	Khóa độ trong suốt
+	Clip Layer	Cắt theo lớp bên dưới

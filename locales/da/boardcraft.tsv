@@ -58,6 +58,7 @@
 	Pentagon	Femkant
 	Hexagon	Sekskant
 	Page	Side
+	Sketch Page	Skitseside
 	Crop	Beskær
 	Grey	Grå
 	Caption	Billedtekst
@@ -105,6 +106,35 @@
 	Same Height	Samme højde
 	Same Width	Samme bredde
 	Same Size	Samme størrelse
+	Copy the Sketch	Kopiér skitsen
+	Copy This Layer	Kopiér dette lag
+	Pencil	Blyant
+	Pen	Pen
+	Marker	Tusch
+	Brush	Pensel
+	Airbrush	Airbrush
+	Smudge	Udtvær
+	Eraser	Viskelæder
+	Fill	Udfyldning
+	Pick a Colour	Vælg en farve fra papiret
+	Straight Line	Lige linje
+	Rectangle	Rektangel
+	Ellipse	Ellipse
+	Select a Rectangle	Markér et rektangel
+	Lasso	Lasso
+	Invert the Selection	Vend markeringen om
+	Move and Resize	Flyt og skift størrelse
+	Smaller Brush	Mindre pensel
+	Larger Brush	Større pensel
+	Paint Both Sides	Mal på begge sider
+	New Layer	Nyt lag
+	Duplicate Layer	Duplikér lag
+	Merge with the Layer Below	Flet med laget nedenunder
+	Delete Layer	Slet lag
+	Turn the Paper Left	Drej papiret til venstre
+	Turn the Paper Right	Drej papiret til højre
+	See It Mirrored	Se det spejlvendt
+	Paper Upright	Papiret lige
 	Connect to AI…	Forbind til AI…
 	Look for a New Version	Søg efter en ny version
 	Shortcuts	Genveje
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Indstillingerne for {app} kunne ikke ændres og er, som de var. Brug "Kopiér indstillinger".
 	Then ask, for example	Spørg derefter for eksempel
 	Page {count}	Side {count}
+	Sketch {count}	Skitse {count}
+	Page for notes and pictures	Side til noter og billeder
 	Unlock Group	Lås gruppe op
 	Open Recent	Åbn seneste
 	Rename	Omdøb
@@ -305,6 +337,7 @@
 	Snap to others	Fastgør til andre
 	Out of a group	Ud af en gruppe
 	Open a link	Åbn et link
+	Space	Mellemrum
 	About	Om
 	Version {number}	Version {number}
 	An infinite board for pictures and notes.	En uendelig tavle til billeder og noter.
@@ -420,10 +453,54 @@ kind	Group	Gruppe
 	{keys} was for "{name}", which has no keys now.	{keys} hørte til "{name}", som nu ikke har nogen taster.
 	To fit the window	Efter vinduet
 	Same as the computer	Computerens
+	This layer is hidden.	Dette lag er skjult.
+	This layer is locked.	Dette lag er låst.
+	There is nothing here on this layer.	Der er intet her på dette lag.
+	The selected part is copied. Paste it wherever you like.	Den markerede del er kopieret. Indsæt den, hvor du vil.
+	The sketch is copied. Paste it wherever you like.	Skitsen er kopieret. Indsæt den, hvor du vil.
+	The layer is copied.	Laget er kopieret.
+	Only pictures can be pasted on a sketch.	Kun billeder kan indsættes på en skitse.
+	Exported {name}.	{name} er eksporteret.
+	Copy the Selection	Kopiér markeringen
+	As a picture, to paste in any program or AI app	Som billede, til at indsætte i ethvert program eller enhver AI-app
+	Size	Størrelse
+	Similar colours	Lignende farver
+	Hardness	Hårdhed
+	Steady hand	Rolig hånd
+	Pressing the pen harder makes the line wider	Når du trykker hårdere med pennen, bliver linjen bredere
+	Pressing the pen harder makes the colour stronger	Når du trykker hårdere med pennen, bliver farven stærkere
+	Click the colour you want.	Klik på den farve, du vil have.
+	Drag to move. The corners resize it, and just outside them it turns.	Træk for at flytte. Hjørnerne ændrer størrelsen, og lige uden for dem drejes det.
+	Drag around what you want. Shift adds to it, Alt takes away.	Træk rundt om det, du vil have. Shift føjer til, Alt fjerner.
+	Layer {count}	Lag {count}
+	Normal	Normal
+	Darken	Mørkere
+	Multiply	Multiplikation
+	Colour Burn	Farvebrænding
+	Linear Burn	Lineær brænding
+	Lighten	Lysere
+	Screen	Skærm
+	Colour Dodge	Farvelysning
+	Add Light	Tilføj lyskilde
+	Overlay	Overlejring
+	Soft Light	Blødt lys
+	Hard Light	Hårdt lys
+	Difference	Difference
+	Hue	Farvetone
+	Saturation	Mætning
+	Brightness	Lysstyrke
+	How the layer mixes with those below	Hvordan laget blandes med dem nedenunder
+	Lock the layer, so that nothing on it changes	Lås laget, så intet på det ændres
+	Paint only where there is something already	Mal kun, hvor der allerede er noget
+	Show it only where the layer below has something	Vis det kun, hvor laget nedenunder har noget
+	Colour of the paper	Papirets farve
+	Paper	Papir
+	Transparent	Gennemsigtig
+	Show Layer	Vis lag
+	Hide Layer	Skjul lag
 	PNG picture	PNG-billede
 	SVG drawing	SVG-tegning
 	There is nothing to export on this page.	Der er intet at eksportere på denne side.
-	Exported {name}.	{name} er eksporteret.
 	Exporting…	Eksporterer…
 	the graphics card could not draw it	grafikkortet kunne ikke tegne det
 	It could not be exported: {error}.	Det kunne ikke eksporteres: {error}.
@@ -479,7 +556,6 @@ kind	Group	Gruppe
 	With fingers too, not only the pen	Også med fingrene, ikke kun med pennen
 	Buttons	Knapper
 	Larger, easier to touch	Større og lettere at ramme
-	Pen	Pen
 	Pressing harder	Trykke hårdere
 	Draws thicker lines	Tegner tykkere linjer
 	Button on the pen	Knap på pennen
@@ -513,3 +589,12 @@ kind	Group	Gruppe
 	Larger Text	Større
 	Smaller Text	Mindre
 	Align	Justér
+	A4 Landscape	A4 liggende
+	A4 Portrait	A4 stående
+	4K Screen	4K-skærm
+	Full HD Screen	Full HD-skærm
+	Merge Layers	Flet lag
+	Blend Mode	Blandingstilstand
+	Lock Layer	Lås lag
+	Lock Transparency	Lås gennemsigtighed
+	Clip Layer	Beskær efter laget nedenunder

@@ -36,6 +36,15 @@ impl App {
     /// The board as it is seen now, as a small PNG in letters.
     pub fn thumbnail(&mut self, ctx: &Context) -> Option<String> {
         use base64::Engine;
+        if let Some(session) = self.doc.session() {
+            let (size, pixels) = session.sketch.picture(false);
+            let image = image::RgbaImage::from_raw(size[0], size[1], pixels)?;
+            let part = THUMBNAIL / size[0].max(size[1]) as f32;
+            let size = size.map(|side| (side as f32 * part).round().max(1.0) as u32);
+            let image = image::imageops::thumbnail(&image, size[0], size[1]);
+            let file = picture::as_png(&image, size)?;
+            return Some(base64::engine::general_purpose::STANDARD.encode(file));
+        }
         let sight = self.sight?;
         let pixels = ctx.pixels_per_point();
         let area = sight.area.size();
@@ -64,10 +73,11 @@ impl App {
             // Nobody is there to answer.
             return;
         }
-        let mut dialog = rfd::FileDialog::new()
-            .add_filter(tl("PNG picture"), &["png"])
-            .add_filter(tl("SVG drawing"), &["svg"])
-            .set_file_name(name.unwrap_or_else(|| "Board.png".to_owned()));
+        let mut dialog = rfd::FileDialog::new().add_filter(tl("PNG picture"), &["png"]);
+        if !self.doc.is_sketch() {
+            dialog = dialog.add_filter(tl("SVG drawing"), &["svg"]);
+        }
+        dialog = dialog.set_file_name(name.unwrap_or_else(|| "Board.png".to_owned()));
         if let Some(folder) = self.doc.path.as_deref().and_then(std::path::Path::parent) {
             dialog = dialog.set_directory(folder);
         }
@@ -77,6 +87,10 @@ impl App {
     }
 
     pub fn export_to(&mut self, ctx: &Context, mut file: PathBuf) {
+        if self.doc.is_sketch() {
+            self.export_sketch(&file.with_extension("png"));
+            return;
+        }
         let scene = self.doc.scene(ctx);
         let Some(bounds) = scene.bounds else {
             self.say(tl("There is nothing to export on this page."));

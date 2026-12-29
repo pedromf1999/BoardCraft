@@ -5,7 +5,7 @@ use board_core::board::Color;
 use eframe::egui::{self, Align2, Key, RichText, Ui, vec2};
 
 use crate::app::App;
-use crate::commands::{COMMANDS, Command, Menu, Shortcuts, entry, write_keys};
+use crate::commands::{COMMANDS, Command, Menu, Shortcuts, entry, meet, write_keys};
 use crate::language::{self, fill, tl};
 use crate::settings::Theme;
 use crate::theme;
@@ -433,6 +433,7 @@ impl App {
         let other = COMMANDS.iter().find(|entry| {
             entry.command != command
                 && !keys.is_empty()
+                && meet(entry.command, command)
                 && self
                     .shortcuts
                     .all()

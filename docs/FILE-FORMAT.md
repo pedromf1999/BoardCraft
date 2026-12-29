@@ -219,6 +219,32 @@ What `data` holds:
 Missing `sqlar` row: if a `pixmap` row has none, show the placeholder and
 keep the row.
 
+#### Layers of a sketch page
+
+Only BoardCraft writes these. A page whose object in `blackboard_meta` has a
+`sketch` key is a sheet of paper:
+
+| Key of `sketch` | Type | Meaning |
+|---|---|---|
+| `size` | [w, h] | The paper in pixels, at most 8192 each. Its top left is at 0, 0. |
+| `paper` | [r, g, b] | Its colour. |
+| `clear` | bool | The background is transparent; only when true. |
+
+Its layers are the `pixmap` elements of the page, from the lowest `z` to the
+highest. What is outside the paper is not shown. Each has a `layer` object:
+
+| Key of `layer` | Type | Meaning |
+|---|---|---|
+| `name` | string | |
+| `blend` | string | How it mixes with those below: `normal`, `darken`, `multiply`, `color-burn`, `linear-burn`, `lighten`, `screen`, `color-dodge`, `add`, `overlay`, `soft-light`, `hard-light`, `difference`, `hue`, `saturation`, `color`, `luminosity`. |
+| `painted` | bool | It is paint, and no longer a picture that is only placed. |
+| `hidden`, `opacity` | bool, float | A hidden layer has an `opacity` of 0 in `data`, so that no program shows it; its own is here. |
+| `locked`, `keeps_alpha`, `clips` | bool | Nothing on it changes; only what is there is painted over; it shows only where the layer below has something. |
+| `active` | bool | The one in use. |
+
+A program that knows nothing of this shows the layers as pictures on the
+page, one over the other.
+
 ### 4.2 `text`: a note
 
 | Key | Type | Meaning |

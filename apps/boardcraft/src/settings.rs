@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 
 use board_core::board::Color;
 use board_core::spelling::language;
+use board_sketch::brush::{Brush, Kind, LARGEST, SMALLEST};
 use serde_json::{Map, Value, json};
 
 use crate::settings_window::Tab;
@@ -60,6 +61,11 @@ pub struct Settings {
     pub line_width: f64,
     /// What new shapes are filled with.
     pub fill_color: Option<Color>,
+    /// The brushes of sketch pages as they were left, and their colour.
+    pub sketch_brushes: Vec<Brush>,
+    pub sketch_color: Color,
+    /// The panel with the layers of a sketch.
+    pub sketch_layers: bool,
     pub link_previews: bool,
     /// Underline words that are not known, while a note is written.
     pub spelling: bool,
@@ -193,6 +199,9 @@ impl Default for Settings {
             note_color: Color([52, 52, 52, 255]),
             line_color: Color([235, 87, 87, 255]),
             line_width: 4.0,
+            sketch_brushes: Kind::ALL.map(Brush::usual).to_vec(),
+            sketch_color: Color::BLACK,
+            sketch_layers: true,
             fill_color: None,
             link_previews: true,
             spelling: true,
@@ -305,6 +314,9 @@ impl Settings {
         read!(line_color, Color::from_json);
         read!(line_width, between(0.5, 100.0));
         read!(fill_color, |value: &Value| Some(Color::from_json(value)));
+        read!(sketch_brushes, |value| Some(brushes(value)));
+        read!(sketch_color, Color::from_json);
+        read!(sketch_layers, Value::as_bool);
         read!(link_previews, Value::as_bool);
         read!(spelling, Value::as_bool);
         read!(corrects_slips, Value::as_bool);
@@ -383,6 +395,9 @@ impl Settings {
             "line_color": self.line_color.to_json(),
             "line_width": self.line_width,
             "fill_color": self.fill_color.map(Color::to_json),
+            "sketch_brushes": brushes_to_json(&self.sketch_brushes),
+            "sketch_color": self.sketch_color.to_json(),
+            "sketch_layers": self.sketch_layers,
             "link_previews": self.link_previews,
             "spelling": self.spelling,
             "corrects_slips": self.corrects_slips,
@@ -433,6 +448,18 @@ impl Settings {
         let new = file.with_extension("new");
         std::fs::write(&new, serde_json::to_vec_pretty(&self.to_map())?)?;
         std::fs::rename(new, file)
+    }
+
+    pub fn brush(&self, kind: Kind) -> Brush {
+        let brush = self.sketch_brushes.iter().find(|brush| brush.kind == kind);
+        brush.copied().unwrap_or_else(|| Brush::usual(kind))
+    }
+
+    pub fn set_brush(&mut self, brush: Brush) {
+        let mut all = self.sketch_brushes.iter_mut();
+        if let Some(kept) = all.find(|kept| kept.kind == brush.kind) {
+            *kept = brush;
+        }
     }
 
     /// Every theme has its own board, which comes back with it.
@@ -509,7 +536,15 @@ impl Settings {
                 take!(grid, snap_to_grid, grid_dots, grid_size);
                 [self.canvas, self.grid_color] = self.usual_board();
             }
-            Tab::Elements => take!(note_color, line_color, fill_color, gap, pin_points),
+            Tab::Elements => take!(
+                note_color,
+                line_color,
+                fill_color,
+                gap,
+                pin_points,
+                sketch_brushes,
+                sketch_color
+            ),
             Tab::Language => take!(language, languages, spelling, corrects_slips),
             Tab::Mouse => take!(wheel_pulls, wheel_speed),
             Tab::Touch => take!(
@@ -546,6 +581,42 @@ fn colors<const N: usize>(value: &Value) -> Option<[Color; N]> {
 
 fn to_json(colors: &[Color]) -> Value {
     colors.iter().map(|color| color.to_json()).collect()
+}
+
+/// Every brush, as it was left or as it is at first.
+fn brushes(value: &Value) -> Vec<Brush> {
+    let read = |kind: Kind| {
+        let mut brush = Brush::usual(kind);
+        let own = &value[kind.id()];
+        let number = |key: &str, now: f32, low: f32, high: f32| {
+            let number = own[key].as_f64().map(|number| number as f32);
+            number.unwrap_or(now).clamp(low, high)
+        };
+        let is_on = |key: &str, now: bool| own[key].as_bool().unwrap_or(now);
+        brush.size = number("size", brush.size, SMALLEST, LARGEST);
+        brush.opacity = number("opacity", brush.opacity, 0.01, 1.0);
+        brush.hardness = number("hardness", brush.hardness, 0.0, 1.0);
+        brush.steady = number("steady", brush.steady, 0.0, 1.0);
+        brush.size_by_pressure = is_on("size_by_pressure", brush.size_by_pressure);
+        brush.opacity_by_pressure = is_on("opacity_by_pressure", brush.opacity_by_pressure);
+        brush
+    };
+    Kind::ALL.map(read).to_vec()
+}
+
+fn brushes_to_json(brushes: &[Brush]) -> Value {
+    let one = |brush: &Brush| {
+        let own = json!({
+            "size": brush.size,
+            "opacity": brush.opacity,
+            "hardness": brush.hardness,
+            "steady": brush.steady,
+            "size_by_pressure": brush.size_by_pressure,
+            "opacity_by_pressure": brush.opacity_by_pressure,
+        });
+        (brush.kind.id().to_owned(), own)
+    };
+    Value::Object(brushes.iter().map(one).collect())
 }
 
 #[cfg(test)]

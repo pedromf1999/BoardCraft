@@ -35,7 +35,7 @@ const NOTCH: f32 = 60.0;
 pub struct Pins {
     pub panel: Option<Area>,
     /// The part under the header, where the pins show.
-    body: Option<Area>,
+    pub body: Option<Area>,
     height: f32,
     places: Vec<PinPlace>,
 }

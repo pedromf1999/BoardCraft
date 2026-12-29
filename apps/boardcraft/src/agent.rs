@@ -65,8 +65,11 @@ impl App {
             let answer = match &request.wanted {
                 Wanted::State => Answer::IsUnsaved(self.may_have_changes()),
                 Wanted::Board => {
+                    self.doc.write_sketches();
                     let mut board = self.doc.editor.board().clone();
                     board.current_page = self.doc.editor.page();
+                    // Its layers one by one say nothing to a reader.
+                    let board = board_sketch::store::flattened(board);
                     Answer::Board(Box::new(board))
                 }
                 Wanted::Changes(_) if self.is_in_the_middle() => {
@@ -82,6 +85,7 @@ impl App {
                     )
                 }
                 Wanted::Changes(wanted) => {
+                    self.doc.write_sketches();
                     let mut board = self.doc.editor.board().clone();
                     board.current_page = self.doc.editor.page();
                     match changes::make(board, wanted, &mut FontMeasure(ctx)) {
@@ -105,6 +109,7 @@ impl App {
             || self.writing.is_some()
             || self.naming.is_some()
             || self.drag.is_some()
+            || self.hand.is_busy()
             || self.cropping.is_some()
             || self.exporting.is_some()
             || self.doc.editor.is_live()

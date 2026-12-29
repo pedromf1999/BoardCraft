@@ -14,7 +14,7 @@ use eframe::egui::{
 use crate::app::App;
 use crate::canvas::{Drawing, Tool, beside, color32};
 use crate::commands::{COMMANDS, Command, Menu, entry};
-use crate::icons::Icon;
+use crate::icons::{self, Icon};
 use crate::language::{fill, step_of, tl};
 use crate::questions::Question;
 use crate::theme;
@@ -64,20 +64,82 @@ const DRAWINGS: [(Drawing, Icon, Command); 10] = [
 ];
 
 /// The name of a page as it shows. In the file, the ones that nobody named
-/// are `Page 1` in every language.
+/// are `Page 1` or `Sketch 1` in every language.
 pub fn page_name(name: &str) -> String {
-    match name.strip_prefix("Page ") {
-        Some(count) if count.parse::<u32>().is_ok() => fill("Page {count}", &[("count", count)]),
-        _ => name.to_owned(),
+    let is_number = |count: &&str| count.parse::<u32>().is_ok();
+    if let Some(count) = name.strip_prefix("Page ").filter(is_number) {
+        fill("Page {count}", &[("count", count)])
+    } else if let Some(count) = name.strip_prefix("Sketch ").filter(is_number) {
+        fill("Sketch {count}", &[("count", count)])
+    } else {
+        name.to_owned()
     }
 }
 
+type Change = Box<dyn FnOnce(&mut App)>;
+
+/// What a new page can be.
+fn new_page_menu(ui: &mut Ui) -> Option<Change> {
+    let mut change: Option<Change> = None;
+    ui.set_min_width(190.0);
+    if ui.button(tl("Page for notes and pictures")).clicked() {
+        change = Some(Box::new(|app| app.add_page()));
+        ui.close();
+    }
+    ui.separator();
+    ui.label(RichText::new(tl("Sketch Page")).color(theme::faint()));
+    for (name, size) in crate::sketching::PAPERS {
+        let numbers = format!("{} × {}", size[0], size[1]);
+        let button = egui::Button::new(tl(name)).shortcut_text(numbers);
+        if ui.add(button).clicked() {
+            change = Some(Box::new(move |app| app.add_sketch(size)));
+            ui.close();
+        }
+    }
+    change
+}
+
 impl App {
+    /// The same on a sketch page.
+    fn can_run_on_sketch(&self, command: Command) -> bool {
+        let Some(session) = self.doc.sketch() else {
+            return true;
+        };
+        let sketch = &session.sketch;
+        let (undo, redo) = sketch.next_steps();
+        let is_empty = sketch.active_layer().pixels.is_empty();
+        match command {
+            Command::Undo => undo.is_some(),
+            Command::Redo => redo.is_some(),
+            Command::Cut
+            | Command::CopyLayer
+            | Command::Delete
+            | Command::FlipHorizontal
+            | Command::FlipVertical
+            | Command::TurnLeft
+            | Command::TurnRight => !is_empty,
+            Command::SelectNone | Command::TurnChoice => sketch.choice().is_some(),
+            Command::DeleteLayer => sketch.layers().len() > 1,
+            Command::MergeLayer | Command::ToBottom => sketch.active() > 0,
+            Command::ToTop => sketch.active() + 1 < sketch.layers().len(),
+            _ => true,
+        }
+    }
+
     pub fn menu_bar(&mut self, ui: &mut Ui) {
         let mut run = None;
         egui::Panel::top("menu").show(ui, |ui| {
             MenuBar::new().ui(ui, |ui| {
+                let on_sketch = self.doc.is_sketch();
                 for (menu, name) in Menu::ALL {
+                    let is_there = match menu {
+                        Menu::Images | Menu::Text => !on_sketch,
+                        Menu::Sketch => on_sketch,
+                        _ => true,
+                    };
+                    if !is_there {
+                        continue;
+                    }
                     ui.menu_button(tl(name), |ui| {
                         ui.set_min_width(230.0);
                         run = run.or(self.menu(ui, menu));
@@ -112,7 +174,7 @@ impl App {
     pub fn menu_entry(&mut self, ui: &mut Ui, command: Command) -> bool {
         let name = match command {
             Command::Undo | Command::Redo => {
-                let (undo, redo) = self.doc.editor.next_steps();
+                let (undo, redo) = self.doc.next_steps();
                 let step = if command == Command::Undo { undo } else { redo };
                 match step {
                     Some(step) => step_of(tl(entry(command).name), step),
@@ -123,8 +185,8 @@ impl App {
             _ => tl(entry(command).name).to_owned(),
         };
         let mark = if self.is_on(command) { "✔ " } else { "" };
-        let button =
-            egui::Button::new(format!("{mark}{name}")).shortcut_text(self.shortcuts.text(command));
+        let button = egui::Button::new(format!("{mark}{name}"))
+            .shortcut_text(self.shortcuts.text_on_page(command, self.doc.is_sketch()));
         ui.add_enabled(self.can_run(command), button).clicked()
     }
 
@@ -148,6 +210,14 @@ impl App {
     pub fn is_on(&self, command: Command) -> bool {
         let settings = &self.settings;
         let groups = || self.chosen_of("group");
+        if self.doc.is_sketch() {
+            match command {
+                Command::Layers => return settings.sketch_layers,
+                Command::Mirror => return self.hand.is_mirrored,
+                _ if self.hand.tool.command() == command => return true,
+                _ => {}
+            }
+        }
         match command {
             Command::Grid => settings.grid,
             Command::SnapToGrid => settings.snap_to_grid,
@@ -185,7 +255,10 @@ impl App {
     pub fn can_run(&self, command: Command) -> bool {
         let chosen = self.doc.editor.selection().len();
         let has = |kind: &str| !self.chosen_of(kind).is_empty();
-        let (undo, redo) = self.doc.editor.next_steps();
+        let (undo, redo) = self.doc.next_steps();
+        if self.doc.is_sketch() {
+            return crate::commands::is_on_sketches(command) && self.can_run_on_sketch(command);
+        }
         let writes = self.writing.is_some() || self.naming.is_some();
         if writes && matches!(command, Command::Cut | Command::Copy) {
             return self.typing_now().is_some_and(Typing::has_selection);
@@ -329,7 +402,6 @@ impl App {
         let current = self.doc.editor.page();
         let ctx = ui.ctx().clone();
         let mut show = None;
-        type Change = Box<dyn FnOnce(&mut App)>;
         let mut change: Option<Change> = None;
         egui::Panel::top("pages").show(ui, |ui| {
             egui::ScrollArea::horizontal()
@@ -341,6 +413,7 @@ impl App {
                         for at in 0..count {
                             let page = &self.doc.editor.board().pages[at];
                             let (name, color) = (page_name(&page.name), page.color);
+                            let is_sketch = page.sketch().is_some();
                             if let Some((naming, text)) = &mut self.panels.page_name
                                 && *naming == at
                             {
@@ -363,7 +436,7 @@ impl App {
                                 }
                                 continue;
                             }
-                            let tab = tab(ui, &name, color, at == current);
+                            let tab = tab(ui, &name, color, at == current, is_sketch);
                             places.push((at, tab.rect));
                             if tab.clicked() {
                                 show = Some(at);
@@ -401,10 +474,11 @@ impl App {
                                         }));
                                     }
                                 });
-                                if ui.button(tl("New Page")).clicked() {
-                                    change = Some(Box::new(|app: &mut Self| app.add_page()));
-                                    ui.close();
-                                }
+                                ui.menu_button(tl("New Page"), |ui| {
+                                    if let Some(new) = new_page_menu(ui) {
+                                        change = Some(new);
+                                    }
+                                });
                                 ui.separator();
                                 let delete = egui::Button::new(tl("Delete Page…"));
                                 if ui.add_enabled(count > 1, delete).clicked() {
@@ -431,9 +505,12 @@ impl App {
                                 });
                             }));
                         }
-                        if icon_button(ui, Icon::Plus, false, tl("New page")).clicked() {
-                            change = Some(Box::new(|app: &mut Self| app.add_page()));
-                        }
+                        let plus = icon_button(ui, Icon::Plus, false, tl("New page"));
+                        Popup::menu(&plus).show(|ui| {
+                            if let Some(new) = new_page_menu(ui) {
+                                change = Some(new);
+                            }
+                        });
                     });
                 });
         });
@@ -619,7 +696,7 @@ impl App {
     /// `Crop (Shift+C)`
     pub fn hint(&self, command: Command) -> String {
         let name = tl(entry(command).name).trim_end_matches('…');
-        match self.shortcuts.text(command) {
+        match self.shortcuts.text_on_page(command, self.doc.is_sketch()) {
             keys if keys.is_empty() => name.to_owned(),
             keys => format!("{name} ({keys})"),
         }
@@ -1399,7 +1476,13 @@ fn width_field(ui: &mut Ui, width: &mut f64) -> bool {
     ui.add(field).on_hover_text(tl("Line width")).changed()
 }
 
-fn tab(ui: &mut Ui, name: &str, color: Option<Color>, is_current: bool) -> egui::Response {
+fn tab(
+    ui: &mut Ui,
+    name: &str,
+    color: Option<Color>,
+    is_current: bool,
+    is_sketch: bool,
+) -> egui::Response {
     let ink = if is_current {
         theme::strong()
     } else {
@@ -1412,7 +1495,8 @@ fn tab(ui: &mut Ui, name: &str, color: Option<Color>, is_current: bool) -> egui:
         220.0,
         egui::TextStyle::Body,
     );
-    let size = galley.size() + vec2(22.0, 10.0);
+    let mark = if is_sketch { 18.0 } else { 0.0 };
+    let size = galley.size() + vec2(22.0 + mark, 10.0);
     let (area, response) = ui.allocate_exact_size(size, Sense::click_and_drag());
     let fill = if is_current {
         theme::shade(0.13)
@@ -1429,7 +1513,13 @@ fn tab(ui: &mut Ui, name: &str, color: Option<Color>, is_current: bool) -> egui:
         );
         ui.painter().rect_filled(line, 1.0, color32(color));
     }
-    ui.painter().galley(area.min + vec2(11.0, 5.0), galley, ink);
+    if is_sketch {
+        let at = pos2(area.left() + 17.0, area.center().y);
+        let pencil = Rect::from_center_size(at, Vec2::splat(16.0));
+        icons::draw(Icon::Pencil, ui.painter(), pencil, ink);
+    }
+    let from = area.min + vec2(11.0 + mark, 5.0);
+    ui.painter().galley(from, galley, ink);
     response.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, is_current, name));
     response
 }

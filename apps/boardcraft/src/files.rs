@@ -119,7 +119,7 @@ impl App {
         // closing without saving.
         let is_on =
             self.settings.autosave && self.measurement.is_none() && !self.has_changes_of_agent();
-        let (Some(path), true, true) = (path, is_on, self.doc.editor.has_unsaved_changes()) else {
+        let (Some(path), true, true) = (path, is_on, self.doc.has_unsaved_changes()) else {
             self.autosave.since = None;
             return;
         };
@@ -132,6 +132,7 @@ impl App {
         // These are over soon, or wait for an answer.
         let is_in_between = self.is_waiting()
             || self.drag.is_some()
+            || self.hand.is_busy()
             || self.naming.is_some()
             || self.cropping.is_some()
             || self.exporting.is_some();
@@ -153,7 +154,7 @@ impl App {
     /// Whether something is not in the file, or could be: writing counts
     /// before it is finished.
     pub fn may_have_changes(&self) -> bool {
-        self.doc.editor.has_unsaved_changes() || self.writing.is_some() || self.naming.is_some()
+        self.doc.has_unsaved_changes() || self.writing.is_some() || self.naming.is_some()
     }
 
     fn write_to(
@@ -167,6 +168,7 @@ impl App {
             // What is written so far counts, and writing goes on.
             self.show_writing();
         }
+        self.let_hand_go();
         let thumbnail = can_draw.then(|| self.thumbnail(ctx)).flatten();
         self.doc.save(path, replace, thumbnail)?;
         self.watch = Watch::default();
@@ -232,6 +234,7 @@ impl App {
         self.exporting = None;
         self.cropping = None;
         self.drag = None;
+        self.hand = crate::sketching::Hand::default();
         self.last_stamp = None;
         self.forget_search();
         self.watch = Watch::default();
@@ -244,7 +247,7 @@ impl App {
     pub fn leave_board(&mut self, ctx: &egui::Context, after: After) {
         self.opening = None;
         self.finish_crop(true);
-        if self.doc.editor.has_unsaved_changes() {
+        if self.doc.has_unsaved_changes() {
             self.question = Some(Question::SaveFirst(after));
         } else {
             self.go_on(ctx, after);
@@ -433,7 +436,7 @@ impl App {
                     ui.horizontal(|ui| {
                         ui.add_space(6.0);
                         ui.label(tl("This board was saved somewhere else."));
-                        if self.doc.editor.has_unsaved_changes() {
+                        if self.doc.has_unsaved_changes() {
                             if ui.button(tl("Save Mine as a Copy…")).clicked() {
                                 choice = Some(0);
                             }
@@ -480,6 +483,19 @@ impl App {
     pub fn add_files(&mut self, ctx: &egui::Context, files: &[PathBuf]) {
         let mut items = Vec::new();
         let mut unread = Vec::new();
+        if self.doc.is_sketch() {
+            let mut pictures = Vec::new();
+            for path in files {
+                let name = file_name(path);
+                match std::fs::read(path) {
+                    Ok(bytes) => pictures.push((bytes.into(), name)),
+                    Err(_) => unread.push(name),
+                }
+            }
+            unread.extend(self.add_layers("Insert", pictures));
+            self.tell_unread(&unread);
+            return;
+        }
         for path in files {
             let name = file_name(path);
             let is_mail = path
@@ -502,6 +518,10 @@ impl App {
             }
         }
         self.add_items(ctx, "Insert", items);
+        self.tell_unread(&unread);
+    }
+
+    fn tell_unread(&mut self, unread: &[String]) {
         if let Some(first) = unread.first() {
             self.say(&match unread.len() {
                 1 => fill("{name} could not be read.", &[("name", first)]),
@@ -630,6 +650,7 @@ impl App {
         let Some(folder) = rfd::FileDialog::new().pick_folder() else {
             return;
         };
+        self.doc.write_sketches();
         let page = self.doc.editor.page_id();
         let mut count = 0;
         let mut error = None;

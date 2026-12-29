@@ -58,6 +58,7 @@
 	Pentagon	Vijfhoek
 	Hexagon	Zeshoek
 	Page	Pagina
+	Sketch Page	Schetspagina
 	Crop	Bijsnijden
 	Grey	Grijs
 	Caption	Bijschrift
@@ -105,6 +106,35 @@
 	Same Height	Zelfde hoogte
 	Same Width	Zelfde breedte
 	Same Size	Zelfde grootte
+	Copy the Sketch	De schets kopiëren
+	Copy This Layer	Deze laag kopiëren
+	Pencil	Potlood
+	Pen	Pen
+	Marker	Marker
+	Brush	Penseel
+	Airbrush	Airbrush
+	Smudge	Uitsmeren
+	Eraser	Gom
+	Fill	Vulling
+	Pick a Colour	Een kleur opnemen
+	Straight Line	Rechte lijn
+	Rectangle	Rechthoek
+	Ellipse	Ellips
+	Select a Rectangle	Een rechthoek selecteren
+	Lasso	Lasso
+	Invert the Selection	De selectie omkeren
+	Move and Resize	Verplaatsen en formaat wijzigen
+	Smaller Brush	Kleiner penseel
+	Larger Brush	Groter penseel
+	Paint Both Sides	Aan beide kanten schilderen
+	New Layer	Nieuwe laag
+	Duplicate Layer	Laag dupliceren
+	Merge with the Layer Below	Samenvoegen met de laag eronder
+	Delete Layer	Laag verwijderen
+	Turn the Paper Left	Het papier naar links draaien
+	Turn the Paper Right	Het papier naar rechts draaien
+	See It Mirrored	Gespiegeld bekijken
+	Paper Upright	Papier recht
 	Connect to AI…	Verbinden met AI…
 	Look for a New Version	Nieuwe versie zoeken
 	Shortcuts	Sneltoetsen
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	De instellingen van {app} konden niet worden gewijzigd en zijn zoals ze waren. Gebruik "Instellingen kopiëren".
 	Then ask, for example	Vraag daarna bijvoorbeeld
 	Page {count}	Pagina {count}
+	Sketch {count}	Schets {count}
+	Page for notes and pictures	Pagina voor notities en afbeeldingen
 	Unlock Group	Groep ontgrendelen
 	Open Recent	Recente openen
 	Rename	Hernoemen
@@ -305,6 +337,7 @@
 	Snap to others	Uitlijnen op andere
 	Out of a group	Uit een groep halen
 	Open a link	Link openen
+	Space	Spatie
 	About	Over
 	Version {number}	Versie {number}
 	An infinite board for pictures and notes.	Een oneindig bord voor afbeeldingen en notities.
@@ -420,10 +453,54 @@ kind	Group	Groep
 	{keys} was for "{name}", which has no keys now.	{keys} hoorde bij "{name}", dat nu geen toetsen heeft.
 	To fit the window	Passend bij het venster
 	Same as the computer	Die van de computer
+	This layer is hidden.	Deze laag is verborgen.
+	This layer is locked.	Deze laag is vergrendeld.
+	There is nothing here on this layer.	Er staat hier niets op deze laag.
+	The selected part is copied. Paste it wherever you like.	Het geselecteerde deel is gekopieerd. Plak het waar je wilt.
+	The sketch is copied. Paste it wherever you like.	De schets is gekopieerd. Plak hem waar je wilt.
+	The layer is copied.	De laag is gekopieerd.
+	Only pictures can be pasted on a sketch.	Op een schets kun je alleen afbeeldingen plakken.
+	Exported {name}.	{name} geëxporteerd.
+	Copy the Selection	De selectie kopiëren
+	As a picture, to paste in any program or AI app	Als afbeelding, om in elk programma of elke AI-app te plakken
+	Size	Grootte
+	Similar colours	Vergelijkbare kleuren
+	Hardness	Hardheid
+	Steady hand	Vaste hand
+	Pressing the pen harder makes the line wider	Harder drukken met de pen maakt de lijn breder
+	Pressing the pen harder makes the colour stronger	Harder drukken met de pen maakt de kleur sterker
+	Click the colour you want.	Klik op de kleur die je wilt.
+	Drag to move. The corners resize it, and just outside them it turns.	Sleep om te verplaatsen. De hoeken wijzigen het formaat, net erbuiten draai je.
+	Drag around what you want. Shift adds to it, Alt takes away.	Sleep rond wat je wilt. Shift voegt toe, Alt haalt weg.
+	Layer {count}	Laag {count}
+	Normal	Normaal
+	Darken	Donkerder
+	Multiply	Vermenigvuldigen
+	Colour Burn	Kleur doordrukken
+	Linear Burn	Lineair doordrukken
+	Lighten	Lichter
+	Screen	Scherm
+	Colour Dodge	Kleur tegenhouden
+	Add Light	Lichtbron toevoegen
+	Overlay	Bedekken
+	Soft Light	Zacht licht
+	Hard Light	Hard licht
+	Difference	Verschil
+	Hue	Tint
+	Saturation	Verzadiging
+	Brightness	Helderheid
+	How the layer mixes with those below	Hoe de laag zich mengt met die eronder
+	Lock the layer, so that nothing on it changes	De laag vergrendelen, zodat er niets op verandert
+	Paint only where there is something already	Alleen schilderen waar al iets is
+	Show it only where the layer below has something	Alleen tonen waar de laag eronder iets heeft
+	Colour of the paper	Kleur van het papier
+	Paper	Papier
+	Transparent	Transparant
+	Show Layer	Laag tonen
+	Hide Layer	Laag verbergen
 	PNG picture	PNG-afbeelding
 	SVG drawing	SVG-tekening
 	There is nothing to export on this page.	Er is niets om te exporteren op deze pagina.
-	Exported {name}.	{name} geëxporteerd.
 	Exporting…	Exporteren…
 	the graphics card could not draw it	de grafische kaart kon het niet tekenen
 	It could not be exported: {error}.	Exporteren is niet gelukt: {error}.
@@ -479,7 +556,6 @@ kind	Group	Groep
 	With fingers too, not only the pen	Ook met vingers, niet alleen met de pen
 	Buttons	Knoppen
 	Larger, easier to touch	Groter, makkelijker aan te raken
-	Pen	Pen
 	Pressing harder	Harder drukken
 	Draws thicker lines	Tekent dikkere lijnen
 	Button on the pen	Knop op de pen
@@ -513,3 +589,12 @@ kind	Group	Groep
 	Larger Text	Groter
 	Smaller Text	Kleiner
 	Align	Uitlijnen
+	A4 Landscape	A4 liggend
+	A4 Portrait	A4 staand
+	4K Screen	4K-scherm
+	Full HD Screen	Full HD-scherm
+	Merge Layers	Lagen samenvoegen
+	Blend Mode	Overvloeimodus
+	Lock Layer	Laag vergrendelen
+	Lock Transparency	Transparantie vergrendelen
+	Clip Layer	Bijsnijden op de laag eronder

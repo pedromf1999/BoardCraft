@@ -58,6 +58,7 @@
 	Pentagon	Pięciokąt
 	Hexagon	Sześciokąt
 	Page	Strona
+	Sketch Page	Strona szkicu
 	Crop	Przytnij
 	Grey	Szarość
 	Caption	Podpis
@@ -105,6 +106,35 @@
 	Same Height	Ta sama wysokość
 	Same Width	Ta sama szerokość
 	Same Size	Ten sam rozmiar
+	Copy the Sketch	Kopiuj szkic
+	Copy This Layer	Kopiuj tę warstwę
+	Pencil	Ołówek
+	Pen	Pióro
+	Marker	Marker
+	Brush	Pędzel
+	Airbrush	Aerograf
+	Smudge	Palec
+	Eraser	Gumka
+	Fill	Wypełnienie
+	Pick a Colour	Pobierz kolor
+	Straight Line	Linia prosta
+	Rectangle	Prostokąt
+	Ellipse	Elipsa
+	Select a Rectangle	Zaznacz prostokąt
+	Lasso	Lasso
+	Invert the Selection	Odwróć zaznaczenie
+	Move and Resize	Przesuń i zmień rozmiar
+	Smaller Brush	Mniejszy pędzel
+	Larger Brush	Większy pędzel
+	Paint Both Sides	Maluj po obu stronach
+	New Layer	Nowa warstwa
+	Duplicate Layer	Powiel warstwę
+	Merge with the Layer Below	Scal z warstwą poniżej
+	Delete Layer	Usuń warstwę
+	Turn the Paper Left	Obróć papier w lewo
+	Turn the Paper Right	Obróć papier w prawo
+	See It Mirrored	Zobacz w odbiciu
+	Paper Upright	Papier prosto
 	Connect to AI…	Połącz z AI…
 	Look for a New Version	Szukaj nowej wersji
 	Shortcuts	Skróty
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Nie udało się zmienić ustawień {app}; pozostały takie, jakie były. Użyj „Kopiuj ustawienia”.
 	Then ask, for example	Potem zapytaj na przykład
 	Page {count}	Strona {count}
+	Sketch {count}	Szkic {count}
+	Page for notes and pictures	Strona na notatki i obrazy
 	Unlock Group	Odblokuj grupę
 	Open Recent	Otwórz ostatnie
 	Rename	Zmień nazwę
@@ -305,6 +337,7 @@
 	Snap to others	Przyciągaj do innych
 	Out of a group	Wyjmij z grupy
 	Open a link	Otwórz link
+	Space	Odstęp
 	About	Informacje
 	Version {number}	Wersja {number}
 	An infinite board for pictures and notes.	Nieskończona tablica na obrazy i notatki.
@@ -420,10 +453,54 @@ kind	Group	Grupa
 	{keys} was for "{name}", which has no keys now.	{keys} należały do "{name}", które nie ma teraz klawiszy.
 	To fit the window	Dopasowany do okna
 	Same as the computer	Taki jak w komputerze
+	This layer is hidden.	Ta warstwa jest ukryta.
+	This layer is locked.	Ta warstwa jest zablokowana.
+	There is nothing here on this layer.	Na tej warstwie nic tu nie ma.
+	The selected part is copied. Paste it wherever you like.	Zaznaczona część jest skopiowana. Wklej ją, gdzie chcesz.
+	The sketch is copied. Paste it wherever you like.	Szkic jest skopiowany. Wklej go, gdzie chcesz.
+	The layer is copied.	Warstwa jest skopiowana.
+	Only pictures can be pasted on a sketch.	Na szkicu można wklejać tylko obrazy.
+	Exported {name}.	Wyeksportowano {name}.
+	Copy the Selection	Kopiuj zaznaczenie
+	As a picture, to paste in any program or AI app	Jako obraz, do wklejenia w dowolnym programie lub aplikacji AI
+	Size	Rozmiar
+	Similar colours	Podobne kolory
+	Hardness	Twardość
+	Steady hand	Pewna ręka
+	Pressing the pen harder makes the line wider	Mocniejszy nacisk pióra pogrubia linię
+	Pressing the pen harder makes the colour stronger	Mocniejszy nacisk pióra wzmacnia kolor
+	Click the colour you want.	Kliknij kolor, który chcesz.
+	Drag to move. The corners resize it, and just outside them it turns.	Przeciągnij, aby przesunąć. Rogi zmieniają rozmiar, a tuż za nimi się obraca.
+	Drag around what you want. Shift adds to it, Alt takes away.	Przeciągnij wokół tego, co chcesz. Shift dodaje, Alt odejmuje.
+	Layer {count}	Warstwa {count}
+	Normal	Normalny
+	Darken	Ciemniej
+	Multiply	Mnożenie
+	Colour Burn	Ściemnianie koloru
+	Linear Burn	Wypalanie liniowe
+	Lighten	Jaśniej
+	Screen	Mnożenie odwrotne
+	Colour Dodge	Rozjaśnianie koloru
+	Add Light	Dodaj światło
+	Overlay	Nakładka
+	Soft Light	Łagodne światło
+	Hard Light	Ostre światło
+	Difference	Różnica
+	Hue	Barwa
+	Saturation	Nasycenie
+	Brightness	Jasność
+	How the layer mixes with those below	Jak warstwa miesza się z tymi poniżej
+	Lock the layer, so that nothing on it changes	Zablokuj warstwę, aby nic się na niej nie zmieniło
+	Paint only where there is something already	Maluj tylko tam, gdzie już coś jest
+	Show it only where the layer below has something	Pokaż tylko tam, gdzie warstwa poniżej coś ma
+	Colour of the paper	Kolor papieru
+	Paper	Papier
+	Transparent	Przezroczyste
+	Show Layer	Pokaż warstwę
+	Hide Layer	Ukryj warstwę
 	PNG picture	Obraz PNG
 	SVG drawing	Rysunek SVG
 	There is nothing to export on this page.	Na tej stronie nie ma nic do wyeksportowania.
-	Exported {name}.	Wyeksportowano {name}.
 	Exporting…	Eksportowanie…
 	the graphics card could not draw it	karta graficzna nie mogła tego narysować
 	It could not be exported: {error}.	Nie udało się wyeksportować: {error}.
@@ -479,7 +556,6 @@ kind	Group	Grupa
 	With fingers too, not only the pen	Także palcami, nie tylko piórem
 	Buttons	Przyciski
 	Larger, easier to touch	Większe, łatwiejsze do dotknięcia
-	Pen	Pióro
 	Pressing harder	Mocniejszy nacisk
 	Draws thicker lines	Rysuje grubsze linie
 	Button on the pen	Przycisk na piórze
@@ -513,3 +589,12 @@ kind	Group	Grupa
 	Larger Text	Większe
 	Smaller Text	Mniejsze
 	Align	Wyrównaj
+	A4 Landscape	A4 poziomo
+	A4 Portrait	A4 pionowo
+	4K Screen	Ekran 4K
+	Full HD Screen	Ekran Full HD
+	Merge Layers	Scal warstwy
+	Blend Mode	Tryb mieszania
+	Lock Layer	Zablokuj warstwę
+	Lock Transparency	Zablokuj przezroczystość
+	Clip Layer	Przytnij do warstwy poniżej

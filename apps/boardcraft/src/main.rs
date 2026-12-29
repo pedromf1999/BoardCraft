@@ -36,6 +36,7 @@ mod search;
 mod settings;
 mod settings_window;
 mod sight;
+mod sketching;
 mod snapshot;
 mod spelling;
 mod tables;

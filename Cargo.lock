@@ -560,6 +560,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "board-sketch"
+version = "0.3.5"
+dependencies = [
+ "board-core",
+ "serde_json",
+]
+
+[[package]]
 name = "boardcraft"
 version = "0.3.5"
 dependencies = [
@@ -571,6 +579,7 @@ dependencies = [
  "board-pen",
  "board-puck",
  "board-render",
+ "board-sketch",
  "craft-i18n",
  "craft-i18n-build",
  "eframe",
@@ -588,6 +597,7 @@ dependencies = [
  "base64 0.22.1",
  "board-core",
  "board-render",
+ "board-sketch",
  "egui",
  "serde_json",
  "winresource",

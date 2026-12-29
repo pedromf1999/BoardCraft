@@ -58,6 +58,7 @@
 	Pentagon	Петоъгълник
 	Hexagon	Шестоъгълник
 	Page	Страница
+	Sketch Page	Страница за скица
 	Crop	Изрязване
 	Grey	Сиво
 	Caption	Надпис
@@ -105,6 +106,35 @@
 	Same Height	Еднаква височина
 	Same Width	Еднаква ширина
 	Same Size	Еднакъв размер
+	Copy the Sketch	Копиране на скицата
+	Copy This Layer	Копиране на този слой
+	Pencil	Молив
+	Pen	Писалка
+	Marker	Маркер
+	Brush	Четка
+	Airbrush	Аерограф
+	Smudge	Размазване
+	Eraser	Гума
+	Fill	Запълване
+	Pick a Colour	Вземане на цвят
+	Straight Line	Права линия
+	Rectangle	Правоъгълник
+	Ellipse	Елипса
+	Select a Rectangle	Избиране на правоъгълник
+	Lasso	Ласо
+	Invert the Selection	Обръщане на избора
+	Move and Resize	Преместване и оразмеряване
+	Smaller Brush	По-малка четка
+	Larger Brush	По-голяма четка
+	Paint Both Sides	Рисуване от двете страни
+	New Layer	Нов слой
+	Duplicate Layer	Дублиране на слой
+	Merge with the Layer Below	Сливане със слоя отдолу
+	Delete Layer	Изтриване на слой
+	Turn the Paper Left	Завъртане на листа наляво
+	Turn the Paper Right	Завъртане на листа надясно
+	See It Mirrored	Огледален изглед
+	Paper Upright	Изправен лист
 	Connect to AI…	Свързване с ИИ…
 	Look for a New Version	Търсене на нова версия
 	Shortcuts	Клавишни комбинации
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Настройките на {app} не можаха да се променят и са същите като преди. Използвайте „Копиране на настройките“.
 	Then ask, for example	После попитайте например
 	Page {count}	Страница {count}
+	Sketch {count}	Скица {count}
+	Page for notes and pictures	Страница за бележки и картини
 	Unlock Group	Отключване на групата
 	Open Recent	Отваряне на скорошни
 	Rename	Преименуване
@@ -305,6 +337,7 @@
 	Snap to others	Прилепване към другите
 	Out of a group	Извън група
 	Open a link	Отваряне на връзка
+	Space	Интервал
 	About	Относно
 	Version {number}	Версия {number}
 	An infinite board for pictures and notes.	Безкрайна дъска за изображения и бележки.
@@ -420,10 +453,54 @@ kind	Group	Група
 	{keys} was for "{name}", which has no keys now.	{keys} беше за "{name}", която вече няма клавиши.
 	To fit the window	Според прозореца
 	Same as the computer	Като на компютъра
+	This layer is hidden.	Този слой е скрит.
+	This layer is locked.	Този слой е заключен.
+	There is nothing here on this layer.	Тук няма нищо на този слой.
+	The selected part is copied. Paste it wherever you like.	Избраната част е копирана. Поставете я, където искате.
+	The sketch is copied. Paste it wherever you like.	Скицата е копирана. Поставете я, където искате.
+	The layer is copied.	Слоят е копиран.
+	Only pictures can be pasted on a sketch.	Върху скица могат да се поставят само картини.
+	Exported {name}.	{name} е експортирано.
+	Copy the Selection	Копиране на избора
+	As a picture, to paste in any program or AI app	Като картина, за поставяне във всяка програма или приложение с ИИ
+	Size	Размер
+	Similar colours	Подобни цветове
+	Hardness	Твърдост
+	Steady hand	Стабилна ръка
+	Pressing the pen harder makes the line wider	По-силният натиск на писалката удебелява линията
+	Pressing the pen harder makes the colour stronger	По-силният натиск на писалката засилва цвета
+	Click the colour you want.	Щракнете върху цвета, който искате.
+	Drag to move. The corners resize it, and just outside them it turns.	Плъзнете за преместване. Ъглите променят размера, а точно извън тях се върти.
+	Drag around what you want. Shift adds to it, Alt takes away.	Плъзнете около това, което искате. Shift добавя, Alt премахва.
+	Layer {count}	Слой {count}
+	Normal	Нормално
+	Darken	Потъмняване
+	Multiply	Умножение
+	Colour Burn	Потъмняване на цвета
+	Linear Burn	Линейно потъмняване
+	Lighten	Изсветляване
+	Screen	Екран
+	Colour Dodge	Изсветляване на цвета
+	Add Light	Добавяне на светлина
+	Overlay	Прекриване
+	Soft Light	Мека светлина
+	Hard Light	Твърда светлина
+	Difference	Разлика
+	Hue	Оттенък
+	Saturation	Насищане
+	Brightness	Яркост
+	How the layer mixes with those below	Как слоят се смесва с тези отдолу
+	Lock the layer, so that nothing on it changes	Заключване на слоя, за да не се променя нищо в него
+	Paint only where there is something already	Рисуване само където вече има нещо
+	Show it only where the layer below has something	Показване само където слоят отдолу има нещо
+	Colour of the paper	Цвят на листа
+	Paper	Хартия
+	Transparent	Прозрачен
+	Show Layer	Показване на слоя
+	Hide Layer	Скриване на слоя
 	PNG picture	PNG изображение
 	SVG drawing	SVG рисунка
 	There is nothing to export on this page.	На тази страница няма какво да се експортира.
-	Exported {name}.	{name} е експортирано.
 	Exporting…	Експортиране…
 	the graphics card could not draw it	графичната карта не можа да го нарисува
 	It could not be exported: {error}.	Не можа да се експортира: {error}.
@@ -479,7 +556,6 @@ kind	Group	Група
 	With fingers too, not only the pen	И с пръсти, не само с писалката
 	Buttons	Бутони
 	Larger, easier to touch	По-големи, по-лесни за докосване
-	Pen	Писалка
 	Pressing harder	По-силен натиск
 	Draws thicker lines	Рисува по-дебели линии
 	Button on the pen	Бутон на писалката
@@ -513,3 +589,12 @@ kind	Group	Група
 	Larger Text	По-голямо
 	Smaller Text	По-малко
 	Align	Подравняване
+	A4 Landscape	A4 хоризонтално
+	A4 Portrait	A4 вертикално
+	4K Screen	Екран 4K
+	Full HD Screen	Екран Full HD
+	Merge Layers	Сливане на слоеве
+	Blend Mode	Режим на смесване
+	Lock Layer	Заключване на слоя
+	Lock Transparency	Заключване на прозрачността
+	Clip Layer	Изрязване по слоя отдолу

@@ -58,6 +58,7 @@
 	Pentagon	Petkotnik
 	Hexagon	Šestkotnik
 	Page	Stran
+	Sketch Page	Stran za skico
 	Crop	Obreži
 	Grey	Sivo
 	Caption	Napis
@@ -105,6 +106,35 @@
 	Same Height	Enaka višina
 	Same Width	Enaka širina
 	Same Size	Enaka velikost
+	Copy the Sketch	Kopiraj skico
+	Copy This Layer	Kopiraj to plast
+	Pencil	Svinčnik
+	Pen	Pisalo
+	Marker	Flomaster
+	Brush	Čopič
+	Airbrush	Zračni čopič
+	Smudge	Razmaži
+	Eraser	Radirka
+	Fill	Izpolni
+	Pick a Colour	Izberi barvo s papirja
+	Straight Line	Ravna črta
+	Rectangle	Pravokotnik
+	Ellipse	Elipsa
+	Select a Rectangle	Izberi pravokotnik
+	Lasso	Laso
+	Invert the Selection	Obrni izbor
+	Move and Resize	Premakni in spremeni velikost
+	Smaller Brush	Manjši čopič
+	Larger Brush	Večji čopič
+	Paint Both Sides	Slikaj na obeh straneh
+	New Layer	Nova plast
+	Duplicate Layer	Podvoji plast
+	Merge with the Layer Below	Združi s spodnjo plastjo
+	Delete Layer	Izbriši plast
+	Turn the Paper Left	Zavrti papir v levo
+	Turn the Paper Right	Zavrti papir v desno
+	See It Mirrored	Poglej zrcalno
+	Paper Upright	Papir naravnost
 	Connect to AI…	Poveži z AI…
 	Look for a New Version	Poišči novo različico
 	Shortcuts	Bližnjice
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Nastavitev za {app} ni bilo mogoče spremeniti in so ostale enake. Uporabite »Kopiraj nastavitve«.
 	Then ask, for example	Nato vprašajte, na primer
 	Page {count}	Stran {count}
+	Sketch {count}	Skica {count}
+	Page for notes and pictures	Stran za zapiske in slike
 	Unlock Group	Odkleni skupino
 	Open Recent	Odpri nedavno
 	Rename	Preimenuj
@@ -305,6 +337,7 @@
 	Snap to others	Pripni na druge
 	Out of a group	Iz skupine
 	Open a link	Odpri povezavo
+	Space	Presledek
 	About	O programu
 	Version {number}	Različica {number}
 	An infinite board for pictures and notes.	Neskončna tabla za slike in opombe.
@@ -420,10 +453,54 @@ kind	Group	Skupina
 	{keys} was for "{name}", which has no keys now.	{keys} je pripadalo ukazu "{name}", ki zdaj nima tipk.
 	To fit the window	Glede na okno
 	Same as the computer	Kot v računalniku
+	This layer is hidden.	Ta plast je skrita.
+	This layer is locked.	Ta plast je zaklenjena.
+	There is nothing here on this layer.	Na tej plasti tu ni ničesar.
+	The selected part is copied. Paste it wherever you like.	Izbrani del je kopiran. Prilepite ga, kamor želite.
+	The sketch is copied. Paste it wherever you like.	Skica je kopirana. Prilepite jo, kamor želite.
+	The layer is copied.	Plast je kopirana.
+	Only pictures can be pasted on a sketch.	Na skico lahko prilepite samo slike.
+	Exported {name}.	{name} je izvoženo.
+	Copy the Selection	Kopiraj izbor
+	As a picture, to paste in any program or AI app	Kot sliko, za lepljenje v kateri koli program ali aplikacijo UI
+	Size	Velikost
+	Similar colours	Podobne barve
+	Hardness	Trdota
+	Steady hand	Mirna roka
+	Pressing the pen harder makes the line wider	Močnejši pritisk peresa razširi črto
+	Pressing the pen harder makes the colour stronger	Močnejši pritisk peresa okrepi barvo
+	Click the colour you want.	Kliknite želeno barvo.
+	Drag to move. The corners resize it, and just outside them it turns.	Povlecite za premik. Vogali spremenijo velikost, tik zunaj njih pa se vrti.
+	Drag around what you want. Shift adds to it, Alt takes away.	Povlecite okoli želenega. Shift doda, Alt odvzame.
+	Layer {count}	Plast {count}
+	Normal	Običajna
+	Darken	Potemni
+	Multiply	Pomnoži
+	Colour Burn	Zatemnitev barve
+	Linear Burn	Linearna zatemnitev
+	Lighten	Posvetli
+	Screen	Zaslon
+	Colour Dodge	Osvetlitev barve
+	Add Light	Dodaj svetlobo
+	Overlay	Prekrivanje
+	Soft Light	Mehka svetloba
+	Hard Light	Trda svetloba
+	Difference	Razlika
+	Hue	Odtenek
+	Saturation	Nasičenost
+	Brightness	Svetlost
+	How the layer mixes with those below	Kako se plast meša s spodnjimi
+	Lock the layer, so that nothing on it changes	Zakleni plast, da se na njej nič ne spremeni
+	Paint only where there is something already	Slikaj samo tam, kjer že nekaj je
+	Show it only where the layer below has something	Pokaži samo tam, kjer ima spodnja plast kaj
+	Colour of the paper	Barva papirja
+	Paper	Papir
+	Transparent	Prosojno
+	Show Layer	Pokaži plast
+	Hide Layer	Skrij plast
 	PNG picture	Slika PNG
 	SVG drawing	Risba SVG
 	There is nothing to export on this page.	Na tej strani ni ničesar za izvoz.
-	Exported {name}.	{name} je izvoženo.
 	Exporting…	Izvažanje…
 	the graphics card could not draw it	grafična kartica tega ni mogla narisati
 	It could not be exported: {error}.	Ni bilo mogoče izvoziti: {error}.
@@ -479,7 +556,6 @@ kind	Group	Skupina
 	With fingers too, not only the pen	Tudi s prsti, ne le s pisalom
 	Buttons	Gumbi
 	Larger, easier to touch	Večji, lažji za dotik
-	Pen	Pisalo
 	Pressing harder	Močnejši pritisk
 	Draws thicker lines	Riše debelejše črte
 	Button on the pen	Gumb na pisalu
@@ -513,3 +589,12 @@ kind	Group	Skupina
 	Larger Text	Večje
 	Smaller Text	Manjše
 	Align	Poravnaj
+	A4 Landscape	A4 ležeče
+	A4 Portrait	A4 pokončno
+	4K Screen	Zaslon 4K
+	Full HD Screen	Zaslon Full HD
+	Merge Layers	Združi plasti
+	Blend Mode	Način mešanja
+	Lock Layer	Zakleni plast
+	Lock Transparency	Zakleni prosojnost
+	Clip Layer	Obreži po spodnji plasti

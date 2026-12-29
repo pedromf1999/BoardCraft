@@ -127,6 +127,20 @@ impl Touch {
         self.two
     }
 
+    pub fn is_mouse(&self) -> bool {
+        self.tip.is_none()
+    }
+
+    /// How hard a pen presses at this moment, from 0 to 1. A mouse and a
+    /// finger always press the same.
+    pub fn pressure(&self, settings: &Settings, force: Option<f32>) -> f32 {
+        match (self.tip, force) {
+            (None | Some(Tip::Finger), _) | (_, None) => 1.0,
+            _ if !settings.pen_pressure => 1.0,
+            (_, Some(force)) => force.clamp(0.0, 1.0),
+        }
+    }
+
     pub fn is_finger(&self) -> bool {
         self.tip == Some(Tip::Finger)
     }
@@ -169,6 +183,7 @@ impl App {
             // What the first finger began was not meant.
             self.touch.two = true;
             self.stop_dragging();
+            self.drop_hand();
         }
         let middle = response.rect.center();
         let at = fingers.center_pos - middle;
@@ -181,6 +196,10 @@ impl App {
                 camera.zoom_at(at, fingers.zoom_delta.into());
             }
             view.zooming = None;
+        }
+        if self.doc.is_sketch() && fingers.rotation_delta != 0.0 {
+            let by = f64::from(fingers.rotation_delta.to_degrees());
+            self.turn_paper(|angle, _| *angle += by);
         }
         true
     }

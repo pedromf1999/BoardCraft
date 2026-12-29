@@ -58,6 +58,7 @@
 	Pentagon	Fünfeck
 	Hexagon	Sechseck
 	Page	Seite
+	Sketch Page	Skizzenseite
 	Crop	Zuschneiden
 	Grey	Grau
 	Caption	Beschriftung
@@ -105,6 +106,35 @@
 	Same Height	Gleiche Höhe
 	Same Width	Gleiche Breite
 	Same Size	Gleiche Größe
+	Copy the Sketch	Skizze kopieren
+	Copy This Layer	Diese Ebene kopieren
+	Pencil	Bleistift
+	Pen	Stift
+	Marker	Marker
+	Brush	Pinsel
+	Airbrush	Airbrush
+	Smudge	Wischfinger
+	Eraser	Radierer
+	Fill	Füllung
+	Pick a Colour	Farbe aufnehmen
+	Straight Line	Gerade Linie
+	Rectangle	Rechteck
+	Ellipse	Ellipse
+	Select a Rectangle	Rechteck auswählen
+	Lasso	Lasso
+	Invert the Selection	Auswahl umkehren
+	Move and Resize	Verschieben und Größe ändern
+	Smaller Brush	Kleinerer Pinsel
+	Larger Brush	Größerer Pinsel
+	Paint Both Sides	Auf beiden Seiten malen
+	New Layer	Neue Ebene
+	Duplicate Layer	Ebene duplizieren
+	Merge with the Layer Below	Mit der Ebene darunter vereinen
+	Delete Layer	Ebene löschen
+	Turn the Paper Left	Papier nach links drehen
+	Turn the Paper Right	Papier nach rechts drehen
+	See It Mirrored	Gespiegelt ansehen
+	Paper Upright	Papier gerade
 	Connect to AI…	Mit KI verbinden…
 	Look for a New Version	Nach neuer Version suchen
 	Shortcuts	Tastenkürzel
@@ -177,6 +207,8 @@
 	The settings of {app} could not be changed, and are as they were. Use Copy Settings.	Die Einstellungen von {app} konnten nicht geändert werden und sind unverändert. „Einstellungen kopieren“ verwenden.
 	Then ask, for example	Dann frag zum Beispiel
 	Page {count}	Seite {count}
+	Sketch {count}	Skizze {count}
+	Page for notes and pictures	Seite für Notizen und Bilder
 	Unlock Group	Gruppe entsperren
 	Open Recent	Zuletzt geöffnet
 	Rename	Umbenennen
@@ -305,6 +337,7 @@
 	Snap to others	An anderen ausrichten
 	Out of a group	Aus einer Gruppe heraus
 	Open a link	Link öffnen
+	Space	Leertaste
 	About	Über
 	Version {number}	Version {number}
 	An infinite board for pictures and notes.	Ein endloses Board für Bilder und Notizen.
@@ -420,10 +453,54 @@ kind	Group	Gruppe
 	{keys} was for "{name}", which has no keys now.	{keys} gehörte zu "{name}" und hat dort jetzt keine Tasten mehr.
 	To fit the window	Passend zum Fenster
 	Same as the computer	Wie der Computer
+	This layer is hidden.	Diese Ebene ist ausgeblendet.
+	This layer is locked.	Diese Ebene ist gesperrt.
+	There is nothing here on this layer.	Auf dieser Ebene ist hier nichts.
+	The selected part is copied. Paste it wherever you like.	Der ausgewählte Teil ist kopiert. Sie können ihn überall einfügen.
+	The sketch is copied. Paste it wherever you like.	Die Skizze ist kopiert. Sie können sie überall einfügen.
+	The layer is copied.	Die Ebene ist kopiert.
+	Only pictures can be pasted on a sketch.	Auf einer Skizze lassen sich nur Bilder einfügen.
+	Exported {name}.	{name} exportiert.
+	Copy the Selection	Auswahl kopieren
+	As a picture, to paste in any program or AI app	Als Bild, zum Einfügen in jedes Programm oder jede KI-App
+	Size	Größe
+	Similar colours	Ähnliche Farben
+	Hardness	Härte
+	Steady hand	Ruhige Hand
+	Pressing the pen harder makes the line wider	Stärkerer Druck mit dem Stift macht die Linie breiter
+	Pressing the pen harder makes the colour stronger	Stärkerer Druck mit dem Stift macht die Farbe kräftiger
+	Click the colour you want.	Klicken Sie auf die gewünschte Farbe.
+	Drag to move. The corners resize it, and just outside them it turns.	Ziehen zum Verschieben. Die Ecken ändern die Größe, knapp außerhalb wird gedreht.
+	Drag around what you want. Shift adds to it, Alt takes away.	Ziehen Sie um das Gewünschte. Umschalt fügt hinzu, Alt nimmt weg.
+	Layer {count}	Ebene {count}
+	Normal	Normal
+	Darken	Abdunkeln
+	Multiply	Multiplizieren
+	Colour Burn	Farbig nachbelichten
+	Linear Burn	Linear nachbelichten
+	Lighten	Aufhellen
+	Screen	Negativ multiplizieren
+	Colour Dodge	Farbig abwedeln
+	Add Light	Licht hinzufügen
+	Overlay	Ineinanderkopieren
+	Soft Light	Weiches Licht
+	Hard Light	Hartes Licht
+	Difference	Differenz
+	Hue	Farbton
+	Saturation	Sättigung
+	Brightness	Helligkeit
+	How the layer mixes with those below	Wie sich die Ebene mit denen darunter mischt
+	Lock the layer, so that nothing on it changes	Ebene sperren, damit sich darauf nichts ändert
+	Paint only where there is something already	Nur malen, wo schon etwas ist
+	Show it only where the layer below has something	Nur zeigen, wo die Ebene darunter etwas hat
+	Colour of the paper	Farbe des Papiers
+	Paper	Papier
+	Transparent	Transparent
+	Show Layer	Ebene einblenden
+	Hide Layer	Ebene ausblenden
 	PNG picture	PNG-Bild
 	SVG drawing	SVG-Zeichnung
 	There is nothing to export on this page.	Auf dieser Seite gibt es nichts zu exportieren.
-	Exported {name}.	{name} exportiert.
 	Exporting…	Wird exportiert…
 	the graphics card could not draw it	Die Grafikkarte konnte es nicht zeichnen
 	It could not be exported: {error}.	Export nicht möglich: {error}.
@@ -479,7 +556,6 @@ kind	Group	Gruppe
 	With fingers too, not only the pen	Auch mit Fingern, nicht nur mit dem Stift
 	Buttons	Schaltflächen
 	Larger, easier to touch	Größer, leichter zu treffen
-	Pen	Stift
 	Pressing harder	Fester drücken
 	Draws thicker lines	Zeichnet dickere Linien
 	Button on the pen	Taste am Stift
@@ -513,3 +589,12 @@ kind	Group	Gruppe
 	Larger Text	Größer
 	Smaller Text	Kleiner
 	Align	Ausrichten
+	A4 Landscape	A4 quer
+	A4 Portrait	A4 hoch
+	4K Screen	4K-Bildschirm
+	Full HD Screen	Full-HD-Bildschirm
+	Merge Layers	Ebenen zusammenfügen
+	Blend Mode	Fusionsmodus
+	Lock Layer	Layer sperren
+	Lock Transparency	Transparenz sperren
+	Clip Layer	An der Ebene darunter beschneiden

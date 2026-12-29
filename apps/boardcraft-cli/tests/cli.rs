@@ -667,3 +667,51 @@ fn a_pdf_comes_out_as_it_went_in_without_its_first_place() {
     let note = ["export-pictures", "Sample.blk", "none", "--only", "5"];
     assert!(!run(&folder, &note).status.success());
 }
+
+#[test]
+fn a_sketch_is_a_page_of_its_own() {
+    let folder = folder("sketch");
+    let png = image_file(&folder);
+    said(
+        &folder,
+        &["add-sketch", "Sample.blk", "Idea", "--size", "300,200"],
+    );
+    let on_it = ["--page", "Idea"];
+    let picture = ["add-picture", "Sample.blk", &png, "--at", "150,100"];
+    said(&folder, &[&picture[..], &on_it].concat());
+    said(&folder, &[&picture[..], &on_it].concat());
+    // Two layers, which are one picture for whoever reads.
+    let board = open(&folder.join("Sample.blk")).unwrap();
+    let page = board.pages.iter().find(|page| page.name == "Idea").unwrap();
+    assert!(page.sketch().is_some());
+    let own = board.items.values().filter(|item| item.page == page.id);
+    assert!(own.count() >= 2);
+    let list = said(&folder, &[&["list", "Sample.blk"][..], &on_it].concat());
+    assert_eq!(list.lines().count(), 1);
+
+    said(
+        &folder,
+        &[&["export", "Sample.blk", "idea.png"][..], &on_it].concat(),
+    );
+    let bytes = std::fs::read(folder.join("idea.png")).unwrap();
+    assert_eq!(&bytes[16..24], [0, 0, 1, 44, 0, 0, 0, 200]);
+
+    let note = run(
+        &folder,
+        &[&["add-note", "Sample.blk", "Words"][..], &on_it].concat(),
+    );
+    assert!(!note.status.success());
+    let changes = json!([{ "do": "add_note", "text": "Words", "page": "Idea" }]);
+    std::fs::write(folder.join("changes.json"), changes.to_string()).unwrap();
+    let changed = run(&folder, &["change", "Sample.blk", "changes.json"]);
+    let error = String::from_utf8_lossy(&changed.stderr).into_owned();
+    assert!(error.contains("sketch page"), "{error}");
+}
+
+/// A small picture beside the board.
+fn image_file(folder: &Path) -> String {
+    let pixels = [200, 40, 40, 255].repeat(40 * 30);
+    let file = board_core::picture::as_png(&pixels, [40, 30]).unwrap();
+    std::fs::write(folder.join("red.png"), file).unwrap();
+    "red.png".to_owned()
+}

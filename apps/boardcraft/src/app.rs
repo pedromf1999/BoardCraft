@@ -11,7 +11,9 @@ use eframe::egui_wgpu::RenderState;
 use crate::Options;
 use crate::canvas::{Cropping, Drag, Drawing, Drop, Tool};
 use crate::clipboard::Clipboard;
-use crate::commands::{Command, NEXT_PAGE, PREVIOUS_PAGE, Shortcuts, with_key_names};
+use crate::commands::{
+    Command, Menu, NEXT_PAGE, PREVIOUS_PAGE, Shortcuts, entry, is_on_sketches, with_key_names,
+};
 use crate::document::Document;
 use crate::files::Opening;
 use crate::language::{self, fill, tl};
@@ -87,6 +89,8 @@ pub struct App {
     pub calculator: crate::calculator::Panel,
     pub puck: crate::puck::Mouse,
     pub touch: crate::touch::Touch,
+    /// What paints on sketch pages.
+    pub hand: crate::sketching::Hand,
     shows_large: bool,
     shown_theme: Option<Theme>,
     shown_title: String,
@@ -177,6 +181,7 @@ impl App {
             calculator: crate::calculator::Panel::default(),
             puck: crate::puck::Mouse::default(),
             touch: crate::touch::Touch::default(),
+            hand: crate::sketching::Hand::default(),
             shows_large: false,
             shown_theme: None,
             shown_title: String::new(),
@@ -216,10 +221,15 @@ impl App {
             return;
         }
         let is_writing = has_field || self.writing.is_some() || self.naming.is_some();
+        let on_sketch = self.doc.is_sketch();
         let events = ctx.input(|input| input.events.clone());
         let mut run = Vec::new();
         let now = ctx.input(|input| input.time);
+        let modifiers = ctx.input(|input| input.modifiers);
         for event in &events {
+            if on_sketch && !is_writing && self.sketch_key(event) {
+                continue;
+            }
             if let Event::Key {
                 key: Key::V,
                 pressed: true,
@@ -251,7 +261,19 @@ impl App {
                         self.turn_page(ctx, matches(&NEXT_PAGE));
                         continue;
                     }
-                    let found = self.shortcuts.all().iter().find(|(keys, _)| matches(keys));
+                    let is_here = |command: Command| {
+                        let is_own = entry(command).menu == Menu::Sketch;
+                        if on_sketch {
+                            is_on_sketches(command)
+                        } else {
+                            !is_own
+                        }
+                    };
+                    let mine = self.shortcuts.all().iter();
+                    let mine = mine.filter(|(keys, command)| matches(keys) && is_here(*command));
+                    // Those of the sketch come before the others.
+                    let found =
+                        mine.max_by_key(|(_, command)| entry(*command).menu == Menu::Sketch);
                     if let Some((_, command)) = found {
                         let command = &match command {
                             Command::ZoomIn if self.has_words() => Command::Larger,
@@ -280,6 +302,10 @@ impl App {
                             _ => {}
                         }
                     }
+                }
+                // These keys come as copying, whatever else is held.
+                Event::Copy if !is_writing && on_sketch && modifiers.shift => {
+                    run.push(Command::CopyLayer);
                 }
                 Event::Copy if !is_writing => run.push(Command::Copy),
                 Event::Cut if !is_writing => run.push(Command::Cut),
@@ -350,6 +376,9 @@ impl App {
     }
 
     fn press_escape(&mut self, ctx: &egui::Context) {
+        if self.doc.is_sketch() && self.escape_on_sketch() {
+            return;
+        }
         if self.stop_dragging() {
             return;
         }
@@ -376,6 +405,9 @@ impl App {
 
     /// Runs a command, from a menu, a button, a key or a script.
     pub fn run(&mut self, ctx: &egui::Context, command: Command) {
+        if self.doc.is_sketch() && self.run_on_sketch(ctx, command) {
+            return;
+        }
         // What is being written comes first.
         if self.run_on_naming(ctx, command) {
             return;
@@ -607,6 +639,7 @@ impl App {
             Command::Pentagon => self.tool = Tool::Draw(Drawing::Pentagon),
             Command::Hexagon => self.tool = Tool::Draw(Drawing::Hexagon),
             Command::NewPage => self.new_page(ctx),
+            Command::NewSketch => self.add_sketch(crate::sketching::PAPERS[0].1),
 
             Command::Title | Command::Caption => {
                 if let &[id] = &chosen[..] {
@@ -791,6 +824,7 @@ impl App {
         self.finish_naming();
         self.finish_writing(ctx);
         self.finish_crop(true);
+        self.let_hand_go();
         self.drag = None;
         self.last_stamp = None;
         self.forget_search();
@@ -824,7 +858,7 @@ impl App {
     }
 
     fn title(&self) -> String {
-        let star = if self.doc.editor.has_unsaved_changes() {
+        let star = if self.doc.has_unsaved_changes() {
             "*"
         } else {
             ""
@@ -917,6 +951,9 @@ impl eframe::App for App {
             self.shows_large = self.settings.large_buttons;
             crate::theme::set_large(&ctx, self.shows_large);
         }
+        if !ctx.input(|input| input.focused) {
+            self.forget_space();
+        }
         self.keep_theme(&ctx);
         self.size_interface(&ctx);
         if self.tool.is_busy() && self.last_tool.as_ref() != Some(&self.tool) {
@@ -951,10 +988,24 @@ impl eframe::App for App {
             self.menu_bar(ui);
         }
         self.page_tabs(ui);
-        self.side_panels(ui);
+        if self.doc.is_sketch() {
+            self.tool = Tool::Select;
+            self.sketch_bar(ui);
+            self.sketch_tools(ui);
+            self.sketch_layers(ui);
+        } else {
+            self.side_panels(ui);
+        }
         egui::CentralPanel::default()
             .frame(egui::Frame::new())
-            .show(ui, |ui| self.canvas(ui));
+            .show(ui, |ui| {
+                // A button of a bar may have shown another page.
+                if self.doc.is_sketch() {
+                    self.sketch_canvas(ui);
+                } else {
+                    self.canvas(ui);
+                }
+            });
         // Keys go to the board unless a field has them.
         if let Some(id) = self.canvas_id {
             ctx.memory_mut(|memory| {
@@ -999,18 +1050,23 @@ impl eframe::App for App {
         if std::mem::take(&mut self.is_closing) {
             self.finish_naming();
             self.finish_writing(&ctx);
-            if self.doc.editor.has_unsaved_changes() {
+            if self.doc.has_unsaved_changes() {
                 self.question = Some(Question::SaveFirst(After::Quit));
             } else {
                 self.close(&ctx);
             }
         }
+        let is_sharp = if self.doc.is_sketch() {
+            self.is_sketch_sharp()
+        } else {
+            self.doc.painter.is_sharp()
+        };
         if let Some(picture) = &mut self.picture {
-            let sharp = self.opening.is_none() && self.doc.painter.is_sharp();
+            let sharp = self.opening.is_none() && is_sharp;
             picture.frame(&ctx, sharp);
         }
         if let Some(play) = &mut self.play {
-            play.after_frame(&ctx, self.opening.is_none() && self.doc.painter.is_sharp());
+            play.after_frame(&ctx, self.opening.is_none() && is_sharp);
         }
     }
 }
@@ -1026,10 +1082,12 @@ impl App {
     fn floating(&mut self, ctx: &egui::Context) {
         self.music_player(ctx);
         self.calculator_panel(ctx);
-        self.tool_bar(ctx);
-        self.selection_bar(ctx);
-        self.stamp_bar(ctx);
-        self.search_bar(ctx);
+        if !self.doc.is_sketch() {
+            self.tool_bar(ctx);
+            self.selection_bar(ctx);
+            self.stamp_bar(ctx);
+            self.search_bar(ctx);
+        }
         self.saved_elsewhere_bar(ctx);
         self.agent_bar(ctx);
         self.dictionary_bar(ctx);
