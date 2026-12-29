@@ -3,7 +3,7 @@
 use crate::board::{Board, Item};
 use crate::geom::Rect;
 use crate::layout::Place as Spot;
-use crate::scene::{Look, Scene};
+use crate::scene::{Look, Node, Scene};
 use crate::text::Text;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -173,7 +173,11 @@ fn in_lines(text: &Text, words: &str) -> Vec<Part> {
 
 impl Found {
     pub fn place(&self, scene: &Scene) -> Option<FoundPlace> {
-        let node = scene.node(self.id)?;
+        scene.node(self.id).map(|node| self.place_in(node))
+    }
+
+    /// The same in an element that is pinned, as it is seen there.
+    pub fn place_in(&self, node: &Node) -> FoundPlace {
         let bounds = node.board_bounds();
         let scale = node.to_board.scale();
         let whole = FoundPlace {
@@ -181,7 +185,7 @@ impl Found {
             bounds,
             line: None,
         };
-        Some(match (&self.part, &*node.look) {
+        match (&self.part, &*node.look) {
             (Part::Body(from, to), Look::Note { body, .. }) => {
                 let boxes = body.between(*from, *to);
                 match boxes.into_iter().reduce(Rect::union) {
@@ -206,7 +210,7 @@ impl Found {
                 None => whole,
             },
             _ => whole,
-        })
+        }
     }
 }
 

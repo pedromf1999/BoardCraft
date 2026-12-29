@@ -229,13 +229,23 @@ impl App {
         let mouse = ui.input(|input| input.pointer.latest_pos());
         let mouse = mouse.filter(|_| response.contains_pointer() || self.drag.is_some());
         self.paint_task_grip(&painter, &scene, hover, &sight, false);
+        // What is chosen in the words being written: under the panel on the
+        // board, and never outside the panel in a pinned note.
+        let writes_in_pins = self.writes_in_pins();
+        if !writes_in_pins {
+            self.paint_writing(&ctx, &painter, &scene, &sight);
+            self.paint_naming(&ctx, &painter, &scene, &sight);
+        }
         self.paint_pins(&painter, &scene, mouse);
         if let Some(painter) = self.pins_painter(&painter) {
+            self.paint_found(&painter, &scene, &sight, true);
             self.paint_task_grip(&painter, &scene, hover, &sight, true);
+            if writes_in_pins {
+                self.paint_writing(&ctx, &painter, &scene, &sight);
+                self.paint_naming(&ctx, &painter, &scene, &sight);
+            }
         }
         self.paint_text_tool(&painter, &scene, hover, &sight);
-        self.paint_writing(&ctx, &painter, &scene, &sight);
-        self.paint_naming(&ctx, &painter, &scene, &sight);
         self.context_menu(&response);
     }
 

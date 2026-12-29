@@ -273,6 +273,13 @@ impl App {
         self.pins.places.iter().any(|place| place.id == id)
     }
 
+    /// Whether the note or title being written is one of the pins.
+    pub fn writes_in_pins(&self) -> bool {
+        let note = self.writing.as_ref().map(|writing| writing.id);
+        let id = note.or(self.naming.as_ref().map(|naming| naming.id));
+        id.is_some_and(|id| self.is_in_panel(id))
+    }
+
     /// The pinned element that a click with a stamp would put it on.
     pub fn open_pin_at(&self, at: Pos2) -> Option<i64> {
         let place = self.pin_at(at)?;

@@ -28,6 +28,8 @@ pub struct Search {
     at: Option<usize>,
     /// What was seen and chosen before the first jump.
     before: Option<(Camera, Vec<i64>)>,
+    /// The words found last are pinned, and have to come into view.
+    follows_pin: bool,
 }
 
 impl Search {
@@ -124,6 +126,7 @@ impl App {
             .is_some_and(Item::is_pinned);
         if is_pinned {
             self.show_pin(found.id);
+            self.panels.search.follows_pin = true;
             return;
         }
         let scene = self.doc.scene(ctx);
@@ -272,26 +275,33 @@ impl App {
         }
     }
 
-    /// Marks the words that were found.
+    /// Marks the words that were found: on the board, or in the pins.
     pub fn paint_found(
-        &self,
+        &mut self,
         painter: &egui::Painter,
         scene: &board_core::scene::Scene,
         sight: &crate::sight::Sight,
+        in_pins: bool,
     ) {
         let search = &self.panels.search;
         let Some(found) = search.at.and_then(|at| search.found.get(at)) else {
             return;
         };
-        if !search.is_open {
+        let id = found.id;
+        if !search.is_open || self.is_in_panel(id) != in_pins {
             return;
         }
-        if let Some(place) = found.place(scene).filter(|place| place.line.is_some()) {
+        let place = self.node_now(scene, id).map(|node| found.place_in(&node));
+        if let Some(place) = place.filter(|place| place.line.is_some()) {
             let area = sight.rect(&place.words).expand(3.0);
             let yellow = egui::Color32::from_rgb(255, 214, 64);
             painter.rect_filled(area, 3.0, yellow.gamma_multiply(0.22));
             let line = egui::Stroke::new(1.5, yellow);
             painter.rect_stroke(area, 3.0, line, egui::StrokeKind::Outside);
+            if in_pins && std::mem::take(&mut self.panels.search.follows_pin) {
+                self.scroll_to(id, area);
+                painter.ctx().request_repaint();
+            }
         }
     }
 }

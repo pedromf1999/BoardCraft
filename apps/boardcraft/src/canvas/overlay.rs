@@ -94,7 +94,7 @@ impl App {
         response: &Response,
     ) {
         self.paint_pdf_pages(painter, scene, sight);
-        self.paint_found(painter, scene, sight);
+        self.paint_found(painter, scene, sight, false);
         if self.cropping.is_some() {
             self.paint_crop(painter, sight);
             return;

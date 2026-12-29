@@ -66,3 +66,21 @@ fn a_filter_alone_finds_what_it_fits() {
     };
     assert!(find(&board, board.pages[0].id, &mails).is_empty());
 }
+
+#[test]
+fn found_words_have_a_place_in_a_pinned_note() {
+    let board = sample();
+    let page = board.pages[0].id;
+    let scene = Scene::new(&board, page, &mut EvenLetters);
+    let found = &find(&board, page, &query("pinned"))[0];
+    let node = scene
+        .pinned
+        .iter()
+        .find(|node| node.id == found.id)
+        .unwrap();
+    // It is not on the board.
+    assert!(found.place(&scene).is_none());
+    let place = found.place_in(node);
+    assert!(place.line.is_some());
+    assert_eq!(place.bounds.union(place.words), place.bounds);
+}
