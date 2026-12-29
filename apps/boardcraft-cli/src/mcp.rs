@@ -15,7 +15,7 @@ use board_core::board::Board;
 use board_core::{APP_NAME, VERSION, picture, tell};
 use serde_json::{Value, json};
 
-use crate::commands::{Done, Failure, Words, found, open, timeline_between, usage, work};
+use crate::commands::{Done, Failure, Words, found, links_on, open, timeline_between, usage, work};
 
 /// The newest version of the protocol that this knows.
 const PROTOCOL: &str = "2025-06-18";
@@ -25,7 +25,8 @@ const DEEPEST: usize = 6;
 const MOST_BOARDS: usize = 200;
 
 const INSTRUCTIONS: &str = "Reads the user's project boards: notes, titles, captions, task \
-lists, tables and pictures, with the page, group and date of each. It cannot change them. \
+lists, tables and pictures, with the page, group and date of each, and which of them arrows and \
+lines connect. It cannot change them. \
 Start with board_overview, the map of a board. For questions about why something was done, \
 read the whole board: the answer may not use the words of the question. board_timeline has \
 what was made and edited, day by day; elements without a date often are in a group that has \
@@ -135,14 +136,18 @@ impl Server {
             "list_boards" => Ok(self.list()),
             "board_overview" => {
                 let (name, board) = self.board(text("board"))?;
-                Ok(format!("{name}\n\n{}", tell::overview(&board)))
+                Ok(format!(
+                    "{name}\n\n{}",
+                    tell::overview(&board, &links_on(&board))
+                ))
             }
             "read_board" => {
                 let (name, board) = self.board(text("board"))?;
+                let links = links_on(&board);
                 let told = match arguments.get("group").and_then(number) {
-                    Some(group) => tell::read_group(&board, group)
+                    Some(group) => tell::read_group(&board, group, &links)
                         .ok_or_else(|| work(format!("{group} is not a group on {name}")))?,
-                    None => tell::read(&board),
+                    None => tell::read(&board, &links),
                 };
                 Ok(format!("{name}\n\n{told}"))
             }
@@ -390,14 +395,14 @@ fn tools() -> Value {
         tool(
             "board_overview",
             "Map of a board",
-            "The map of a board, the best place to start: its pages and groups with their dates, how many notes and pictures each has, what its colours mean, and in which months it was worked on.",
+            "The map of a board, the best place to start: its pages and groups with their dates, how many notes and pictures each has, what its colours mean, in which months it was worked on, and which groups arrows connect.",
             json!({ "board": board }),
             json!([]),
         ),
         tool(
             "read_board",
             "Read a board",
-            "Everything written on a board, or in one of its groups, by page and group, in reading order: notes, titles, captions, stamps, tasks ([x] done, [ ] to do), tables, dates, and the numbers of the pictures that have no words.",
+            "Everything written on a board, or in one of its groups, by page and group, in reading order: notes, titles, captions, stamps, tasks ([x] done, [ ] to do), tables, dates, the numbers of the pictures that have no words, and under Connections which elements arrows (->) and lines (--) lead from and to. Where it says a guess, the arrow is not fastened to them and only comes near.",
             json!({
                 "board": board,
                 "group": { "type": "integer", "description": "The number of a group, to read only that." },

@@ -4,7 +4,8 @@
 use std::path::{Path, PathBuf};
 
 use board_core::connect::apps::{self, AiApp, Connection};
-use board_core::{connect, tell};
+use board_core::{connect, links, tell};
+use board_render::FontMeasure;
 use eframe::egui::{self, Align, Align2, Layout, RichText, Ui, vec2};
 
 use crate::app::App;
@@ -130,7 +131,9 @@ impl App {
              go along.",
         ));
         if ui.button(tl("Copy Board Text")).clicked() {
-            let words = tell::read(self.doc.editor.board());
+            let board = self.doc.editor.board();
+            let links = links::all(board, &mut FontMeasure(ui.ctx()));
+            let words = tell::read(board, &links);
             self.clipboard.set_text(&words);
             self.say(tl("Copied. Paste it in the AI."));
         }

@@ -1,14 +1,18 @@
 use std::sync::Arc;
 
-use board_core::board::{Color, LegendEntry};
-use board_core::tell::{days, element, overview, read, read_group, search, timeline};
+use board_core::board::{Board, Color, Item, LegendEntry};
+use board_core::geom::Point;
+use board_core::lines::{End, set_ends};
+use board_core::links::{self, Touch};
+use board_core::ops;
+use board_core::tell::{days, element, links_of, overview, read, read_group, search, timeline};
 use serde_json::json;
 
-use crate::sample;
+use crate::{EvenLetters, board_of, sample};
 
 #[test]
 fn a_board_is_told_by_page_and_group() {
-    let text = read(&sample());
+    let text = read(&sample(), &[]);
     let at = |words: &str| {
         text.find(words)
             .unwrap_or_else(|| panic!("{words}\n{text}"))
@@ -103,7 +107,7 @@ fn the_map_has_every_group_and_counts_everything_once() {
         color,
         text: "Urgent".to_owned(),
     });
-    let text = overview(&board);
+    let text = overview(&board, &[]);
     let line = |words: &str| {
         let mut lines = text.lines().filter(|line| line.contains(words));
         lines.next().unwrap_or_else(|| panic!("{words}\n{text}"))
@@ -141,7 +145,7 @@ fn no_picture_is_left_out_of_what_is_read() {
         item.set("caption", None);
         item.set("link_title", None);
     }
-    let text = read(&board);
+    let text = read(&board, &[]);
     for id in pictures {
         let is_there = text.lines().any(|line| {
             let numbers = line
@@ -160,13 +164,92 @@ fn no_picture_is_left_out_of_what_is_read() {
 #[test]
 fn a_group_is_read_without_the_rest() {
     let board = sample();
-    let text = read_group(&board, 13).unwrap();
+    let text = read_group(&board, 13, &[]).unwrap();
     assert!(text.contains("inside the inner group"), "{text}");
     assert!(!text.contains("beside it"), "{text}");
-    assert!(read_group(&board, 15).is_none() && read_group(&board, 999).is_none());
+    assert!(read_group(&board, 15, &[]).is_none() && read_group(&board, 999, &[]).is_none());
     assert!(
         element(&board, 15)
             .unwrap()
             .contains("In Page 1 › Outer group › Inner group")
     );
+}
+
+/// Its number, where it goes from and to, and what it holds on to.
+type LineBetween = (i64, [f64; 4], [Option<i64>; 2]);
+
+/// Two notes far apart, the second in a group, and lines between places.
+fn connected(lines: &[LineBetween]) -> Board {
+    let note = |id: i64, x: f64, title: &str| {
+        let mut item = ops::new_note(Color::BLACK);
+        item.id = id;
+        item.page = 1;
+        item.position = Point::new(x, 0.0);
+        item.set("title", Some(title.into()));
+        item
+    };
+    let mut group = Item::new("group");
+    (group.id, group.page) = (3, 1);
+    group.set("title", Some("Power".into()));
+    let mut second = note(2, 1000.0, "Battery");
+    second.set_parent(Some(3));
+    let mut items = vec![note(1, 0.0, "Radio"), second, group];
+    for (id, [x0, y0, x1, y1], ends) in lines {
+        let mut line = ops::new_item("draw");
+        (line.id, line.page) = (*id, 1);
+        line.set("kind", Some("line".into()));
+        line.set("arrow", Some(true.into()));
+        ops::set_points(&mut line, &[Point::new(*x0, *y0), Point::new(*x1, *y1)]);
+        let [start, end] = ends.map(|id| id.map(End::middle_of));
+        set_ends(&mut line, start, end);
+        items.push(line);
+    }
+    board_of(items)
+}
+
+#[test]
+fn arrows_say_what_they_connect() {
+    let board = connected(&[
+        (10, [0.0, 0.0, 1.0, 1.0], [Some(1), Some(2)]),
+        // Holds on to nothing, and leads from the one to the other.
+        (11, [1010.0, 5.0, 60.0, 5.0], [None, None]),
+        // Neither of these leads from one thing to another.
+        (12, [5.0, 300.0, 60.0, 300.0], [None, None]),
+        (13, [2.0, 5.0, 20.0, 5.0], [None, None]),
+        // What it held on to is gone.
+        (14, [0.0, 900.0, 0.0, 990.0], [Some(1), Some(99)]),
+    ]);
+    let links = links::all(&board, &mut EvenLetters);
+    let told: Vec<_> = links.iter().map(|l| (l.line, l.start, l.end)).collect();
+    assert_eq!(
+        told,
+        [
+            (10, Touch::Held(1), Touch::Held(2)),
+            (11, Touch::Near(2), Touch::Near(1)),
+            (14, Touch::Held(1), Touch::Nothing),
+        ]
+    );
+    let text = read(&board, &links);
+    assert!(
+        text.contains("[note 1] Radio -> [note 2] Battery (arrow 10)"),
+        "{text}"
+    );
+    assert!(
+        text.contains("[note 2] Battery -> [note 1] Radio (arrow 11, not fastened"),
+        "{text}"
+    );
+    assert!(
+        text.contains("[note 1] Radio -> nothing (arrow 14)"),
+        "{text}"
+    );
+    // Told once: as what it connects, or as a drawing.
+    assert!(text.contains("[drawings 12, 13]"), "{text}");
+    // From the group to outside.
+    let text = read_group(&board, 3, &links).unwrap();
+    assert!(
+        text.contains("(arrow 10)") && !text.contains("(arrow 14)"),
+        "{text}"
+    );
+    assert!(links_of(&board, 2, &links).contains("(arrow 11"));
+    assert!(overview(&board, &links).contains("3 connections between other elements."));
 }

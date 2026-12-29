@@ -8,6 +8,7 @@ use board_core::board::{Board, Color, Item, Page};
 use board_core::connect::{self, apps};
 use board_core::edit::Editor;
 use board_core::geom::{Point, Rect};
+use board_core::links::{self, Link};
 use board_core::scene::Scene;
 use board_core::text::{Look, Text};
 use board_core::{ops, picture, svg, tell};
@@ -99,11 +100,13 @@ pub fn run(command: &str, words: &[String]) -> Done {
         "list" => list(&read(&["--page"])?),
         "read" => {
             let [board] = read(&[])?.plain(["BOARD"])?.map(PathBuf::from);
-            say(&tell::read(&open(&board)?))
+            let board = open(&board)?;
+            say(&tell::read(&board, &links_on(&board)))
         }
         "overview" => {
             let [board] = read(&[])?.plain(["BOARD"])?.map(PathBuf::from);
-            say(&tell::overview(&open(&board)?))
+            let board = open(&board)?;
+            say(&tell::overview(&board, &links_on(&board)))
         }
         "find" => find(&read(&[])?),
         "timeline" => {
@@ -276,14 +279,20 @@ fn find(words: &Words) -> Done {
 
 pub fn found(board: &Board, words: &str) -> String {
     let (found, has_all) = tell::search(board, words);
+    let links = links_on(board);
     match (found.is_empty(), has_all) {
         (true, _) => format!("Nothing on this board has \"{words}\".\n"),
-        (false, true) => tell::list(&found),
+        (false, true) => tell::list(board, &found, &links),
         (false, false) => format!(
             "Nothing has all of these words. These have some of them:\n{}",
-            tell::list(&found)
+            tell::list(board, &found, &links)
         ),
     }
+}
+
+/// What the lines of a board connect, those that hold on to nothing too.
+pub fn links_on(board: &Board) -> Vec<Link> {
+    with_measure(|measure| links::all(board, measure))
 }
 
 fn timeline(board: &Board, words: &Words) -> Result<String, Failure> {

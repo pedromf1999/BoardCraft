@@ -7,6 +7,7 @@ use std::fmt::Write;
 use crate::board::{Board, Color, Item, Page};
 use crate::find::folded;
 use crate::geom::Point;
+use crate::links::{Link, Touch};
 use crate::ops::is_group;
 use crate::scene::text_of;
 
@@ -197,21 +198,89 @@ pub fn told(board: &Board) -> Vec<Told> {
         .collect()
 }
 
-/// All that is written on the board, by page and group. Pictures and
-/// drawings without words are named by their numbers, where they are.
-pub fn read(board: &Board) -> String {
+/// The letters of an element that show which one is meant.
+const NAME_LETTERS: usize = 60;
+
+/// An element in one line: `[note 4] Battery`.
+fn short(board: &Board, id: i64) -> String {
+    let Some(item) = board.item(id) else {
+        return format!("[element {id}]");
+    };
+    let mut words = name(item);
+    if words.is_empty() {
+        let own = self::words(board, item);
+        let line = own.lines().find(|line| !line.trim().is_empty());
+        words = line.unwrap_or("(no words)").trim().to_owned();
+    }
+    let mut short: String = words.chars().take(NAME_LETTERS).collect();
+    if short.len() < words.len() {
+        short.push('…');
+    }
+    format!("[{} {id}] {short}", kind(item))
+}
+
+/// A line as what it says: `[note 4] Battery -> [picture 9] Cells (arrow 12)`.
+fn link(board: &Board, link: &Link) -> String {
+    let end = |touch: Touch| {
+        let id = touch.item();
+        id.map_or_else(|| "nothing".to_owned(), |id| short(board, id))
+    };
+    let (sign, kind) = if link.is_arrow {
+        ("->", "arrow")
+    } else {
+        ("--", "line")
+    };
+    let guess = if link.is_guess() {
+        ", not fastened: a guess from what is near"
+    } else {
+        ""
+    };
+    format!(
+        "{} {sign} {} ({kind} {}{guess})",
+        end(link.start),
+        end(link.end),
+        link.line
+    )
+}
+
+fn write_links<'a>(board: &Board, links: impl Iterator<Item = &'a Link>, out: &mut String) {
+    let mut links = links.peekable();
+    if links.peek().is_none() {
+        return;
+    }
+    out.push_str("Connections:\n");
+    for one in links {
+        let _ = writeln!(out, "  {}", link(board, one));
+    }
+}
+
+/// All that is written on the board, by page and group, and what its lines
+/// connect. Pictures and drawings without words are named by their numbers,
+/// where they are.
+pub fn read(board: &Board, links: &[Link]) -> String {
     let mut out = String::new();
     for page in &board.pages {
         let _ = writeln!(out, "# {}", page.name);
         write_legend(page, &mut out);
-        write_items(board, page, &in_order(board, page), &mut out);
+        let mut items = in_order(board, page);
+        leave_out(&mut items, links);
+        write_items(board, page, &items, &mut out);
+        let on_page = links.iter().filter(|link| link.page == page.id);
+        write_links(board, on_page, &mut out);
         out.push('\n');
     }
     out
 }
 
-/// The same for one group and what is in it.
-pub fn read_group(board: &Board, group: i64) -> Option<String> {
+/// Lines are told by what they connect, not once more as drawings.
+fn leave_out(items: &mut Vec<(&Item, usize)>, links: &[Link]) {
+    let lines: HashSet<i64> = links.iter().map(|link| link.line).collect();
+    items.retain(|(item, _)| !lines.contains(&item.id));
+}
+
+/// The same for one group and what is in it, and the lines from there to
+/// elsewhere.
+pub fn read_group(board: &Board, group: i64, links: &[Link]) -> Option<String> {
     let page = board.item(group).filter(|_| is_group(board, group))?.page;
     let page = board.pages.iter().find(|other| other.id == page)?;
     let inside: HashSet<i64> = board.with_contents(&[group]).into_iter().collect();
@@ -221,9 +290,15 @@ pub fn read_group(board: &Board, group: i64) -> Option<String> {
     for (_, depth) in &mut items {
         *depth -= above;
     }
+    leave_out(&mut items, links);
     let place = Told::new(board, page, board.item(group)?).place();
     let mut out = format!("In {place}\n");
     write_items(board, page, &items, &mut out);
+    let is_inside = |touch: Touch| touch.item().is_some_and(|id| inside.contains(&id));
+    let of_group = links
+        .iter()
+        .filter(|link| is_inside(link.start) || is_inside(link.end));
+    write_links(board, of_group, &mut out);
     Some(out)
 }
 
@@ -297,8 +372,8 @@ fn counted<'a>(board: &Board, items: impl Iterator<Item = &'a Item>) -> String {
 }
 
 /// A map of the board: its pages and groups, how much is in each, when it
-/// was worked on, and in which months.
-pub fn overview(board: &Board) -> String {
+/// was worked on, and in which months. Of the lines, those between groups.
+pub fn overview(board: &Board, links: &[Link]) -> String {
     let mut out = String::new();
     for page in &board.pages {
         let items = in_order(board, page);
@@ -326,6 +401,15 @@ pub fn overview(board: &Board) -> String {
             if !held.is_empty() {
                 let _ = writeln!(out, "{}  has {held}", "  ".repeat(*depth));
             }
+        }
+        let on_page = || links.iter().filter(|link| link.page == page.id);
+        let is_of_group = |touch: Touch| touch.item().is_some_and(|id| is_group(board, id));
+        let of_groups = |link: &&Link| is_of_group(link.start) || is_of_group(link.end);
+        write_links(board, on_page().filter(of_groups), &mut out);
+        let rest = on_page().filter(|link| !of_groups(link)).count();
+        if rest > 0 {
+            let more = if rest == 1 { "" } else { "s" };
+            let _ = writeln!(out, "{rest} connection{more} between other elements.");
         }
         out.push('\n');
     }
@@ -468,6 +552,17 @@ pub fn days(events: &[Event]) -> String {
     out
 }
 
+/// What lines connect an element with, one on each line of the text.
+pub fn links_of(board: &Board, id: i64, links: &[Link]) -> String {
+    let mut out = String::new();
+    write_links(
+        board,
+        links.iter().filter(|link| link.touches(id)),
+        &mut out,
+    );
+    out
+}
+
 /// One element in words, with its place and its dates.
 pub fn element(board: &Board, id: i64) -> Option<String> {
     let item = board.item(id)?;
@@ -486,12 +581,15 @@ pub fn element(board: &Board, id: i64) -> Option<String> {
     Some(out)
 }
 
-/// A list of elements as text, each with its place.
-pub fn list(told: &[Told]) -> String {
+/// A list of elements as text, each with its place and its connections.
+pub fn list(board: &Board, told: &[Told], links: &[Link]) -> String {
     let mut out = String::new();
     for told in told {
         let _ = writeln!(out, "In {}", told.place());
         told.write(&mut out, 1);
+        for line in links_of(board, told.id, links).lines() {
+            let _ = writeln!(out, "    {line}");
+        }
     }
     out
 }
