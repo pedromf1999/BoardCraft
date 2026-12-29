@@ -1037,11 +1037,17 @@ fn append(mut old: Text, more: &str) -> Text {
         parts.max().unwrap_or(0)
     });
     let letters = longest.max().unwrap_or(0).max(LINE_LETTERS);
-    let spacing = last.map(|line| line.other.clone()).unwrap_or_default();
     let mut new = written(more, &look.unwrap_or_default(), letters);
     for line in new.lines_mut() {
-        // As far apart as the lines that are there.
-        line.other.clone_from(&spacing);
+        // As far apart as the lines of its kind that are there.
+        let like = old
+            .lines()
+            .filter(|old| !old.is_empty() && old.list.is_some() == line.list.is_some())
+            .last();
+        if let Some(like) = like {
+            line.margins = like.margins;
+            line.other.clone_from(&like.other);
+        }
     }
     let is_to_do = |block: &Block| matches!(block, Block::Line(line) if line.is_task() && !line.is_done_task());
     let is_done = |block: &Block| matches!(block, Block::Line(line) if line.is_done_task());

@@ -323,12 +323,13 @@ fn a_group_that_grows_over_its_neighbour_is_told() {
 #[test]
 fn added_words_look_like_those_that_are_there() {
     let mut styled = note(1, 0.0, 0.0, "", "");
-    let html = r#"<p style="line-height:150%"><span style="font-size:14pt">one</span></p>"#;
+    let html = r#"<p style="line-height:150%; margin-top:3px"><span style="font-size:14pt">one</span></p>"#;
     styled.set("html", Some(html.into()));
     let add = json!([{ "do": "append_text", "id": 1, "text": "two" }]);
     let text = text_of(made(board_of(vec![styled]), add).item(1).unwrap());
     let lines: Vec<_> = text.lines().collect();
     assert_eq!(lines.len(), 2);
     assert!(!lines[0].other.is_empty() && lines[0].other == lines[1].other);
+    assert!(lines[0].margins != [0.0; 4] && lines[0].margins == lines[1].margins);
     assert_eq!(lines[0].runs[0].look.size, lines[1].runs[0].look.size);
 }
