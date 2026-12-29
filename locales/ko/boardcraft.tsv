@@ -69,6 +69,7 @@
 	Show Link as Text	링크를 텍스트로 표시
 	Next Page of the PDF	PDF 다음 페이지
 	Previous Page of the PDF	PDF 이전 페이지
+	Save the Original File…	원본 파일 저장…
 	Edit Text	텍스트 편집
 	Bold	굵게
 	Italic	기울임꼴
@@ -256,6 +257,8 @@
 	{name} could not be read.	{name}을(를) 읽지 못했습니다.
 	{count} files could not be read.	파일 {count}개를 읽지 못했습니다.
 	This picture cannot be read.	이 이미지는 읽을 수 없습니다.
+	Saved as {name}.	{name}(으)로 저장했습니다.
+	It could not be written: {error}	쓰지 못했습니다: {error}
 	Some pictures could not be written: {error}	일부 이미지를 쓰지 못했습니다: {error}
 	{count} pictures are in {name}.	이미지 {count}개가 {name}에 있습니다.
 	Paste Picture	이미지 붙여넣기
@@ -421,7 +424,6 @@ kind	Group	그룹
 	SVG drawing	SVG 그림
 	There is nothing to export on this page.	이 페이지에는 내보낼 것이 없습니다.
 	Exported {name}.	{name} 내보냄.
-	It could not be written: {error}	쓰지 못했습니다: {error}
 	Exporting…	내보내는 중…
 	the graphics card could not draw it	그래픽 카드가 그리지 못했습니다
 	It could not be exported: {error}.	내보내지 못했습니다: {error}.

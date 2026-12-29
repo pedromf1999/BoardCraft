@@ -1,6 +1,7 @@
 //! Opening and saving, and files that come from elsewhere.
 
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 use std::sync::mpsc::{Receiver, TryRecvError, channel};
 use std::thread;
 use std::time::{Duration, Instant};
@@ -591,6 +592,35 @@ impl App {
         }
     }
 
+    /// The picture or PDF that is chosen: a name for its file, and the whole
+    /// file as it came to the board.
+    pub fn chosen_file(&self) -> Option<(String, Arc<[u8]>)> {
+        let &[id] = self.doc.editor.selection() else {
+            return None;
+        };
+        let item = self.doc.editor.board().item(id)?;
+        let bytes = item.picture.clone()?;
+        Some((file_of(item, &bytes), bytes))
+    }
+
+    /// Writes the chosen picture or PDF where it is asked for, to send it to
+    /// somebody.
+    pub fn save_original(&mut self) {
+        let Some((name, bytes)) = self.chosen_file().filter(|_| !self.is_alone) else {
+            return;
+        };
+        let Some(path) = rfd::FileDialog::new().set_file_name(&name).save_file() else {
+            return;
+        };
+        self.say(&match std::fs::write(&path, &*bytes) {
+            Ok(()) => fill("Saved as {name}.", &[("name", &file_name(&path))]),
+            Err(error) => fill(
+                "It could not be written: {error}",
+                &[("error", &error.to_string())],
+            ),
+        });
+    }
+
     /// Every picture of the page as a file of its own, as it came.
     pub fn export_pictures(&mut self) {
         if self.is_alone {
@@ -607,11 +637,7 @@ impl App {
             let Some(bytes) = item.picture.as_ref().filter(|_| item.page == page) else {
                 continue;
             };
-            let name = if item.picture_name.is_empty() {
-                format!("{:04}.{}", item.id, picture::file_ending(bytes))
-            } else {
-                file_name(Path::new(&item.picture_name))
-            };
+            let name = file_of(item, bytes);
             match std::fs::write(free_name(&folder, &name), bytes) {
                 Ok(()) => count += 1,
                 Err(problem) => error = Some(problem),
@@ -627,6 +653,16 @@ impl App {
                 &[("count", &count.to_string()), ("name", &file_name(&folder))],
             ),
         });
+    }
+}
+
+/// What the file of a picture is called, or its number when it came without
+/// a name.
+fn file_of(item: &Item, bytes: &[u8]) -> String {
+    if item.picture_name.is_empty() {
+        format!("{:04}.{}", item.id, picture::file_ending(bytes))
+    } else {
+        file_name(Path::new(&item.picture_name))
     }
 }
 

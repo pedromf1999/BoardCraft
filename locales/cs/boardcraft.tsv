@@ -69,6 +69,7 @@
 	Show Link as Text	Zobrazit odkaz jako text
 	Next Page of the PDF	Další stránka PDF
 	Previous Page of the PDF	Předchozí stránka PDF
+	Save the Original File…	Uložit původní soubor…
 	Edit Text	Upravit text
 	Bold	Tučné
 	Italic	Kurzíva
@@ -256,6 +257,8 @@
 	{name} could not be read.	{name} se nepodařilo přečíst.
 	{count} files could not be read.	Nepodařilo se přečíst soubory: {count}.
 	This picture cannot be read.	Tento obrázek nelze přečíst.
+	Saved as {name}.	Uloženo jako {name}.
+	It could not be written: {error}	Nepodařilo se zapsat: {error}
 	Some pictures could not be written: {error}	Některé obrázky se nepodařilo zapsat: {error}
 	{count} pictures are in {name}.	Obrázky ve složce {name}: {count}.
 	Paste Picture	Vložit obrázek
@@ -421,7 +424,6 @@ kind	Group	Skupina
 	SVG drawing	Kresba SVG
 	There is nothing to export on this page.	Na této stránce není co exportovat.
 	Exported {name}.	{name} exportováno.
-	It could not be written: {error}	Nepodařilo se zapsat: {error}
 	Exporting…	Exportuje se…
 	the graphics card could not draw it	grafická karta to nedokázala vykreslit
 	It could not be exported: {error}.	Nepodařilo se exportovat: {error}.

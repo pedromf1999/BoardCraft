@@ -131,7 +131,7 @@ pub fn run(command: &str, words: &[String]) -> Done {
             say(&timeline(&open(Path::new(board))?, &words)?)
         }
         "export" => export(&read(&["--page"])?),
-        "export-pictures" => export_pictures(&read(&["--page"])?),
+        "export-pictures" => export_pictures(&read(&["--page", "--only"])?),
         "add-note" => add_note(&read(&["--title", "--page", "--at"])?),
         "add-picture" => add_pictures(&read(&["--page", "--at"])?),
         "change" => {
@@ -424,12 +424,22 @@ fn export_pictures(words: &Words) -> Done {
         Some(_) => Some(page(&board, words)?.id),
         None => None,
     };
+    let one = match words.named("--only") {
+        Some(id) => {
+            let id: i64 = id.parse().map_err(|_| usage("--only needs a number"))?;
+            if board.item(id).is_none_or(|item| item.picture.is_none()) {
+                return Err(work(format!("{id} is not a picture on this board")));
+            }
+            Some(id)
+        }
+        None => None,
+    };
     let folder = Path::new(folder);
     std::fs::create_dir_all(folder).map_err(work)?;
     let mut count = 0;
     for item in board.items.values() {
         let Some(bytes) = &item.picture else { continue };
-        if only.is_some_and(|page| page != item.page) {
+        if only.is_some_and(|page| page != item.page) || one.is_some_and(|one| one != item.id) {
             continue;
         }
         let file = folder.join(format!("{:04}.{}", item.id, picture::file_ending(bytes)));

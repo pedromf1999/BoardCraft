@@ -69,6 +69,7 @@
 	Show Link as Text	लिंक पाठ के रूप में दिखाएँ
 	Next Page of the PDF	PDF का अगला पृष्ठ
 	Previous Page of the PDF	PDF का पिछला पृष्ठ
+	Save the Original File…	मूल फ़ाइल सहेजें…
 	Edit Text	पाठ संपादित करें
 	Bold	बोल्ड
 	Italic	इटैलिक
@@ -256,6 +257,8 @@
 	{name} could not be read.	{name} पढ़ा नहीं जा सका।
 	{count} files could not be read.	{count} फ़ाइलें पढ़ी नहीं जा सकीं।
 	This picture cannot be read.	यह चित्र पढ़ा नहीं जा सकता।
+	Saved as {name}.	{name} के रूप में सहेजा गया।
+	It could not be written: {error}	लिखा नहीं जा सका: {error}
 	Some pictures could not be written: {error}	कुछ चित्र लिखे नहीं जा सके: {error}
 	{count} pictures are in {name}.	{count} चित्र {name} में हैं।
 	Paste Picture	चित्र चिपकाएँ
@@ -421,7 +424,6 @@ kind	Group	समूह
 	SVG drawing	SVG आरेखण
 	There is nothing to export on this page.	इस पृष्ठ पर निर्यात करने के लिए कुछ नहीं है।
 	Exported {name}.	{name} निर्यात हो गया।
-	It could not be written: {error}	लिखा नहीं जा सका: {error}
 	Exporting…	निर्यात हो रहा है…
 	the graphics card could not draw it	ग्राफ़िक्स कार्ड इसे नहीं बना सका
 	It could not be exported: {error}.	निर्यात नहीं हो सका: {error}.

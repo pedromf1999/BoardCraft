@@ -69,6 +69,7 @@
 	Show Link as Text	リンクを文字で表示
 	Next Page of the PDF	PDF の次のページ
 	Previous Page of the PDF	PDF の前のページ
+	Save the Original File…	元のファイルを保存…
 	Edit Text	テキストを編集
 	Bold	太字
 	Italic	斜体
@@ -256,6 +257,8 @@
 	{name} could not be read.	{name} を読み取れませんでした。
 	{count} files could not be read.	{count} 個のファイルを読み取れませんでした。
 	This picture cannot be read.	この画像は読み取れません。
+	Saved as {name}.	{name} として保存しました。
+	It could not be written: {error}	書き込めませんでした: {error}
 	Some pictures could not be written: {error}	一部の画像を書き込めませんでした: {error}
 	{count} pictures are in {name}.	{count} 枚の画像が {name} にあります。
 	Paste Picture	画像を貼り付け
@@ -421,7 +424,6 @@ kind	Group	グループ
 	SVG drawing	SVG 描画
 	There is nothing to export on this page.	このページには書き出すものがありません。
 	Exported {name}.	{name} を書き出しました。
-	It could not be written: {error}	書き込めませんでした: {error}
 	Exporting…	書き出しています…
 	the graphics card could not draw it	グラフィックカードが描画できませんでした
 	It could not be exported: {error}.	書き出せませんでした: {error}。

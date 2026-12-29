@@ -130,6 +130,7 @@ commands! {
     LinkText, "images.link_text", "Show Link as Text", Images 2, [];
     NextPdfPage, "images.next_page", "Next Page of the PDF", Images 3, [];
     PreviousPdfPage, "images.previous_page", "Previous Page of the PDF", Images 3, [];
+    SaveOriginal, "images.save_original", "Save the Original File…", Images 4, [];
 
     EditText, "text.edit", "Edit Text", Text 9, [NONE + T];
     Bold, "text.bold", "Bold", Text 0, [CTRL + B];

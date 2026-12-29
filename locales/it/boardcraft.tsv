@@ -69,6 +69,7 @@
 	Show Link as Text	Mostra il link come testo
 	Next Page of the PDF	Pagina successiva del PDF
 	Previous Page of the PDF	Pagina precedente del PDF
+	Save the Original File…	Salva il file originale…
 	Edit Text	Modifica testo
 	Bold	Grassetto
 	Italic	Corsivo
@@ -256,6 +257,8 @@
 	{name} could not be read.	Impossibile leggere {name}.
 	{count} files could not be read.	Impossibile leggere {count} file.
 	This picture cannot be read.	Impossibile leggere questa immagine.
+	Saved as {name}.	Salvato come {name}.
+	It could not be written: {error}	Impossibile scrivere: {error}
 	Some pictures could not be written: {error}	Impossibile scrivere alcune immagini: {error}
 	{count} pictures are in {name}.	{count} immagini sono in {name}.
 	Paste Picture	Incolla immagine
@@ -421,7 +424,6 @@ kind	Group	Gruppo
 	SVG drawing	Disegno SVG
 	There is nothing to export on this page.	Non c’è nulla da esportare in questa pagina.
 	Exported {name}.	{name} esportato.
-	It could not be written: {error}	Impossibile scrivere: {error}
 	Exporting…	Esportazione…
 	the graphics card could not draw it	la scheda grafica non è riuscita a disegnarlo
 	It could not be exported: {error}.	Impossibile esportare: {error}.

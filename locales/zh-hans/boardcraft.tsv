@@ -69,6 +69,7 @@
 	Show Link as Text	以文字显示链接
 	Next Page of the PDF	PDF 下一页
 	Previous Page of the PDF	PDF 上一页
+	Save the Original File…	保存原始文件…
 	Edit Text	编辑文字
 	Bold	粗体
 	Italic	斜体
@@ -256,6 +257,8 @@
 	{name} could not be read.	无法读取 {name}。
 	{count} files could not be read.	有 {count} 个文件无法读取。
 	This picture cannot be read.	无法读取这张图片。
+	Saved as {name}.	已保存为 {name}。
+	It could not be written: {error}	无法写入：{error}
 	Some pictures could not be written: {error}	有些图片无法写入：{error}
 	{count} pictures are in {name}.	{count} 张图片已放入 {name}。
 	Paste Picture	粘贴图片
@@ -421,7 +424,6 @@ kind	Group	组
 	SVG drawing	SVG 绘图
 	There is nothing to export on this page.	此页面没有可导出的内容。
 	Exported {name}.	{name} 已导出。
-	It could not be written: {error}	无法写入：{error}
 	Exporting…	正在导出…
 	the graphics card could not draw it	显卡无法绘制
 	It could not be exported: {error}.	无法导出：{error}。

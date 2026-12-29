@@ -69,6 +69,7 @@
 	Show Link as Text	Vis link som tekst
 	Next Page of the PDF	Næste side i PDF-filen
 	Previous Page of the PDF	Forrige side i PDF-filen
+	Save the Original File…	Gem den originale fil…
 	Edit Text	Rediger tekst
 	Bold	Fed
 	Italic	Kursiv
@@ -256,6 +257,8 @@
 	{name} could not be read.	{name} kunne ikke læses.
 	{count} files could not be read.	{count} filer kunne ikke læses.
 	This picture cannot be read.	Dette billede kan ikke læses.
+	Saved as {name}.	Gemt som {name}.
+	It could not be written: {error}	Det kunne ikke skrives: {error}
 	Some pictures could not be written: {error}	Nogle billeder kunne ikke skrives: {error}
 	{count} pictures are in {name}.	{count} billeder er i {name}.
 	Paste Picture	Indsæt billede
@@ -421,7 +424,6 @@ kind	Group	Gruppe
 	SVG drawing	SVG-tegning
 	There is nothing to export on this page.	Der er intet at eksportere på denne side.
 	Exported {name}.	{name} er eksporteret.
-	It could not be written: {error}	Det kunne ikke skrives: {error}
 	Exporting…	Eksporterer…
 	the graphics card could not draw it	grafikkortet kunne ikke tegne det
 	It could not be exported: {error}.	Det kunne ikke eksporteres: {error}.

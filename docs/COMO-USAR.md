@@ -242,6 +242,20 @@ desenho, para as formas novas, e na barra que aparece ao escolheres uma forma.
 **Sem fundo** volta a deixá-la vazia. Uma forma com fundo também se agarra por
 dentro.
 
+## Imagens e PDFs: onde ficam e como os enviar
+
+Ao largares uma imagem ou um PDF no quadro, o **ficheiro inteiro** fica guardado
+dentro do quadro, com todas as páginas. Podes mudar o original de sítio ou
+apagá-lo: o quadro não precisa dele. Se depois alterares o original, o que está
+no quadro não muda.
+
+**Para enviares um a alguém:** escolhe-o e carrega em **Guardar o ficheiro
+original**, na barra que aparece por cima ou com o botão direito. Sai igual ao que
+entrou, sem o corte nem as alterações que lhe fizeste no quadro.
+
+**Para tirares todos os da página:** **Ficheiro → Exportar imagens para uma
+pasta**.
+
 ## Listas de tarefas
 
 Ao passar com o rato por uma tarefa, aparecem **seis pontos** antes do

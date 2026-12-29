@@ -69,6 +69,7 @@
 	Show Link as Text	Link als tekst tonen
 	Next Page of the PDF	Volgende pagina van de PDF
 	Previous Page of the PDF	Vorige pagina van de PDF
+	Save the Original File…	Oorspronkelijk bestand opslaan…
 	Edit Text	Tekst bewerken
 	Bold	Vet
 	Italic	Cursief
@@ -256,6 +257,8 @@
 	{name} could not be read.	{name} kon niet worden gelezen.
 	{count} files could not be read.	{count} bestanden konden niet worden gelezen.
 	This picture cannot be read.	Deze afbeelding kan niet worden gelezen.
+	Saved as {name}.	Opgeslagen als {name}.
+	It could not be written: {error}	Schrijven is niet gelukt: {error}
 	Some pictures could not be written: {error}	Sommige afbeeldingen konden niet worden geschreven: {error}
 	{count} pictures are in {name}.	{count} afbeeldingen staan in {name}.
 	Paste Picture	Afbeelding plakken
@@ -421,7 +424,6 @@ kind	Group	Groep
 	SVG drawing	SVG-tekening
 	There is nothing to export on this page.	Er is niets om te exporteren op deze pagina.
 	Exported {name}.	{name} geëxporteerd.
-	It could not be written: {error}	Schrijven is niet gelukt: {error}
 	Exporting…	Exporteren…
 	the graphics card could not draw it	de grafische kaart kon het niet tekenen
 	It could not be exported: {error}.	Exporteren is niet gelukt: {error}.

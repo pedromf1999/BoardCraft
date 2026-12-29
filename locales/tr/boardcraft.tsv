@@ -69,6 +69,7 @@
 	Show Link as Text	Bağlantıyı Metin Olarak Göster
 	Next Page of the PDF	PDF’in Sonraki Sayfası
 	Previous Page of the PDF	PDF’in Önceki Sayfası
+	Save the Original File…	Özgün dosyayı kaydet…
 	Edit Text	Metni düzenle
 	Bold	Kalın
 	Italic	İtalik
@@ -256,6 +257,8 @@
 	{name} could not be read.	{name} okunamadı.
 	{count} files could not be read.	{count} dosya okunamadı.
 	This picture cannot be read.	Bu resim okunamıyor.
+	Saved as {name}.	{name} olarak kaydedildi.
+	It could not be written: {error}	Yazılamadı: {error}
 	Some pictures could not be written: {error}	Bazı resimler yazılamadı: {error}
 	{count} pictures are in {name}.	{count} resim {name} içinde.
 	Paste Picture	Resim Yapıştır
@@ -421,7 +424,6 @@ kind	Group	Grup
 	SVG drawing	SVG çizimi
 	There is nothing to export on this page.	Bu sayfada dışa aktarılacak bir şey yok.
 	Exported {name}.	{name} dışa aktarıldı.
-	It could not be written: {error}	Yazılamadı: {error}
 	Exporting…	Dışa aktarılıyor…
 	the graphics card could not draw it	ekran kartı bunu çizemedi
 	It could not be exported: {error}.	Dışa aktarılamadı: {error}.

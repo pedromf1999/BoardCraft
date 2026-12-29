@@ -69,6 +69,7 @@
 	Show Link as Text	Връзката като текст
 	Next Page of the PDF	Следваща страница на PDF
 	Previous Page of the PDF	Предишна страница на PDF
+	Save the Original File…	Запазване на оригиналния файл…
 	Edit Text	Редактиране на текст
 	Bold	Получер
 	Italic	Курсив
@@ -256,6 +257,8 @@
 	{name} could not be read.	{name} не можа да бъде прочетено.
 	{count} files could not be read.	{count} файла не можаха да бъдат прочетени.
 	This picture cannot be read.	Това изображение не може да бъде прочетено.
+	Saved as {name}.	Запазено като {name}.
+	It could not be written: {error}	Не можа да се запише: {error}
 	Some pictures could not be written: {error}	Някои изображения не можаха да бъдат записани: {error}
 	{count} pictures are in {name}.	{count} изображения са в {name}.
 	Paste Picture	Поставяне на изображение
@@ -421,7 +424,6 @@ kind	Group	Група
 	SVG drawing	SVG рисунка
 	There is nothing to export on this page.	На тази страница няма какво да се експортира.
 	Exported {name}.	{name} е експортирано.
-	It could not be written: {error}	Не можа да се запише: {error}
 	Exporting…	Експортиране…
 	the graphics card could not draw it	графичната карта не можа да го нарисува
 	It could not be exported: {error}.	Не можа да се експортира: {error}.

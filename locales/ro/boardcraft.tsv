@@ -69,6 +69,7 @@
 	Show Link as Text	Arată linkul ca text
 	Next Page of the PDF	Pagina următoare din PDF
 	Previous Page of the PDF	Pagina anterioară din PDF
+	Save the Original File…	Salvează fișierul original…
 	Edit Text	Editează textul
 	Bold	Aldin
 	Italic	Cursiv
@@ -256,6 +257,8 @@
 	{name} could not be read.	{name} nu a putut fi citit.
 	{count} files could not be read.	Fișiere care nu au putut fi citite: {count}.
 	This picture cannot be read.	Această imagine nu poate fi citită.
+	Saved as {name}.	Salvat ca {name}.
+	It could not be written: {error}	Nu s-a putut scrie: {error}
 	Some pictures could not be written: {error}	Unele imagini nu au putut fi scrise: {error}
 	{count} pictures are in {name}.	Imagini în {name}: {count}.
 	Paste Picture	Lipește imaginea
@@ -421,7 +424,6 @@ kind	Group	Grup
 	SVG drawing	Desen SVG
 	There is nothing to export on this page.	Nu este nimic de exportat pe această pagină.
 	Exported {name}.	{name} a fost exportat.
-	It could not be written: {error}	Nu s-a putut scrie: {error}
 	Exporting…	Se exportă…
 	the graphics card could not draw it	placa grafică nu a putut să deseneze
 	It could not be exported: {error}.	Nu s-a putut exporta: {error}.

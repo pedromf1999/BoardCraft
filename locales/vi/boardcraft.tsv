@@ -69,6 +69,7 @@
 	Show Link as Text	Hiện liên kết dạng chữ
 	Next Page of the PDF	Trang sau của PDF
 	Previous Page of the PDF	Trang trước của PDF
+	Save the Original File…	Lưu tệp gốc…
 	Edit Text	Sửa văn bản
 	Bold	Đậm
 	Italic	Nghiêng
@@ -256,6 +257,8 @@
 	{name} could not be read.	Không đọc được {name}.
 	{count} files could not be read.	Không đọc được {count} tệp.
 	This picture cannot be read.	Không đọc được ảnh này.
+	Saved as {name}.	Đã lưu thành {name}.
+	It could not be written: {error}	Không ghi được: {error}
 	Some pictures could not be written: {error}	Không ghi được một số ảnh: {error}
 	{count} pictures are in {name}.	{count} ảnh nằm trong {name}.
 	Paste Picture	Dán ảnh
@@ -421,7 +424,6 @@ kind	Group	Nhóm
 	SVG drawing	Hình vẽ SVG
 	There is nothing to export on this page.	Trang này không có gì để xuất.
 	Exported {name}.	Đã xuất {name}.
-	It could not be written: {error}	Không ghi được: {error}
 	Exporting…	Đang xuất…
 	the graphics card could not draw it	card đồ họa không vẽ được
 	It could not be exported: {error}.	Không xuất được: {error}.

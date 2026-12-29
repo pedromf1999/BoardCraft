@@ -627,3 +627,43 @@ fn it_reckons() {
         assert!(!run(&folder, &words).status.success(), "{words:?}");
     }
 }
+
+#[test]
+fn a_pdf_comes_out_as_it_went_in_without_its_first_place() {
+    let folder = folder("pdf");
+    let objects = [
+        "<< /Type /Catalog /Pages 2 0 R >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 50] >>",
+    ];
+    let mut pdf = String::from("%PDF-1.4\n");
+    let mut places = Vec::new();
+    for (at, object) in objects.iter().enumerate() {
+        places.push(pdf.len());
+        pdf += &format!("{} 0 obj\n{object}\nendobj\n", at + 1);
+    }
+    let start = pdf.len();
+    pdf += "xref\n0 4\n0000000000 65535 f \n";
+    for place in places {
+        pdf += &format!("{place:010} 00000 n \n");
+    }
+    pdf += &format!("trailer\n<< /Size 4 /Root 1 0 R >>\nstartxref\n{start}\n%%EOF\n");
+
+    let original = folder.join("plan.pdf");
+    std::fs::write(&original, &pdf).unwrap();
+    let id = said(&folder, &["add-picture", "Sample.blk", "plan.pdf"]);
+    let id = id.trim();
+    // The board needs nothing from where it was.
+    std::fs::remove_file(&original).unwrap();
+    let one = ["export-pictures", "Sample.blk", "out", "--only", id];
+    assert_eq!(said(&folder, &one).trim(), "1 pictures");
+    let files: Vec<PathBuf> = std::fs::read_dir(folder.join("out"))
+        .unwrap()
+        .map(|file| file.unwrap().path())
+        .collect();
+    assert_eq!(files.len(), 1);
+    assert_eq!(files[0].extension().unwrap(), "pdf");
+    assert_eq!(std::fs::read(&files[0]).unwrap(), pdf.as_bytes());
+    let note = ["export-pictures", "Sample.blk", "none", "--only", "5"];
+    assert!(!run(&folder, &note).status.success());
+}

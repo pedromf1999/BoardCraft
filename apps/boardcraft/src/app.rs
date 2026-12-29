@@ -487,6 +487,7 @@ impl App {
             Command::Compact => self.question = Some(Question::Compact),
             Command::Export => self.export(ctx),
             Command::ExportPictures => self.export_pictures(),
+            Command::SaveOriginal => self.save_original(),
             Command::Settings => self.panels.settings = !self.panels.settings,
             Command::Quit => ctx.send_viewport_cmd(ViewportCommand::Close),
 

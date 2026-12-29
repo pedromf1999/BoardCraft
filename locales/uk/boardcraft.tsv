@@ -69,6 +69,7 @@
 	Show Link as Text	Показати посилання текстом
 	Next Page of the PDF	Наступна сторінка PDF
 	Previous Page of the PDF	Попередня сторінка PDF
+	Save the Original File…	Зберегти вихідний файл…
 	Edit Text	Редагувати текст
 	Bold	Напівжирний
 	Italic	Курсив
@@ -256,6 +257,8 @@
 	{name} could not be read.	Не вдалося прочитати {name}.
 	{count} files could not be read.	Не вдалося прочитати файлів: {count}.
 	This picture cannot be read.	Це зображення не можна прочитати.
+	Saved as {name}.	Збережено як {name}.
+	It could not be written: {error}	Не вдалося записати: {error}
 	Some pictures could not be written: {error}	Не вдалося записати деякі зображення: {error}
 	{count} pictures are in {name}.	Зображень у {name}: {count}.
 	Paste Picture	Вставити зображення
@@ -421,7 +424,6 @@ kind	Group	Група
 	SVG drawing	Малюнок SVG
 	There is nothing to export on this page.	На цій сторінці немає чого експортувати.
 	Exported {name}.	Експортовано: {name}.
-	It could not be written: {error}	Не вдалося записати: {error}
 	Exporting…	Експорт…
 	the graphics card could not draw it	відеокарта не змогла це намалювати
 	It could not be exported: {error}.	Не вдалося експортувати: {error}.

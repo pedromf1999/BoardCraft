@@ -69,6 +69,7 @@
 	Show Link as Text	Mostrar ligação como texto
 	Next Page of the PDF	Página seguinte do PDF
 	Previous Page of the PDF	Página anterior do PDF
+	Save the Original File…	Guardar o ficheiro original…
 	Edit Text	Editar texto
 	Bold	Negrito
 	Italic	Itálico
@@ -256,6 +257,8 @@
 	{name} could not be read.	Não foi possível ler {name}.
 	{count} files could not be read.	Não foi possível ler {count} ficheiros.
 	This picture cannot be read.	Não é possível ler esta imagem.
+	Saved as {name}.	Guardado como {name}.
+	It could not be written: {error}	Não foi possível gravar: {error}
 	Some pictures could not be written: {error}	Não foi possível gravar algumas imagens: {error}
 	{count} pictures are in {name}.	{count} imagens estão em {name}.
 	Paste Picture	Colar imagem
@@ -421,7 +424,6 @@ kind	Group	Grupo
 	SVG drawing	Desenho SVG
 	There is nothing to export on this page.	Não há nada para exportar nesta página.
 	Exported {name}.	{name} exportado.
-	It could not be written: {error}	Não foi possível gravar: {error}
 	Exporting…	A exportar…
 	the graphics card could not draw it	a placa gráfica não o conseguiu desenhar
 	It could not be exported: {error}.	Não foi possível exportar: {error}.

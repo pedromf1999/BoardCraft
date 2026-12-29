@@ -69,6 +69,7 @@
 	Show Link as Text	Показать ссылку текстом
 	Next Page of the PDF	Следующая страница PDF
 	Previous Page of the PDF	Предыдущая страница PDF
+	Save the Original File…	Сохранить исходный файл…
 	Edit Text	Изменить текст
 	Bold	Полужирный
 	Italic	Курсив
@@ -256,6 +257,8 @@
 	{name} could not be read.	Не удалось прочитать {name}.
 	{count} files could not be read.	Не удалось прочитать файлов: {count}.
 	This picture cannot be read.	Это изображение нельзя прочитать.
+	Saved as {name}.	Сохранено как {name}.
+	It could not be written: {error}	Не удалось записать: {error}
 	Some pictures could not be written: {error}	Не удалось записать некоторые изображения: {error}
 	{count} pictures are in {name}.	Изображений в {name}: {count}.
 	Paste Picture	Вставить изображение
@@ -421,7 +424,6 @@ kind	Group	Группа
 	SVG drawing	Рисунок SVG
 	There is nothing to export on this page.	На этой странице нечего экспортировать.
 	Exported {name}.	Экспортировано: {name}.
-	It could not be written: {error}	Не удалось записать: {error}
 	Exporting…	Экспорт…
 	the graphics card could not draw it	видеокарта не смогла это нарисовать
 	It could not be exported: {error}.	Не удалось экспортировать: {error}.

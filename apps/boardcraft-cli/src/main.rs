@@ -20,8 +20,9 @@ Reading a board, which is never changed by it:
                                    what was made and changed, the latest first
   export BOARD OUT.svg [--page NAME]
                                    a page as a drawing
-  export-pictures BOARD FOLDER [--page NAME]
-                                   its pictures, as they came
+  export-pictures BOARD FOLDER [--page NAME] [--only NUMBER]
+                                   its pictures and PDFs, as they came, or one
+                                   of them, with its number in the list
 
 Changing a board. Close it in every window first:
   add-note BOARD TEXT [--title T] [--page NAME] [--at X,Y]

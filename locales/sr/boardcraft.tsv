@@ -69,6 +69,7 @@
 	Show Link as Text	Прикажи везу као текст
 	Next Page of the PDF	Следећа страница PDF-а
 	Previous Page of the PDF	Претходна страница PDF-а
+	Save the Original File…	Сачувај изворну датотеку…
 	Edit Text	Уреди текст
 	Bold	Подебљано
 	Italic	Курзив
@@ -256,6 +257,8 @@
 	{name} could not be read.	{name} није било могуће прочитати.
 	{count} files could not be read.	Датотеке које није било могуће прочитати: {count}.
 	This picture cannot be read.	Ову слику није могуће прочитати.
+	Saved as {name}.	Сачувано као {name}.
+	It could not be written: {error}	Није било могуће записати: {error}
 	Some pictures could not be written: {error}	Неке слике није било могуће записати: {error}
 	{count} pictures are in {name}.	Слике у {name}: {count}.
 	Paste Picture	Налепи слику
@@ -421,7 +424,6 @@ kind	Group	Група
 	SVG drawing	SVG цртеж
 	There is nothing to export on this page.	На овој страници нема ничега за извоз.
 	Exported {name}.	{name} је извезено.
-	It could not be written: {error}	Није било могуће записати: {error}
 	Exporting…	Извози се…
 	the graphics card could not draw it	графичка картица то није могла да нацрта
 	It could not be exported: {error}.	Није било могуће извести: {error}.

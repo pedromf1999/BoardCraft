@@ -222,6 +222,7 @@ impl App {
             | Command::LessOpaque => has("pixmap"),
             Command::LinkCard | Command::LinkText => !self.chosen_links().is_empty(),
             Command::NextPdfPage | Command::PreviousPdfPage => self.chosen_pdf().is_some(),
+            Command::SaveOriginal => self.chosen_file().is_some(),
             Command::LinkPreview => !self.chosen_link_notes().is_empty(),
             Command::Larger | Command::Smaller => writes || has("text") || has("pixmap"),
             Command::Bold
@@ -268,6 +269,7 @@ impl App {
                 lines.push(&[Command::Cut, Command::Copy, Command::Paste, Command::Delete]);
                 if chosen == 1 && !self.chosen_of("pixmap").is_empty() {
                     lines.push(&[Command::Crop, Command::Caption, Command::Gray, Command::Pin]);
+                    lines.push(&[Command::SaveOriginal]);
                 } else if chosen == 1 && !self.chosen_of("text").is_empty() {
                     lines.push(&[Command::Title, Command::Pin]);
                 } else if chosen == 1 && !self.chosen_of("group").is_empty() {
@@ -1044,6 +1046,9 @@ impl App {
                 &mut run,
                 &[(Icon::Gray, Command::Gray), (Icon::Pin, Command::Pin)],
             );
+            if self.chosen_file().is_some() {
+                self.icon_buttons(ui, &mut run, &[(Icon::SaveFile, Command::SaveOriginal)]);
+            }
             self.element_color(ui, &pictures, "caption_color", tl("Caption colour"));
             self.element_color(ui, &pictures, "outline_color", tl("Outline colour"));
             if !self.chosen_links().is_empty() {

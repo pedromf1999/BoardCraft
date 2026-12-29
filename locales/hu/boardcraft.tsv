@@ -69,6 +69,7 @@
 	Show Link as Text	Hivatkozás szövegként
 	Next Page of the PDF	A PDF következő oldala
 	Previous Page of the PDF	A PDF előző oldala
+	Save the Original File…	Eredeti fájl mentése…
 	Edit Text	Szöveg szerkesztése
 	Bold	Félkövér
 	Italic	Dőlt
@@ -256,6 +257,8 @@
 	{name} could not be read.	Nem sikerült beolvasni: {name}.
 	{count} files could not be read.	{count} fájlt nem sikerült beolvasni.
 	This picture cannot be read.	Ez a kép nem olvasható.
+	Saved as {name}.	Mentve mint {name}.
+	It could not be written: {error}	Nem sikerült kiírni: {error}
 	Some pictures could not be written: {error}	Néhány képet nem sikerült kiírni: {error}
 	{count} pictures are in {name}.	{count} kép van itt: {name}.
 	Paste Picture	Kép beillesztése
@@ -421,7 +424,6 @@ kind	Group	Csoport
 	SVG drawing	SVG-rajz
 	There is nothing to export on this page.	Ezen az oldalon nincs mit exportálni.
 	Exported {name}.	{name} exportálva.
-	It could not be written: {error}	Nem sikerült kiírni: {error}
 	Exporting…	Exportálás…
 	the graphics card could not draw it	a videokártya nem tudta kirajzolni
 	It could not be exported: {error}.	Nem sikerült exportálni: {error}.

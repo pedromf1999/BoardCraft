@@ -69,6 +69,7 @@
 	Show Link as Text	Näita linki tekstina
 	Next Page of the PDF	PDF-i järgmine leht
 	Previous Page of the PDF	PDF-i eelmine leht
+	Save the Original File…	Salvesta algne fail…
 	Edit Text	Muuda teksti
 	Bold	Paks
 	Italic	Kursiiv
@@ -256,6 +257,8 @@
 	{name} could not be read.	Ei saanud lugeda: {name}.
 	{count} files could not be read.	{count} faili ei saanud lugeda.
 	This picture cannot be read.	Seda pilti ei saa lugeda.
+	Saved as {name}.	Salvestatud nimega {name}.
+	It could not be written: {error}	Ei saanud kirjutada: {error}
 	Some pictures could not be written: {error}	Mõnda pilti ei saanud kirjutada: {error}
 	{count} pictures are in {name}.	Pilte kaustas {name}: {count}.
 	Paste Picture	Kleebi pilt
@@ -421,7 +424,6 @@ kind	Group	Rühm
 	SVG drawing	SVG-joonistus
 	There is nothing to export on this page.	Sellel lehel pole midagi eksportida.
 	Exported {name}.	{name} on eksporditud.
-	It could not be written: {error}	Ei saanud kirjutada: {error}
 	Exporting…	Eksportimine…
 	the graphics card could not draw it	graafikakaart ei saanud seda joonistada
 	It could not be exported: {error}.	Ei saanud eksportida: {error}.

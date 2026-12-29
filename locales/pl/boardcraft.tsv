@@ -69,6 +69,7 @@
 	Show Link as Text	Pokaż link jako tekst
 	Next Page of the PDF	Następna strona PDF
 	Previous Page of the PDF	Poprzednia strona PDF
+	Save the Original File…	Zapisz oryginalny plik…
 	Edit Text	Edytuj tekst
 	Bold	Pogrubienie
 	Italic	Kursywa
@@ -256,6 +257,8 @@
 	{name} could not be read.	Nie udało się odczytać {name}.
 	{count} files could not be read.	Nie udało się odczytać plików: {count}.
 	This picture cannot be read.	Nie można odczytać tego obrazu.
+	Saved as {name}.	Zapisano jako {name}.
+	It could not be written: {error}	Nie udało się zapisać: {error}
 	Some pictures could not be written: {error}	Nie udało się zapisać niektórych obrazów: {error}
 	{count} pictures are in {name}.	Obrazy w {name}: {count}.
 	Paste Picture	Wklej obraz
@@ -421,7 +424,6 @@ kind	Group	Grupa
 	SVG drawing	Rysunek SVG
 	There is nothing to export on this page.	Na tej stronie nie ma nic do wyeksportowania.
 	Exported {name}.	Wyeksportowano {name}.
-	It could not be written: {error}	Nie udało się zapisać: {error}
 	Exporting…	Eksportowanie…
 	the graphics card could not draw it	karta graficzna nie mogła tego narysować
 	It could not be exported: {error}.	Nie udało się wyeksportować: {error}.
