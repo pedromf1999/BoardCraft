@@ -13,7 +13,7 @@ usar, e com uma decisão: continuar, mudar de rumo, ou parar.
 
 As fases 0 a 4 estão feitas, e da 5 está feita a parte do Windows. A
 primeira versão pública é a **0.2.0**; as de experiência eram todas 0.1.0.
-Como se usa: `docs/COMO-USAR.md`.
+Como se usa: `docs/HOW-TO-USE.md` (em inglês).
 
 | Num quadro real (918 elementos, 199 MB) | Blackboard | BoardCraft |
 |---|---|---|

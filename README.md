@@ -41,7 +41,7 @@ signed yet, so Windows and macOS may warn that they do not know the program.
 - **Linux:** `…-linux-x64.deb`, or `…-linux-x64.tar.gz` to run it without
   installing.
 
-The guide is in Portuguese: [docs/COMO-USAR.md](docs/COMO-USAR.md).
+How to use it: [docs/HOW-TO-USE.md](docs/HOW-TO-USE.md).
 
 ## Files
 
