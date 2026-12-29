@@ -1,7 +1,9 @@
-# BoardCraft
+# BoardCraft: a free reference board and moodboard
 
-An endless board for pictures and notes. Collect references, write notes and
-task lists, draw, group and arrange, all on one canvas saved in one file.
+BoardCraft is an open-source reference board for Windows, macOS and Linux, on an
+infinite canvas. Collect reference pictures and PDFs, write notes and task lists,
+draw, make a moodboard or a mind map, and connect it all with arrows. Everything
+is saved in one file on your computer, without an account.
 
 ![A board for designing a desk lamp: groups of pictures, a brief, a task list, a table, a sketch and arrows between them](docs/images/boardcraft.png)
 
