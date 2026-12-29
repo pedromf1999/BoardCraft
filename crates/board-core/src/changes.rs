@@ -5,6 +5,8 @@
 //! Nothing here deletes an element or the words of one. All that is asked
 //! for at once is done, or nothing.
 
+mod mind_map;
+
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::Arc;
 
@@ -41,7 +43,7 @@ pub type Pictures = HashMap<String, Arc<[u8]>>;
 
 /// The changes that there are, with what each one takes. What starts with
 /// `!` has to be there.
-const KNOWN: [(&str, &[&str]); 11] = [
+const KNOWN: [(&str, &[&str]); 12] = [
     (
         "add_note",
         &[
@@ -63,6 +65,7 @@ const KNOWN: [(&str, &[&str]); 11] = [
     ("move", &["!ids", "!near", "side"]),
     ("put_in_group", &["!ids", "!group"]),
     ("arrange", &["!ids", "!how"]),
+    ("mind_map", &["!center"]),
 ];
 
 /// Makes the changes, and says what was done about each.
@@ -271,6 +274,7 @@ impl Maker<'_> {
             "set_task" => self.set_task(&asked),
             "move" => self.move_beside(&asked),
             "put_in_group" => self.put_in_group(&asked),
+            "mind_map" => self.mind_map(&asked),
             _ => self.arrange(&asked),
         }
     }
@@ -481,12 +485,14 @@ impl Maker<'_> {
         let last = self.last.filter(|last| {
             near.is_none() && group.is_none() && self.item(*last).page == self.editor.page_id()
         });
-        // Those that are not told where to go stand in a row.
+        // Those that are not told where to go stand in a row. One that was put
+        // in a group since then does not take the next one along.
+        let last = last.map(|last| self.board().holders(last).pop().unwrap_or(last));
         let beside = near.or(last);
         Ok(Place {
             beside,
             side: side(asked)?,
-            holder: group.or_else(|| self.board().holder(beside?)),
+            holder: group.or_else(|| self.board().holder(near?)),
             is_free: near.is_none(),
         })
     }
@@ -964,10 +970,15 @@ impl Maker<'_> {
         let scene = self.scene();
         let gap = self.scale_of_notes(Some(ids[0]), holder) * GAP;
         self.change_places(&scene, |edit| ops::arrange(edit, &scene, &ids, how, gap));
-        // They may have come over something that was beside them.
+        self.clear_of_others(&ids, holder, gap);
+        Ok(format!("{} elements stand in order", ids.len()))
+    }
+
+    /// Moves elements that may have come over something that was beside them.
+    fn clear_of_others(&mut self, ids: &[i64], holder: Option<i64>, gap: f64) {
         let after = self.scene();
-        if let Some(all) = after.bounds_of_all(&ids) {
-            let moving: HashSet<i64> = self.board().with_contents(&ids).into_iter().collect();
+        if let Some(all) = after.bounds_of_all(ids) {
+            let moving: HashSet<i64> = self.board().with_contents(ids).into_iter().collect();
             let page = self.editor.page_id();
             let board = self.board();
             let is_on_something = board.items.values().any(|item| {
@@ -981,10 +992,9 @@ impl Maker<'_> {
             });
             if is_on_something {
                 let start = Rect::new(all.left, all.top, all.right, all.top - gap);
-                self.put(&ids, start, Side::Below, holder, None);
+                self.put(ids, start, Side::Below, holder, None);
             }
         }
-        Ok(format!("{} elements stand in order", ids.len()))
     }
 }
 

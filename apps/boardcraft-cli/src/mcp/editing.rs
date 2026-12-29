@@ -136,6 +136,8 @@ fn tool() -> Value {
             - move: ids, near, side. They go beside that element, and into its group.\n\
             - put_in_group: ids, group. null takes them out.\n\
             - arrange: ids (of one group or of the board), how.\n\
+            - mind_map: center. Puts all that arrows or lines lead to from that element around it, on both sides, and what follows from those further out. Last, when the arrows are there.\n\
+            For a mind map of an idea: a note for the idea, for each theme a group with short notes and pictures (first the notes, then add_group, then the pictures with group), an arrow from the idea to each group, and mind_map. A colour for each theme helps.\n\
             Elements are never put on top of others. In a text, \"- \" starts an entry of a list, \"1. \" a numbered one, \"[ ] \" a task, \"[x] \" one that is done, two spaces before those one level more, and ** stands around bold words; other markup is written as it is.",
         "inputSchema": {
             "type": "object",
@@ -150,7 +152,8 @@ fn tool() -> Value {
                                 "type": "string",
                                 "enum": [
                                     "add_note", "add_picture", "add_group", "add_arrow", "set_title", "append_text",
-                                    "replace_text", "set_task", "move", "put_in_group", "arrange"
+                                    "replace_text", "set_task", "move", "put_in_group", "arrange",
+                                    "mind_map"
                                 ],
                             },
                             "id": element("The element to change"),
@@ -165,6 +168,7 @@ fn tool() -> Value {
                             "side": { "type": "string", "enum": ["right", "below", "left", "above"], "description": "Which side of near. Right without it." },
                             "group": { "type": ["integer", "string", "null"], "description": "A group, or null for none." },
                             "page": text("The name of a page. The one that is open without it."),
+                            "center": element("The idea that a mind map is about"),
                             "from": element("Where the arrow comes from"),
                             "to": element("Where it leads"),
                             "line": { "type": "boolean" },

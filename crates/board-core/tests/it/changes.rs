@@ -407,6 +407,91 @@ fn pictures_come_with_where_they_are_from_and_on_nothing_else() {
     assert!(refused(two(), bad).contains("source"));
 }
 
+/// Where a line shows, from one end to the other.
+fn way(scene: &Scene, line: i64) -> [Point; 2] {
+    let node = scene.node(line).unwrap();
+    let board_core::scene::Look::Stroke { points, .. } = &*node.look else {
+        panic!("{line} is no line");
+    };
+    [points[0], points[points.len() - 1]].map(|point| node.to_board.apply(point))
+}
+
+#[test]
+fn a_mind_map_stands_around_its_idea_and_no_line_crosses_anything() {
+    let mut changes = vec![json!({ "do": "add_note", "title": "Idea", "as": "idea" })];
+    for theme in 0..7 {
+        let name = format!("theme {theme}");
+        let text = "words and more words\n".repeat(theme % 3 * 4 + 1);
+        changes.extend([
+            json!({ "do": "add_note", "title": name, "text": text, "as": format!("note {theme}") }),
+            json!({ "do": "add_group", "items": [format!("note {theme}")], "title": name, "as": name }),
+            json!({ "do": "add_picture", "picture": WIDE, "group": name }),
+            // The last one to what is in the group, and the other way round.
+            if theme == 6 {
+                json!({ "do": "add_arrow", "from": "note 6", "to": "idea" })
+            } else {
+                json!({ "do": "add_arrow", "from": "idea", "to": name })
+            },
+        ]);
+    }
+    for leaf in 0..5 {
+        let theme = format!("theme {}", leaf % 2);
+        changes.extend([
+            json!({ "do": "add_note", "title": format!("leaf {leaf}"), "text": "one", "as": format!("leaf {leaf}") }),
+            json!({ "do": "add_arrow", "from": theme, "to": format!("leaf {leaf}") }),
+        ]);
+    }
+    // Round in a circle, which does not go on forever.
+    changes.push(json!({ "do": "add_arrow", "from": "leaf 0", "to": "leaf 1", "line": true }));
+    let circle = changes.len();
+    changes.push(json!({ "do": "mind_map", "center": "idea" }));
+    let result = make(two(), &changes, &pictures(), &mut EvenLetters);
+    let (board, done) = result.unwrap();
+    assert_eq!(done.len(), changes.len(), "{done:?}");
+    nothing_is_on_something(&board);
+
+    let scene = Scene::new(&board, 1, &mut EvenLetters);
+    let rect = |title: &str| scene.bounds_of(titled(&board, title)).unwrap();
+    let idea = rect("Idea");
+    let is_right = |theme: usize| rect(&format!("theme {theme}")).left > idea.right;
+    let is_left = |theme: usize| rect(&format!("theme {theme}")).right < idea.left;
+    assert!((0..7).all(|theme| is_right(theme) || is_left(theme)));
+    assert!(is_right(0) && is_left(6));
+    assert!(rect("leaf 0").left > rect("theme 0").right, "further out");
+
+    let line_of = |at: usize| -> i64 {
+        let number = done[at].split(' ').nth(1);
+        number.and_then(|number| number.parse().ok()).unwrap()
+    };
+    let (inner, closing) = (line_of(7 * 4), line_of(circle - 1));
+    let mut seen = 0;
+    for line in board.items.values() {
+        // The one to a note in a group has to go on past the edge of it.
+        if line.kind != "draw" || [inner, closing].contains(&line.id) {
+            continue;
+        }
+        let [from, to] = way(&scene, line.id);
+        for item in board.items.values() {
+            if item.kind == "draw" || board.holder(item.id).is_some() {
+                continue;
+            }
+            let box_ = scene.bounds_of(item.id).unwrap().grown(-1.0);
+            let is_in = (1..100).any(|step| {
+                let part = f64::from(step) / 100.0;
+                let on = Point::new(
+                    from.x + (to.x - from.x) * part,
+                    from.y + (to.y - from.y) * part,
+                );
+                box_.holds(on)
+            });
+            assert!(!is_in, "line {} crosses {}", line.id, item.id);
+            seen += 1;
+        }
+    }
+    assert!(seen > 100);
+    assert!(refused(two(), json!({ "do": "mind_map", "center": 1 })).contains("no arrow"));
+}
+
 #[test]
 fn a_page_is_as_large_as_what_shows_and_not_as_where_an_arrow_was() {
     let far = json!([
@@ -421,4 +506,38 @@ fn a_page_is_as_large_as_what_shows_and_not_as_where_an_arrow_was() {
     let scene = Scene::new(&board, 1, &mut EvenLetters);
     let shown = scene.bounds_of_all(&[1, 2, id]).unwrap();
     assert!(scene.bounds.unwrap().right <= shown.right + 1.0);
+}
+
+#[test]
+fn a_mind_map_in_a_group_keeps_the_group_as_small_as_it_is() {
+    let mut changes = vec![
+        json!({ "do": "add_note", "title": "Idea", "as": "idea" }),
+        json!({ "do": "add_group", "items": ["idea"], "title": "All", "as": "all" }),
+    ];
+    for leaf in 0..6 {
+        let name = format!("leaf {leaf}");
+        changes.push(json!({ "do": "add_note", "title": name, "group": "all", "as": name }));
+        changes.push(json!({ "do": "add_arrow", "from": "idea", "to": name }));
+    }
+    let lines: Vec<Value> = (0..6)
+        .map(|leaf| 5 + leaf * 2 + 1)
+        .map(Value::from)
+        .collect();
+    changes.push(json!({ "do": "put_in_group", "ids": lines, "group": "all" }));
+    changes.push(json!({ "do": "mind_map", "center": "idea" }));
+    let board = made(two(), changes.into());
+    let scene = Scene::new(&board, 1, &mut EvenLetters);
+    let all = titled(&board, "All");
+    let inside: Vec<i64> = board
+        .items
+        .values()
+        .filter(|item| item.kind == "text" && board.holder(item.id) == Some(all))
+        .map(|item| item.id)
+        .collect();
+    let (group, notes) = (
+        scene.bounds_of(all).unwrap(),
+        scene.bounds_of_all(&inside).unwrap(),
+    );
+    assert_eq!(inside.len(), 7);
+    assert!(group.width() < notes.width() + 100.0 && group.height() < notes.height() + 200.0);
 }

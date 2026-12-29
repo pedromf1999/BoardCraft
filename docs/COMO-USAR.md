@@ -557,7 +557,9 @@ abri-la. O quadro tem de estar aberto no BoardCraft. A IA passa a poder:
 - juntar notas, tarefas, grupos e setas;
 - juntar imagens da internet, ou ficheiros que estejam na pasta dos quadros;
 - mudar títulos e palavras, juntar texto e concluir tarefas;
-- mover e arrumar elementos, sem os pôr por cima de outros.
+- mover e arrumar elementos, sem os pôr por cima de outros;
+- arrumar tudo num mapa de ideias: a ideia ao centro e os temas à volta, ligados
+  por setas.
 
 Não pode apagar elementos, nem mexer no que está num grupo trancado.
 
