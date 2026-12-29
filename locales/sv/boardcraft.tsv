@@ -37,6 +37,7 @@
 	Layers	Lager
 	Legend	Förklaring
 	Music Player	Musikspelare
+	Calculator	Miniräknare
 	Fold the Pins Away	Fäll ihop nålarna
 	Full Screen	Helskärm
 	Always on Top	Alltid överst
@@ -216,6 +217,20 @@
 	Title Side	Titelns sida
 	Title Colour	Titelfärg
 	Colour	Färg
+	Close	Stäng
+	Classic	Klassisk
+	Percentages	Procent
+	Rule of Three	Reguladetri
+	Not possible	Inte möjligt
+	Copy the Result	Kopiera resultatet
+	Copied: {number}	Kopierat: {number}
+	{a} % of {b}	{a} % av {b}
+	{a} is what % of {b}	{a} är hur många % av {b}
+	{a} plus {b} %	{a} plus {b} %
+	{a} minus {b} %	{a} minus {b} %
+	From {a} to {b}	Från {a} till {b}
+	Direct: more of one is more of the other	Direkt: mer av det ena är mer av det andra
+	Inverse: more of one is less of the other	Omvänd: mer av det ena är mindre av det andra
 	Move	Flytta
 	Resize	Ändra storlek
 	Column Width	Kolumnbredd
@@ -290,7 +305,6 @@
 	About	Om
 	Version {number}	Version {number}
 	An infinite board for pictures and notes.	En oändlig tavla för bilder och anteckningar.
-	Close	Stäng
 	Move Layer	Flytta lager
 	There is nothing to paste.	Det finns inget att klistra in.
 	Paste Email	Klistra in e-post

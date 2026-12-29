@@ -2,6 +2,7 @@
 
 mod ai_apps;
 mod blk;
+mod calc;
 mod changes;
 mod connect;
 mod edit;

@@ -37,6 +37,7 @@
 	Layers	Lagen
 	Legend	Legenda
 	Music Player	Muziekspeler
+	Calculator	Rekenmachine
 	Fold the Pins Away	Pins inklappen
 	Full Screen	Volledig scherm
 	Always on Top	Altijd bovenop
@@ -216,6 +217,20 @@
 	Title Side	Kant van de titel
 	Title Colour	Titelkleur
 	Colour	Kleur
+	Close	Sluiten
+	Classic	Klassiek
+	Percentages	Percentages
+	Rule of Three	Regel van drie
+	Not possible	Niet mogelijk
+	Copy the Result	Resultaat kopiëren
+	Copied: {number}	Gekopieerd: {number}
+	{a} % of {b}	{a} % van {b}
+	{a} is what % of {b}	{a} is hoeveel % van {b}
+	{a} plus {b} %	{a} plus {b} %
+	{a} minus {b} %	{a} min {b} %
+	From {a} to {b}	Van {a} naar {b}
+	Direct: more of one is more of the other	Recht: meer van het een is meer van het ander
+	Inverse: more of one is less of the other	Omgekeerd: meer van het een is minder van het ander
 	Move	Verplaatsen
 	Resize	Grootte wijzigen
 	Column Width	Kolombreedte
@@ -290,7 +305,6 @@
 	About	Over
 	Version {number}	Versie {number}
 	An infinite board for pictures and notes.	Een oneindig bord voor afbeeldingen en notities.
-	Close	Sluiten
 	Move Layer	Laag verplaatsen
 	There is nothing to paste.	Er is niets om te plakken.
 	Paste Email	E-mail plakken

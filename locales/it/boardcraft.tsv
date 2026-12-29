@@ -37,6 +37,7 @@
 	Layers	Livelli
 	Legend	Legenda
 	Music Player	Lettore musicale
+	Calculator	Calcolatrice
 	Fold the Pins Away	Ripiega i pin
 	Full Screen	Schermo intero
 	Always on Top	Sempre in primo piano
@@ -216,6 +217,20 @@
 	Title Side	Lato del titolo
 	Title Colour	Colore del titolo
 	Colour	Colore
+	Close	Chiudi
+	Classic	Classica
+	Percentages	Percentuali
+	Rule of Three	Regola del tre
+	Not possible	Impossibile
+	Copy the Result	Copia il risultato
+	Copied: {number}	Copiato: {number}
+	{a} % of {b}	{a} % di {b}
+	{a} is what % of {b}	{a} è che % di {b}
+	{a} plus {b} %	{a} più {b} %
+	{a} minus {b} %	{a} meno {b} %
+	From {a} to {b}	Da {a} a {b}
+	Direct: more of one is more of the other	Diretta: più dell'uno, più dell'altro
+	Inverse: more of one is less of the other	Inversa: più dell'uno, meno dell'altro
 	Move	Sposta
 	Resize	Ridimensiona
 	Column Width	Larghezza della colonna
@@ -290,7 +305,6 @@
 	About	Informazioni
 	Version {number}	Versione {number}
 	An infinite board for pictures and notes.	Una lavagna infinita per immagini e note.
-	Close	Chiudi
 	Move Layer	Sposta livello
 	There is nothing to paste.	Non c’è nulla da incollare.
 	Paste Email	Incolla email

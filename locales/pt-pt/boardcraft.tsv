@@ -37,6 +37,7 @@
 	Layers	Camadas
 	Legend	Legenda
 	Music Player	Leitor de música
+	Calculator	Calculadora
 	Fold the Pins Away	Recolher os Pins
 	Full Screen	Ecrã inteiro
 	Always on Top	Sempre visível
@@ -216,6 +217,20 @@
 	Title Side	Lado do título
 	Title Colour	Cor do título
 	Colour	Cor
+	Close	Fechar
+	Classic	Clássica
+	Percentages	Percentagens
+	Rule of Three	Regra de 3
+	Not possible	Impossível
+	Copy the Result	Copiar o resultado
+	Copied: {number}	Copiado: {number}
+	{a} % of {b}	{a} % de {b}
+	{a} is what % of {b}	{a} é que % de {b}
+	{a} plus {b} %	{a} mais {b} %
+	{a} minus {b} %	{a} menos {b} %
+	From {a} to {b}	De {a} para {b}
+	Direct: more of one is more of the other	Direta: mais de um é mais do outro
+	Inverse: more of one is less of the other	Inversa: mais de um é menos do outro
 	Move	Mover
 	Resize	Redimensionar
 	Column Width	Largura da coluna
@@ -290,7 +305,6 @@
 	About	Acerca de
 	Version {number}	Versão {number}
 	An infinite board for pictures and notes.	Um quadro infinito para imagens e notas.
-	Close	Fechar
 	Move Layer	Mover camada
 	There is nothing to paste.	Não há nada para colar.
 	Paste Email	Colar email

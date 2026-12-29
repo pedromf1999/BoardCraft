@@ -3,17 +3,21 @@
 // A release build is a plain window; a debug build keeps the console, so
 // that errors can be read.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+// For the long list of settings, which is written as one `json!`.
+#![recursion_limit = "256"]
 
 mod agent;
 mod app;
 mod assistant;
 mod bars;
+mod calculator;
 mod canvas;
 mod clipboard;
 mod commands;
 mod document;
 mod dropped;
 mod files;
+mod floater;
 mod icons;
 mod language;
 mod links;

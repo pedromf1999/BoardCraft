@@ -37,6 +37,7 @@
 	Layers	Calques
 	Legend	Légende
 	Music Player	Lecteur de musique
+	Calculator	Calculatrice
 	Fold the Pins Away	Replier les épingles
 	Full Screen	Plein écran
 	Always on Top	Toujours au premier plan
@@ -216,6 +217,20 @@
 	Title Side	Côté du titre
 	Title Colour	Couleur du titre
 	Colour	Couleur
+	Close	Fermer
+	Classic	Classique
+	Percentages	Pourcentages
+	Rule of Three	Règle de trois
+	Not possible	Impossible
+	Copy the Result	Copier le résultat
+	Copied: {number}	Copié : {number}
+	{a} % of {b}	{a} % de {b}
+	{a} is what % of {b}	{a} est quel % de {b}
+	{a} plus {b} %	{a} plus {b} %
+	{a} minus {b} %	{a} moins {b} %
+	From {a} to {b}	De {a} à {b}
+	Direct: more of one is more of the other	Directe : plus de l'un, plus de l'autre
+	Inverse: more of one is less of the other	Inverse : plus de l'un, moins de l'autre
 	Move	Déplacer
 	Resize	Redimensionner
 	Column Width	Largeur de colonne
@@ -290,7 +305,6 @@
 	About	À propos
 	Version {number}	Version {number}
 	An infinite board for pictures and notes.	Un tableau infini pour les images et les notes.
-	Close	Fermer
 	Move Layer	Déplacer le calque
 	There is nothing to paste.	Il n’y a rien à coller.
 	Paste Email	Coller l’e-mail

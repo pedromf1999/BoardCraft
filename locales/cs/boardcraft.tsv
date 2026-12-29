@@ -37,6 +37,7 @@
 	Layers	Vrstvy
 	Legend	Legenda
 	Music Player	Přehrávač hudby
+	Calculator	Kalkulačka
 	Fold the Pins Away	Sbalit připnuté
 	Full Screen	Celá obrazovka
 	Always on Top	Vždy navrchu
@@ -216,6 +217,20 @@
 	Title Side	Strana názvu
 	Title Colour	Barva názvu
 	Colour	Barva
+	Close	Zavřít
+	Classic	Klasická
+	Percentages	Procenta
+	Rule of Three	Trojčlenka
+	Not possible	Nelze
+	Copy the Result	Kopírovat výsledek
+	Copied: {number}	Zkopírováno: {number}
+	{a} % of {b}	{a} % z {b}
+	{a} is what % of {b}	{a} je kolik % z {b}
+	{a} plus {b} %	{a} plus {b} %
+	{a} minus {b} %	{a} minus {b} %
+	From {a} to {b}	Z {a} na {b}
+	Direct: more of one is more of the other	Přímá: víc jednoho, víc druhého
+	Inverse: more of one is less of the other	Nepřímá: víc jednoho, míň druhého
 	Move	Přesunout
 	Resize	Změnit velikost
 	Column Width	Šířka sloupce
@@ -290,7 +305,6 @@
 	About	O aplikaci
 	Version {number}	Verze {number}
 	An infinite board for pictures and notes.	Nekonečná nástěnka na obrázky a poznámky.
-	Close	Zavřít
 	Move Layer	Přesunout vrstvu
 	There is nothing to paste.	Není co vložit.
 	Paste Email	Vložit e-mail

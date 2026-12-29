@@ -78,6 +78,9 @@ pub struct Settings {
     /// down, from 0 to 1.
     pub music: bool,
     pub music_corner: [f32; 2],
+    /// The same for the calculator.
+    pub calculator: bool,
+    pub calculator_place: [f32; 2],
     /// The panel at the side, and the legend under the layers in it.
     pub side_width: f32,
     pub legend_height: f32,
@@ -201,6 +204,8 @@ impl Default for Settings {
             bar_upright: false,
             music: false,
             music_corner: [1.0, 1.0],
+            calculator: false,
+            calculator_place: [1.0, 1.0],
             side_width: 260.0,
             legend_height: 220.0,
             update_looks: None,
@@ -314,6 +319,8 @@ impl Settings {
         read!(bar_upright, Value::as_bool);
         read!(music, Value::as_bool);
         read!(music_corner, pair);
+        read!(calculator, Value::as_bool);
+        read!(calculator_place, pair);
         read!(side_width, |value| between(180.0, 600.0)(value)
             .map(|size| size as f32));
         read!(legend_height, |value| between(90.0, 4000.0)(value)
@@ -386,6 +393,8 @@ impl Settings {
             "bar_upright": self.bar_upright,
             "music": self.music,
             "music_corner": self.music_corner,
+            "calculator": self.calculator,
+            "calculator_place": self.calculator_place,
             "show_hints": self.show_hints,
             "hide_menu": self.hide_menu,
             "always_on_top": self.always_on_top,
@@ -492,6 +501,7 @@ impl Settings {
                     reading,
                     link_previews,
                     music,
+                    calculator,
                     update_looks
                 );
             }
@@ -576,6 +586,8 @@ mod tests {
         let mut settings = Settings {
             language: "pt-pt".to_owned(),
             grid: false,
+            calculator: true,
+            calculator_place: [0.25, 0.75],
             autosave: false,
             autosave_minutes: 12.0,
             interface_size: Some(1.25),

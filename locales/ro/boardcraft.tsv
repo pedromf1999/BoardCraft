@@ -37,6 +37,7 @@
 	Layers	Straturi
 	Legend	Legendă
 	Music Player	Player de muzică
+	Calculator	Calculator
 	Fold the Pins Away	Restrânge elementele fixate
 	Full Screen	Ecran complet
 	Always on Top	Mereu deasupra
@@ -216,6 +217,20 @@
 	Title Side	Partea titlului
 	Title Colour	Culoarea titlului
 	Colour	Culoare
+	Close	Închidere
+	Classic	Clasic
+	Percentages	Procente
+	Rule of Three	Regula de trei
+	Not possible	Imposibil
+	Copy the Result	Copiază rezultatul
+	Copied: {number}	Copiat: {number}
+	{a} % of {b}	{a} % din {b}
+	{a} is what % of {b}	{a} este cât % din {b}
+	{a} plus {b} %	{a} plus {b} %
+	{a} minus {b} %	{a} minus {b} %
+	From {a} to {b}	De la {a} la {b}
+	Direct: more of one is more of the other	Directă: mai mult din una, mai mult din cealaltă
+	Inverse: more of one is less of the other	Inversă: mai mult din una, mai puțin din cealaltă
 	Move	Mută
 	Resize	Redimensionează
 	Column Width	Lățimea coloanei
@@ -290,7 +305,6 @@
 	About	Despre
 	Version {number}	Versiunea {number}
 	An infinite board for pictures and notes.	O tablă nesfârșită pentru imagini și note.
-	Close	Închidere
 	Move Layer	Mută stratul
 	There is nothing to paste.	Nu este nimic de lipit.
 	Paste Email	Lipește e-mailul

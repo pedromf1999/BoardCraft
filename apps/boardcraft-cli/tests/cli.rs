@@ -603,3 +603,27 @@ fn an_ai_app_is_connected_and_left() {
     said(&folder, &["disconnect", "Cursor"]);
     assert_eq!(said(&folder, &["ai-apps"]), "Cursor\t\n");
 }
+
+#[test]
+fn it_reckons() {
+    let folder = folder("reckons");
+    for (words, answer) in [
+        (vec!["calculate", "2 + 3 * 4"], "20"),
+        (vec!["calculate", "200", "+", "10%"], "220"),
+        (vec!["percent", "15", "of", "200"], "30"),
+        (vec!["percent", "30", "in", "200"], "15"),
+        (vec!["percent", "80", "to", "100"], "25"),
+        (vec!["rule-of-three", "3", "12,5", "6"], "25"),
+        (vec!["rule-of-three", "4", "6", "8", "inverse"], "3"),
+    ] {
+        assert_eq!(said(&folder, &words).trim(), answer, "{words:?}");
+    }
+    for words in [
+        vec!["calculate", "5 / 0"],
+        vec!["calculate", "two"],
+        vec!["percent", "1", "by", "2"],
+        vec!["rule-of-three", "1", "2"],
+    ] {
+        assert!(!run(&folder, &words).status.success(), "{words:?}");
+    }
+}

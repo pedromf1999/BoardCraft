@@ -37,6 +37,7 @@
 	Layers	レイヤー
 	Legend	凡例
 	Music Player	音楽プレーヤー
+	Calculator	電卓
 	Fold the Pins Away	ピンをたたむ
 	Full Screen	フルスクリーン
 	Always on Top	常に手前に表示
@@ -216,6 +217,20 @@
 	Title Side	タイトルの側
 	Title Colour	タイトルの色
 	Colour	色
+	Close	閉じる
+	Classic	標準
+	Percentages	割合
+	Rule of Three	比例計算
+	Not possible	計算できません
+	Copy the Result	結果をコピー
+	Copied: {number}	コピーしました: {number}
+	{a} % of {b}	{b} の {a} %
+	{a} is what % of {b}	{a} は {b} の何 %
+	{a} plus {b} %	{a} 足す {b} %
+	{a} minus {b} %	{a} 引く {b} %
+	From {a} to {b}	{a} から {b} へ
+	Direct: more of one is more of the other	正比例: 一方が増えるともう一方も増える
+	Inverse: more of one is less of the other	反比例: 一方が増えるともう一方は減る
 	Move	移動
 	Resize	サイズ変更
 	Column Width	列の幅
@@ -290,7 +305,6 @@
 	About	概要
 	Version {number}	バージョン {number}
 	An infinite board for pictures and notes.	画像とメモのための無限のボード。
-	Close	閉じる
 	Move Layer	レイヤーを移動
 	There is nothing to paste.	貼り付けるものがありません。
 	Paste Email	メールを貼り付け

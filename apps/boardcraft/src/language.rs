@@ -56,6 +56,19 @@ pub fn spoken() -> &'static str {
     WORDS.code(current())
 }
 
+/// How the language that is spoken writes the start of the decimals.
+pub fn decimal_mark() -> char {
+    let id = spoken();
+    if ["en", "hi", "ja", "ko", "zh"]
+        .iter()
+        .any(|with_point| id.starts_with(with_point))
+    {
+        '.'
+    } else {
+        ','
+    }
+}
+
 /// Every language there is: its id, and its name in itself.
 pub fn all() -> Vec<(&'static str, &'static str)> {
     let mut all: Vec<_> = WORDS

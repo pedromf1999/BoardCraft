@@ -37,6 +37,7 @@
 	Layers	Слои
 	Legend	Легенда
 	Music Player	Музыкальный плеер
+	Calculator	Калькулятор
 	Fold the Pins Away	Свернуть закреплённое
 	Full Screen	Во весь экран
 	Always on Top	Поверх всех окон
@@ -216,6 +217,20 @@
 	Title Side	Сторона заголовка
 	Title Colour	Цвет заголовка
 	Colour	Цвет
+	Close	Закрыть
+	Classic	Обычный
+	Percentages	Проценты
+	Rule of Three	Пропорция
+	Not possible	Невозможно
+	Copy the Result	Скопировать результат
+	Copied: {number}	Скопировано: {number}
+	{a} % of {b}	{a} % от {b}
+	{a} is what % of {b}	{a} — сколько % от {b}
+	{a} plus {b} %	{a} плюс {b} %
+	{a} minus {b} %	{a} минус {b} %
+	From {a} to {b}	От {a} до {b}
+	Direct: more of one is more of the other	Прямая: больше одного — больше другого
+	Inverse: more of one is less of the other	Обратная: больше одного — меньше другого
 	Move	Переместить
 	Resize	Изменить размер
 	Column Width	Ширина столбца
@@ -290,7 +305,6 @@
 	About	О программе
 	Version {number}	Версия {number}
 	An infinite board for pictures and notes.	Бесконечная доска для изображений и заметок.
-	Close	Закрыть
 	Move Layer	Переместить слой
 	There is nothing to paste.	Нечего вставлять.
 	Paste Email	Вставить письмо

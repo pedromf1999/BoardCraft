@@ -37,6 +37,7 @@
 	Layers	Katmanlar
 	Legend	Gösterge
 	Music Player	Müzik Çalar
+	Calculator	Hesap makinesi
 	Fold the Pins Away	İğnelenenleri Daralt
 	Full Screen	Tam ekran
 	Always on Top	Her Zaman Üstte
@@ -216,6 +217,20 @@
 	Title Side	Başlığın yanı
 	Title Colour	Başlık rengi
 	Colour	Renk
+	Close	Kapat
+	Classic	Klasik
+	Percentages	Yüzdeler
+	Rule of Three	Üçlü kuralı
+	Not possible	Mümkün değil
+	Copy the Result	Sonucu kopyala
+	Copied: {number}	Kopyalandı: {number}
+	{a} % of {b}	{b} sayısının % {a} kadarı
+	{a} is what % of {b}	{a} , yüzde kaçıdır: {b}
+	{a} plus {b} %	{a} artı % {b}
+	{a} minus {b} %	{a} eksi % {b}
+	From {a} to {b}	Başlangıç {a} bitiş {b}
+	Direct: more of one is more of the other	Doğru: biri artarsa öteki de artar
+	Inverse: more of one is less of the other	Ters: biri artarsa öteki azalır
 	Move	Taşı
 	Resize	Yeniden boyutlandır
 	Column Width	Sütun genişliği
@@ -290,7 +305,6 @@
 	About	Hakkında
 	Version {number}	Sürüm {number}
 	An infinite board for pictures and notes.	Resimler ve notlar için sonsuz bir pano.
-	Close	Kapat
 	Move Layer	Katmanı taşı
 	There is nothing to paste.	Yapıştırılacak bir şey yok.
 	Paste Email	E-posta Yapıştır

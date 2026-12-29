@@ -4,6 +4,7 @@
 
 pub mod blk;
 pub mod board;
+pub mod calc;
 pub mod changes;
 pub mod clip;
 pub mod connect;

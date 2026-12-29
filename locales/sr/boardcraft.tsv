@@ -37,6 +37,7 @@
 	Layers	Слојеви
 	Legend	Легенда
 	Music Player	Плејер музике
+	Calculator	Калкулатор
 	Fold the Pins Away	Склопи чиоде
 	Full Screen	Цео екран
 	Always on Top	Увек на врху
@@ -216,6 +217,20 @@
 	Title Side	Страна наслова
 	Title Colour	Боја наслова
 	Colour	Боја
+	Close	Затвори
+	Classic	Класично
+	Percentages	Проценти
+	Rule of Three	Просто тројно
+	Not possible	Није могуће
+	Copy the Result	Копирај резултат
+	Copied: {number}	Копирано: {number}
+	{a} % of {b}	{a} % од {b}
+	{a} is what % of {b}	{a} је колико % од {b}
+	{a} plus {b} %	{a} плус {b} %
+	{a} minus {b} %	{a} минус {b} %
+	From {a} to {b}	Од {a} до {b}
+	Direct: more of one is more of the other	Директно: више једног је више другог
+	Inverse: more of one is less of the other	Обрнуто: више једног је мање другог
 	Move	Помери
 	Resize	Промени величину
 	Column Width	Ширина колоне
@@ -290,7 +305,6 @@
 	About	О програму
 	Version {number}	Верзија {number}
 	An infinite board for pictures and notes.	Бесконачна табла за слике и белешке.
-	Close	Затвори
 	Move Layer	Помери слој
 	There is nothing to paste.	Нема шта да се налепи.
 	Paste Email	Налепи е-пошту

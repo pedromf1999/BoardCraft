@@ -37,6 +37,7 @@
 	Layers	레이어
 	Legend	범례
 	Music Player	음악 플레이어
+	Calculator	계산기
 	Fold the Pins Away	고정 항목 접기
 	Full Screen	전체 화면
 	Always on Top	항상 위에
@@ -216,6 +217,20 @@
 	Title Side	제목 위치
 	Title Colour	제목 색
 	Colour	색
+	Close	닫기
+	Classic	기본
+	Percentages	퍼센트
+	Rule of Three	비례식
+	Not possible	계산할 수 없음
+	Copy the Result	결과 복사
+	Copied: {number}	복사됨: {number}
+	{a} % of {b}	{b} 의 {a} %
+	{a} is what % of {b}	{a} 은(는) {b} 의 몇 %
+	{a} plus {b} %	{a} 더하기 {b} %
+	{a} minus {b} %	{a} 빼기 {b} %
+	From {a} to {b}	{a} 에서 {b} (으)로
+	Direct: more of one is more of the other	정비례: 하나가 늘면 다른 것도 늘어남
+	Inverse: more of one is less of the other	반비례: 하나가 늘면 다른 것은 줄어듦
 	Move	이동
 	Resize	크기 조정
 	Column Width	열 너비
@@ -290,7 +305,6 @@
 	About	정보
 	Version {number}	버전 {number}
 	An infinite board for pictures and notes.	이미지와 메모를 위한 무한 보드.
-	Close	닫기
 	Move Layer	레이어 이동
 	There is nothing to paste.	붙여 넣을 것이 없습니다.
 	Paste Email	이메일 붙여넣기

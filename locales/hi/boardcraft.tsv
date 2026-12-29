@@ -37,6 +37,7 @@
 	Layers	परतें
 	Legend	लेजेंड
 	Music Player	संगीत प्लेयर
+	Calculator	कैलकुलेटर
 	Fold the Pins Away	पिन समेटें
 	Full Screen	फ़ुल स्क्रीन
 	Always on Top	हमेशा सबसे ऊपर
@@ -216,6 +217,20 @@
 	Title Side	शीर्षक की ओर
 	Title Colour	शीर्षक का रंग
 	Colour	रंग
+	Close	बंद करें
+	Classic	सामान्य
+	Percentages	प्रतिशत
+	Rule of Three	त्रैराशिक
+	Not possible	संभव नहीं
+	Copy the Result	परिणाम कॉपी करें
+	Copied: {number}	कॉपी किया गया: {number}
+	{a} % of {b}	{b} का {a} %
+	{a} is what % of {b}	{a} , {b} का कितना % है
+	{a} plus {b} %	{a} जोड़ {b} %
+	{a} minus {b} %	{a} घटा {b} %
+	From {a} to {b}	{a} से {b} तक
+	Direct: more of one is more of the other	सीधा: एक बढ़े तो दूसरा भी बढ़े
+	Inverse: more of one is less of the other	उल्टा: एक बढ़े तो दूसरा घटे
 	Move	खिसकाएँ
 	Resize	आकार बदलें
 	Column Width	स्तंभ की चौड़ाई
@@ -290,7 +305,6 @@
 	About	के बारे में
 	Version {number}	संस्करण {number}
 	An infinite board for pictures and notes.	चित्रों और नोट के लिए अनंत बोर्ड।
-	Close	बंद करें
 	Move Layer	परत खिसकाएँ
 	There is nothing to paste.	चिपकाने के लिए कुछ नहीं है।
 	Paste Email	ईमेल चिपकाएँ

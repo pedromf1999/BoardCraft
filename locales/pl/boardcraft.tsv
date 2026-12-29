@@ -37,6 +37,7 @@
 	Layers	Warstwy
 	Legend	Legenda
 	Music Player	Odtwarzacz muzyki
+	Calculator	Kalkulator
 	Fold the Pins Away	Zwiń pinezki
 	Full Screen	Pełny ekran
 	Always on Top	Zawsze na wierzchu
@@ -216,6 +217,20 @@
 	Title Side	Strona tytułu
 	Title Colour	Kolor tytułu
 	Colour	Kolor
+	Close	Zamknij
+	Classic	Klasyczny
+	Percentages	Procenty
+	Rule of Three	Reguła trzech
+	Not possible	Niemożliwe
+	Copy the Result	Kopiuj wynik
+	Copied: {number}	Skopiowano: {number}
+	{a} % of {b}	{a} % z {b}
+	{a} is what % of {b}	{a} to ile % z {b}
+	{a} plus {b} %	{a} plus {b} %
+	{a} minus {b} %	{a} minus {b} %
+	From {a} to {b}	Od {a} do {b}
+	Direct: more of one is more of the other	Prosta: więcej jednego to więcej drugiego
+	Inverse: more of one is less of the other	Odwrotna: więcej jednego to mniej drugiego
 	Move	Przesuń
 	Resize	Zmień rozmiar
 	Column Width	Szerokość kolumny
@@ -290,7 +305,6 @@
 	About	Informacje
 	Version {number}	Wersja {number}
 	An infinite board for pictures and notes.	Nieskończona tablica na obrazy i notatki.
-	Close	Zamknij
 	Move Layer	Przesuń warstwę
 	There is nothing to paste.	Nie ma czego wkleić.
 	Paste Email	Wklej e-mail

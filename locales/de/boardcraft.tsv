@@ -37,6 +37,7 @@
 	Layers	Ebenen
 	Legend	Legende
 	Music Player	Musikplayer
+	Calculator	Rechner
 	Fold the Pins Away	Pins einklappen
 	Full Screen	Vollbild
 	Always on Top	Immer im Vordergrund
@@ -216,6 +217,20 @@
 	Title Side	Titelseite
 	Title Colour	Titelfarbe
 	Colour	Farbe
+	Close	Schließen
+	Classic	Klassisch
+	Percentages	Prozente
+	Rule of Three	Dreisatz
+	Not possible	Nicht möglich
+	Copy the Result	Ergebnis kopieren
+	Copied: {number}	Kopiert: {number}
+	{a} % of {b}	{a} % von {b}
+	{a} is what % of {b}	{a} ist wie viel % von {b}
+	{a} plus {b} %	{a} plus {b} %
+	{a} minus {b} %	{a} minus {b} %
+	From {a} to {b}	Von {a} auf {b}
+	Direct: more of one is more of the other	Direkt: mehr vom einen, mehr vom anderen
+	Inverse: more of one is less of the other	Umgekehrt: mehr vom einen, weniger vom anderen
 	Move	Verschieben
 	Resize	Größe ändern
 	Column Width	Spaltenbreite
@@ -290,7 +305,6 @@
 	About	Über
 	Version {number}	Version {number}
 	An infinite board for pictures and notes.	Ein endloses Board für Bilder und Notizen.
-	Close	Schließen
 	Move Layer	Ebene verschieben
 	There is nothing to paste.	Es gibt nichts einzufügen.
 	Paste Email	E-Mail einfügen

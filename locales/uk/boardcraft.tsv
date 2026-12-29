@@ -37,6 +37,7 @@
 	Layers	Шари
 	Legend	Легенда
 	Music Player	Музичний плеєр
+	Calculator	Калькулятор
 	Fold the Pins Away	Згорнути закріплене
 	Full Screen	Повний екран
 	Always on Top	Поверх усіх вікон
@@ -216,6 +217,20 @@
 	Title Side	Бік заголовка
 	Title Colour	Колір заголовка
 	Colour	Колір
+	Close	Закрити
+	Classic	Звичайний
+	Percentages	Відсотки
+	Rule of Three	Пропорція
+	Not possible	Неможливо
+	Copy the Result	Скопіювати результат
+	Copied: {number}	Скопійовано: {number}
+	{a} % of {b}	{a} % від {b}
+	{a} is what % of {b}	{a} — скільки % від {b}
+	{a} plus {b} %	{a} плюс {b} %
+	{a} minus {b} %	{a} мінус {b} %
+	From {a} to {b}	Від {a} до {b}
+	Direct: more of one is more of the other	Пряма: більше одного — більше іншого
+	Inverse: more of one is less of the other	Обернена: більше одного — менше іншого
 	Move	Перемістити
 	Resize	Змінити розмір
 	Column Width	Ширина стовпця
@@ -290,7 +305,6 @@
 	About	Про застосунок
 	Version {number}	Версія {number}
 	An infinite board for pictures and notes.	Нескінченна дошка для зображень і нотаток.
-	Close	Закрити
 	Move Layer	Перемістити шар
 	There is nothing to paste.	Немає чого вставляти.
 	Paste Email	Вставити лист

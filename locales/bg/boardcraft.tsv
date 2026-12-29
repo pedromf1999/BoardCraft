@@ -37,6 +37,7 @@
 	Layers	Слоеве
 	Legend	Легенда
 	Music Player	Музикален плейър
+	Calculator	Калкулатор
 	Fold the Pins Away	Сгъване на закачените
 	Full Screen	Цял екран
 	Always on Top	Винаги най-отгоре
@@ -216,6 +217,20 @@
 	Title Side	Страна на заглавието
 	Title Colour	Цвят на заглавието
 	Colour	Цвят
+	Close	Затваряне
+	Classic	Класически
+	Percentages	Проценти
+	Rule of Three	Тройно правило
+	Not possible	Невъзможно
+	Copy the Result	Копиране на резултата
+	Copied: {number}	Копирано: {number}
+	{a} % of {b}	{a} % от {b}
+	{a} is what % of {b}	{a} е колко % от {b}
+	{a} plus {b} %	{a} плюс {b} %
+	{a} minus {b} %	{a} минус {b} %
+	From {a} to {b}	От {a} до {b}
+	Direct: more of one is more of the other	Права: повече от едното е повече от другото
+	Inverse: more of one is less of the other	Обратна: повече от едното е по-малко от другото
 	Move	Преместване
 	Resize	Промяна на размера
 	Column Width	Ширина на колоната
@@ -290,7 +305,6 @@
 	About	Относно
 	Version {number}	Версия {number}
 	An infinite board for pictures and notes.	Безкрайна дъска за изображения и бележки.
-	Close	Затваряне
 	Move Layer	Преместване на слой
 	There is nothing to paste.	Няма какво да се постави.
 	Paste Email	Поставяне на имейл

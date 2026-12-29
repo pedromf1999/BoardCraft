@@ -37,6 +37,7 @@
 	Layers	Lag
 	Legend	Forklaring
 	Music Player	Musikafspiller
+	Calculator	Lommeregner
 	Fold the Pins Away	Fold nålene sammen
 	Full Screen	Fuldskærm
 	Always on Top	Altid øverst
@@ -216,6 +217,20 @@
 	Title Side	Titlens side
 	Title Colour	Titelfarve
 	Colour	Farve
+	Close	Luk
+	Classic	Klassisk
+	Percentages	Procenter
+	Rule of Three	Reguladetri
+	Not possible	Ikke muligt
+	Copy the Result	Kopiér resultatet
+	Copied: {number}	Kopieret: {number}
+	{a} % of {b}	{a} % af {b}
+	{a} is what % of {b}	{a} er hvor mange % af {b}
+	{a} plus {b} %	{a} plus {b} %
+	{a} minus {b} %	{a} minus {b} %
+	From {a} to {b}	Fra {a} til {b}
+	Direct: more of one is more of the other	Ligefrem: mere af det ene er mere af det andet
+	Inverse: more of one is less of the other	Omvendt: mere af det ene er mindre af det andet
 	Move	Flyt
 	Resize	Ændr størrelse
 	Column Width	Kolonnebredde
@@ -290,7 +305,6 @@
 	About	Om
 	Version {number}	Version {number}
 	An infinite board for pictures and notes.	En uendelig tavle til billeder og noter.
-	Close	Luk
 	Move Layer	Flyt lag
 	There is nothing to paste.	Der er intet at sætte ind.
 	Paste Email	Indsæt mail

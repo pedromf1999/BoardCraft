@@ -37,6 +37,7 @@
 	Layers	Lớp
 	Legend	Chú giải
 	Music Player	Trình phát nhạc
+	Calculator	Máy tính
 	Fold the Pins Away	Thu gọn mục đã ghim
 	Full Screen	Toàn màn hình
 	Always on Top	Luôn ở trên cùng
@@ -216,6 +217,20 @@
 	Title Side	Phía của tiêu đề
 	Title Colour	Màu tiêu đề
 	Colour	Màu
+	Close	Đóng
+	Classic	Cơ bản
+	Percentages	Phần trăm
+	Rule of Three	Quy tắc tam suất
+	Not possible	Không thể tính
+	Copy the Result	Sao chép kết quả
+	Copied: {number}	Đã sao chép: {number}
+	{a} % of {b}	{a} % của {b}
+	{a} is what % of {b}	{a} là bao nhiêu % của {b}
+	{a} plus {b} %	{a} cộng {b} %
+	{a} minus {b} %	{a} trừ {b} %
+	From {a} to {b}	Từ {a} đến {b}
+	Direct: more of one is more of the other	Thuận: cái này tăng thì cái kia tăng
+	Inverse: more of one is less of the other	Nghịch: cái này tăng thì cái kia giảm
 	Move	Di chuyển
 	Resize	Đổi kích thước
 	Column Width	Chiều rộng cột
@@ -290,7 +305,6 @@
 	About	Giới thiệu
 	Version {number}	Phiên bản {number}
 	An infinite board for pictures and notes.	Một bảng vô tận cho ảnh và ghi chú.
-	Close	Đóng
 	Move Layer	Di chuyển lớp
 	There is nothing to paste.	Không có gì để dán.
 	Paste Email	Dán email

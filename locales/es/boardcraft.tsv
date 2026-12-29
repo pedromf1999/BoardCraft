@@ -37,6 +37,7 @@
 	Layers	Capas
 	Legend	Leyenda
 	Music Player	Reproductor de música
+	Calculator	Calculadora
 	Fold the Pins Away	Plegar los pines
 	Full Screen	Pantalla completa
 	Always on Top	Siempre visible
@@ -216,6 +217,20 @@
 	Title Side	Lado del título
 	Title Colour	Color del título
 	Colour	Color
+	Close	Cerrar
+	Classic	Clásica
+	Percentages	Porcentajes
+	Rule of Three	Regla de tres
+	Not possible	Imposible
+	Copy the Result	Copiar el resultado
+	Copied: {number}	Copiado: {number}
+	{a} % of {b}	{a} % de {b}
+	{a} is what % of {b}	{a} es qué % de {b}
+	{a} plus {b} %	{a} más {b} %
+	{a} minus {b} %	{a} menos {b} %
+	From {a} to {b}	De {a} a {b}
+	Direct: more of one is more of the other	Directa: más de uno es más del otro
+	Inverse: more of one is less of the other	Inversa: más de uno es menos del otro
 	Move	Mover
 	Resize	Cambiar tamaño
 	Column Width	Ancho de la columna
@@ -290,7 +305,6 @@
 	About	Acerca de
 	Version {number}	Versión {number}
 	An infinite board for pictures and notes.	Un tablero infinito para imágenes y notas.
-	Close	Cerrar
 	Move Layer	Mover capa
 	There is nothing to paste.	No hay nada que pegar.
 	Paste Email	Pegar correo

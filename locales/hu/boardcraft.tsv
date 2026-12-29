@@ -37,6 +37,7 @@
 	Layers	Rétegek
 	Legend	Jelmagyarázat
 	Music Player	Zenelejátszó
+	Calculator	Számológép
 	Fold the Pins Away	Kitűzöttek összecsukása
 	Full Screen	Teljes képernyő
 	Always on Top	Mindig felül
@@ -216,6 +217,20 @@
 	Title Side	Cím oldala
 	Title Colour	Cím színe
 	Colour	Szín
+	Close	Bezárás
+	Classic	Klasszikus
+	Percentages	Százalékok
+	Rule of Three	Hármasszabály
+	Not possible	Nem lehetséges
+	Copy the Result	Eredmény másolása
+	Copied: {number}	Másolva: {number}
+	{a} % of {b}	{b} számnak {a} %-a
+	{a} is what % of {b}	{a} hány %-a ennek: {b}
+	{a} plus {b} %	{a} plusz {b} %
+	{a} minus {b} %	{a} mínusz {b} %
+	From {a} to {b}	Ettől: {a} eddig: {b}
+	Direct: more of one is more of the other	Egyenes: több ebből, több abból
+	Inverse: more of one is less of the other	Fordított: több ebből, kevesebb abból
 	Move	Mozgatás
 	Resize	Átméretezés
 	Column Width	Oszlopszélesség
@@ -290,7 +305,6 @@
 	About	Névjegy
 	Version {number}	{number} verzió
 	An infinite board for pictures and notes.	Végtelen tábla képeknek és jegyzeteknek.
-	Close	Bezárás
 	Move Layer	Réteg mozgatása
 	There is nothing to paste.	Nincs mit beilleszteni.
 	Paste Email	E-mail beillesztése

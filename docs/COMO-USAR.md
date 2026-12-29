@@ -296,6 +296,21 @@ o Spotify, ou um vídeo no navegador. Se houver vários, o Spotify ganha.
 - Não precisa de conta nem de internet: pergunta ao Windows.
 - O volume muda-se no computador ou no próprio Spotify.
 
+## Calculadora
+
+Abre-se no botão da calculadora, na barra de cima, ou em **Ver → Calculadora**.
+Arrasta-a para onde quiseres. Tem três separadores:
+
+- **Clássica:** faz uma conta de cada vez, pela ordem em que carregas: 2 + 3 × 4
+  dá 20. Também podes escrever no teclado; clica primeiro no mostrador. 200 + 10 %
+  dá 220.
+- **Percentagens:** preenches os dois números e o resultado aparece logo.
+- **Regra de 3:** 3 está para 12, como 5 está para… 20. Escolhe **Inversa**
+  quando mais de um é menos do outro, como pessoas e dias de trabalho.
+
+Podes escrever os decimais com vírgula ou com ponto. Um clique no resultado
+copia-o; na clássica, usa o botão de copiar ou **Ctrl+C**.
+
 ## SpaceMouse
 
 Liga o SpaceMouse ao computador; o BoardCraft encontra-o sozinho, mesmo já

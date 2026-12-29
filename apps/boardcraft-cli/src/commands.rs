@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 
 use board_core::blk::{self, FileState, SaveOptions};
 use board_core::board::{Board, Color, Item, Page};
+use board_core::calc::{self, Calculator};
 use board_core::connect::{self, Connection, apps};
 use board_core::edit::Editor;
 use board_core::geom::{Point, Rect};
@@ -86,6 +87,17 @@ impl Words {
     }
 }
 
+fn number(text: &str) -> Result<f64, Failure> {
+    calc::read(text).ok_or_else(|| usage(format!("{text} is not a number")))
+}
+
+fn say_number(number: f64) -> Done {
+    if !number.is_finite() {
+        return Err(work("a division by zero"));
+    }
+    say(&format!("{}\n", calc::written(number)))
+}
+
 fn ai_apps() -> Result<Vec<apps::AiApp>, Failure> {
     let places = apps::Places::here().ok_or_else(|| work("your folder is not found"))?;
     Ok(apps::found(&places))
@@ -159,6 +171,38 @@ pub fn run(command: &str, words: &[String]) -> Done {
                 connect::settings(&to),
                 connect::command(&to)
             ))
+        }
+        "calculate" => {
+            let mut sums = Calculator::default();
+            for letter in read(&[])?.plain.concat().chars() {
+                if !letter.is_whitespace() {
+                    let key = calc::Key::of_letter(letter);
+                    sums.press(key.ok_or_else(|| usage(format!("no key writes {letter}")))?);
+                }
+            }
+            sums.press(calc::Key::Equals);
+            say_number(sums.value())
+        }
+        "percent" => {
+            let words = read(&[])?;
+            let [a, how, b] = words.plain(["NUMBER", "of|in|to", "NUMBER"])?;
+            let (a, b) = (number(a)?, number(b)?);
+            say_number(match how {
+                "of" => calc::part_of(a, b),
+                "in" => calc::share_of(a, b),
+                "to" => calc::change(a, b),
+                _ => return Err(usage("wanted: of, in or to between the numbers")),
+            })
+        }
+        "rule-of-three" => {
+            let mut words = read(&[])?;
+            let is_inverse = words.plain.last().is_some_and(|word| word == "inverse");
+            if is_inverse {
+                words.plain.pop();
+            }
+            let [a, b, c] = words.plain(["A", "B", "C"])?;
+            let (a, b, c) = (number(a)?, number(b)?, number(c)?);
+            say_number(calc::rule_of_three(a, b, c, is_inverse))
         }
         "ai-apps" => {
             let [] = read(&[])?.plain([])?;

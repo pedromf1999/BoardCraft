@@ -37,6 +37,7 @@
 	Layers	Plasti
 	Legend	Legenda
 	Music Player	Predvajalnik glasbe
+	Calculator	Kalkulator
 	Fold the Pins Away	Zloži žebljičke
 	Full Screen	Celoten zaslon
 	Always on Top	Vedno na vrhu
@@ -216,6 +217,20 @@
 	Title Side	Stran naslova
 	Title Colour	Barva naslova
 	Colour	Barva
+	Close	Zapri
+	Classic	Klasično
+	Percentages	Odstotki
+	Rule of Three	Sklepni račun
+	Not possible	Ni mogoče
+	Copy the Result	Kopiraj rezultat
+	Copied: {number}	Kopirano: {number}
+	{a} % of {b}	{a} % od {b}
+	{a} is what % of {b}	{a} je koliko % od {b}
+	{a} plus {b} %	{a} plus {b} %
+	{a} minus {b} %	{a} minus {b} %
+	From {a} to {b}	Od {a} do {b}
+	Direct: more of one is more of the other	Premo: več enega je več drugega
+	Inverse: more of one is less of the other	Obratno: več enega je manj drugega
 	Move	Premakni
 	Resize	Spremeni velikost
 	Column Width	Širina stolpca
@@ -290,7 +305,6 @@
 	About	O programu
 	Version {number}	Različica {number}
 	An infinite board for pictures and notes.	Neskončna tabla za slike in opombe.
-	Close	Zapri
 	Move Layer	Premakni plast
 	There is nothing to paste.	Ničesar ni za prilepiti.
 	Paste Email	Prilepi e-pošto

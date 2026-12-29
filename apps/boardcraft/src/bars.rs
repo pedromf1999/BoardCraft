@@ -156,6 +156,7 @@ impl App {
             Command::Legend => self.panels.legend,
             Command::EditText => self.tool == Tool::Text,
             Command::Music => settings.music,
+            Command::Calculator => settings.calculator,
             Command::Assistant => self.assistant.is_open,
             Command::OnTop => settings.always_on_top,
             Command::HideMenu => settings.hide_menu,
@@ -592,6 +593,17 @@ impl App {
         let has_music = self.is_on(Command::Music);
         if icon_button(ui, Icon::Music, has_music, &self.hint(Command::Music)).clicked() {
             run = Some(Command::Music);
+        }
+        let reckons = self.is_on(Command::Calculator);
+        if icon_button(
+            ui,
+            Icon::Calculator,
+            reckons,
+            &self.hint(Command::Calculator),
+        )
+        .clicked()
+        {
+            run = Some(Command::Calculator);
         }
         let asks = self.is_on(Command::Assistant);
         if icon_button(ui, Icon::Assistant, asks, &self.hint(Command::Assistant)).clicked() {

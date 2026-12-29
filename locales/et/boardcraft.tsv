@@ -37,6 +37,7 @@
 	Layers	Kihid
 	Legend	Legend
 	Music Player	Muusikamängija
+	Calculator	Kalkulaator
 	Fold the Pins Away	Voldi kinnitatud kokku
 	Full Screen	Täisekraan
 	Always on Top	Alati pealmine
@@ -216,6 +217,20 @@
 	Title Side	Pealkirja külg
 	Title Colour	Pealkirja värv
 	Colour	Värv
+	Close	Sulge
+	Classic	Tavaline
+	Percentages	Protsendid
+	Rule of Three	Võrdeline arvutus
+	Not possible	Pole võimalik
+	Copy the Result	Kopeeri tulemus
+	Copied: {number}	Kopeeritud: {number}
+	{a} % of {b}	{a} % arvust {b}
+	{a} is what % of {b}	{a} on mitu % arvust {b}
+	{a} plus {b} %	{a} pluss {b} %
+	{a} minus {b} %	{a} miinus {b} %
+	From {a} to {b}	Arvust {a} arvuni {b}
+	Direct: more of one is more of the other	Võrdeline: rohkem üht on rohkem teist
+	Inverse: more of one is less of the other	Pöördvõrdeline: rohkem üht on vähem teist
 	Move	Liiguta
 	Resize	Muuda suurust
 	Column Width	Veeru laius
@@ -290,7 +305,6 @@
 	About	Teave
 	Version {number}	Versioon {number}
 	An infinite board for pictures and notes.	Lõputu tahvel piltidele ja märkmetele.
-	Close	Sulge
 	Move Layer	Liiguta kihti
 	There is nothing to paste.	Pole midagi kleepida.
 	Paste Email	Kleebi e-kiri

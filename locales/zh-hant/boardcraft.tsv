@@ -37,6 +37,7 @@
 	Layers	圖層
 	Legend	圖例
 	Music Player	音樂播放器
+	Calculator	計算機
 	Fold the Pins Away	收合釘選項目
 	Full Screen	全螢幕
 	Always on Top	永遠在最上層
@@ -216,6 +217,20 @@
 	Title Side	標題所在邊
 	Title Colour	標題顏色
 	Colour	顏色
+	Close	關閉
+	Classic	標準
+	Percentages	百分比
+	Rule of Three	三率法
+	Not possible	無法計算
+	Copy the Result	複製結果
+	Copied: {number}	已複製：{number}
+	{a} % of {b}	{b} 的 {a} %
+	{a} is what % of {b}	{a} 是 {b} 的百分之幾
+	{a} plus {b} %	{a} 加 {b} %
+	{a} minus {b} %	{a} 減 {b} %
+	From {a} to {b}	從 {a} 到 {b}
+	Direct: more of one is more of the other	正比：一個增加，另一個也增加
+	Inverse: more of one is less of the other	反比：一個增加，另一個減少
 	Move	移動
 	Resize	調整大小
 	Column Width	欄寬
@@ -290,7 +305,6 @@
 	About	關於
 	Version {number}	版本 {number}
 	An infinite board for pictures and notes.	用於圖片和便條的無限畫板。
-	Close	關閉
 	Move Layer	移動圖層
 	There is nothing to paste.	沒有可貼上的內容。
 	Paste Email	貼上郵件

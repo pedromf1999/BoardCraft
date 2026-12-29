@@ -84,6 +84,7 @@ pub struct App {
     pub is_alone: bool,
     pub pins: crate::pins::Pins,
     pub music: crate::music::Music,
+    pub calculator: crate::calculator::Panel,
     pub puck: crate::puck::Mouse,
     pub touch: crate::touch::Touch,
     shows_large: bool,
@@ -173,6 +174,7 @@ impl App {
             is_alone,
             pins: crate::pins::Pins::default(),
             music: crate::music::Music::default(),
+            calculator: crate::calculator::Panel::default(),
             puck: crate::puck::Mouse::default(),
             touch: crate::touch::Touch::default(),
             shows_large: false,
@@ -546,6 +548,7 @@ impl App {
             Command::Layers => self.panels.layers = !self.panels.layers,
             Command::Legend => self.panels.legend = !self.panels.legend,
             Command::Music => self.switch(|settings| settings.music = !settings.music),
+            Command::Calculator => self.switch_calculator(),
             Command::PinsPanel => self.fold_pins(),
             Command::FullScreen => {
                 let is_full = ctx.input(|input| input.viewport().fullscreen == Some(true));
@@ -1021,6 +1024,7 @@ impl App {
     /// Everything that floats over the board.
     fn floating(&mut self, ctx: &egui::Context) {
         self.music_player(ctx);
+        self.calculator_panel(ctx);
         self.tool_bar(ctx);
         self.selection_bar(ctx);
         self.stamp_bar(ctx);

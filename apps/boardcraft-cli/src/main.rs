@@ -36,6 +36,13 @@ Changing a board. Close it in every window first:
                                    The old file stays as it is
   compact BOARD                    gives back the room of what was deleted
 
+Without a board:
+  calculate SUM                    one thing after the other, as they stand:
+                                   \"2 + 3 * 4\" is 20, and \"200 + 10 %\" is 220
+  percent A of B | A in B | A to B A percent of B, how many percent A is of B,
+                                   and how many percent more B is than A
+  rule-of-three A B C [inverse]    A is to B as C is to the answer
+
 For AI agents:
   mcp --automation-read-root FOLDER --automation-write-root FOLDER
       [--allow-editing]            a server on standard input and output that
