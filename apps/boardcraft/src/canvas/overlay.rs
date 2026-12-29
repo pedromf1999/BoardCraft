@@ -463,7 +463,7 @@ fn paint_task_place(painter: &Painter, node: &Node, before: usize, sight: &Sight
     painter.line_segment(ends, Stroke::new(2.5, theme::accent()));
 }
 
-/// The contour of an element and the five points a line can hold on to. The
+/// The contour of an element and the nine points a line can hold on to. The
 /// one it would take is filled.
 fn paint_points_of(painter: &Painter, scene: &Scene, end: End, sight: &Sight) {
     let Some(node) = scene.node(end.item) else {
@@ -478,9 +478,12 @@ fn paint_points_of(painter: &Painter, scene: &Scene, end: End, sight: &Sight) {
     ));
     let points = points.map(|point| sight.screen(point));
     // On something small they would cover each other.
-    let radius = (points[0].distance(points[2]) / 14.0).clamp(2.0, 4.5);
+    let side = points[0]
+        .distance(points[1])
+        .min(points[1].distance(points[2]));
+    let radius = (side / 7.0).clamp(1.5, 4.5);
     for (at, point) in points.into_iter().enumerate() {
-        if at == end.corner.unwrap_or(4) {
+        if at == end.point.unwrap_or(lines::MIDDLE) {
             painter.circle(
                 point,
                 radius + 2.0,

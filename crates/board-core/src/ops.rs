@@ -890,7 +890,7 @@ pub fn carry_lines(edit: &mut Edit<'_>, scene: &Scene) {
         let moved = |name: &str, end: Point| {
             let held = lines::end_of(item, name).and_then(|held| {
                 let node = scene.node(held.item)?;
-                let was = lines::points_on(node)?[held.corner.unwrap_or(4)];
+                let was = lines::points_on(node)?[held.point.unwrap_or(lines::MIDDLE)];
                 let place = node.to_board.inverse()?.apply(was);
                 let is = edit.board().to_board(held.item).apply(place);
                 Some(Point::new(is.x - was.x, is.y - was.y))

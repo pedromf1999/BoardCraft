@@ -215,9 +215,10 @@ em `locales/`.
 ## Ligar com setas e linhas
 
 Com uma seta ou uma linha na mão, passa por cima de uma nota ou de uma imagem.
-Aparecem **cinco pontos**, e o que vai ser usado fica azul:
+Aparecem **nove pontos**, e o que vai ser usado fica azul:
 
-- **Nos quatro cantos:** a ponta fica presa a esse canto.
+- **Nos quatro cantos e a meio dos quatro lados:** a ponta fica presa a esse
+  ponto.
 - **No centro:** a ponta aponta para o meio e para na borda. Muda de sítio
   sozinha quando afastas ou aproximas os elementos.
 

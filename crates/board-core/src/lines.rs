@@ -11,26 +11,39 @@ use crate::scene::{ARROW_HALF, Look, Node, Rounded, Scene, points_of, smooth};
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct End {
     pub item: i64,
-    /// Which corner of its contour, clockwise from the top left. Without
-    /// one the line leads to the middle, and stops at the edge wherever it
-    /// comes from.
-    pub corner: Option<usize>,
+    /// Which point of its contour: the corners, clockwise from the top
+    /// left, and then the middles of the sides, clockwise from the top.
+    /// Without one the line leads to the middle, and stops at the edge
+    /// wherever it comes from.
+    pub point: Option<usize>,
 }
 
-/// The corners as they are written in a file.
-const CORNERS: [&str; 4] = ["top_left", "top_right", "bottom_right", "bottom_left"];
+/// The points as they are written in a file, under `corner`: the sides came
+/// later.
+const POINTS: [&str; MIDDLE] = [
+    "top_left",
+    "top_right",
+    "bottom_right",
+    "bottom_left",
+    "top",
+    "right",
+    "bottom",
+    "left",
+];
+/// Where the middle is among the points of an element.
+pub const MIDDLE: usize = 8;
 pub const NAMES: [&str; 2] = ["start", "end"];
 
 impl End {
     pub fn middle_of(item: i64) -> Self {
-        Self { item, corner: None }
+        Self { item, point: None }
     }
 
     fn read(value: &Value) -> Option<Self> {
-        let corner = value.get("corner").and_then(Value::as_str);
+        let point = value.get("corner").and_then(Value::as_str);
         Some(Self {
             item: value.get("item")?.as_i64()?,
-            corner: corner.and_then(|name| CORNERS.iter().position(|known| *known == name)),
+            point: point.and_then(|name| POINTS.iter().position(|known| *known == name)),
         })
     }
 }
@@ -49,8 +62,8 @@ pub fn set_ends(item: &mut Item, start: Option<End>, end: Option<End>) {
             return Some(old.clone());
         }
         let mut written = json!({ "item": new.item });
-        if let Some(corner) = new.corner {
-            written["corner"] = CORNERS[corner % 4].into();
+        if let Some(point) = new.point {
+            written["corner"] = POINTS[point % MIDDLE].into();
         }
         Some(written)
     });
@@ -130,21 +143,33 @@ pub fn contour(node: &Node) -> Option<Contour> {
     Some(Contour { rect, corners })
 }
 
-/// The five points of an element, on the board: its corners, and its middle
-/// at last.
-pub fn points_on(node: &Node) -> Option<[Point; 5]> {
+/// The nine points of an element, on the board: its corners, the middles of
+/// its sides, and its middle at last.
+pub fn points_on(node: &Node) -> Option<[Point; MIDDLE + 1]> {
     let Contour { rect, corners } = contour(node)?;
     let [a, b, c, d] = corners;
-    Some([a, b, c, d, rect.center()].map(|point| node.to_board.apply(point)))
+    let center = rect.center();
+    let points = [
+        a,
+        b,
+        c,
+        d,
+        Point::new(center.x, rect.top),
+        Point::new(rect.right, center.y),
+        Point::new(center.x, rect.bottom),
+        Point::new(rect.left, center.y),
+        center,
+    ];
+    Some(points.map(|point| node.to_board.apply(point)))
 }
 
 /// What an end holds on to, on the board.
 struct Held {
     to_board: Transform,
     rect: Rect,
-    /// Where it leads: a corner, or the middle.
+    /// Where it leads: one of the points on the contour, or the middle.
     aim: Point,
-    is_corner: bool,
+    is_fixed: bool,
 }
 
 impl Held {
@@ -155,15 +180,15 @@ impl Held {
         Some(Self {
             to_board: node.to_board,
             rect: contour(node)?.rect,
-            aim: points[end.corner.map_or(4, |corner| corner % 4)],
-            is_corner: end.corner.is_some(),
+            aim: points[end.point.map_or(MIDDLE, |point| point % MIDDLE)],
+            is_fixed: end.point.is_some(),
         })
     }
 
     /// Where a drawn line that ends at `own` has to end. Inside the contour
     /// it is cut later.
     fn reached_from(&self, own: Point) -> Point {
-        if self.is_corner {
+        if self.is_fixed {
             return self.aim;
         }
         let Some(inside) = self.to_board.inverse().map(|inside| inside.apply(own)) else {
@@ -188,7 +213,7 @@ pub fn way(scene: &Scene, points: &[Point], ends: [Option<End>; 2], is_curve: bo
         let own = [first, last];
         let aims = [0, 1].map(|i| held[i].as_ref().map_or(own[i], |held| held.aim));
         let stops = [0, 1].map(|i| match &held[i] {
-            Some(held) if !held.is_corner => leave(held, aims[1 - i]),
+            Some(held) if !held.is_fixed => leave(held, aims[1 - i]),
             _ => aims[i],
         });
         return stops.to_vec();
@@ -198,7 +223,7 @@ pub fn way(scene: &Scene, points: &[Point], ends: [Option<End>; 2], is_curve: bo
         points = smooth(&points);
     }
     for held in &held {
-        if let Some(held) = held.as_ref().filter(|held| !held.is_corner) {
+        if let Some(held) = held.as_ref().filter(|held| !held.is_fixed) {
             cut(held, &mut points);
         }
         points.reverse();
@@ -207,7 +232,7 @@ pub fn way(scene: &Scene, points: &[Point], ends: [Option<End>; 2], is_curve: bo
 }
 
 /// Bends a drawn line so that its ends reach what they hold on to: the
-/// corner, or the closest place of the contour.
+/// point, or the closest place of the contour.
 fn reaching(points: &[Point], held: &[Option<Held>; 2]) -> Vec<Point> {
     let (Some(&first), Some(&last)) = (points.first(), points.last()) else {
         return Vec::new();

@@ -144,46 +144,59 @@ fn is_close(a: Point, b: Point) -> bool {
 }
 
 #[test]
-fn a_line_holds_on_to_the_corner_it_comes_close_to() {
+fn a_line_holds_on_to_the_point_it_comes_close_to() {
     let mut editor = Editor::new(sample());
     let seen = scene(&editor);
     let points = lines::points_on(seen.node(5).unwrap()).unwrap();
-    for (corner, point) in points[..4].iter().enumerate() {
+    for (at, point) in points[..lines::MIDDLE].iter().enumerate() {
         let near = Point::new(point.x + 9.0, point.y - 9.0);
-        let held = hit::fastens_to(&seen, near, 1.0, None);
-        assert_eq!(
-            held,
-            Some(End {
-                item: 5,
-                corner: Some(corner)
-            })
-        );
+        let held = End {
+            item: 5,
+            point: Some(at),
+        };
+        assert_eq!(hit::fastens_to(&seen, near, 1.0, None), Some(held));
+        // It is the same one after it was in a file.
+        let mut line = editor.board().item(7).unwrap().clone();
+        lines::set_ends(&mut line, Some(held), None);
+        assert_eq!(end_of(&line, "start"), Some(held));
     }
     assert_eq!(
-        hit::fastens_to(&seen, points[4], 1.0, None),
+        hit::fastens_to(&seen, points[lines::MIDDLE], 1.0, None),
         Some(End::middle_of(5))
     );
+    // The sides come after the corners, from the top.
+    let half = |a: usize, b: usize| points[a].towards(points[b], 0.5);
+    let sides = [(0, 1), (1, 2), (3, 2), (0, 3)];
+    for (at, (a, b)) in sides.into_iter().enumerate() {
+        let (side, between) = (points[4 + at], half(a, b));
+        // Round corners are a little inside.
+        assert!((side.x - between.x).hypot(side.y - between.y) < 6.0, "{at}");
+    }
 
-    // It stays at that corner when the note moves, turns and grows.
-    let corner = End {
-        item: 5,
-        corner: Some(3),
-    };
-    editor.change("Hold", |edit| {
-        edit.update(7, |item| {
-            lines::set_ends(item, Some(End::middle_of(3)), Some(corner))
+    // It stays at that point when the note moves, turns and grows.
+    for at in [3, 5] {
+        let seen = scene(&editor);
+        let before = lines::points_on(seen.node(5).unwrap()).unwrap()[at];
+        let held = End {
+            item: 5,
+            point: Some(at),
+        };
+        editor.change("Hold", |edit| {
+            edit.update(7, |item| {
+                lines::set_ends(item, Some(End::middle_of(3)), Some(held));
+            });
         });
-    });
-    assert_eq!(end_of(editor.board().item(7).unwrap(), "end"), Some(corner));
-    assert!(is_close(ends_of(&editor, 7)[1], points[3]));
-    editor.change("Turn", |edit| {
-        ops::move_by(edit, &[5], Point::new(-300.0, 700.0));
-        ops::scale_around(edit, &[5], Point::default(), 1.7);
-    });
+        assert!(is_close(ends_of(&editor, 7)[1], before));
+        editor.change("Turn", |edit| {
+            ops::move_by(edit, &[5], Point::new(-300.0, 700.0));
+            ops::scale_around(edit, &[5], Point::default(), 1.7);
+        });
+        let seen = scene(&editor);
+        let now = lines::points_on(seen.node(5).unwrap()).unwrap()[at];
+        assert!(!is_close(now, before));
+        assert!(is_close(ends_of(&editor, 7)[1], now));
+    }
     let seen = scene(&editor);
-    let now = lines::points_on(seen.node(5).unwrap()).unwrap();
-    assert!(!is_close(now[3], points[3]));
-    assert!(is_close(ends_of(&editor, 7)[1], now[3]));
 
     // Without the note, it stays where it was seen.
     let before = ends_of(&editor, 7);
@@ -257,7 +270,7 @@ fn what_a_newer_version_wrote_at_the_ends_of_a_line_stays() {
         start,
         Some(End {
             item: 3,
-            corner: Some(1)
+            point: Some(1)
         })
     );
     assert_eq!(end, Some(End::middle_of(5)));
