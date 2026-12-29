@@ -52,6 +52,8 @@ pub struct Scene {
     /// What is pinned to the window and not on the board. Where it goes is
     /// for the window to say, so their transforms lead nowhere.
     pub pinned: Vec<Node>,
+    /// The stamps on what is pinned, placed inside what holds them.
+    pub pin_stamps: Vec<Node>,
     by_id: HashMap<i64, usize>,
 }
 
@@ -212,6 +214,17 @@ impl Scene {
             };
             node.turn_caption();
             scene.pinned.push(node);
+            for stamp in builder.children.remove(&item.id).unwrap_or_default() {
+                let (look, bounds) = builder.look(stamp, None);
+                scene.pin_stamps.push(Node {
+                    id: stamp.id,
+                    parent: Some(item.id),
+                    to_board: stamp.to_parent(),
+                    bounds,
+                    look,
+                    caption_turn: Transform::IDENTITY,
+                });
+            }
         }
         looks.kept.retain(|id, _| board.items.contains_key(id));
         scene.by_id = scene
@@ -254,9 +267,7 @@ impl Scene {
             };
             node.turn_caption();
             if let Look::Stamp { .. } = &*node.look {
-                // Of what holds it, a stamp takes only the place and size.
-                let at = to_board.apply(Point::default());
-                node.to_board = Transform::of_element(at, to_board.scale(), 0.0, 1.0, (1.0, 1.0));
+                node.to_board = upright(to_board);
             }
             self.nodes.push(node);
         }
@@ -278,7 +289,18 @@ impl Scene {
     }
 }
 
+/// Of what holds it, a stamp takes only the place and size.
+fn upright(to_board: &Transform) -> Transform {
+    let at = to_board.apply(Point::default());
+    Transform::of_element(at, to_board.scale(), 0.0, 1.0, (1.0, 1.0))
+}
+
 impl Node {
+    /// Where a stamp is when what is pinned under it is at `pin`.
+    pub fn on_pin(&self, pin: &Transform) -> Transform {
+        upright(&self.to_board.then(pin))
+    }
+
     pub fn board_bounds(&self) -> Rect {
         self.to_board.bounds_of(&self.bounds)
     }
@@ -387,11 +409,12 @@ impl<'a> Builder<'a> {
         let mut roots = Vec::new();
         let mut children: HashMap<i64, Vec<&Arc<Item>>> = HashMap::new();
         for item in order {
-            // What a pinned note holds is on the board without it.
+            // Stamps go with what is pinned. Anything else that it holds is
+            // on the board without it.
             let holder = board.holder(item.id).filter(|holder| {
-                board
-                    .item(*holder)
-                    .is_some_and(|holder| holder.page == page && !holder.is_pinned())
+                board.item(*holder).is_some_and(|holder| {
+                    holder.page == page && (!holder.is_pinned() || item.kind == "stamp")
+                })
             });
             match holder {
                 Some(parent) => children.entry(parent).or_default().push(item),

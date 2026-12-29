@@ -313,13 +313,21 @@ impl App {
         at: Point,
         sight: &Sight,
     ) {
-        let Some(holder) = self.stamped_at(scene, at, sight.pixel()) else {
+        let mouse = sight.screen(at);
+        let holder = if self.is_over_pins(mouse) {
+            self.open_pin_at(mouse)
+        } else {
+            self.stamped_at(scene, at, sight.pixel())
+        };
+        let node = holder.and_then(|holder| Some((holder, self.node_now(scene, holder)?)));
+        let Some((holder, node)) = node else {
             self.say(tl(
                 "Stamps go on an element: click a picture, a note or a group.",
             ));
             return;
         };
-        let around = self.doc.editor.board().to_board(holder);
+        // A pinned element is where the panel shows it.
+        let around = node.to_board;
         let Some(inside) = around.inverse() else {
             return;
         };

@@ -782,7 +782,8 @@ impl App {
             return;
         }
         let scene = self.doc.scene(ctx);
-        let (Some(bounds), Some(sight)) = (scene.bounds_of(id), self.sight) else {
+        let bounds = self.node_now(&scene, id).map(|node| node.board_bounds());
+        let (Some(bounds), Some(sight)) = (bounds, self.sight) else {
             return;
         };
         let size = self.panels.bars.strip_size;

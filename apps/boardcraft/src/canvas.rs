@@ -612,6 +612,15 @@ impl App {
             self.drag = Some(drag);
             return;
         }
+        if scene
+            .pin_stamps
+            .iter()
+            .any(|stamp| Some(stamp.id) == found.map(|found| found.id))
+        {
+            // It stays where it was put.
+            self.drag = Some(Drag::Pressed);
+            return;
+        }
         let chosen = self.doc.editor.selection();
         self.drag = Some(match found {
             Some(found) if chosen.contains(&found.id) => {
@@ -989,6 +998,9 @@ impl App {
     ) -> Option<Drop> {
         let board = self.doc.editor.board();
         if is_stamp {
+            if self.is_over_pins(mouse.at) {
+                return None;
+            }
             let holder = board.holder(ids[0]);
             let under = self.stamped_at(scene, mouse.on_board, sight.pixel());
             return (under.is_some() && under != holder).then_some(Drop { holder: under });

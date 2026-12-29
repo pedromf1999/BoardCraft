@@ -1,7 +1,7 @@
 use board_core::board::Item;
 use board_core::clip::Clip;
 use board_core::edit::Editor;
-use board_core::geom::{Point, Rect};
+use board_core::geom::{Point, Rect, Transform};
 use board_core::pins::{Room, arrange, dropped, pin, pinned, scale, set_order, unpin};
 use board_core::scene::{Look, Looks, Scene};
 use serde_json::json;
@@ -135,4 +135,34 @@ fn the_copy_of_a_pin_goes_where_it_is_pasted() {
     let new = editor.change("Paste", |edit| clip.paste(edit, Some(at), None));
     let middle = scene_of(&editor).bounds_of(new[0]).unwrap().center();
     assert!((middle.x - at.x).abs() < 1.0 && (middle.y - at.y).abs() < 1.0);
+}
+
+#[test]
+fn stamps_go_with_what_is_pinned() {
+    let mut editor = Editor::new(sample());
+    let mut stamp = Item::new("stamp");
+    stamp.set("kind", Some("check".into()));
+    stamp.position = Point::new(3.0, 4.0);
+    stamp.set_parent(Some(5));
+    let stamp = editor.change("Stamp", |edit| edit.add(stamp));
+    let scene_of = |editor: &Editor| Scene::new(editor.board(), editor.page_id(), &mut EvenLetters);
+    let before = scene_of(&editor);
+    assert!(before.node(stamp).is_some() && before.pin_stamps.is_empty());
+
+    editor.change("Pin", |edit| pin(edit, &[5]));
+    let pinned = scene_of(&editor);
+    assert!(pinned.node(stamp).is_none());
+    let on_pin: Vec<_> = pinned
+        .pin_stamps
+        .iter()
+        .map(|node| (node.id, node.parent))
+        .collect();
+    assert_eq!(on_pin, [(stamp, Some(5))]);
+    let pin = Transform::of_element(Point::new(100.0, 50.0), 2.0, 30.0, 1.0, (1.0, 1.0));
+    let place = pinned.pin_stamps[0].on_pin(&pin);
+    assert_eq!((place.b, place.c), (0.0, 0.0), "a stamp is never turned");
+    assert_eq!(
+        place.apply(Point::default()),
+        pin.apply(Point::new(3.0, 4.0))
+    );
 }

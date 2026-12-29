@@ -243,6 +243,14 @@ impl App {
         if let Some(node) = scene.node(id) {
             return Some(node.clone());
         }
+        if let Some(stamp) = scene.pin_stamps.iter().find(|stamp| stamp.id == id) {
+            let pin = self.node_now(scene, stamp.parent?)?;
+            let to_board = stamp.on_pin(&pin.to_board);
+            return Some(Node {
+                to_board,
+                ..stamp.clone()
+            });
+        }
         let place = self.pins.places.iter().find(|place| place.id == id)?;
         let sight = self.sight?;
         let mut node = scene.pinned.iter().find(|node| node.id == id)?.clone();
@@ -263,6 +271,23 @@ impl App {
 
     pub fn is_in_panel(&self, id: i64) -> bool {
         self.pins.places.iter().any(|place| place.id == id)
+    }
+
+    /// The pinned element that a click with a stamp would put it on.
+    pub fn open_pin_at(&self, at: Pos2) -> Option<i64> {
+        let place = self.pin_at(at)?;
+        place.to_window.is_some().then_some(place.id)
+    }
+
+    /// The stamp on a pinned element at a place, the last one put first.
+    fn pin_stamp_at(&self, scene: &Scene, pin: i64, at: Point) -> Option<i64> {
+        let stamps = scene.pin_stamps.iter().rev();
+        let mut stamps = stamps.filter(|stamp| stamp.parent == Some(pin));
+        let is_at = |stamp: &&Node| {
+            self.node_now(scene, stamp.id)
+                .is_some_and(|node| holds(&node.board_bounds(), at))
+        };
+        stamps.find(is_at).map(|stamp| stamp.id)
     }
 
     /// For what goes over the pins, only where they show.
@@ -303,6 +328,12 @@ impl App {
             return board_core::hit::hit(self.doc.editor.board(), scene, at, sight.pixel());
         }
         let place = self.pin_at(mouse)?;
+        if let Some(id) = self.pin_stamp_at(scene, place.id, at) {
+            return Some(Hit {
+                id,
+                part: Part::Body,
+            });
+        }
         let part = match (&place.to_window, self.node_now(scene, place.id)) {
             (Some(_), Some(node)) => {
                 let inside = node.to_board.inverse()?.apply(at);
@@ -701,7 +732,6 @@ impl App {
         };
         let inside = Area::from_min_max(body.min, body.max - vec2(0.0, 3.0));
         let clipped = painter.with_clip_rect(inside.intersect(painter.clip_rect()));
-        let middle = clipped.clip_rect().center();
         let chosen = self.doc.editor.selection().to_vec();
         let held = match &self.drag {
             Some(Drag::Pins(PinDrag::Pin {
@@ -724,7 +754,7 @@ impl App {
             if !place.area.intersects(inside) {
                 continue;
             }
-            self.paint_pin(&clipped, node, place, middle, Vec2::ZERO);
+            self.paint_pin(&clipped, scene, node, place, Vec2::ZERO);
             let is_over = mouse.is_some_and(|mouse| {
                 place.area.contains(mouse) && inside.contains(mouse) && self.drag.is_none()
             });
@@ -761,7 +791,7 @@ impl App {
             && let Some(node) = scene.pinned.iter().find(|node| node.id == id)
         {
             let by = mouse - grab - place.area.min;
-            self.paint_pin(painter, node, place, painter.clip_rect().center(), by);
+            self.paint_pin(painter, scene, node, place, by);
             let line = Stroke::new(1.5, theme::accent());
             painter.rect_stroke(place.area.translate(by), 6.0, line, StrokeKind::Outside);
         }
@@ -770,11 +800,12 @@ impl App {
     fn paint_pin(
         &mut self,
         painter: &Painter,
+        scene: &Scene,
         node: &Node,
         place: &PinPlace,
-        middle: Pos2,
         by: Vec2,
     ) {
+        let middle = painter.clip_rect().center();
         let area = place.area.translate(by);
         if let Some(mut to_window) = place.to_window {
             to_window.x0 += f64::from(by.x - middle.x);
@@ -786,6 +817,20 @@ impl App {
                 painter.rect_filled(area, 6.0, color32(self.settings.canvas));
             }
             self.doc.painter.paint_node(painter, node, &to_window);
+            let stamps = scene.pin_stamps.iter();
+            for stamp in stamps.filter(|stamp| stamp.parent == Some(node.id)) {
+                let to_window = stamp.on_pin(&to_window);
+                self.doc.painter.paint_node(painter, stamp, &to_window);
+                if self.doc.editor.selection().contains(&stamp.id) {
+                    let around = to_window.bounds_of(&stamp.bounds);
+                    let around = Area::from_min_max(
+                        middle + vec2(around.left as f32, around.top as f32),
+                        middle + vec2(around.right as f32, around.bottom as f32),
+                    );
+                    let line = Stroke::new(1.5, theme::accent());
+                    painter.rect_stroke(around, 4.0, line, StrokeKind::Outside);
+                }
+            }
             return;
         }
         let board = self.doc.editor.board();
