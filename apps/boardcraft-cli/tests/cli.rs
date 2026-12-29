@@ -163,11 +163,21 @@ fn mistakes_are_said_and_change_nothing() {
 
 /// Asks a server for each thing, and gives its answers.
 fn ask(root: &Path, requests: &[Value]) -> Vec<Value> {
+    let folder = root.to_str().unwrap();
+    let words = [
+        "--automation-read-root",
+        folder,
+        "--automation-write-root",
+        folder,
+    ];
+    ask_with(&words, root, requests)
+}
+
+fn ask_with(words: &[&str], folder: &Path, requests: &[Value]) -> Vec<Value> {
     let mut server = Command::new(PROGRAM)
-        .args(["mcp", "--automation-read-root"])
-        .arg(root)
-        .arg("--automation-write-root")
-        .arg(root)
+        .current_dir(folder)
+        .arg("mcp")
+        .args(words)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .spawn()
@@ -253,7 +263,7 @@ fn an_agent_reads_boards_but_nothing_outside_the_folder() {
     };
     assert_eq!(answers.len(), 11);
     assert_eq!(answers[0]["result"]["protocolVersion"], "2025-03-26");
-    assert_eq!(answers[1]["result"]["tools"].as_array().unwrap().len(), 6);
+    assert_eq!(answers[1]["result"]["tools"].as_array().unwrap().len(), 7);
     assert_eq!(text(2), "deep/Work.blk");
     assert!(text(3).contains("on the second page"));
     assert!(text(4).contains("[ ] render"), "{}", text(4));
@@ -305,6 +315,94 @@ fn an_agent_sees_the_pictures_and_the_map() {
     assert_eq!(answers[5]["result"]["isError"], true);
     let longest = answers.iter().map(|answer| answer.to_string().len()).max();
     assert!(longest.unwrap() < 1_000_000);
+}
+
+/// The size of a picture in an answer.
+fn size_of(answer: &Value) -> [u32; 2] {
+    use base64::Engine as _;
+    let content = answer["result"]["content"].as_array().unwrap();
+    let picture = content.iter().find(|part| part["type"] == "image").unwrap();
+    let file = base64::engine::general_purpose::STANDARD
+        .decode(picture["data"].as_str().unwrap())
+        .unwrap();
+    board_core::picture::size_of(&file, 0).unwrap()
+}
+
+#[test]
+fn an_agent_looks_closer_at_an_area_of_a_picture() {
+    let folder = folder("closer");
+    let see = |arguments: Value| call("see_pictures", arguments);
+    let answers = ask(
+        &folder,
+        &[
+            see(json!({ "ids": [2] })),
+            see(json!({ "ids": [2], "area": [50, 0, 100, 25] })),
+            see(json!({ "ids": [2], "area": [50, 0, 20, 25] })),
+            see(json!({ "ids": [2, 3], "area": [0, 0, 50, 50] })),
+        ],
+    );
+    // 1600 x 1000 pixels, made smaller to be seen whole.
+    assert_eq!(size_of(&answers[0]), [1536, 960]);
+    assert!(
+        answers[0]
+            .to_string()
+            .contains("1600 x 1000 pixels and is shown smaller")
+    );
+    assert_eq!(size_of(&answers[1]), [800, 250]);
+    assert!(!answers[1].to_string().contains("shown smaller"));
+    for at in [2, 3] {
+        assert_eq!(answers[at]["result"]["isError"], true);
+    }
+}
+
+#[test]
+fn an_agent_gets_pictures_as_files_beside_the_board() {
+    let folder = folder("save");
+    let before = std::fs::read(folder.join("Sample.blk")).unwrap();
+    let save = |ids: Value| call("save_pictures", json!({ "ids": ids }));
+    let pictures = folder.join("Sample pictures");
+    let answers = ask(&folder, &[save(json!([2, 15])), save(json!([15]))]);
+    let text = answers[0].to_string();
+    assert!(
+        text.contains("0002.jpg") && text.contains("no picture 15"),
+        "{text}"
+    );
+    assert!(!text.contains("?"), "{text}");
+    assert_eq!(answers[1]["result"]["isError"], true);
+    let names = || -> Vec<String> {
+        let files = std::fs::read_dir(&pictures).unwrap();
+        let names = files.map(|file| file.unwrap().file_name().into_string().unwrap());
+        let mut names: Vec<_> = names.collect();
+        names.sort();
+        names
+    };
+    // The same again is the same file; another of that name stays as it is.
+    ask(&folder, &[save(json!([2]))]);
+    assert_eq!(names(), ["0002.jpg"]);
+    std::fs::write(pictures.join("0002.jpg"), "mine").unwrap();
+    ask(&folder, &[save(json!([2]))]);
+    assert_eq!(names(), ["0002-2.jpg", "0002.jpg"]);
+    assert_eq!(std::fs::read(pictures.join("0002.jpg")).unwrap(), b"mine");
+    assert_eq!(std::fs::read(folder.join("Sample.blk")).unwrap(), before);
+}
+
+#[test]
+fn an_agent_makes_no_files_outside_its_folder() {
+    let folder = folder("save-outside");
+    let elsewhere = folder.join("elsewhere");
+    std::fs::create_dir_all(&elsewhere).unwrap();
+    let answers = ask_with(
+        &[
+            "--automation-read-root",
+            ".",
+            "--automation-write-root",
+            "elsewhere",
+        ],
+        &folder,
+        &[call("save_pictures", json!({ "ids": [2] }))],
+    );
+    assert_eq!(answers[0]["result"]["isError"], true);
+    assert!(!folder.join("Sample pictures").exists());
 }
 
 #[test]
