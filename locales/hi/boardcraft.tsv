@@ -36,6 +36,7 @@
 	Fast Reading	तेज़ पठन
 	Layers	परतें
 	Legend	लेजेंड
+	PDF Library	PDF लाइब्रेरी
 	Music Player	संगीत प्लेयर
 	Calculator	कैलकुलेटर
 	Fold the Pins Away	पिन समेटें
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	कुछ चित्र लिखे नहीं जा सके: {error}
 	{count} pictures are in {name}.	{count} चित्र {name} में हैं।
 	Paste Picture	चित्र चिपकाएँ
+	The PDFs of all pages of this board show up here.	इस बोर्ड के सभी पृष्ठों की PDF यहाँ दिखती हैं।
+	Pages: {count}	पृष्ठ: {count}
+	See It on the Board	बोर्ड पर देखें
+	Look Inside	अंदर देखें
+	Previous Page	पिछला पृष्ठ
+	Next Page	अगला पृष्ठ
+	This PDF cannot be shown.	यह PDF दिखाई नहीं जा सकती।
 	Only links to the web and to mail addresses can be opened.	केवल वेब और ईमेल पतों के लिंक खोले जा सकते हैं।
 	This link is not a proper address.	यह लिंक सही पता नहीं है।
 	It could not be opened: {error}	खोला नहीं जा सका: {error}

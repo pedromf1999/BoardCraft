@@ -20,6 +20,7 @@ mod files;
 mod floater;
 mod icons;
 mod language;
+mod library;
 mod links;
 mod measure;
 mod music;

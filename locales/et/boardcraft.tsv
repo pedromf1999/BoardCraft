@@ -36,6 +36,7 @@
 	Fast Reading	Kiirlugemine
 	Layers	Kihid
 	Legend	Legend
+	PDF Library	PDF-ide kogu
 	Music Player	Muusikamängija
 	Calculator	Kalkulaator
 	Fold the Pins Away	Voldi kinnitatud kokku
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	Mõnda pilti ei saanud kirjutada: {error}
 	{count} pictures are in {name}.	Pilte kaustas {name}: {count}.
 	Paste Picture	Kleebi pilt
+	The PDFs of all pages of this board show up here.	Siia ilmuvad selle tahvli kõigi lehtede PDF-id.
+	Pages: {count}	Lehti: {count}
+	See It on the Board	Näita tahvlil
+	Look Inside	Vaata sisse
+	Previous Page	Eelmine leht
+	Next Page	Järgmine leht
+	This PDF cannot be shown.	Seda PDF-i ei saa näidata.
 	Only links to the web and to mail addresses can be opened.	Avada saab ainult veebi- ja e-posti aadresside linke.
 	This link is not a proper address.	See link pole õige aadress.
 	It could not be opened: {error}	Ei saanud avada: {error}

@@ -224,6 +224,7 @@ impl App {
             Command::Reading => settings.reading,
             Command::Layers => self.panels.layers,
             Command::Legend => self.panels.legend,
+            Command::Pdfs => self.panels.pdfs,
             Command::EditText => self.tool == Tool::Text,
             Command::Music => settings.music,
             Command::Calculator => settings.calculator,
@@ -653,6 +654,7 @@ impl App {
             (Icon::Search, Command::Find),
             (Icon::Layers, Command::Layers),
             (Icon::Legend, Command::Legend),
+            (Icon::Pdfs, Command::Pdfs),
         ] {
             let is_on = self.is_on(command);
             if icon_button(ui, icon, is_on, &self.hint(command)).clicked() {

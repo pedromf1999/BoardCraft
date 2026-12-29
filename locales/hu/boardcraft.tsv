@@ -36,6 +36,7 @@
 	Fast Reading	Gyorsolvasás
 	Layers	Rétegek
 	Legend	Jelmagyarázat
+	PDF Library	PDF-könyvtár
 	Music Player	Zenelejátszó
 	Calculator	Számológép
 	Fold the Pins Away	Kitűzöttek összecsukása
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	Néhány képet nem sikerült kiírni: {error}
 	{count} pictures are in {name}.	{count} kép van itt: {name}.
 	Paste Picture	Kép beillesztése
+	The PDFs of all pages of this board show up here.	Itt jelennek meg a tábla összes oldalának PDF-jei.
+	Pages: {count}	Oldalak: {count}
+	See It on the Board	Megmutatás a táblán
+	Look Inside	Belenézés
+	Previous Page	Előző oldal
+	Next Page	Következő oldal
+	This PDF cannot be shown.	Ez a PDF nem jeleníthető meg.
 	Only links to the web and to mail addresses can be opened.	Csak webes és e-mail-címekre mutató hivatkozás nyitható meg.
 	This link is not a proper address.	Ez a hivatkozás nem érvényes cím.
 	It could not be opened: {error}	Nem sikerült megnyitni: {error}

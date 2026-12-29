@@ -36,6 +36,7 @@
 	Fast Reading	Schnelles Lesen
 	Layers	Ebenen
 	Legend	Legende
+	PDF Library	PDF-Bibliothek
 	Music Player	Musikplayer
 	Calculator	Rechner
 	Fold the Pins Away	Pins einklappen
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	Einige Bilder konnten nicht geschrieben werden: {error}
 	{count} pictures are in {name}.	{count} Bilder sind in {name}.
 	Paste Picture	Bild einfügen
+	The PDFs of all pages of this board show up here.	Hier erscheinen die PDFs aller Seiten dieses Boards.
+	Pages: {count}	Seiten: {count}
+	See It on the Board	Auf dem Board zeigen
+	Look Inside	Hineinsehen
+	Previous Page	Vorherige Seite
+	Next Page	Nächste Seite
+	This PDF cannot be shown.	Dieses PDF kann nicht gezeigt werden.
 	Only links to the web and to mail addresses can be opened.	Nur Links ins Web und zu E-Mail-Adressen können geöffnet werden.
 	This link is not a proper address.	Dieser Link ist keine gültige Adresse.
 	It could not be opened: {error}	Öffnen nicht möglich: {error}

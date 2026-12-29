@@ -36,6 +36,7 @@
 	Fast Reading	Быстрое чтение
 	Layers	Слои
 	Legend	Легенда
+	PDF Library	Библиотека PDF
 	Music Player	Музыкальный плеер
 	Calculator	Калькулятор
 	Fold the Pins Away	Свернуть закреплённое
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	Не удалось записать некоторые изображения: {error}
 	{count} pictures are in {name}.	Изображений в {name}: {count}.
 	Paste Picture	Вставить изображение
+	The PDFs of all pages of this board show up here.	Здесь появляются PDF со всех страниц этой доски.
+	Pages: {count}	Страницы: {count}
+	See It on the Board	Показать на доске
+	Look Inside	Заглянуть внутрь
+	Previous Page	Предыдущая страница
+	Next Page	Следующая страница
+	This PDF cannot be shown.	Этот PDF нельзя показать.
 	Only links to the web and to mail addresses can be opened.	Можно открывать только ссылки на сайты и адреса почты.
 	This link is not a proper address.	Эта ссылка не является правильным адресом.
 	It could not be opened: {error}	Не удалось открыть: {error}

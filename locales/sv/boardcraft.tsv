@@ -36,6 +36,7 @@
 	Fast Reading	Snabbläsning
 	Layers	Lager
 	Legend	Förklaring
+	PDF Library	PDF-bibliotek
 	Music Player	Musikspelare
 	Calculator	Miniräknare
 	Fold the Pins Away	Fäll ihop nålarna
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	Några bilder kunde inte skrivas: {error}
 	{count} pictures are in {name}.	{count} bilder finns i {name}.
 	Paste Picture	Klistra in bild
+	The PDFs of all pages of this board show up here.	PDF-filerna från alla sidor på den här tavlan visas här.
+	Pages: {count}	Sidor: {count}
+	See It on the Board	Visa på tavlan
+	Look Inside	Titta inuti
+	Previous Page	Föregående sida
+	Next Page	Nästa sida
+	This PDF cannot be shown.	Den här PDF-filen kan inte visas.
 	Only links to the web and to mail addresses can be opened.	Bara länkar till webben och till e-postadresser kan öppnas.
 	This link is not a proper address.	Den här länken är ingen giltig adress.
 	It could not be opened: {error}	Det gick inte att öppna: {error}

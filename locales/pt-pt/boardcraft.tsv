@@ -36,6 +36,7 @@
 	Fast Reading	Leitura rápida
 	Layers	Camadas
 	Legend	Legenda
+	PDF Library	Biblioteca de PDFs
 	Music Player	Leitor de música
 	Calculator	Calculadora
 	Fold the Pins Away	Recolher os Pins
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	Não foi possível gravar algumas imagens: {error}
 	{count} pictures are in {name}.	{count} imagens estão em {name}.
 	Paste Picture	Colar imagem
+	The PDFs of all pages of this board show up here.	Os PDFs de todas as páginas deste quadro aparecem aqui.
+	Pages: {count}	Páginas: {count}
+	See It on the Board	Ver no quadro
+	Look Inside	Ver por dentro
+	Previous Page	Página anterior
+	Next Page	Página seguinte
+	This PDF cannot be shown.	Não é possível mostrar este PDF.
 	Only links to the web and to mail addresses can be opened.	Só se podem abrir ligações para a Web e para endereços de email.
 	This link is not a proper address.	Esta ligação não é um endereço válido.
 	It could not be opened: {error}	Não foi possível abrir: {error}

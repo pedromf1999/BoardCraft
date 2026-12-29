@@ -36,6 +36,7 @@
 	Fast Reading	Брзо читање
 	Layers	Слојеви
 	Legend	Легенда
+	PDF Library	Библиотека PDF-ова
 	Music Player	Плејер музике
 	Calculator	Калкулатор
 	Fold the Pins Away	Склопи чиоде
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	Неке слике није било могуће записати: {error}
 	{count} pictures are in {name}.	Слике у {name}: {count}.
 	Paste Picture	Налепи слику
+	The PDFs of all pages of this board show up here.	Овде се појављују PDF-ови са свих страница ове табле.
+	Pages: {count}	Странице: {count}
+	See It on the Board	Прикажи на табли
+	Look Inside	Погледај унутра
+	Previous Page	Претходна страница
+	Next Page	Следећа страница
+	This PDF cannot be shown.	Овај PDF не може да се прикаже.
 	Only links to the web and to mail addresses can be opened.	Могу се отворити само везе ка вебу и ка адресама е-поште.
 	This link is not a proper address.	Ова веза није исправна адреса.
 	It could not be opened: {error}	Није било могуће отворити: {error}

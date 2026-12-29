@@ -19,6 +19,7 @@ pub mod links;
 pub mod mail;
 pub mod names;
 pub mod ops;
+pub mod pdfs;
 pub mod picture;
 pub mod pins;
 pub mod scene;

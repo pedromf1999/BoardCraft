@@ -36,6 +36,7 @@
 	Fast Reading	Бързо четене
 	Layers	Слоеве
 	Legend	Легенда
+	PDF Library	Библиотека с PDF
 	Music Player	Музикален плейър
 	Calculator	Калкулатор
 	Fold the Pins Away	Сгъване на закачените
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	Някои изображения не можаха да бъдат записани: {error}
 	{count} pictures are in {name}.	{count} изображения са в {name}.
 	Paste Picture	Поставяне на изображение
+	The PDFs of all pages of this board show up here.	Тук се показват PDF файловете от всички страници на това табло.
+	Pages: {count}	Страници: {count}
+	See It on the Board	Покажи на таблото
+	Look Inside	Погледни вътре
+	Previous Page	Предишна страница
+	Next Page	Следваща страница
+	This PDF cannot be shown.	Този PDF не може да се покаже.
 	Only links to the web and to mail addresses can be opened.	Могат да се отварят само връзки към уеб и имейл адреси.
 	This link is not a proper address.	Тази връзка не е правилен адрес.
 	It could not be opened: {error}	Не можа да се отвори: {error}

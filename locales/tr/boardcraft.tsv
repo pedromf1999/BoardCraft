@@ -36,6 +36,7 @@
 	Fast Reading	Hızlı Okuma
 	Layers	Katmanlar
 	Legend	Gösterge
+	PDF Library	PDF Kitaplığı
 	Music Player	Müzik Çalar
 	Calculator	Hesap makinesi
 	Fold the Pins Away	İğnelenenleri Daralt
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	Bazı resimler yazılamadı: {error}
 	{count} pictures are in {name}.	{count} resim {name} içinde.
 	Paste Picture	Resim Yapıştır
+	The PDFs of all pages of this board show up here.	Bu panonun tüm sayfalarındaki PDF’ler burada görünür.
+	Pages: {count}	Sayfa: {count}
+	See It on the Board	Panoda göster
+	Look Inside	İçine bak
+	Previous Page	Önceki sayfa
+	Next Page	Sonraki sayfa
+	This PDF cannot be shown.	Bu PDF gösterilemiyor.
 	Only links to the web and to mail addresses can be opened.	Yalnızca web ve e-posta adresi bağlantıları açılabilir.
 	This link is not a proper address.	Bu bağlantı geçerli bir adres değil.
 	It could not be opened: {error}	Açılamadı: {error}

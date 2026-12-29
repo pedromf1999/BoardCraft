@@ -36,6 +36,7 @@
 	Fast Reading	Rychlé čtení
 	Layers	Vrstvy
 	Legend	Legenda
+	PDF Library	Knihovna PDF
 	Music Player	Přehrávač hudby
 	Calculator	Kalkulačka
 	Fold the Pins Away	Sbalit připnuté
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	Některé obrázky se nepodařilo zapsat: {error}
 	{count} pictures are in {name}.	Obrázky ve složce {name}: {count}.
 	Paste Picture	Vložit obrázek
+	The PDFs of all pages of this board show up here.	Zde se zobrazují PDF ze všech stránek této tabule.
+	Pages: {count}	Stránky: {count}
+	See It on the Board	Ukázat na tabuli
+	Look Inside	Nahlédnout dovnitř
+	Previous Page	Předchozí stránka
+	Next Page	Další stránka
+	This PDF cannot be shown.	Toto PDF nelze zobrazit.
 	Only links to the web and to mail addresses can be opened.	Otevřít lze jen odkazy na web a na e-mailové adresy.
 	This link is not a proper address.	Tento odkaz není platná adresa.
 	It could not be opened: {error}	Nepodařilo se otevřít: {error}

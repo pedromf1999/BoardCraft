@@ -36,6 +36,7 @@
 	Fast Reading	Szybkie czytanie
 	Layers	Warstwy
 	Legend	Legenda
+	PDF Library	Biblioteka PDF
 	Music Player	Odtwarzacz muzyki
 	Calculator	Kalkulator
 	Fold the Pins Away	Zwiń pinezki
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	Nie udało się zapisać niektórych obrazów: {error}
 	{count} pictures are in {name}.	Obrazy w {name}: {count}.
 	Paste Picture	Wklej obraz
+	The PDFs of all pages of this board show up here.	Tutaj pojawiają się pliki PDF ze wszystkich stron tej tablicy.
+	Pages: {count}	Strony: {count}
+	See It on the Board	Pokaż na tablicy
+	Look Inside	Zajrzyj do środka
+	Previous Page	Poprzednia strona
+	Next Page	Następna strona
+	This PDF cannot be shown.	Nie można pokazać tego pliku PDF.
 	Only links to the web and to mail addresses can be opened.	Można otwierać tylko linki do stron i adresów e-mail.
 	This link is not a proper address.	Ten link nie jest prawidłowym adresem.
 	It could not be opened: {error}	Nie udało się otworzyć: {error}

@@ -36,6 +36,7 @@
 	Fast Reading	빠른 읽기
 	Layers	레이어
 	Legend	범례
+	PDF Library	PDF 라이브러리
 	Music Player	음악 플레이어
 	Calculator	계산기
 	Fold the Pins Away	고정 항목 접기
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	일부 이미지를 쓰지 못했습니다: {error}
 	{count} pictures are in {name}.	이미지 {count}개가 {name}에 있습니다.
 	Paste Picture	이미지 붙여넣기
+	The PDFs of all pages of this board show up here.	이 보드의 모든 페이지에 있는 PDF가 여기에 표시됩니다.
+	Pages: {count}	페이지: {count}
+	See It on the Board	보드에서 보기
+	Look Inside	안을 보기
+	Previous Page	이전 페이지
+	Next Page	다음 페이지
+	This PDF cannot be shown.	이 PDF를 표시할 수 없습니다.
 	Only links to the web and to mail addresses can be opened.	웹과 이메일 주소 링크만 열 수 있습니다.
 	This link is not a proper address.	이 링크는 올바른 주소가 아닙니다.
 	It could not be opened: {error}	열지 못했습니다: {error}

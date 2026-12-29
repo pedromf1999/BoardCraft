@@ -147,7 +147,22 @@ Muda logo, sem fechar o programa.
 As duas estão no mesmo painel, à direita: as camadas em cima e a legenda em
 baixo. Arrasta a linha entre elas, ou a margem do painel, para mudar o
 tamanho; o programa lembra-se. Cada uma tem o seu botão na barra de
-ferramentas, e a que ficar sozinha ocupa o painel todo.
+ferramentas, e a que ficar sozinha ocupa o painel todo. A biblioteca de PDFs
+fica por baixo das duas.
+
+## Biblioteca de PDFs
+
+**Ver → Biblioteca de PDFs**, ou o botão das folhas na barra, mostra todos os
+PDFs do quadro, de todas as páginas, com a primeira folha de cada um. Um PDF
+que esteja em vários sítios aparece uma vez, com os nomes das páginas.
+
+- **Um clique** abre-o numa janela. Muda de folha com as setas ou com a roda
+  do rato, e aumenta a janela por um canto para ver melhor.
+- **O olho** mostra-o no quadro, mesmo noutra página. Se estiver em vários
+  sítios, outro clique vai ao seguinte.
+- **O botão direito** também deixa guardar o ficheiro original.
+
+Nas páginas de sketch a biblioteca não aparece.
 
 ## Cores
 

@@ -13,7 +13,7 @@ use board_core::links::{self, Link};
 use board_core::scene::Scene;
 use board_core::text::{Look, Text};
 use board_core::units::Unit;
-use board_core::{changes, door, ops, picture, svg, tell};
+use board_core::{changes, door, ops, pdfs, picture, svg, tell};
 use board_render::{FontMeasure, install_fonts};
 use board_sketch::placed::Picture;
 use board_sketch::{Sketch, store};
@@ -132,6 +132,16 @@ pub fn run(command: &str, words: &[String]) -> Done {
             let words = read(&["--from", "--to"])?;
             let [board] = words.plain(["BOARD"])?;
             say(&timeline(&open_flat(Path::new(board))?, &words)?)
+        }
+        "pdfs" => {
+            let [board] = read(&[])?.plain(["BOARD"])?.map(PathBuf::from);
+            let row = |file: pdfs::PdfFile| {
+                let places: Vec<String> = file.places.iter().map(i64::to_string).collect();
+                let pages = picture::page_count(&file.bytes);
+                format!("{}\t{pages}\t{}\n", places.join(","), file.name)
+            };
+            let board = open_flat(&board)?;
+            say(&pdfs::on(&board).into_iter().map(row).collect::<String>())
         }
         "export" => export(&read(&["--page"])?),
         "export-pictures" => export_pictures(&read(&["--page", "--only"])?),

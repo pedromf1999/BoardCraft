@@ -36,6 +36,7 @@
 	Fast Reading	Citire rapidă
 	Layers	Straturi
 	Legend	Legendă
+	PDF Library	Biblioteca PDF
 	Music Player	Player de muzică
 	Calculator	Calculator
 	Fold the Pins Away	Restrânge elementele fixate
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	Unele imagini nu au putut fi scrise: {error}
 	{count} pictures are in {name}.	Imagini în {name}: {count}.
 	Paste Picture	Lipește imaginea
+	The PDFs of all pages of this board show up here.	Aici apar PDF-urile de pe toate paginile acestei table.
+	Pages: {count}	Pagini: {count}
+	See It on the Board	Vezi pe tablă
+	Look Inside	Privește înăuntru
+	Previous Page	Pagina anterioară
+	Next Page	Pagina următoare
+	This PDF cannot be shown.	Acest PDF nu poate fi afișat.
 	Only links to the web and to mail addresses can be opened.	Se pot deschide numai linkuri web și adrese de e-mail.
 	This link is not a proper address.	Acest link nu este o adresă corectă.
 	It could not be opened: {error}	Nu s-a putut deschide: {error}

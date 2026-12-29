@@ -36,6 +36,7 @@
 	Fast Reading	Lettura veloce
 	Layers	Livelli
 	Legend	Legenda
+	PDF Library	Libreria PDF
 	Music Player	Lettore musicale
 	Calculator	Calcolatrice
 	Fold the Pins Away	Ripiega i pin
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	Impossibile scrivere alcune immagini: {error}
 	{count} pictures are in {name}.	{count} immagini sono in {name}.
 	Paste Picture	Incolla immagine
+	The PDFs of all pages of this board show up here.	I PDF di tutte le pagine di questa lavagna appaiono qui.
+	Pages: {count}	Pagine: {count}
+	See It on the Board	Vedi sulla lavagna
+	Look Inside	Guarda dentro
+	Previous Page	Pagina precedente
+	Next Page	Pagina successiva
+	This PDF cannot be shown.	Impossibile mostrare questo PDF.
 	Only links to the web and to mail addresses can be opened.	Si possono aprire solo link al web e a indirizzi email.
 	This link is not a proper address.	Questo link non è un indirizzo valido.
 	It could not be opened: {error}	Impossibile aprire: {error}

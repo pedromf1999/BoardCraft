@@ -36,6 +36,7 @@
 	Fast Reading	Snel lezen
 	Layers	Lagen
 	Legend	Legenda
+	PDF Library	PDF-bibliotheek
 	Music Player	Muziekspeler
 	Calculator	Rekenmachine
 	Fold the Pins Away	Pins inklappen
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	Sommige afbeeldingen konden niet worden geschreven: {error}
 	{count} pictures are in {name}.	{count} afbeeldingen staan in {name}.
 	Paste Picture	Afbeelding plakken
+	The PDFs of all pages of this board show up here.	De pdf’s van alle pagina’s van dit bord verschijnen hier.
+	Pages: {count}	Pagina’s: {count}
+	See It on the Board	Op het bord tonen
+	Look Inside	Inkijken
+	Previous Page	Vorige pagina
+	Next Page	Volgende pagina
+	This PDF cannot be shown.	Deze pdf kan niet worden getoond.
 	Only links to the web and to mail addresses can be opened.	Alleen links naar het web en naar e-mailadressen kunnen worden geopend.
 	This link is not a proper address.	Deze link is geen geldig adres.
 	It could not be opened: {error}	Openen is niet gelukt: {error}

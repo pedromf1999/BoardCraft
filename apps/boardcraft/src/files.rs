@@ -240,6 +240,7 @@ impl App {
         self.watch = Watch::default();
         self.recent = crate::recent::Recent::default();
         self.doc = Document::new(board, BoardPainter::new(&self.render, ctx));
+        self.library = crate::library::Library::default();
     }
 
     /// Leaves the open board for something else, unless there is something
@@ -626,13 +627,21 @@ impl App {
     /// Writes the chosen picture or PDF where it is asked for, to send it to
     /// somebody.
     pub fn save_original(&mut self) {
-        let Some((name, bytes)) = self.chosen_file().filter(|_| !self.is_alone) else {
+        if let Some((name, bytes)) = self.chosen_file() {
+            self.save_file(&name, &bytes);
+        }
+    }
+
+    /// Asks where to, and writes it there.
+    pub fn save_file(&mut self, name: &str, bytes: &[u8]) {
+        if self.is_alone {
+            // Nobody is there to answer.
+            return;
+        }
+        let Some(path) = rfd::FileDialog::new().set_file_name(name).save_file() else {
             return;
         };
-        let Some(path) = rfd::FileDialog::new().set_file_name(&name).save_file() else {
-            return;
-        };
-        self.say(&match std::fs::write(&path, &*bytes) {
+        self.say(&match std::fs::write(&path, bytes) {
             Ok(()) => fill("Saved as {name}.", &[("name", &file_name(&path))]),
             Err(error) => fill(
                 "It could not be written: {error}",

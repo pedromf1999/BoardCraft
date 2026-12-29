@@ -36,6 +36,7 @@
 	Fast Reading	Đọc nhanh
 	Layers	Lớp
 	Legend	Chú giải
+	PDF Library	Thư viện PDF
 	Music Player	Trình phát nhạc
 	Calculator	Máy tính
 	Fold the Pins Away	Thu gọn mục đã ghim
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	Không ghi được một số ảnh: {error}
 	{count} pictures are in {name}.	{count} ảnh nằm trong {name}.
 	Paste Picture	Dán ảnh
+	The PDFs of all pages of this board show up here.	Các tệp PDF trên mọi trang của bảng này hiện ở đây.
+	Pages: {count}	Số trang: {count}
+	See It on the Board	Xem trên bảng
+	Look Inside	Xem bên trong
+	Previous Page	Trang trước
+	Next Page	Trang sau
+	This PDF cannot be shown.	Không thể hiển thị tệp PDF này.
 	Only links to the web and to mail addresses can be opened.	Chỉ mở được liên kết đến web và địa chỉ email.
 	This link is not a proper address.	Liên kết này không phải địa chỉ hợp lệ.
 	It could not be opened: {error}	Không mở được: {error}

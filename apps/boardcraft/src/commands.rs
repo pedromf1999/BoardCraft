@@ -98,6 +98,7 @@ commands! {
     Reading, "view.fast_reading", "Fast Reading", View 1, [CTRL_SHIFT + B];
     Layers, "view.layers", "Layers", View 2, [CTRL + J];
     Legend, "view.legend", "Legend", View 2, [CTRL + L];
+    Pdfs, "view.pdfs", "PDF Library", View 2, [];
     Music, "view.music", "Music Player", View 2, [CTRL_SHIFT + M];
     Calculator, "view.calculator", "Calculator", View 2, [];
     PinsPanel, "view.pins", "Fold the Pins Away", View 2, [CTRL_SHIFT + P];

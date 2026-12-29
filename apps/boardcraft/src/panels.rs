@@ -23,10 +23,11 @@ use crate::widgets::{Picked, button_side, color_button, icon_button, strong_colo
 
 const ROW: f32 = 24.0;
 
-/// What stays of the legend and of the layers when the line between them is
-/// dragged all the way.
+/// What stays of each part of the side when the line between them is dragged
+/// all the way.
 const LEAST_LEGEND: f32 = 90.0;
 const LEAST_LAYERS: f32 = 120.0;
+const LEAST_PDFS: f32 = 130.0;
 
 /// What is known of Ctrl+V when V goes up.
 #[derive(Clone, Copy, Default)]
@@ -48,6 +49,7 @@ pub struct Panels {
     pub about: bool,
     pub layers: bool,
     pub legend: bool,
+    pub pdfs: bool,
     /// Whether the right button was pressed in a cell being written.
     pub table_menu: bool,
     /// The right button was pressed on the title or caption being written.
@@ -90,6 +92,7 @@ impl Default for Panels {
             about: false,
             layers: false,
             legend: false,
+            pdfs: false,
             table_menu: false,
             name_menu: false,
             cell_at: None,
@@ -122,14 +125,33 @@ struct Layer {
 
 impl App {
     pub fn side_panels(&mut self, ui: &mut Ui) {
-        let (layers, legend) = (self.panels.layers, self.panels.legend);
-        if !layers && !legend {
+        let (layers, legend, pdfs) = (self.panels.layers, self.panels.legend, self.panels.pdfs);
+        if !layers && !legend && !pdfs {
             return;
         }
         let side = egui::Panel::right("side")
             .default_size(self.settings.side_width)
             .size_range(180.0..=600.0)
             .show(ui, |ui| {
+                if pdfs && !layers && !legend {
+                    self.pdf_panel(ui);
+                    return;
+                }
+                if pdfs {
+                    // Room for what is above it stays.
+                    let above = f32::from(layers) * LEAST_LAYERS + f32::from(legend) * LEAST_LEGEND;
+                    let most = (ui.available_height() - above).max(LEAST_PDFS);
+                    let below = egui::Panel::bottom("PDFs below")
+                        .resizable(true)
+                        .default_size(self.settings.pdfs_height)
+                        .size_range(LEAST_PDFS..=most)
+                        .frame(egui::Frame::new())
+                        .show(ui, |ui| self.pdf_panel(ui));
+                    let height = below.response.rect.height();
+                    if height < most {
+                        self.keep_side(|settings| &mut settings.pdfs_height, height);
+                    }
+                }
                 if layers && legend {
                     let room = ui.available_height();
                     let most = (room - LEAST_LAYERS).max(LEAST_LEGEND);
@@ -501,7 +523,7 @@ impl App {
         }
     }
 
-    fn see_element(&mut self, ctx: &egui::Context, id: i64) {
+    pub fn see_element(&mut self, ctx: &egui::Context, id: i64) {
         let bounds = self.doc.scene(ctx).bounds_of(id);
         self.see(bounds);
     }

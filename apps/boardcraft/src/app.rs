@@ -86,6 +86,7 @@ pub struct App {
     pub is_alone: bool,
     pub pins: crate::pins::Pins,
     pub music: crate::music::Music,
+    pub library: crate::library::Library,
     pub calculator: crate::calculator::Panel,
     pub puck: crate::puck::Mouse,
     pub touch: crate::touch::Touch,
@@ -178,6 +179,7 @@ impl App {
             is_alone,
             pins: crate::pins::Pins::default(),
             music: crate::music::Music::default(),
+            library: crate::library::Library::default(),
             calculator: crate::calculator::Panel::default(),
             puck: crate::puck::Mouse::default(),
             touch: crate::touch::Touch::default(),
@@ -388,6 +390,8 @@ impl App {
             self.tool = Tool::Select;
             self.last_stamp = None;
             self.panels.bars.strip = None;
+        } else if self.library.is_looking() {
+            self.library.close_view();
         } else if self.panels.hints || self.panels.about || self.panels.settings {
             self.panels.hints = false;
             self.panels.about = false;
@@ -582,6 +586,7 @@ impl App {
             Command::Legend => self.panels.legend = !self.panels.legend,
             Command::Music => self.switch(|settings| settings.music = !settings.music),
             Command::Calculator => self.switch_calculator(),
+            Command::Pdfs => self.panels.pdfs = !self.panels.pdfs,
             Command::PinsPanel => self.fold_pins(),
             Command::FullScreen => {
                 let is_full = ctx.input(|input| input.viewport().fullscreen == Some(true));
@@ -1093,6 +1098,7 @@ impl App {
         self.dictionary_bar(ctx);
         self.welcome(ctx);
         self.hints(ctx);
+        self.pdf_window(ctx);
         self.settings_window(ctx);
         self.about_window(ctx);
         self.assistant_window(ctx);

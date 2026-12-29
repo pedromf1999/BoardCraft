@@ -18,6 +18,8 @@ Reading a board, which is never changed by it:
   find BOARD WORDS...              the elements with these words
   timeline BOARD [--from DAY] [--to DAY]
                                    what was made and changed, the latest first
+  pdfs BOARD                       its PDFs, each once: the numbers of the
+                                   elements that show it, its pages, its name
   export BOARD OUT.svg [--page NAME]
                                    a page as a drawing. A sketch page also as
                                    OUT.png

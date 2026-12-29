@@ -36,6 +36,7 @@
 	Fast Reading	Lecture rapide
 	Layers	Calques
 	Legend	Légende
+	PDF Library	Bibliothèque de PDF
 	Music Player	Lecteur de musique
 	Calculator	Calculatrice
 	Fold the Pins Away	Replier les épingles
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	Impossible d’écrire certaines images : {error}
 	{count} pictures are in {name}.	{count} images se trouvent dans {name}.
 	Paste Picture	Coller une image
+	The PDFs of all pages of this board show up here.	Les PDF de toutes les pages de ce tableau apparaissent ici.
+	Pages: {count}	Pages : {count}
+	See It on the Board	Voir sur le tableau
+	Look Inside	Regarder dedans
+	Previous Page	Page précédente
+	Next Page	Page suivante
+	This PDF cannot be shown.	Impossible d’afficher ce PDF.
 	Only links to the web and to mail addresses can be opened.	Seuls les liens vers le Web et les adresses e-mail peuvent être ouverts.
 	This link is not a proper address.	Ce lien n’est pas une adresse valide.
 	It could not be opened: {error}	Impossible d’ouvrir : {error}

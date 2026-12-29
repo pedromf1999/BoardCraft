@@ -36,6 +36,7 @@
 	Fast Reading	快速阅读
 	Layers	图层
 	Legend	图例
+	PDF Library	PDF 库
 	Music Player	音乐播放器
 	Calculator	计算器
 	Fold the Pins Away	收起固定项
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	有些图片无法写入：{error}
 	{count} pictures are in {name}.	{count} 张图片已放入 {name}。
 	Paste Picture	粘贴图片
+	The PDFs of all pages of this board show up here.	此画板所有页面上的 PDF 都显示在这里。
+	Pages: {count}	页数：{count}
+	See It on the Board	在画板上查看
+	Look Inside	查看内容
+	Previous Page	上一页
+	Next Page	下一页
+	This PDF cannot be shown.	无法显示此 PDF。
 	Only links to the web and to mail addresses can be opened.	只能打开网页链接和电子邮件地址。
 	This link is not a proper address.	此链接不是有效的地址。
 	It could not be opened: {error}	无法打开：{error}

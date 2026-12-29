@@ -36,6 +36,7 @@
 	Fast Reading	速読
 	Layers	レイヤー
 	Legend	凡例
+	PDF Library	PDFライブラリ
 	Music Player	音楽プレーヤー
 	Calculator	電卓
 	Fold the Pins Away	ピンをたたむ
@@ -297,6 +298,13 @@
 	Some pictures could not be written: {error}	一部の画像を書き込めませんでした: {error}
 	{count} pictures are in {name}.	{count} 枚の画像が {name} にあります。
 	Paste Picture	画像を貼り付け
+	The PDFs of all pages of this board show up here.	このボードの全ページのPDFがここに表示されます。
+	Pages: {count}	ページ数: {count}
+	See It on the Board	ボードで見る
+	Look Inside	中を見る
+	Previous Page	前のページ
+	Next Page	次のページ
+	This PDF cannot be shown.	このPDFは表示できません。
 	Only links to the web and to mail addresses can be opened.	開けるのはウェブとメールアドレスへのリンクだけです。
 	This link is not a proper address.	このリンクは正しいアドレスではありません。
 	It could not be opened: {error}	開けませんでした: {error}

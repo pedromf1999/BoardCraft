@@ -92,6 +92,7 @@ pub struct Settings {
     /// The panel at the side, and the legend under the layers in it.
     pub side_width: f32,
     pub legend_height: f32,
+    pub pdfs_height: f32,
     /// Whether to look for a new version every day, or not asked yet.
     pub update_looks: Option<bool>,
     /// When that was done last, in seconds since 1970.
@@ -220,6 +221,7 @@ impl Default for Settings {
             calculator_size: 1.0,
             side_width: 260.0,
             legend_height: 220.0,
+            pdfs_height: 300.0,
             update_looks: None,
             update_looked: 0,
             show_hints: true,
@@ -341,6 +343,8 @@ impl Settings {
             .map(|size| size as f32));
         read!(legend_height, |value| between(90.0, 4000.0)(value)
             .map(|size| size as f32));
+        read!(pdfs_height, |value| between(100.0, 4000.0)(value)
+            .map(|size| size as f32));
         read!(update_looks, |value| value.as_bool().map(Some));
         read!(update_looked, Value::as_u64);
         read!(show_hints, Value::as_bool);
@@ -438,6 +442,7 @@ impl Settings {
         map.insert("calculator_size".to_owned(), self.calculator_size.into());
         map.insert("side_width".to_owned(), self.side_width.into());
         map.insert("legend_height".to_owned(), self.legend_height.into());
+        map.insert("pdfs_height".to_owned(), self.pdfs_height.into());
         map
     }
 
