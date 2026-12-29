@@ -193,6 +193,7 @@
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	BoardCraft का वह हिस्सा नहीं मिला जिससे AI बात करता है। BoardCraft फिर से इंस्टॉल करें।
 	Let the AI change the boards too	AI को बोर्ड बदलने भी दें
 	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	यह खुले हुए बोर्ड पर नोट, कार्य, समूह और तीर जोड़ सकता है, शब्द बदल सकता है और चीज़ें खिसका सकता है। यह कुछ भी हटा नहीं सकता। जब तक आप न सहेजें, कुछ नहीं सहेजा जाता: पसंद न आए तो Ctrl+Z दबाएँ या बिना सहेजे बंद करें।
+	When you ask for pictures, it gets them from the internet. The site they are from is written under them.	जब आप चित्र माँगते हैं, तो वह उन्हें इंटरनेट से लाता है। वे किस साइट से हैं, यह उनके नीचे लिखा होता है।
 	Other AI apps with MCP	MCP वाले दूसरे AI ऐप
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	इसे AI ऐप की सेटिंग में वहाँ चिपकाएँ जहाँ MCP लिखा है। फिर ऐप को पूरी तरह बंद करके दोबारा खोलें।
 	Copy Settings	सेटिंग कॉपी करें

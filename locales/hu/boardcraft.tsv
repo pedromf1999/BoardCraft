@@ -193,6 +193,7 @@
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Hiányzik a BoardCraft azon része, amellyel az AI beszél. Telepítsd újra a BoardCraftot.
 	Let the AI change the boards too	Az MI módosíthassa is a táblákat
 	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	A megnyitott táblán jegyzeteket, feladatokat, csoportokat és nyilakat adhat hozzá, szavakat módosíthat és dolgokat mozgathat. Semmit sem törölhet. Semmi sem mentődik, amíg nem ment: ha nem tetszik, nyomja meg a Ctrl+Z billentyűket, vagy zárja be mentés nélkül.
+	When you ask for pictures, it gets them from the internet. The site they are from is written under them.	Ha képeket kér, az internetről tölti le őket. Alájuk van írva, melyik webhelyről származnak.
 	Other AI apps with MCP	Más MI-alkalmazások MCP-vel
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Illeszd be ezt az AI-alkalmazás beállításaiba, ahol az MCP szerepel. Utána zárd be teljesen az alkalmazást, és nyisd meg újra.
 	Copy Settings	Beállítások másolása

@@ -5,13 +5,15 @@ use serde_json::{Value, json};
 use super::{INSTRUCTIONS, Server, tools};
 use crate::commands::{Failure, usage, windows_with, work};
 
-const CANNOT: &str = "It cannot change boards. If the user wants that, they switch it on in \
+pub(super) const CANNOT: &str = "It cannot change boards. If the user wants that, they switch it on in \
 BoardCraft, in Help > Connect to AI.";
 
 const CAN: &str = "edit_board changes a board, only when the user asked for that. The board has \
 to be open in BoardCraft: the changes show there at once, and nothing is saved until the user \
 saves. They can take them back with Undo in the notice on the board, or close the board without saving. Read the board \
-first, and use the numbers of its elements. Say beforehand what you are going to change when it \
+first, and use the numbers of its elements. For pictures, find addresses on the internet, look \
+at them with try_pictures, and add those that fit with add_picture: never one that you did not \
+look at, unless the user gave it. Say beforehand what you are going to change when it \
 is more than was asked for. It cannot delete anything: when something should go, say so to the \
 user.";
 
@@ -24,6 +26,7 @@ impl Server {
     pub(super) fn tools(&self) -> Value {
         let mut tools = tools();
         if let Some(tools) = tools.as_array_mut().filter(|_| self.can_edit) {
+            tools.push(trying());
             tools.push(tool());
         }
         tools
@@ -66,7 +69,10 @@ impl Server {
                 )));
             }
         };
-        let done = window.change(wanted).map_err(|error| {
+        let pictures = self.fetched.all(wanted, |file| self.file_in_folder(file));
+        let pictures =
+            pictures.map_err(|problem| work(format!("Nothing was changed: {problem}")))?;
+        let done = window.change(wanted, &pictures).map_err(|error| {
             work(format!(
                 "BoardCraft did not answer ({error}). Read the board to see whether it changed."
             ))
@@ -78,6 +84,26 @@ impl Server {
             done.join("\n")
         ))
     }
+}
+
+fn trying() -> Value {
+    json!({
+        "name": "try_pictures",
+        "title": "Look at pictures from the internet",
+        "description": "Gets pictures from the internet and shows them to you, to choose which go on a board. Each is the address of a picture, or of a page, which gives its main picture. A small one from a search result will do for a mood or an idea. When a site refuses or the picture is not what its words promised, try another. Files in the folder of the boards can be named too. Nothing goes on a board: that is add_picture of edit_board, with the same address.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "pictures": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "description": "Up to 12 addresses that start with https://, or files.",
+                },
+            },
+            "required": ["pictures"],
+        },
+        "annotations": { "readOnlyHint": true, "openWorldHint": true },
+    })
 }
 
 fn tool() -> Value {
@@ -100,6 +126,7 @@ fn tool() -> Value {
         "title": "Change a board",
         "description": "Changes a board that is open in BoardCraft, all of the changes or none. The user sees them at once and decides whether to save. Each change is an object with \"do\":\n\
             - add_note: title and/or text; near (an element) and side say where, or group; without them it goes where there is room, and several in a row. Also color, page, as.\n\
+            - add_picture: picture, its address or file as in try_pictures; title, a few words that become its caption, source, the page it is from; near and side, group, page or as like a note. The site is written under it. Several in one group stand in a row.\n\
             - add_group: items (elements of one page), title; also color, as.\n\
             - add_arrow: from, to; also color, line (true for one without a head), as.\n\
             - set_title: id, title. For the title of a note or group, or the caption of a picture.\n\
@@ -122,7 +149,7 @@ fn tool() -> Value {
                             "do": {
                                 "type": "string",
                                 "enum": [
-                                    "add_note", "add_group", "add_arrow", "set_title", "append_text",
+                                    "add_note", "add_picture", "add_group", "add_arrow", "set_title", "append_text",
                                     "replace_text", "set_task", "move", "put_in_group", "arrange"
                                 ],
                             },
@@ -130,6 +157,8 @@ fn tool() -> Value {
                             "ids": elements("The elements, by number or by the name that \"as\" gave them."),
                             "items": elements("What the group is made of."),
                             "title": text("A title, in one line."),
+                            "picture": text("The address of a picture or of a page with one, or a file."),
+                            "source": text("The address of the page that a picture is from."),
                             "text": text("The words of a note, with \\n between lines."),
                             "color": text("A colour such as #2d9cdb."),
                             "near": element("The element to be beside"),
@@ -156,7 +185,7 @@ fn tool() -> Value {
             "readOnlyHint": false,
             "destructiveHint": false,
             "idempotentHint": false,
-            "openWorldHint": false,
+            "openWorldHint": true,
         },
     })
 }

@@ -119,7 +119,7 @@ fn latest() -> Result<Option<Release>, String> {
         Some(folder) => {
             std::fs::read(folder.join("latest.json")).map_err(|error| error.to_string())?
         }
-        None => crate::links::get(LATEST, ANSWER_BYTES)?.bytes,
+        None => crate::links::get(LATEST, ANSWER_BYTES)?,
     };
     let answer = serde_json::from_slice(&bytes);
     let answer: Value = answer.map_err(|_| tl("The site stopped answering.").to_owned())?;
@@ -132,9 +132,7 @@ fn fetch(installer: &Installer) -> Result<PathBuf, String> {
     let name = installer.address.rsplit('/').next().unwrap_or("new.msi");
     let bytes = match pretended() {
         Some(folder) => std::fs::read(folder.join(name)).map_err(|error| error.to_string())?,
-        None => {
-            crate::links::get_within(&installer.address, INSTALLER_BYTES, INSTALLER_WAIT)?.bytes
-        }
+        None => crate::links::get_within(&installer.address, INSTALLER_BYTES, INSTALLER_WAIT)?,
     };
     if crate::spelling::sha256(&bytes) != installer.sha256 {
         return Err(tl("What came is not the installer, so it was not kept.").to_owned());
@@ -561,7 +559,7 @@ mod tests {
     #[test]
     #[ignore = "asks the internet"]
     fn github_answers_as_expected() {
-        let answer = crate::links::get(LATEST, ANSWER_BYTES).unwrap().bytes;
+        let answer = crate::links::get(LATEST, ANSWER_BYTES).unwrap();
         let answer: Value = serde_json::from_slice(&answer).unwrap();
         let release = Release::read(&answer, "windows").unwrap();
         println!("{release:?}");

@@ -19,6 +19,8 @@ use board_sketch::placed::Picture;
 use board_sketch::{Sketch, store};
 use serde_json::{Value, json};
 
+use crate::fetched::Fetched;
+
 /// The colours of a new board, as in the window.
 const CANVAS: Color = Color([38, 38, 38, 255]);
 const NOTE: Color = Color([52, 52, 52, 255]);
@@ -633,12 +635,15 @@ fn is_free(path: &Path) -> Done {
 /// Makes the changes that are asked for and saves the board, or leaves it
 /// as it is. Says what was done.
 fn change(path: &Path, wanted: &[Value]) -> Result<Vec<String>, Failure> {
+    // Whoever writes the command may read what it names.
+    let pictures = Fetched::default().all(wanted, |file| Ok(PathBuf::from(file)));
+    let pictures = pictures.map_err(|problem| work(format!("Nothing was changed: {problem}")))?;
     is_free(path)?;
     let unreadable = || work("the file of the board cannot be read");
     // The state first: a save in between shows as a change.
     let state = FileState::read(path).ok_or_else(unreadable)?;
     let board = open(path)?;
-    let made = with_measure(|measure| changes::make(board, wanted, measure));
+    let made = with_measure(|measure| changes::make(board, wanted, &pictures, measure));
     let (board, done) = made.map_err(|problem| work(format!("Nothing was changed: {problem}")))?;
     is_free(path)?;
     let now = FileState::read(path).ok_or_else(unreadable)?;

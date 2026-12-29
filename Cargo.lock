@@ -576,6 +576,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "board-web"
+version = "0.3.6"
+dependencies = [
+ "board-core",
+ "image",
+ "serde_json",
+ "ureq",
+]
+
+[[package]]
 name = "boardcraft"
 version = "0.3.6"
 dependencies = [
@@ -589,13 +599,13 @@ dependencies = [
  "board-puck",
  "board-render",
  "board-sketch",
+ "board-web",
  "craft-i18n",
  "craft-i18n-build",
  "eframe",
  "image",
  "rfd",
  "serde_json",
- "ureq",
  "winresource",
 ]
 
@@ -607,6 +617,7 @@ dependencies = [
  "board-core",
  "board-render",
  "board-sketch",
+ "board-web",
  "egui",
  "serde_json",
  "winresource",

@@ -193,6 +193,7 @@
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Den del av BoardCraft som AI:n talar med saknas. Installera BoardCraft igen.
 	Let the AI change the boards too	Låt AI:n även ändra tavlorna
 	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	Den kan lägga till anteckningar, uppgifter, grupper och pilar, ändra ord och flytta saker på tavlan som är öppen. Den kan inte ta bort något. Inget sparas förrän du sparar: om du inte gillar det, tryck på Ctrl+Z eller stäng utan att spara.
+	When you ask for pictures, it gets them from the internet. The site they are from is written under them.	När du ber om bilder hämtar den dem från internet. Under dem står vilken webbplats de kommer från.
 	Other AI apps with MCP	Andra AI-appar med MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Klistra in detta i AI-appens inställningar, där det står MCP. Stäng sedan appen helt och öppna den igen.
 	Copy Settings	Kopiera inställningar

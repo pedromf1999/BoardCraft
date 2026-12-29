@@ -193,6 +193,7 @@
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	AI와 통신하는 BoardCraft 구성 요소가 없습니다. BoardCraft를 다시 설치하세요.
 	Let the AI change the boards too	AI가 보드를 변경하는 것도 허용
 	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	열려 있는 보드에서 메모, 작업, 그룹, 화살표를 추가하고 글자를 바꾸고 항목을 옮길 수 있습니다. 아무것도 삭제할 수 없습니다. 저장하기 전에는 아무것도 저장되지 않습니다. 마음에 들지 않으면 Ctrl+Z를 누르거나 저장하지 않고 닫으세요.
+	When you ask for pictures, it gets them from the internet. The site they are from is written under them.	그림을 요청하면 인터넷에서 가져옵니다. 어느 사이트의 그림인지 아래에 적힙니다.
 	Other AI apps with MCP	MCP를 지원하는 다른 AI 앱
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	AI 앱 설정에서 MCP라고 적힌 곳에 붙여넣으세요. 그런 다음 앱을 완전히 닫고 다시 여세요.
 	Copy Settings	설정 복사

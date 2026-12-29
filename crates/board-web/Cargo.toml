@@ -1,0 +1,17 @@
+[package]
+name = "board-web"
+description = "Pictures from the internet: the one at an address, or the one that a page shows."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+board-core.workspace = true
+image.workspace = true
+serde_json.workspace = true
+ureq.workspace = true

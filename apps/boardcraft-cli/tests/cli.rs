@@ -467,13 +467,15 @@ impl Window {
                 let answer = match &request.wanted {
                     Wanted::State => Answer::IsUnsaved(editor.has_unsaved_changes()),
                     Wanted::Board => Answer::Board(Box::new(board)),
-                    Wanted::Changes(wanted) => match make(board, wanted, &mut EvenLetters) {
-                        Ok((board, done)) => {
-                            editor.take_over("AI", board);
-                            Answer::Done(done)
+                    Wanted::Changes(wanted, pictures) => {
+                        match make(board, wanted, pictures, &mut EvenLetters) {
+                            Ok((board, done)) => {
+                                editor.take_over("AI", board);
+                                Answer::Done(done)
+                            }
+                            Err(problem) => Answer::No(problem),
                         }
-                        Err(problem) => Answer::No(problem),
-                    },
+                    }
                 };
                 request.answer(answer);
             }
@@ -553,6 +555,49 @@ fn an_agent_changes_nothing_without_leave_or_an_open_window() {
     assert!(said.contains("change 2: there is no element"), "{said}");
     assert!(!window.close().has_unsaved_changes());
     assert_eq!(std::fs::read(folder.join("Sample.blk")).unwrap(), before);
+}
+
+#[test]
+fn an_agent_looks_at_pictures_and_puts_them_on_the_board() {
+    let folder = folder("edit-pictures");
+    image_file(&folder);
+    let inside = folder.join("inside");
+    std::fs::create_dir_all(&inside).unwrap();
+    std::fs::rename(folder.join("Sample.blk"), inside.join("Sample.blk")).unwrap();
+    std::fs::copy(folder.join("red.png"), inside.join("sword.png")).unwrap();
+    let window = Window::open(&inside);
+    let look = |names: Value| call("try_pictures", json!({ "pictures": names }));
+    let add = |name: &str| json!({ "do": "add_picture", "picture": name, "title": "By the agent" });
+    let house = "http://127.0.0.1:1/a.png";
+    let asked = [
+        json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/list" }),
+        look(json!(["sword.png", "../red.png", house])),
+        edit(
+            "Sample",
+            json!([add("sword.png"), add("../red.png"), add(house)]),
+        ),
+        edit("Sample", json!([add("sword.png")])),
+        look(json!([])),
+    ];
+    let answers = ask_editor(&inside, &asked);
+    let has = |at: usize, words: &str| answers[at].to_string().contains(words);
+    assert!(has(0, "try_pictures"));
+    assert_eq!(answers[1].to_string().matches("image/jpeg").count(), 1);
+    assert!(has(1, "../red.png: there is no such file") && has(1, "could not be reached"));
+    // All that is wrong is said at once, and nothing is changed.
+    assert!(has(2, "Nothing was changed") && has(2, "../red.png") && has(2, house));
+    assert!(has(3, "By the agent"), "{}", answers[3]);
+    assert_eq!(answers[4]["result"]["isError"], true);
+    // Without leave to change boards nothing is got either.
+    let answers = ask(&inside, &asked[..2]);
+    assert!(!answers[0].to_string().contains("try_pictures"));
+    assert!(answers[1].to_string().contains("cannot change boards"));
+
+    let editor = window.close();
+    let mut items = editor.board().items.values();
+    let item = items.find(|item| item.text("caption") == "By the agent");
+    let file = std::fs::read(inside.join("sword.png")).unwrap();
+    assert_eq!(item.unwrap().picture.as_deref(), Some(&file[..]));
 }
 
 #[test]

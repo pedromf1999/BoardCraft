@@ -23,6 +23,7 @@ use serde_json::{Map, Value, json};
 
 use crate::blk::random_word;
 use crate::board::{Board, Color, Item, LegendEntry, Page};
+use crate::changes::Pictures;
 use crate::geom::Point;
 
 /// In the data of a picture that shows a whole sketch.
@@ -31,8 +32,11 @@ pub const OF_SKETCH: &str = "of_sketch";
 /// How long the window may take for an answer. It waits a while itself, for
 /// the person to finish what they are doing.
 const PATIENCE: Duration = Duration::from_secs(30);
-/// No list of changes is as long as this.
-const MOST_BYTES: u64 = 4 << 20;
+/// The most that the pictures of a list of changes may weigh together.
+const MOST_PICTURES: usize = 80_000_000;
+/// No list of changes is as long as this: as text its pictures are a third
+/// larger.
+const MOST_BYTES: u64 = 112 << 20;
 
 /// Where the settings of whoever uses this computer are kept: the usual
 /// folder of each system.
@@ -60,7 +64,7 @@ pub enum Wanted {
     State,
     /// The board as it is.
     Board,
-    Changes(Vec<Value>),
+    Changes(Vec<Value>, Pictures),
 }
 
 pub enum Answer {
@@ -205,7 +209,10 @@ fn hear(stream: TcpStream, word: &str, sender: &Sender<Request>, wake: &dyn Fn()
     let wanted = match asked["do"].as_str() {
         Some("state") => Wanted::State,
         Some("board") => Wanted::Board,
-        Some("change") => Wanted::Changes(asked["changes"].as_array().cloned().unwrap_or_default()),
+        Some("change") => Wanted::Changes(
+            asked["changes"].as_array().cloned().unwrap_or_default(),
+            pictures_from(&asked["pictures"]),
+        ),
         _ => return,
     };
     let (reply, answers) = channel();
@@ -226,6 +233,15 @@ fn hear(stream: TcpStream, word: &str, sender: &Sender<Request>, wake: &dyn Fn()
         Err(_) => return,
     };
     let _ = writeln!(&stream, "{answer}");
+}
+
+fn pictures_from(value: &Value) -> Pictures {
+    let named = value.as_object().into_iter().flatten();
+    let read = named.filter_map(|(name, file)| {
+        let bytes = base64::engine::general_purpose::STANDARD.decode(file.as_str()?);
+        Some((name.clone(), Arc::from(bytes.ok()?)))
+    });
+    read.collect()
 }
 
 /// The same for every way to write the path of a board.
@@ -274,11 +290,14 @@ pub fn windows_with(settings: &Path, board: &Path) -> Vec<Window> {
 }
 
 impl Window {
-    fn ask(&self, what: &str, changes: &[Value]) -> io::Result<Value> {
+    fn ask(&self, what: &str, more: Value) -> io::Result<Value> {
         let place = SocketAddr::from((Ipv4Addr::LOCALHOST, self.port));
         let mut stream = TcpStream::connect_timeout(&place, Duration::from_secs(5))?;
         stream.set_read_timeout(Some(PATIENCE + Duration::from_secs(5)))?;
-        let asked = json!({ "word": self.word, "do": what, "changes": changes });
+        let mut asked = json!({ "word": self.word, "do": what });
+        if let (Value::Object(asked), Value::Object(more)) = (&mut asked, more) {
+            asked.extend(more);
+        }
         writeln!(stream, "{asked}")?;
         let mut line = String::new();
         BufReader::new(stream).read_line(&mut line)?;
@@ -290,7 +309,7 @@ impl Window {
     ///
     /// When the window does not answer.
     pub fn is_unsaved(&self) -> io::Result<bool> {
-        Ok(self.ask("state", &[])?["is_unsaved"] == true)
+        Ok(self.ask("state", Value::Null)?["is_unsaved"] == true)
     }
 
     /// The board as it is in the window. `saved` is what is in its file,
@@ -301,7 +320,7 @@ impl Window {
     ///
     /// When the window does not answer.
     pub fn board(&self, saved: &Board) -> io::Result<Board> {
-        let answer = self.ask("board", &[])?;
+        let answer = self.ask("board", Value::Null)?;
         from_json(&answer["board"], saved)
             .ok_or_else(|| io::Error::other("the window of the board answers something else"))
     }
@@ -312,8 +331,28 @@ impl Window {
     /// # Errors
     ///
     /// When the window does not answer.
-    pub fn change(&self, changes: &[Value]) -> io::Result<Result<Vec<String>, String>> {
-        let answer = self.ask("change", changes)?;
+    pub fn change(
+        &self,
+        changes: &[Value],
+        pictures: &Pictures,
+    ) -> io::Result<Result<Vec<String>, String>> {
+        let weight: usize = pictures.values().map(|bytes| bytes.len()).sum();
+        if weight > MOST_PICTURES {
+            return Ok(Err(
+                "the pictures are too large together: add fewer at once".to_owned(),
+            ));
+        }
+        let pictures: Map<String, Value> = pictures
+            .iter()
+            .map(|(name, bytes)| {
+                let file = base64::engine::general_purpose::STANDARD.encode(bytes);
+                (name.clone(), file.into())
+            })
+            .collect();
+        let answer = self.ask(
+            "change",
+            json!({ "changes": changes, "pictures": pictures }),
+        )?;
         if let Some(problem) = answer["no"].as_str() {
             return Ok(Err(problem.to_owned()));
         }
@@ -456,6 +495,7 @@ mod tests {
 
         let asking = thread::spawn({
             let (folder, saved) = (folder.clone(), board.clone());
+            let sent = Pictures::from([("a b".to_owned(), Arc::from(&b"\0file"[..]))]);
             move || {
                 let window = windows_with(&folder, &folder.join("./one.bcraft")).pop();
                 let window = window.unwrap();
@@ -470,7 +510,7 @@ mod tests {
                 (
                     is_unsaved,
                     read,
-                    window.change(&[json!({ "do": "x" })]).unwrap(),
+                    window.change(&[json!({ "do": "x" })], &sent).unwrap(),
                 )
             }
         });
@@ -480,7 +520,10 @@ mod tests {
             let answer = match &request.wanted {
                 Wanted::State => Answer::IsUnsaved(true),
                 Wanted::Board => Answer::Board(Box::new(board.clone())),
-                Wanted::Changes(changes) => Answer::No(changes[0]["do"].to_string()),
+                Wanted::Changes(changes, pictures) => {
+                    assert_eq!(pictures["a b"].as_ref(), b"\0file");
+                    Answer::No(changes[0]["do"].to_string())
+                }
             };
             request.answer(answer);
         }

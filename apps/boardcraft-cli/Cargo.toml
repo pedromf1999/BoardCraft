@@ -15,6 +15,7 @@ base64.workspace = true
 board-core.workspace = true
 board-render.workspace = true
 board-sketch.workspace = true
+board-web.workspace = true
 egui.workspace = true
 serde_json.workspace = true
 

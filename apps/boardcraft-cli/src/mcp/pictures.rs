@@ -20,6 +20,9 @@ const PICTURE_BYTES: usize = 680_000;
 /// The longest side of a picture that is made to be saved.
 const LONGEST_SAVED: u32 = 8192;
 
+/// How many are got from the internet at once, to look at.
+const MOST_TRIED: usize = 12;
+
 /// A part of a picture: left, top, width and height, in its units.
 type Crop = [f64; 4];
 
@@ -141,11 +144,7 @@ impl Server {
             }
             content.push(words(&about));
             content.push(match looked_at(file, page, crop, longest, found.len()) {
-                Some(file) => json!({
-                    "type": "image",
-                    "data": base64::engine::general_purpose::STANDARD.encode(file),
-                    "mimeType": "image/jpeg",
-                }),
+                Some(file) => as_answer(&file),
                 None => words("This picture cannot be opened."),
             });
         }
@@ -157,6 +156,56 @@ impl Server {
             )));
         }
         Ok(content)
+    }
+
+    /// Gets pictures that may go on a board, for the agent to look at.
+    pub(super) fn try_pictures(&self, arguments: &Value) -> Result<Vec<Value>, Failure> {
+        if !self.can_edit {
+            return Err(work(super::editing::CANNOT));
+        }
+        let asked = arguments.get("pictures").and_then(Value::as_array);
+        let mut names: Vec<String> = Vec::new();
+        for name in asked.into_iter().flatten().filter_map(Value::as_str) {
+            let name = name.trim();
+            if !name.is_empty() && !names.iter().any(|other| other == name) {
+                names.push(name.to_owned());
+            }
+        }
+        if names.is_empty() || names.len() > MOST_TRIED {
+            return Err(usage(format!(
+                "pictures has to be a list of 1 to {MOST_TRIED} addresses"
+            )));
+        }
+        let found = self.fetched.get(&names, |file| self.file_in_folder(file));
+        let count = found.iter().filter(|(_, result)| result.is_ok()).count();
+        let longest = if count > 4 { 512 } else { 768 };
+        let mut content = Vec::new();
+        for (name, result) in found {
+            let file = match result {
+                Ok(file) => file,
+                Err(problem) => {
+                    content.push(words(&format!("{name}: {problem}.")));
+                    continue;
+                }
+            };
+            let [width, height] = picture::size_of(&file, 0).unwrap_or_default();
+            content.push(words(&format!("{name}: {width} x {height}")));
+            content.push(match looked_at(&file, 0, None, longest, count) {
+                Some(file) => as_answer(&file),
+                None => words("This picture cannot be opened."),
+            });
+        }
+        Ok(content)
+    }
+
+    /// Where a file is that may be read.
+    pub(super) fn file_in_folder(&self, name: &str) -> Result<PathBuf, String> {
+        let refused = "there is no such file in the folder that may be read".to_owned();
+        // `join` takes a whole path as it is; what counts is where it ends.
+        match std::fs::canonicalize(self.root.join(name)) {
+            Ok(path) if path.is_file() && path.starts_with(&self.root) => Ok(path),
+            _ => Err(refused),
+        }
     }
 
     /// Puts pictures in a folder beside their board, as files.
@@ -211,6 +260,15 @@ impl Server {
             Err(refused())
         }
     }
+}
+
+/// As an agent gets a picture.
+fn as_answer(file: &[u8]) -> Value {
+    json!({
+        "type": "image",
+        "data": base64::engine::general_purpose::STANDARD.encode(file),
+        "mimeType": "image/jpeg",
+    })
 }
 
 /// One of `count` pictures, small enough for all of them to fit.

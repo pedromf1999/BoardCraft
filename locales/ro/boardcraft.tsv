@@ -193,6 +193,7 @@
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Lipsește partea din BoardCraft cu care vorbește IA. Instalează din nou BoardCraft.
 	Let the AI change the boards too	Permite IA să modifice și panourile
 	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	Poate adăuga note, sarcini, grupuri și săgeți, poate schimba cuvinte și muta lucruri, pe panoul deschis. Nu poate șterge nimic. Nimic nu se salvează până nu salvați: dacă nu vă place, apăsați Ctrl+Z sau închideți fără a salva.
+	When you ask for pictures, it gets them from the internet. The site they are from is written under them.	Când ceri imagini, le ia de pe internet. Sub ele scrie de pe ce site sunt.
 	Other AI apps with MCP	Alte aplicații AI cu MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Lipește asta în setările aplicației de IA, unde scrie MCP. Apoi închide complet aplicația și deschide-o din nou.
 	Copy Settings	Copiază setările

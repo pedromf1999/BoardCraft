@@ -3,7 +3,8 @@
 //!
 //! It changes no board unless it was started with leave to. Files outside the
 //! folders it was given are refused, also when a link inside a folder leads
-//! to them.
+//! to them. With that leave it also gets pictures from the internet, but not
+//! from other computers in the house or office.
 
 mod editing;
 mod pictures;
@@ -21,6 +22,7 @@ use serde_json::{Value, json};
 use crate::commands::{
     Done, Failure, Words, found, links_on, open_now, timeline_between, usage, work,
 };
+use crate::fetched::Fetched;
 
 /// The newest version of the protocol that this knows.
 const PROTOCOL: &str = "2025-06-18";
@@ -50,6 +52,8 @@ struct Server {
     /// The only one where files are made, in the same way.
     write_root: PathBuf,
     can_edit: bool,
+    /// Pictures that the agent has looked at.
+    fetched: Fetched,
 }
 
 pub fn run(words: &[String]) -> Done {
@@ -71,6 +75,7 @@ pub fn run(words: &[String]) -> Done {
         root: folder(READ)?,
         write_root: folder(WRITE)?,
         can_edit: words.named(ALLOW_EDITING).is_some(),
+        fetched: Fetched::default(),
     };
     let mut out = std::io::stdout().lock();
     for line in std::io::stdin().lock().lines() {
@@ -124,6 +129,7 @@ impl Server {
                 let arguments = params.get("arguments").unwrap_or(&nothing);
                 let answer = match name {
                     "see_pictures" => self.see(arguments),
+                    "try_pictures" => self.try_pictures(arguments),
                     "save_pictures" => self.save_pictures(arguments).map(|text| vec![words(&text)]),
                     _ => self.call(name, arguments).map(|text| vec![words(&text)]),
                 };

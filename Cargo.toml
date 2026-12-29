@@ -17,6 +17,7 @@ board-pen = { path = "crates/board-pen" }
 board-puck = { path = "crates/board-puck" }
 board-render = { path = "crates/board-render" }
 board-sketch = { path = "crates/board-sketch" }
+board-web = { path = "crates/board-web" }
 # The window. Same egui version as the ArtCraft apps (docs/ARTCRAFT.md §4).
 eframe = { version = "0.37", default-features = false, features = [
     "accesskit",
@@ -52,9 +53,10 @@ arboard = { version = "3.7", default-features = false, features = [
     "image-data",
     "wayland-data-control",
 ] }
-# Previews of pasted links.
 # Checks that a fetched dictionary is the right one. ureq brings it anyway.
 aws-lc-rs = { version = "1", default-features = false, features = ["aws-lc-sys"] }
+# Pictures of pasted links and those an AI app asks for, dictionaries and
+# new versions. The resolver in board-web is of its `unversioned` part.
 ureq = { version = "3", default-features = false, features = ["gzip", "rustls"] }
 
 # The languages of the program, and reading spelling dictionaries. ArtCraft's

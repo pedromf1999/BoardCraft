@@ -193,6 +193,7 @@
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	BoardCrafti osa, millega AI suhtleb, on puudu. Paigalda BoardCraft uuesti.
 	Let the AI change the boards too	Luba tehisarul tahvleid ka muuta
 	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	See saab avatud tahvlil lisada märkmeid, ülesandeid, rühmi ja nooli, muuta sõnu ja liigutada asju. Kustutada ei saa see midagi. Midagi ei salvestata enne, kui sina salvestad: kui sulle ei meeldi, vajuta Ctrl+Z või sulge salvestamata.
+	When you ask for pictures, it gets them from the internet. The site they are from is written under them.	Kui palute pilte, hangib ta need internetist. Nende alla kirjutatakse, mis saidilt need pärit on.
 	Other AI apps with MCP	Teised MCP-ga tehisintellekti rakendused
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Kleebi see AI-rakenduse seadetesse, kus on kirjas MCP. Seejärel sulge rakendus täielikult ja ava uuesti.
 	Copy Settings	Kopeeri seaded

@@ -193,6 +193,7 @@
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Нет части BoardCraft, с которой общается ИИ. Установите BoardCraft заново.
 	Let the AI change the boards too	Разрешить ИИ также изменять доски
 	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	Он может добавлять заметки, задачи, группы и стрелки, менять слова и перемещать объекты на открытой доске. Удалить он ничего не может. Ничего не сохраняется, пока вы не сохраните: если вам не нравится, нажмите Ctrl+Z или закройте без сохранения.
+	When you ask for pictures, it gets them from the internet. The site they are from is written under them.	Когда вы просите картинки, он берёт их из интернета. Под ними написано, с какого они сайта.
 	Other AI apps with MCP	Другие приложения с ИИ и MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Вставьте это в настройки приложения ИИ, туда, где указано MCP. Затем полностью закройте приложение и откройте его снова.
 	Copy Settings	Копировать настройки

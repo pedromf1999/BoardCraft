@@ -193,6 +193,7 @@
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Manjka del BoardCrafta, s katerim govori AI. Znova namestite BoardCraft.
 	Let the AI change the boards too	Dovoli UI tudi spreminjanje tabel
 	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	Na odprti tabli lahko dodaja opombe, opravila, skupine in puščice, spreminja besede in premika stvari. Ničesar ne more izbrisati. Nič se ne shrani, dokler ne shranite: če vam ni všeč, pritisnite Ctrl+Z ali zaprite brez shranjevanja.
+	When you ask for pictures, it gets them from the internet. The site they are from is written under them.	Ko prosite za slike, jih prenese z interneta. Pod njimi piše, s katerega spletnega mesta so.
 	Other AI apps with MCP	Druge aplikacije z UI in MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Prilepite to v nastavitve aplikacije AI, kjer piše MCP. Nato aplikacijo povsem zaprite in znova odprite.
 	Copy Settings	Kopiraj nastavitve

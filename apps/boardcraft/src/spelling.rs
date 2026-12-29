@@ -152,7 +152,7 @@ fn fetch(language: &Language) -> Result<(), String> {
 
 fn fetch_file(file: &File) -> Result<Vec<u8>, String> {
     let most = file.size as u64 + 1;
-    let bytes = crate::links::get(&file.address(), most)?.bytes;
+    let bytes = crate::links::get(&file.address(), most)?;
     if is_the_one(file, &bytes) {
         Ok(bytes)
     } else {

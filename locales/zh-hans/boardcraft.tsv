@@ -193,6 +193,7 @@
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	缺少 BoardCraft 中与 AI 通信的部分。请重新安装 BoardCraft。
 	Let the AI change the boards too	也允许 AI 更改画板
 	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	它可以在打开的画板上添加笔记、任务、分组和箭头，更改文字并移动内容。它不能删除任何内容。在您保存之前，什么都不会保存：如果不喜欢，请按 Ctrl+Z 或不保存直接关闭。
+	When you ask for pictures, it gets them from the internet. The site they are from is written under them.	当您要求图片时，它会从互联网获取。图片下方会写明来自哪个网站。
 	Other AI apps with MCP	其他支持 MCP 的 AI 应用
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	将此内容粘贴到 AI 应用设置中标有 MCP 的位置。然后完全关闭该应用并重新打开。
 	Copy Settings	复制设置

@@ -211,6 +211,10 @@ impl App {
                  board that is open. It cannot delete anything. Nothing is saved until you save: \
                  if you do not like it, press Ctrl+Z or close without saving.",
             ))));
+            ui.label(faint(tl(
+                "When you ask for pictures, it gets them from the internet. The site they are \
+                 from is written under them.",
+            )));
         }
         let to = Connection {
             program,

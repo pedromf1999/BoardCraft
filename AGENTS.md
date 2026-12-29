@@ -83,6 +83,8 @@ derivative work. The owner decided the following on 4 December 2026:
   - `crates/board-render`: drawing the board with wgpu.
   - `crates/board-sketch`: the paint of sketch pages: layers, brushes,
     blending, undo; no UI.
+  - `crates/board-web`: pictures from the internet, for pasted links and
+    for an AI app that may change boards.
   - `crates/board-bell`: the sound of an alarm, played by the system.
   - `crates/board-music`: what plays on this computer, asked of Windows.
   - `crates/board-puck`: how a 3D mouse is pushed, asked of Windows.

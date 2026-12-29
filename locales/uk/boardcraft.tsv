@@ -193,6 +193,7 @@
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Немає частини BoardCraft, з якою спілкується ШІ. Установіть BoardCraft знову.
 	Let the AI change the boards too	Дозволити ШІ також змінювати дошки
 	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	Він може додавати нотатки, завдання, групи та стрілки, змінювати слова й переміщувати об’єкти на відкритій дошці. Видалити він нічого не може. Нічого не зберігається, доки ви не збережете: якщо вам не подобається, натисніть Ctrl+Z або закрийте без збереження.
+	When you ask for pictures, it gets them from the internet. The site they are from is written under them.	Коли ви просите зображення, він бере їх з інтернету. Під ними написано, з якого вони сайту.
 	Other AI apps with MCP	Інші застосунки зі ШІ та MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Вставте це в налаштування застосунку ШІ, де вказано MCP. Потім повністю закрийте застосунок і відкрийте його знову.
 	Copy Settings	Копіювати налаштування

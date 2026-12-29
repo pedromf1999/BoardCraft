@@ -21,12 +21,12 @@ board-pen.workspace = true
 board-puck.workspace = true
 board-render.workspace = true
 board-sketch.workspace = true
+board-web.workspace = true
 craft-i18n.workspace = true
 eframe.workspace = true
 image.workspace = true
 rfd.workspace = true
 serde_json.workspace = true
-ureq.workspace = true
 
 [build-dependencies]
 craft-i18n-build.workspace = true

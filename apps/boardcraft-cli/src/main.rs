@@ -1,6 +1,7 @@
 //! BoardCraft without a window, for scripts and for AI agents.
 
 mod commands;
+mod fetched;
 mod mcp;
 
 use std::process::ExitCode;

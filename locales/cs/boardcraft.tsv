@@ -193,6 +193,7 @@
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Chybí část BoardCraftu, se kterou AI mluví. Nainstalujte BoardCraft znovu.
 	Let the AI change the boards too	Povolit AI také měnit nástěnky
 	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	Může přidávat poznámky, úkoly, skupiny a šipky, měnit slova a přesouvat věci na otevřené nástěnce. Nemůže nic smazat. Nic se neuloží, dokud neuložíte: pokud se vám to nelíbí, stiskněte Ctrl+Z nebo zavřete bez uložení.
+	When you ask for pictures, it gets them from the internet. The site they are from is written under them.	Když požádáte o obrázky, stáhne je z internetu. Pod nimi je napsáno, z jaké stránky jsou.
 	Other AI apps with MCP	Další aplikace s AI a MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Vložte to do nastavení aplikace AI, kde je uvedeno MCP. Pak aplikaci úplně zavřete a znovu otevřete.
 	Copy Settings	Kopírovat nastavení

@@ -72,7 +72,7 @@ impl App {
                     let board = board_sketch::store::flattened(board);
                     Answer::Board(Box::new(board))
                 }
-                Wanted::Changes(_) if self.is_in_the_middle() => {
+                Wanted::Changes(..) if self.is_in_the_middle() => {
                     if request.since.elapsed() < PATIENCE {
                         self.agent.waiting = Some(request);
                         ctx.request_repaint_after(Duration::from_millis(200));
@@ -84,11 +84,11 @@ impl App {
                             .to_owned(),
                     )
                 }
-                Wanted::Changes(wanted) => {
+                Wanted::Changes(wanted, pictures) => {
                     self.doc.write_sketches();
                     let mut board = self.doc.editor.board().clone();
                     board.current_page = self.doc.editor.page();
-                    match changes::make(board, wanted, &mut FontMeasure(ctx)) {
+                    match changes::make(board, wanted, pictures, &mut FontMeasure(ctx)) {
                         Ok((board, done)) => {
                             self.doc.editor.take_over(STEP, board);
                             self.agent.is_seen = false;

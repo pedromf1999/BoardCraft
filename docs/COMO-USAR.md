@@ -555,10 +555,19 @@ the boards too**, carrega em **Add** ou **Update** ao lado da app, e volta a
 abri-la. O quadro tem de estar aberto no BoardCraft. A IA passa a poder:
 
 - juntar notas, tarefas, grupos e setas;
+- juntar imagens da internet, ou ficheiros que estejam na pasta dos quadros;
 - mudar títulos e palavras, juntar texto e concluir tarefas;
 - mover e arrumar elementos, sem os pôr por cima de outros.
 
 Não pode apagar elementos, nem mexer no que está num grupo trancado.
+
+**Imagens.** Pede-as com o resto: "faz um quadro sobre esta ideia, com imagens
+de referência". A IA procura-as com a pesquisa dela, dá os endereços ao
+BoardCraft, vê cada uma antes de a escolher e põe-nas no quadro, com o site de
+onde vêm escrito por baixo. Um clique no site abre a página. Se um site recusar,
+ela procura outra. Quase todas têm direitos de autor: servem de referência.
+O BoardCraft só vai aos endereços que a IA pede, e nunca a outros computadores
+da tua rede.
 
 As alterações aparecem logo no quadro, com um aviso que diz em que páginas a
 IA mexeu, e **nada fica gravado até tu gravares**. Se não gostares, **Desfazer**

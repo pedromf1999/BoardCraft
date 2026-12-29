@@ -6,6 +6,7 @@
 //! for at once is done, or nothing.
 
 use std::collections::{BTreeSet, HashMap, HashSet};
+use std::sync::Arc;
 
 use serde_json::{Map, Value};
 
@@ -17,6 +18,7 @@ use crate::layout::Measure;
 use crate::lines::{self, End};
 use crate::names;
 use crate::ops::{self, Arrangement, is_group};
+use crate::picture;
 use crate::scene::{Scene, text_of};
 use crate::text::{Block, LINE_BREAK, Line, ListEntry, ListKind, Look, Run, Text};
 use crate::typing::{Typing, one_line};
@@ -30,14 +32,26 @@ const GAP: f64 = 40.0;
 const NOTE: Color = Color([52, 52, 52, 255]);
 const LINE: Color = Color([235, 87, 87, 255]);
 const LINE_WIDTH: f64 = 4.0;
+/// The longest side of a new picture, in the units of a note.
+const PICTURE_SIDE: f64 = 240.0;
+
+/// The files of the pictures that changes name, by the name they give them:
+/// an address or a file. Whoever asks for the changes gets them first.
+pub type Pictures = HashMap<String, Arc<[u8]>>;
 
 /// The changes that there are, with what each one takes. What starts with
 /// `!` has to be there.
-const KNOWN: [(&str, &[&str]); 10] = [
+const KNOWN: [(&str, &[&str]); 11] = [
     (
         "add_note",
         &[
             "title", "text", "color", "near", "side", "group", "page", "as",
+        ],
+    ),
+    (
+        "add_picture",
+        &[
+            "!picture", "title", "source", "near", "side", "group", "page", "as",
         ],
     ),
     ("add_group", &["!items", "title", "color", "as"]),
@@ -60,6 +74,7 @@ const KNOWN: [(&str, &[&str]); 10] = [
 pub fn make(
     board: Board,
     changes: &[Value],
+    pictures: &Pictures,
     measure: &mut dyn Measure,
 ) -> Result<(Board, Vec<String>), String> {
     if changes.is_empty() {
@@ -72,8 +87,10 @@ pub fn make(
     let mut maker = Maker {
         editor: Editor::new(board),
         measure,
+        pictures,
         names: HashMap::new(),
         last: None,
+        last_pictures: HashMap::new(),
     };
     let mut done = Vec::new();
     for (at, change) in changes.iter().enumerate() {
@@ -136,10 +153,22 @@ fn kind_of(board: &Board, id: i64) -> &str {
 struct Maker<'a> {
     editor: Editor,
     measure: &'a mut dyn Measure,
+    pictures: &'a Pictures,
     /// New elements that were given a name, for the changes after them.
     names: HashMap<String, i64>,
     /// The last note that was put where there was room.
     last: Option<i64>,
+    /// The last picture that a group got, by the group.
+    last_pictures: HashMap<i64, i64>,
+}
+
+/// Where something new goes.
+struct Place {
+    beside: Option<i64>,
+    side: Side,
+    holder: Option<i64>,
+    /// Nobody said where.
+    is_free: bool,
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -228,6 +257,7 @@ impl Maker<'_> {
         let (what, asked) = asked(change)?;
         match what {
             "add_note" => self.add_note(&asked),
+            "add_picture" => self.add_picture(&asked),
             "add_group" => self.add_group(&asked),
             "add_arrow" => self.add_arrow(&asked),
             "set_title" => self.set_title(&asked),
@@ -363,6 +393,63 @@ impl Maker<'_> {
         if title.trim().is_empty() && text.to_plain().trim().is_empty() {
             return Err("a note needs a title or a text".to_owned());
         }
+        let place = self.place(asked)?;
+        let mut item = ops::new_note(asked.color("color")?.unwrap_or(NOTE));
+        item.set("title", Some(title.trim().into()));
+        item.set("html", Some(text.to_html().into()));
+        item.set("text", Some(text.to_plain().into()));
+
+        item.scale = self.scale_of_notes(place.beside, place.holder);
+        let id = self.add(item, &place, None);
+        self.give_name(asked, id)?;
+        Ok(format!("{} is new", self.called(id)))
+    }
+
+    fn add_picture(&mut self, asked: &Asked<'_>) -> Result<String, String> {
+        let name = asked.words("picture")?;
+        let bytes = self.pictures.get(name).cloned();
+        let bytes = bytes.ok_or_else(|| format!("there is no picture \"{name}\""))?;
+        let is_web = |name: &str| name.starts_with("http://") || name.starts_with("https://");
+        // Of an address only the site is worth a word, which the caption has.
+        let file = Some(name).filter(|name| !is_web(name));
+        let size = picture::size_of(&bytes, 0);
+        let item = ops::new_picture(bytes, file);
+        let (mut item, [width, height]) = item
+            .zip(size)
+            .ok_or_else(|| format!("\"{name}\" cannot be read as a picture"))?;
+        let source = asked.text("source")?.map(str::trim);
+        if source.is_some_and(|source| !is_web(source)) {
+            return Err("source has to be the address of a page".to_owned());
+        }
+        let source = source.or(Some(name).filter(|name| is_web(name)));
+        let title = one_line(asked.text("title")?.unwrap_or(""));
+        let caption = caption(title.trim(), source);
+        if !caption.runs.is_empty() {
+            let caption = Text {
+                blocks: vec![Block::Line(caption)],
+            };
+            names::set_name(&mut item, &caption);
+        }
+        let mut place = self.place(asked)?;
+        // Several in a group stand in a row.
+        if place.is_free
+            && let Some(group) = place.holder
+        {
+            let last = self.last_pictures.get(&group).copied();
+            place.beside = last.filter(|last| self.board().holder(*last) == Some(group));
+        }
+        let unit = self.scale_of_notes(place.beside, place.holder);
+        item.scale = unit * PICTURE_SIDE / f64::from(width.max(height)).max(1.0);
+        let id = self.add(item, &place, Some(unit * GAP));
+        if let Some(group) = place.holder.filter(|_| place.is_free) {
+            self.last_pictures.insert(group, id);
+        }
+        self.give_name(asked, id)?;
+        Ok(format!("{} is new", self.called(id)))
+    }
+
+    /// Where the change says that something new goes. Shows that page.
+    fn place(&mut self, asked: &Asked<'_>) -> Result<Place, String> {
         let near = asked
             .get("near")
             .map(|value| self.find(value))
@@ -391,19 +478,20 @@ impl Maker<'_> {
         if let Some(near) = near {
             self.can_move(near)?;
         }
-        let mut item = ops::new_note(asked.color("color")?.unwrap_or(NOTE));
-        item.set("title", Some(title.trim().into()));
-        item.set("html", Some(text.to_html().into()));
-        item.set("text", Some(text.to_plain().into()));
-
-        let side = side(asked)?;
-        // Those that are not told where to go stand in a row.
         let last = self.last.filter(|last| {
             near.is_none() && group.is_none() && self.item(*last).page == self.editor.page_id()
         });
+        // Those that are not told where to go stand in a row.
         let beside = near.or(last);
-        let holder = group.or_else(|| self.board().holder(beside?));
-        item.scale = self.scale_of_notes(beside, holder);
+        Ok(Place {
+            beside,
+            side: side(asked)?,
+            holder: group.or_else(|| self.board().holder(beside?)),
+            is_free: near.is_none(),
+        })
+    }
+
+    fn add(&mut self, mut item: Item, place: &Place, gap: Option<f64>) -> i64 {
         let scene = self.scene();
         let id = self.editor.change("Add", |edit| {
             item.z = ops::above_all(edit.board(), edit.page_id(), None);
@@ -411,23 +499,23 @@ impl Maker<'_> {
             edit.select(vec![id]);
             id
         });
-        let by_group = holder
+        let by_group = place
+            .holder
             .and_then(|group| scene.bounds_of_all(&ops::contents(self.board(), group)))
             .map(|all| (all, Side::Below));
         let by_page = scene.bounds.map(|all| (all, Side::Below));
-        let place = match beside.and_then(|beside| scene.bounds_of(beside)) {
-            Some(rect) => Some((rect, side)),
+        let found = match place.beside.and_then(|beside| scene.bounds_of(beside)) {
+            Some(rect) => Some((rect, place.side)),
             None => by_group.or(by_page),
         };
-        if let Some((rect, side)) = place {
-            self.put(&[id], rect, side, holder);
+        if let Some((rect, side)) = found {
+            self.put(&[id], rect, side, place.holder, gap);
         }
-        if near.is_none() && group.is_none() {
+        if place.is_free && place.holder.is_none() {
             self.last = Some(id);
         }
-        self.join(&[id], holder);
-        self.give_name(asked, id)?;
-        Ok(format!("{} is new", self.called(id)))
+        self.join(&[id], place.holder);
+        id
     }
 
     /// As large as the notes around it: boards are worked on at any scale.
@@ -468,18 +556,26 @@ impl Maker<'_> {
 
     /// Moves elements beside a box, as far on as it takes for them to be on
     /// nothing else that is in the same group or on the board.
-    fn put(&mut self, ids: &[i64], beside: Rect, side: Side, holder: Option<i64>) {
+    fn put(
+        &mut self,
+        ids: &[i64],
+        beside: Rect,
+        side: Side,
+        holder: Option<i64>,
+        gap: Option<f64>,
+    ) {
         let scene = self.scene();
         let Some(own) = scene.bounds_of_all(ids) else {
             return;
         };
         let board = self.board();
-        let gap = ids
-            .iter()
-            .map(|id| board.to_board(*id).scale())
-            .fold(0.0, f64::max)
-            .min(own.width().max(own.height()) / GAP)
-            * GAP;
+        let gap = gap.unwrap_or_else(|| {
+            ids.iter()
+                .map(|id| board.to_board(*id).scale())
+                .fold(0.0, f64::max)
+                .min(own.width().max(own.height()) / GAP)
+                * GAP
+        });
         let moving: HashSet<i64> = board.with_contents(ids).into_iter().collect();
         let page = self.editor.page_id();
         let others: Vec<Rect> = board
@@ -792,7 +888,7 @@ impl Maker<'_> {
             .ok_or("that one has no place on the board")?;
         let holder = self.board().holder(near);
         let is_joining = ids.iter().any(|id| self.board().holder(*id) != holder);
-        self.put(&ids, beside, side(asked)?, holder);
+        self.put(&ids, beside, side(asked)?, holder, None);
         if is_joining {
             self.join(&ids, holder);
         }
@@ -816,7 +912,7 @@ impl Maker<'_> {
                 let Some(rect) = over.and_then(|over| scene.bounds_of(over)) else {
                     continue;
                 };
-                self.put(&[id], rect, Side::Right, None);
+                self.put(&[id], rect, Side::Right, None, None);
                 self.join(&[id], None);
             }
             return Ok(format!("{names} in no group"));
@@ -846,7 +942,7 @@ impl Maker<'_> {
                 _ => true,
             };
             if let Some(held) = held.filter(|_| !is_inside) {
-                self.put(&[id], held, Side::Below, Some(group));
+                self.put(&[id], held, Side::Below, Some(group), None);
             }
             self.join(&[id], Some(group));
         }
@@ -885,7 +981,7 @@ impl Maker<'_> {
             });
             if is_on_something {
                 let start = Rect::new(all.left, all.top, all.right, all.top - gap);
-                self.put(&ids, start, Side::Below, holder);
+                self.put(&ids, start, Side::Below, holder, None);
             }
         }
         Ok(format!("{} elements stand in order", ids.len()))
@@ -895,6 +991,39 @@ impl Maker<'_> {
 /// Whether one of them holds the other.
 fn is_across(board: &Board, one: i64, other: i64) -> bool {
     board.holders(one).contains(&other) || board.holders(other).contains(&one)
+}
+
+/// What a picture shows, and the site that it is from, which a click opens.
+fn caption(title: &str, source: Option<&str>) -> Line {
+    let usual = names::usual_look("pixmap");
+    let mut line = Line::plain(title, usual.clone());
+    let Some(source) = source else {
+        return line;
+    };
+    let look = Look {
+        link: Some(source.to_owned()),
+        ..usual.clone()
+    };
+    if !title.is_empty() {
+        line.runs.push(Run {
+            text: " · ".to_owned(),
+            look: usual,
+        });
+    }
+    line.runs.push(Run {
+        text: site_of(source).to_owned(),
+        look,
+    });
+    line
+}
+
+/// `example.com`
+fn site_of(address: &str) -> &str {
+    let rest = address.split_once("://").map_or(address, |(_, rest)| rest);
+    let host = rest.split(['/', '?', '#']).next().unwrap_or("");
+    // What is before an @ only pretends to be the site.
+    let host = host.rsplit('@').next().unwrap_or(host);
+    host.strip_prefix("www.").unwrap_or(host)
 }
 
 fn side(asked: &Asked<'_>) -> Result<Side, String> {

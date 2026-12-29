@@ -193,6 +193,7 @@
 	The part of BoardCraft that the AI talks to is missing. Install BoardCraft again.	Thiếu phần của BoardCraft mà AI giao tiếp. Hãy cài đặt lại BoardCraft.
 	Let the AI change the boards too	Cho phép AI thay đổi cả các bảng
 	It can add notes, tasks, groups and arrows, change words and move things, on the board that is open. It cannot delete anything. Nothing is saved until you save: if you do not like it, press Ctrl+Z or close without saving.	AI có thể thêm ghi chú, việc cần làm, nhóm và mũi tên, thay đổi từ ngữ và di chuyển mọi thứ trên bảng đang mở. AI không thể xóa gì. Không có gì được lưu cho đến khi bạn lưu: nếu không thích, hãy nhấn Ctrl+Z hoặc đóng mà không lưu.
+	When you ask for pictures, it gets them from the internet. The site they are from is written under them.	Khi bạn yêu cầu hình ảnh, nó lấy từ internet. Bên dưới có ghi hình lấy từ trang nào.
 	Other AI apps with MCP	Ứng dụng AI khác có MCP
 	Paste this in the settings of the AI app, where it says MCP. Then close the app completely and open it again.	Dán nội dung này vào phần cài đặt của ứng dụng AI, chỗ ghi MCP. Sau đó đóng hẳn ứng dụng rồi mở lại.
 	Copy Settings	Sao chép cài đặt

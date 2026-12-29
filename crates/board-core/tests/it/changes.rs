@@ -1,8 +1,11 @@
 use board_core::board::{Board, Color, Item};
-use board_core::changes::make;
+use std::sync::Arc;
+
+use board_core::changes::{Pictures, make};
 use board_core::geom::Point;
 use board_core::links::{self, Touch};
 use board_core::ops;
+use board_core::picture;
 use board_core::scene::{Scene, text_of};
 use serde_json::{Value, json};
 
@@ -26,13 +29,34 @@ fn two() -> Board {
     board_of(notes.into())
 }
 
+const WIDE: &str = "https://www.site.com/files/wide.png";
+
+/// What the changes of these tests can name.
+fn pictures() -> Pictures {
+    let file = |width: u32, height: u32| -> Arc<[u8]> {
+        let colors = vec![90; (width * height * 4) as usize];
+        picture::as_png(&colors, [width, height]).unwrap().into()
+    };
+    let named = [
+        (WIDE, file(400, 100)),
+        ("refs/tall.png", file(50, 200)),
+        ("words.txt", Arc::from(&b"words"[..])),
+    ];
+    named.map(|(name, file)| (name.to_owned(), file)).into()
+}
+
 fn made(board: Board, changes: Value) -> Board {
-    let result = make(board, changes.as_array().unwrap(), &mut EvenLetters);
+    let result = make(
+        board,
+        changes.as_array().unwrap(),
+        &pictures(),
+        &mut EvenLetters,
+    );
     result.unwrap_or_else(|problem| panic!("{problem}")).0
 }
 
 fn refused(board: Board, change: Value) -> String {
-    make(board, &[change], &mut EvenLetters).unwrap_err()
+    make(board, &[change], &pictures(), &mut EvenLetters).unwrap_err()
 }
 
 fn words(board: &Board, id: i64) -> String {
@@ -311,7 +335,7 @@ fn a_group_that_grows_over_its_neighbour_is_told() {
     let add = |group: Value| json!([{ "do": "add_note", "title": "New", "group": group }]);
     let told = |change: Value| {
         let changes = change.as_array().unwrap().clone();
-        make(board.clone(), &changes, &mut EvenLetters)
+        make(board.clone(), &changes, &pictures(), &mut EvenLetters)
             .unwrap()
             .1
             .join("\n")
@@ -332,4 +356,53 @@ fn added_words_look_like_those_that_are_there() {
     assert!(!lines[0].other.is_empty() && lines[0].other == lines[1].other);
     assert!(lines[0].margins != [0.0; 4] && lines[0].margins == lines[1].margins);
     assert_eq!(lines[0].runs[0].look.size, lines[1].runs[0].look.size);
+}
+
+fn captioned(board: &Board, caption: &str) -> i64 {
+    let mut items = board.items.values();
+    let found = items.find(|item| item.text("caption") == caption);
+    found.unwrap_or_else(|| panic!("no {caption}")).id
+}
+
+#[test]
+fn pictures_come_with_where_they_are_from_and_on_nothing_else() {
+    let page = "https://art.org/swords?a=1";
+    let board = made(
+        two(),
+        json!([
+            { "do": "add_group", "items": [1, 2], "title": "Heroes", "as": "heroes" },
+            { "do": "add_picture", "picture": WIDE, "title": "A sword", "source": page, "group": "heroes" },
+            { "do": "add_picture", "picture": "refs/tall.png", "group": "heroes" },
+            { "do": "add_picture", "picture": WIDE, "as": "loose" },
+            { "do": "add_picture", "picture": WIDE, "title": "Under", "near": "loose", "side": "below" },
+        ]),
+    );
+    nothing_is_on_something(&board);
+    let sword = board.item(captioned(&board, "A sword · art.org")).unwrap();
+    let html = sword.text("caption_html");
+    assert!(html.contains(page), "{html}");
+    let mut items = board.items.values();
+    let tall = items
+        .find(|item| item.kind == "pixmap" && item.text("caption").is_empty())
+        .unwrap();
+    assert_eq!(tall.text("filename"), "refs/tall.png");
+    let heroes = titled(&board, "Heroes");
+    assert_eq!(board.holder(sword.id), Some(heroes));
+    assert_eq!(board.holder(tall.id), Some(heroes));
+    // Side by side, each as long as the other, and the file as it came.
+    assert!(tall.position.x > sword.position.x + 240.0 && tall.position.y == sword.position.y);
+    assert!((sword.scale * 400.0 - tall.scale * 200.0).abs() < 1e-9);
+    assert_eq!(
+        sword.picture.as_deref(),
+        pictures().get(WIDE).map(AsRef::as_ref)
+    );
+    let loose = board.item(captioned(&board, "site.com")).unwrap();
+    let under = board.item(captioned(&board, "Under · site.com")).unwrap();
+    assert!(loose.position.x == under.position.x && loose.position.y < under.position.y);
+
+    let add = |name: &str| json!({ "do": "add_picture", "picture": name });
+    assert!(refused(two(), add("https://site.com/other.png")).contains("no picture"));
+    assert!(refused(two(), add("words.txt")).contains("cannot be read"));
+    let bad = json!({ "do": "add_picture", "picture": WIDE, "source": "javascript:x" });
+    assert!(refused(two(), bad).contains("source"));
 }
