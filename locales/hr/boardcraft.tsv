@@ -122,8 +122,12 @@
 	Mouse	Miš
 	Pen and Touch	Olovka i dodir
 	3D Mouse	3D miš
-	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	UI je promijenila ovu ploču. Ništa se ne sprema dok ne spremite. Ctrl+Z poništava.
+	Changes of an AI	Promjene UI-ja
 	Undone	Poništeno
+	You changed {pages} after the AI did. Press Ctrl+Z there first.	Nakon UI-ja promijenili ste: {pages}. Najprije ondje pritisnite Ctrl+Z.
+	An AI changed this board. Nothing is saved until you save.	UI je promijenila ovu ploču. Ništa se ne sprema dok ne spremite.
+	An AI changed {pages}. Nothing is saved until you save.	UI je promijenila: {pages}. Ništa se ne sprema dok ne spremite.
+	Takes back the last request of the AI: {pages}	Poništava zadnji zahtjev za UI: {pages}
 	Done again	Ponovljeno
 	Snapping to the grid.	Privlačenje na mrežu je uključeno.
 	No longer snapping to the grid.	Privlačenje na mrežu je isključeno.

@@ -524,11 +524,11 @@ fn an_agent_changes_the_open_board_and_not_its_file() {
     assert!(String::from_utf8_lossy(&output.stderr).contains("not saved"));
     // Each request is taken back by itself, and exactly.
     let mut editor = window.close();
-    assert!(editor.has_unsaved("AI"));
+    assert!(!editor.pages_with_unsaved("AI").is_empty());
     editor.undo();
-    assert!(editor.has_unsaved("AI"));
+    assert!(!editor.pages_with_unsaved("AI").is_empty());
     editor.undo();
-    assert!(!editor.has_unsaved("AI") && !editor.has_unsaved_changes());
+    assert!(editor.pages_with_unsaved("AI").is_empty() && !editor.has_unsaved_changes());
     assert_eq!(editor.board().items, open(&file).unwrap().items);
 }
 

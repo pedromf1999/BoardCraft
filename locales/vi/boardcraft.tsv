@@ -122,8 +122,12 @@
 	Mouse	Chuột
 	Pen and Touch	Bút và cảm ứng
 	3D Mouse	Chuột 3D
-	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	AI đã thay đổi bảng này. Không có gì được lưu cho đến khi bạn lưu. Ctrl+Z để hoàn tác.
+	Changes of an AI	Thay đổi của AI
 	Undone	Đã hoàn tác
+	You changed {pages} after the AI did. Press Ctrl+Z there first.	Bạn đã thay đổi {pages} sau AI. Trước tiên hãy nhấn Ctrl+Z ở đó.
+	An AI changed this board. Nothing is saved until you save.	AI đã thay đổi bảng này. Không có gì được lưu cho đến khi bạn lưu.
+	An AI changed {pages}. Nothing is saved until you save.	AI đã thay đổi {pages}. Không có gì được lưu cho đến khi bạn lưu.
+	Takes back the last request of the AI: {pages}	Hoàn tác yêu cầu cuối cùng gửi cho AI: {pages}
 	Done again	Đã làm lại
 	Snapping to the grid.	Đang bám vào lưới.
 	No longer snapping to the grid.	Không còn bám vào lưới.

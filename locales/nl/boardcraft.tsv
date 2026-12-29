@@ -122,8 +122,12 @@
 	Mouse	Muis
 	Pen and Touch	Pen en aanraking
 	3D Mouse	3D-muis
-	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	Een AI heeft dit bord gewijzigd. Er wordt niets opgeslagen tot je opslaat. Ctrl+Z maakt het ongedaan.
+	Changes of an AI	Wijzigingen van een AI
 	Undone	Ongedaan gemaakt
+	You changed {pages} after the AI did. Press Ctrl+Z there first.	Je hebt {pages} na de AI gewijzigd. Druk daar eerst op Ctrl+Z.
+	An AI changed this board. Nothing is saved until you save.	Een AI heeft dit bord gewijzigd. Er wordt niets opgeslagen tot je opslaat.
+	An AI changed {pages}. Nothing is saved until you save.	Een AI heeft {pages} gewijzigd. Er wordt niets opgeslagen tot je opslaat.
+	Takes back the last request of the AI: {pages}	Maakt het laatste verzoek van de AI ongedaan: {pages}
 	Done again	Opnieuw gedaan
 	Snapping to the grid.	Wordt uitgelijnd op het raster.
 	No longer snapping to the grid.	Wordt niet meer uitgelijnd op het raster.

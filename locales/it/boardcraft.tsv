@@ -122,8 +122,12 @@
 	Mouse	Mouse
 	Pen and Touch	Penna e tocco
 	3D Mouse	Mouse 3D
-	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	Un'IA ha modificato questa lavagna. Nulla viene salvato finché non salvi. Ctrl+Z annulla.
+	Changes of an AI	Modifiche di un'IA
 	Undone	Annullato
+	You changed {pages} after the AI did. Press Ctrl+Z there first.	Hai modificato {pages} dopo l'IA. Premi prima Ctrl+Z lì.
+	An AI changed this board. Nothing is saved until you save.	Un'IA ha modificato questa lavagna. Nulla viene salvato finché non salvi.
+	An AI changed {pages}. Nothing is saved until you save.	Un'IA ha modificato {pages}. Nulla viene salvato finché non salvi.
+	Takes back the last request of the AI: {pages}	Annulla l'ultima richiesta dell'IA: {pages}
 	Done again	Ripristinato
 	Snapping to the grid.	Aggancio alla griglia attivo.
 	No longer snapping to the grid.	Aggancio alla griglia disattivato.

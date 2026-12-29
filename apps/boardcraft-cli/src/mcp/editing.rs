@@ -10,7 +10,7 @@ BoardCraft, in Help > Connect to AI.";
 
 const CAN: &str = "edit_board changes a board, only when the user asked for that. The board has \
 to be open in BoardCraft: the changes show there at once, and nothing is saved until the user \
-saves. They can take them back with Ctrl+Z, or close the board without saving. Read the board \
+saves. They can take them back with Undo in the notice on the board, or close the board without saving. Read the board \
 first, and use the numbers of its elements. Say beforehand what you are going to change when it \
 is more than was asked for. It cannot delete anything: when something should go, say so to the \
 user.";
@@ -74,7 +74,7 @@ impl Server {
         let done = done.map_err(|problem| work(format!("Nothing was changed: {problem}")))?;
         Ok(format!(
             "Changed {name} in its window. It is not saved: the user saves it, or takes it back \
-             with Ctrl+Z.\n{}",
+             with Undo in the notice.\n{}",
             done.join("\n")
         ))
     }

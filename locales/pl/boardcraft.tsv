@@ -122,8 +122,12 @@
 	Mouse	Mysz
 	Pen and Touch	Pióro i dotyk
 	3D Mouse	Mysz 3D
-	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	AI zmieniła tę tablicę. Nic nie jest zapisywane, dopóki nie zapiszesz. Ctrl+Z cofa zmiany.
+	Changes of an AI	Zmiany AI
 	Undone	Cofnięto
+	You changed {pages} after the AI did. Press Ctrl+Z there first.	Po AI zmieniono jeszcze: {pages}. Najpierw naciśnij tam Ctrl+Z.
+	An AI changed this board. Nothing is saved until you save.	AI zmieniła tę tablicę. Nic nie jest zapisywane, dopóki nie zapiszesz.
+	An AI changed {pages}. Nothing is saved until you save.	AI zmieniła: {pages}. Nic nie jest zapisywane, dopóki nie zapiszesz.
+	Takes back the last request of the AI: {pages}	Cofa ostatnie polecenie dla AI: {pages}
 	Done again	Ponowiono
 	Snapping to the grid.	Przyciąganie do siatki włączone.
 	No longer snapping to the grid.	Przyciąganie do siatki wyłączone.

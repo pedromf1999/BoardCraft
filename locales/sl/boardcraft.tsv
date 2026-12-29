@@ -122,8 +122,12 @@
 	Mouse	Miška
 	Pen and Touch	Pisalo in dotik
 	3D Mouse	3D-miška
-	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	UI je spremenila to tablo. Nič se ne shrani, dokler ne shranite. Ctrl+Z razveljavi.
+	Changes of an AI	Spremembe UI
 	Undone	Razveljavljeno
+	You changed {pages} after the AI did. Press Ctrl+Z there first.	Za UI ste spremenili še: {pages}. Najprej tam pritisnite Ctrl+Z.
+	An AI changed this board. Nothing is saved until you save.	UI je spremenila to tablo. Nič se ne shrani, dokler ne shranite.
+	An AI changed {pages}. Nothing is saved until you save.	UI je spremenila: {pages}. Nič se ne shrani, dokler ne shranite.
+	Takes back the last request of the AI: {pages}	Razveljavi zadnjo zahtevo za UI: {pages}
 	Done again	Ponovljeno
 	Snapping to the grid.	Pripenjanje na mrežo je vklopljeno.
 	No longer snapping to the grid.	Pripenjanje na mrežo je izklopljeno.

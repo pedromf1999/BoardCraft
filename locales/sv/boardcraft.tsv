@@ -122,8 +122,12 @@
 	Mouse	Mus
 	Pen and Touch	Penna och pekskärm
 	3D Mouse	3D-mus
-	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	En AI har ändrat den här tavlan. Inget sparas förrän du sparar. Ctrl+Z ångrar.
+	Changes of an AI	Ändringar av en AI
 	Undone	Ångrat
+	You changed {pages} after the AI did. Press Ctrl+Z there first.	Du har ändrat {pages} efter AI:n. Tryck först på Ctrl+Z där.
+	An AI changed this board. Nothing is saved until you save.	En AI har ändrat den här tavlan. Inget sparas förrän du sparar.
+	An AI changed {pages}. Nothing is saved until you save.	En AI har ändrat {pages}. Inget sparas förrän du sparar.
+	Takes back the last request of the AI: {pages}	Ångrar den senaste begäran till AI:n: {pages}
 	Done again	Gjort om
 	Snapping to the grid.	Fäster mot rutnätet.
 	No longer snapping to the grid.	Fäster inte längre mot rutnätet.

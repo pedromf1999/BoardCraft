@@ -689,7 +689,7 @@ impl App {
         }
     }
 
-    fn after_undo(&mut self, name: &'static str, done: &str) {
+    pub fn after_undo(&mut self, name: &'static str, done: &str) {
         self.say(&format!("{done}: {}", tl(name)));
         let is_there = self
             .last_stamp

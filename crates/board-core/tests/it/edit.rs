@@ -95,3 +95,63 @@ fn a_forgotten_step_does_not_come_back() {
     assert_eq!(editor.board().items, before);
     assert_eq!(editor.redo(), None);
 }
+
+/// The sample with an element of each page moved.
+fn with_moved(editor: &Editor, ids: &[i64]) -> board_core::board::Board {
+    let mut made = Editor::new(editor.board().clone());
+    for id in ids {
+        let page = made.board().item(*id).unwrap().page;
+        let pages = &made.board().pages;
+        let at = pages.iter().position(|other| other.id == page).unwrap();
+        made.show_page(at);
+        made.change("Move", |edit| {
+            edit.update(*id, |item| item.position.x += 9.0)
+        });
+    }
+    made.board().clone()
+}
+
+#[test]
+fn what_was_taken_over_goes_back_on_every_page_at_once() {
+    let mut editor = Editor::new(sample());
+    let before = editor.board().items.clone();
+    let pages: Vec<i64> = editor.board().pages.iter().map(|page| page.id).collect();
+    editor.select(vec![5]);
+
+    editor.take_over("AI", with_moved(&editor, &[17]));
+    let after_one = editor.board().items.clone();
+    editor.take_over("AI", with_moved(&editor, &[5, 17]));
+    assert_eq!(editor.pages_with_unsaved("AI"), pages[..2]);
+    assert_eq!(editor.pages_of_last("AI"), pages[..2]);
+
+    // The last one on both pages, from the first of them.
+    assert_eq!(editor.undo_last("AI"), Ok(()));
+    assert_eq!(editor.board().items, after_one);
+    assert_eq!((editor.page(), editor.selection()), (0, &[5][..]));
+    // Then the one before it, on the page that is not in view.
+    assert_eq!(editor.pages_of_last("AI"), [pages[1]]);
+    assert_eq!(editor.undo_last("AI"), Ok(()));
+    assert_eq!(editor.board().items, before);
+    assert!(editor.pages_with_unsaved("AI").is_empty());
+    assert!(!editor.has_unsaved_changes());
+}
+
+#[test]
+fn what_was_taken_over_stays_while_something_was_done_after_it() {
+    let mut editor = Editor::new(sample());
+    let second = editor.board().pages[1].id;
+    editor.take_over("AI", with_moved(&editor, &[5, 17]));
+    editor.show_page(1);
+    editor.change("Delete", |edit| edit.remove(17));
+    let before = editor.board().items.clone();
+    assert_eq!(editor.undo_last("AI"), Err(vec![second]));
+    assert_eq!(editor.board().items, before);
+    editor.undo();
+    assert_eq!(editor.undo_last("AI"), Ok(()));
+    assert!(!editor.has_unsaved_changes());
+
+    // What is in the file is not offered any more.
+    editor.take_over("AI", with_moved(&editor, &[5]));
+    editor.mark_saved();
+    assert!(editor.pages_of_last("AI").is_empty());
+}

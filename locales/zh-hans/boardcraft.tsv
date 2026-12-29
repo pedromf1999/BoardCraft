@@ -122,8 +122,12 @@
 	Mouse	鼠标
 	Pen and Touch	笔和触控
 	3D Mouse	3D 鼠标
-	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	AI 更改了此画板。在您保存之前，什么都不会保存。按 Ctrl+Z 可撤销。
+	Changes of an AI	AI 的更改
 	Undone	已撤销
+	You changed {pages} after the AI did. Press Ctrl+Z there first.	您在 AI 之后更改了 {pages}。请先在那里按 Ctrl+Z。
+	An AI changed this board. Nothing is saved until you save.	AI 更改了此画板。在您保存之前，什么都不会保存。
+	An AI changed {pages}. Nothing is saved until you save.	AI 更改了 {pages}。在您保存之前，什么都不会保存。
+	Takes back the last request of the AI: {pages}	撤销对 AI 的最后一次请求：{pages}
 	Done again	已重做
 	Snapping to the grid.	正在对齐网格。
 	No longer snapping to the grid.	不再对齐网格。

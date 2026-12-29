@@ -122,8 +122,12 @@
 	Mouse	마우스
 	Pen and Touch	펜과 터치
 	3D Mouse	3D 마우스
-	An AI changed this board. Nothing is saved until you save. Ctrl+Z takes it back.	AI가 이 보드를 변경했습니다. 저장하기 전에는 아무것도 저장되지 않습니다. Ctrl+Z로 되돌립니다.
+	Changes of an AI	AI의 변경
 	Undone	실행 취소됨
+	You changed {pages} after the AI did. Press Ctrl+Z there first.	AI 다음에 직접 변경한 페이지: {pages}. 먼저 그곳에서 Ctrl+Z를 누르세요.
+	An AI changed this board. Nothing is saved until you save.	AI가 이 보드를 변경했습니다. 저장하기 전에는 아무것도 저장되지 않습니다.
+	An AI changed {pages}. Nothing is saved until you save.	AI가 변경한 페이지: {pages}. 저장하기 전에는 아무것도 저장되지 않습니다.
+	Takes back the last request of the AI: {pages}	AI에게 한 마지막 요청을 되돌립니다: {pages}
 	Done again	다시 실행됨
 	Snapping to the grid.	격자에 맞춥니다.
 	No longer snapping to the grid.	더 이상 격자에 맞추지 않습니다.

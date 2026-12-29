@@ -204,7 +204,8 @@ impl Editor {
     }
 
     /// Takes over what somebody else made of this board meanwhile, as one
-    /// step of undo on each page where something is different.
+    /// step of undo on each page where something is different. Those have
+    /// the same serial, which tells that they belong together.
     pub fn take_over(&mut self, name: &'static str, made: Board) {
         self.finish();
         let mut steps: BTreeMap<i64, (Before, Before)> = BTreeMap::new();
@@ -246,22 +247,65 @@ impl Editor {
                 selection_before: chosen(&selection_before),
                 selection_after: chosen(&self.selection),
             };
-            self.next_serial += 1;
             let history = self.histories.entry(page).or_default();
             history.undone.clear();
             history.done.push(step);
         }
+        self.next_serial += 1;
         self.revision += 1;
     }
 
-    /// Whether a step of this name was made, not taken back, and is not in
-    /// the file.
-    pub fn has_unsaved(&self, name: &str) -> bool {
-        self.histories.iter().any(|(page, history)| {
-            let saved = self.saved.get(page).copied().unwrap_or(0);
-            let mut steps = history.done.iter();
-            steps.any(|step| step.name == name && step.serial > saved)
-        })
+    /// The pages, first one first, that have steps of this name which are
+    /// not in the file, with the serial of the last one.
+    fn unsaved_of(&self, name: &str) -> Vec<(i64, u64)> {
+        let pages = self.board.pages.iter();
+        pages
+            .filter_map(|page| {
+                let saved = self.saved.get(&page.id).copied().unwrap_or(0);
+                let mut steps = self.histories.get(&page.id)?.done.iter().rev();
+                let last = steps.find(|step| step.name == name)?.serial;
+                (last > saved).then_some((page.id, last))
+            })
+            .collect()
+    }
+
+    /// The pages with steps of this name that are not in the file.
+    pub fn pages_with_unsaved(&self, name: &str) -> Vec<i64> {
+        let pages = self.unsaved_of(name).into_iter();
+        pages.map(|(page, _)| page).collect()
+    }
+
+    /// The pages that the last thing taken over under this name changed,
+    /// when it is not in the file.
+    pub fn pages_of_last(&self, name: &str) -> Vec<i64> {
+        let pages = self.unsaved_of(name);
+        let last = pages.iter().map(|(_, serial)| *serial).max();
+        let pages = pages.into_iter().filter(|(_, at)| Some(*at) == last);
+        pages.map(|(page, _)| page).collect()
+    }
+
+    /// Goes one step back on each page that the last thing taken over under
+    /// this name changed.
+    ///
+    /// # Errors
+    ///
+    /// The pages where something else was done after it, which has to be
+    /// undone first. Nothing is changed then.
+    pub fn undo_last(&mut self, name: &str) -> Result<(), Vec<i64>> {
+        self.finish();
+        let pages = self.pages_of_last(name);
+        let is_covered = |page: &i64| {
+            let last = self.histories.get(page).and_then(|had| had.done.last());
+            last.is_none_or(|step| step.name != name)
+        };
+        let covered: Vec<i64> = pages.iter().copied().filter(is_covered).collect();
+        if !covered.is_empty() {
+            return Err(covered);
+        }
+        for page in pages {
+            self.undo_on(page);
+        }
+        Ok(())
     }
 
     /// Joins the last two steps, when they are one to the person who made
@@ -284,10 +328,17 @@ impl Editor {
     /// Goes one step back. Returns what the step did, or `None` without one.
     pub fn undo(&mut self) -> Option<&'static str> {
         self.finish();
-        let history = self.histories.entry(self.page_id()).or_default();
+        self.undo_on(self.page_id())
+    }
+
+    fn undo_on(&mut self, page: i64) -> Option<&'static str> {
+        let is_open = page == self.page_id();
+        let history = self.histories.entry(page).or_default();
         let step = history.done.pop()?;
         put_back(&mut self.board, &step.before);
-        self.selection.clone_from(&step.selection_before);
+        if is_open {
+            self.selection.clone_from(&step.selection_before);
+        }
         let name = step.name;
         history.undone.push(step);
         self.revision += 1;

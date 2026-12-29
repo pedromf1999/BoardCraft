@@ -409,9 +409,12 @@ abri-la. O quadro tem de estar aberto no BoardCraft. A IA passa a poder:
 
 Não pode apagar elementos, nem mexer no que está num grupo trancado.
 
-As alterações aparecem logo no quadro, com um aviso, e **nada fica gravado até
-tu gravares**. Se não gostares, **Ctrl+Z** desfaz cada pedido de uma vez, ou
-fecha o quadro sem gravar. Fechar sem gravar perde também o que tu fizeste
+As alterações aparecem logo no quadro, com um aviso que diz em que páginas a
+IA mexeu, e **nada fica gravado até tu gravares**. Se não gostares, **Desfazer**
+no aviso tira o último pedido dela em todas as páginas, estejas em qual
+estiveres. Se já mexeste numa dessas páginas depois da IA, o programa pede-te
+para desfazeres isso primeiro. **Ctrl+Z** só desfaz na página que está aberta.
+Também podes fechar o quadro sem gravar. Fechar sem gravar perde também o que tu fizeste
 desde a última gravação, por isso grava antes de pedires.
 
 Enquanto houver alterações da IA por gravar, a gravação automática espera.
