@@ -208,13 +208,12 @@
 	Then ask, for example	Utána kérdezd például
 	Page {count}	{count}. oldal
 	Sketch {count}	Vázlat {count}
-	Page for notes and pictures	Oldal jegyzeteknek és képeknek
+	New Page	Új oldal
 	Unlock Group	Csoport feloldása
 	Open Recent	Legutóbbiak megnyitása
 	Rename	Átnevezés
 	Tab Colour	Lap színe
 	No Colour	Nincs szín
-	New Page	Új oldal
 	Delete Page…	Oldal törlése…
 	New page	Új oldal
 	Select (Esc)	Kijelölés (Esc)
@@ -254,6 +253,7 @@
 	Classic	Klasszikus
 	Percentages	Százalékok
 	Rule of Three	Hármasszabály
+	Conversions	Átváltás
 	Not possible	Nem lehetséges
 	Copy the Result	Eredmény másolása
 	Copied: {number}	Másolva: {number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	Ettől: {a} eddig: {b}
 	Direct: more of one is more of the other	Egyenes: több ebből, több abból
 	Inverse: more of one is less of the other	Fordított: több ebből, kevesebb abból
+	Length	Hosszúság
+	Volume	Térfogat
+	Weight and Mass	Súly és tömeg
 	Move	Mozgatás
 	Resize	Átméretezés
 	Column Width	Oszlopszélesség
@@ -420,6 +423,7 @@ kind	Group	Csoport
 	Pasted links	Beillesztett hivatkozások
 	Get the picture of the page	Az oldal képének letöltése
 	Show it	Megjelenítés
+	Size of the calculator	A számológép mérete
 	New versions	Új verziók
 	Look for one every day	Keresés minden nap
 	Theme	Téma

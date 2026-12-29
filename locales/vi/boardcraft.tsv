@@ -208,13 +208,12 @@
 	Then ask, for example	Sau đó hãy hỏi, ví dụ
 	Page {count}	Trang {count}
 	Sketch {count}	Phác thảo {count}
-	Page for notes and pictures	Trang cho ghi chú và hình ảnh
+	New Page	Trang mới
 	Unlock Group	Mở khóa nhóm
 	Open Recent	Mở gần đây
 	Rename	Đổi tên
 	Tab Colour	Màu thẻ
 	No Colour	Không màu
-	New Page	Trang mới
 	Delete Page…	Xóa trang…
 	New page	Trang mới
 	Select (Esc)	Chọn (Esc)
@@ -254,6 +253,7 @@
 	Classic	Cơ bản
 	Percentages	Phần trăm
 	Rule of Three	Quy tắc tam suất
+	Conversions	Chuyển đổi
 	Not possible	Không thể tính
 	Copy the Result	Sao chép kết quả
 	Copied: {number}	Đã sao chép: {number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	Từ {a} đến {b}
 	Direct: more of one is more of the other	Thuận: cái này tăng thì cái kia tăng
 	Inverse: more of one is less of the other	Nghịch: cái này tăng thì cái kia giảm
+	Length	Chiều dài
+	Volume	Thể tích
+	Weight and Mass	Trọng lượng và khối lượng
 	Move	Di chuyển
 	Resize	Đổi kích thước
 	Column Width	Chiều rộng cột
@@ -420,6 +423,7 @@ kind	Group	Nhóm
 	Pasted links	Liên kết đã dán
 	Get the picture of the page	Lấy ảnh của trang
 	Show it	Hiển thị
+	Size of the calculator	Kích thước máy tính
 	New versions	Phiên bản mới
 	Look for one every day	Tìm mỗi ngày
 	Theme	Giao diện

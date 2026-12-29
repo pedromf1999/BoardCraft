@@ -208,13 +208,12 @@
 	Then ask, for example	Seejärel küsi näiteks
 	Page {count}	Leht {count}
 	Sketch {count}	Visand {count}
-	Page for notes and pictures	Leht märkmete ja piltide jaoks
+	New Page	Uus leht
 	Unlock Group	Ava rühma lukk
 	Open Recent	Ava hiljutised
 	Rename	Nimeta ümber
 	Tab Colour	Vahekaardi värv
 	No Colour	Värvita
-	New Page	Uus leht
 	Delete Page…	Kustuta leht…
 	New page	Uus leht
 	Select (Esc)	Vali (Esc)
@@ -254,6 +253,7 @@
 	Classic	Tavaline
 	Percentages	Protsendid
 	Rule of Three	Võrdeline arvutus
+	Conversions	Teisendamine
 	Not possible	Pole võimalik
 	Copy the Result	Kopeeri tulemus
 	Copied: {number}	Kopeeritud: {number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	Arvust {a} arvuni {b}
 	Direct: more of one is more of the other	Võrdeline: rohkem üht on rohkem teist
 	Inverse: more of one is less of the other	Pöördvõrdeline: rohkem üht on vähem teist
+	Length	Pikkus
+	Volume	Ruumala
+	Weight and Mass	Kaal ja mass
 	Move	Liiguta
 	Resize	Muuda suurust
 	Column Width	Veeru laius
@@ -310,7 +313,7 @@
 	Open Spotify	Ava Spotify
 	Hide Music Player	Peida muusikamängija
 	Nothing is playing.	Midagi ei mängi.
-	Pause	Peata
+	Pause	Paus
 	Play	Esita
 	Next song	Järgmine lugu
 	Previous song	Eelmine lugu
@@ -420,6 +423,7 @@ kind	Group	Rühm
 	Pasted links	Kleebitud lingid
 	Get the picture of the page	Too lehe pilt
 	Show it	Näitamine
+	Size of the calculator	Kalkulaatori suurus
 	New versions	Uued versioonid
 	Look for one every day	Otsi iga päev
 	Theme	Teema

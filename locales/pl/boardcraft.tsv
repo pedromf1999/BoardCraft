@@ -208,13 +208,12 @@
 	Then ask, for example	Potem zapytaj na przykład
 	Page {count}	Strona {count}
 	Sketch {count}	Szkic {count}
-	Page for notes and pictures	Strona na notatki i obrazy
+	New Page	Nowa strona
 	Unlock Group	Odblokuj grupę
 	Open Recent	Otwórz ostatnie
 	Rename	Zmień nazwę
 	Tab Colour	Kolor karty
 	No Colour	Bez koloru
-	New Page	Nowa strona
 	Delete Page…	Usuń stronę…
 	New page	Nowa strona
 	Select (Esc)	Zaznaczanie (Esc)
@@ -254,6 +253,7 @@
 	Classic	Klasyczny
 	Percentages	Procenty
 	Rule of Three	Reguła trzech
+	Conversions	Przeliczanie
 	Not possible	Niemożliwe
 	Copy the Result	Kopiuj wynik
 	Copied: {number}	Skopiowano: {number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	Od {a} do {b}
 	Direct: more of one is more of the other	Prosta: więcej jednego to więcej drugiego
 	Inverse: more of one is less of the other	Odwrotna: więcej jednego to mniej drugiego
+	Length	Długość
+	Volume	Objętość
+	Weight and Mass	Ciężar i masa
 	Move	Przesuń
 	Resize	Zmień rozmiar
 	Column Width	Szerokość kolumny
@@ -420,6 +423,7 @@ kind	Group	Grupa
 	Pasted links	Wklejone linki
 	Get the picture of the page	Pobieraj obraz strony
 	Show it	Pokaż
+	Size of the calculator	Rozmiar kalkulatora
 	New versions	Nowe wersje
 	Look for one every day	Szukaj codziennie
 	Theme	Motyw

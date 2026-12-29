@@ -82,7 +82,7 @@ type Change = Box<dyn FnOnce(&mut App)>;
 fn new_page_menu(ui: &mut Ui) -> Option<Change> {
     let mut change: Option<Change> = None;
     ui.set_min_width(190.0);
-    if ui.button(tl("Page for notes and pictures")).clicked() {
+    if ui.button(tl("New Page")).clicked() {
         change = Some(Box::new(|app| app.add_page()));
         ui.close();
     }

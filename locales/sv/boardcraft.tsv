@@ -208,13 +208,12 @@
 	Then ask, for example	Fråga sedan till exempel
 	Page {count}	Sida {count}
 	Sketch {count}	Skiss {count}
-	Page for notes and pictures	Sida för anteckningar och bilder
+	New Page	Ny sida
 	Unlock Group	Lås upp grupp
 	Open Recent	Öppna senaste
 	Rename	Byt namn
 	Tab Colour	Flikfärg
 	No Colour	Ingen färg
-	New Page	Ny sida
 	Delete Page…	Ta bort sida…
 	New page	Ny sida
 	Select (Esc)	Markera (Esc)
@@ -254,6 +253,7 @@
 	Classic	Klassisk
 	Percentages	Procent
 	Rule of Three	Reguladetri
+	Conversions	Omvandling
 	Not possible	Inte möjligt
 	Copy the Result	Kopiera resultatet
 	Copied: {number}	Kopierat: {number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	Från {a} till {b}
 	Direct: more of one is more of the other	Direkt: mer av det ena är mer av det andra
 	Inverse: more of one is less of the other	Omvänd: mer av det ena är mindre av det andra
+	Length	Längd
+	Volume	Volym
+	Weight and Mass	Vikt och massa
 	Move	Flytta
 	Resize	Ändra storlek
 	Column Width	Kolumnbredd
@@ -310,7 +313,7 @@
 	Open Spotify	Öppna Spotify
 	Hide Music Player	Dölj musikspelaren
 	Nothing is playing.	Inget spelas.
-	Pause	Pausa
+	Pause	Paus
 	Play	Spela upp
 	Next song	Nästa låt
 	Previous song	Föregående låt
@@ -420,6 +423,7 @@ kind	Group	Grupp
 	Pasted links	Inklistrade länkar
 	Get the picture of the page	Hämta sidans bild
 	Show it	Visa
+	Size of the calculator	Miniräknarens storlek
 	New versions	Nya versioner
 	Look for one every day	Sök varje dag
 	Theme	Tema

@@ -208,13 +208,12 @@
 	Then ask, for example	Затем спросите, например
 	Page {count}	Страница {count}
 	Sketch {count}	Эскиз {count}
-	Page for notes and pictures	Страница для заметок и картинок
+	New Page	Новая страница
 	Unlock Group	Разблокировать группу
 	Open Recent	Открыть недавние
 	Rename	Переименовать
 	Tab Colour	Цвет вкладки
 	No Colour	Без цвета
-	New Page	Новая страница
 	Delete Page…	Удалить страницу…
 	New page	Новая страница
 	Select (Esc)	Выбор (Esc)
@@ -254,6 +253,7 @@
 	Classic	Обычный
 	Percentages	Проценты
 	Rule of Three	Пропорция
+	Conversions	Перевод единиц
 	Not possible	Невозможно
 	Copy the Result	Скопировать результат
 	Copied: {number}	Скопировано: {number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	От {a} до {b}
 	Direct: more of one is more of the other	Прямая: больше одного — больше другого
 	Inverse: more of one is less of the other	Обратная: больше одного — меньше другого
+	Length	Длина
+	Volume	Объём
+	Weight and Mass	Вес и масса
 	Move	Переместить
 	Resize	Изменить размер
 	Column Width	Ширина столбца
@@ -420,6 +423,7 @@ kind	Group	Группа
 	Pasted links	Вставленные ссылки
 	Get the picture of the page	Загружать изображение страницы
 	Show it	Показывать
+	Size of the calculator	Размер калькулятора
 	New versions	Новые версии
 	Look for one every day	Искать каждый день
 	Theme	Тема

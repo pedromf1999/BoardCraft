@@ -208,13 +208,12 @@
 	Then ask, for example	Vraag daarna bijvoorbeeld
 	Page {count}	Pagina {count}
 	Sketch {count}	Schets {count}
-	Page for notes and pictures	Pagina voor notities en afbeeldingen
+	New Page	Nieuwe pagina
 	Unlock Group	Groep ontgrendelen
 	Open Recent	Recente openen
 	Rename	Hernoemen
 	Tab Colour	Tabkleur
 	No Colour	Geen kleur
-	New Page	Nieuwe pagina
 	Delete Page…	Pagina verwijderen…
 	New page	Nieuwe pagina
 	Select (Esc)	Selecteren (Esc)
@@ -254,6 +253,7 @@
 	Classic	Klassiek
 	Percentages	Percentages
 	Rule of Three	Regel van drie
+	Conversions	Omrekenen
 	Not possible	Niet mogelijk
 	Copy the Result	Resultaat kopiëren
 	Copied: {number}	Gekopieerd: {number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	Van {a} naar {b}
 	Direct: more of one is more of the other	Recht: meer van het een is meer van het ander
 	Inverse: more of one is less of the other	Omgekeerd: meer van het een is minder van het ander
+	Length	Lengte
+	Volume	Volume
+	Weight and Mass	Gewicht en massa
 	Move	Verplaatsen
 	Resize	Grootte wijzigen
 	Column Width	Kolombreedte
@@ -420,6 +423,7 @@ kind	Group	Groep
 	Pasted links	Geplakte links
 	Get the picture of the page	De afbeelding van de pagina ophalen
 	Show it	Tonen
+	Size of the calculator	Grootte van de rekenmachine
 	New versions	Nieuwe versies
 	Look for one every day	Elke dag zoeken
 	Theme	Thema

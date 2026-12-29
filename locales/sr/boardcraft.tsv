@@ -208,13 +208,12 @@
 	Then ask, for example	Затим питајте, на пример
 	Page {count}	Страница {count}
 	Sketch {count}	Скица {count}
-	Page for notes and pictures	Страница за белешке и слике
+	New Page	Нова страница
 	Unlock Group	Откључај групу
 	Open Recent	Отвори недавно
 	Rename	Преименуј
 	Tab Colour	Боја картице
 	No Colour	Без боје
-	New Page	Нова страница
 	Delete Page…	Избриши страницу…
 	New page	Нова страница
 	Select (Esc)	Изабери (Esc)
@@ -254,6 +253,7 @@
 	Classic	Класично
 	Percentages	Проценти
 	Rule of Three	Просто тројно
+	Conversions	Претварање
 	Not possible	Није могуће
 	Copy the Result	Копирај резултат
 	Copied: {number}	Копирано: {number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	Од {a} до {b}
 	Direct: more of one is more of the other	Директно: више једног је више другог
 	Inverse: more of one is less of the other	Обрнуто: више једног је мање другог
+	Length	Дужина
+	Volume	Запремина
+	Weight and Mass	Тежина и маса
 	Move	Помери
 	Resize	Промени величину
 	Column Width	Ширина колоне
@@ -310,7 +313,7 @@
 	Open Spotify	Отвори Spotify
 	Hide Music Player	Сакриј плејер музике
 	Nothing is playing.	Ништа не свира.
-	Pause	Паузирај
+	Pause	Пауза
 	Play	Пусти
 	Next song	Следећа песма
 	Previous song	Претходна песма
@@ -420,6 +423,7 @@ kind	Group	Група
 	Pasted links	Налепљене везе
 	Get the picture of the page	Преузми слику странице
 	Show it	Прикажи
+	Size of the calculator	Величина калкулатора
 	New versions	Нове верзије
 	Look for one every day	Тражи сваки дан
 	Theme	Тема

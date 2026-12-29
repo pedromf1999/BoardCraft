@@ -380,6 +380,14 @@ Arrasta-a para onde quiseres. Tem três separadores:
 Podes escrever os decimais com vírgula ou com ponto. Um clique no resultado
 copia-o; na clássica, usa o botão de copiar ou **Ctrl+C**.
 
+**Conversões:** escolhe comprimento, volume ou peso e massa, escreve o número e
+diz em que unidade está. A lista mostra-o logo em todas as outras; um clique
+numa linha copia o resultado. Newtons e quilonewtons (N e kN) são o peso na
+Terra.
+
+**Tamanho:** muda-se em **Ficheiro → Definições → Geral**, de 70 a 200 %. Numa
+janela baixa, encolhe até caber.
+
 ## SpaceMouse
 
 Liga o SpaceMouse ao computador; o BoardCraft encontra-o sozinho, mesmo já

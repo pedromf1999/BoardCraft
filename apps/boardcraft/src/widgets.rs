@@ -55,7 +55,12 @@ pub fn strong_colors() -> impl Iterator<Item = Color> {
 }
 
 pub fn icon_button(ui: &mut Ui, icon: Icon, is_on: bool, hint: &str) -> Response {
-    let (area, response) = ui.allocate_exact_size(Vec2::splat(button_side(ui)), Sense::click());
+    let side = button_side(ui);
+    sized_icon_button(ui, side, icon, is_on, hint)
+}
+
+pub fn sized_icon_button(ui: &mut Ui, side: f32, icon: Icon, is_on: bool, hint: &str) -> Response {
+    let (area, response) = ui.allocate_exact_size(Vec2::splat(side), Sense::click());
     let is_enabled = ui.is_enabled();
     let fill = if is_on {
         theme::accent().gamma_multiply(0.45)

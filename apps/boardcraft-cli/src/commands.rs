@@ -12,6 +12,7 @@ use board_core::geom::{Point, Rect};
 use board_core::links::{self, Link};
 use board_core::scene::Scene;
 use board_core::text::{Look, Text};
+use board_core::units::Unit;
 use board_core::{changes, door, ops, picture, svg, tell};
 use board_render::{FontMeasure, install_fonts};
 use board_sketch::placed::Picture;
@@ -206,6 +207,18 @@ pub fn run(command: &str, words: &[String]) -> Done {
             let [a, b, c] = words.plain(["A", "B", "C"])?;
             let (a, b, c) = (number(a)?, number(b)?, number(c)?);
             say_number(calc::rule_of_three(a, b, c, is_inverse))
+        }
+        "units" => {
+            let words = read(&[])?;
+            let [amount, from, to] = words.plain(["NUMBER", "UNIT", "UNIT"])?;
+            let unit = |name: &str| {
+                Unit::named(name).ok_or_else(|| usage(format!("there is no unit {name}")))
+            };
+            let (amount, from, to) = (number(amount)?, unit(from)?, unit(to)?);
+            if from.kind != to.kind {
+                return Err(usage(format!("{} cannot be {}", from.sign, to.sign)));
+            }
+            say_number(from.into(amount, to))
         }
         "ai-apps" => {
             let [] = read(&[])?.plain([])?;

@@ -208,13 +208,12 @@
 	Then ask, for example	然後提問，例如
 	Page {count}	第 {count} 頁
 	Sketch {count}	草圖 {count}
-	Page for notes and pictures	筆記和圖片頁
+	New Page	新增頁面
 	Unlock Group	解除鎖定群組
 	Open Recent	開啟最近的檔案
 	Rename	重新命名
 	Tab Colour	分頁顏色
 	No Colour	無顏色
-	New Page	新增頁面
 	Delete Page…	刪除頁面…
 	New page	新增頁面
 	Select (Esc)	選取 (Esc)
@@ -254,6 +253,7 @@
 	Classic	標準
 	Percentages	百分比
 	Rule of Three	三率法
+	Conversions	單位換算
 	Not possible	無法計算
 	Copy the Result	複製結果
 	Copied: {number}	已複製：{number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	從 {a} 到 {b}
 	Direct: more of one is more of the other	正比：一個增加，另一個也增加
 	Inverse: more of one is less of the other	反比：一個增加，另一個減少
+	Length	長度
+	Volume	體積
+	Weight and Mass	重量與質量
 	Move	移動
 	Resize	調整大小
 	Column Width	欄寬
@@ -420,6 +423,7 @@ kind	Group	群組
 	Pasted links	貼上的連結
 	Get the picture of the page	取得網頁圖片
 	Show it	顯示
+	Size of the calculator	計算機大小
 	New versions	新版本
 	Look for one every day	每天尋找
 	Theme	主題

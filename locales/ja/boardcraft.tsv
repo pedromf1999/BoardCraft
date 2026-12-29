@@ -208,13 +208,12 @@
 	Then ask, for example	次に、たとえばこう質問します
 	Page {count}	ページ {count}
 	Sketch {count}	スケッチ {count}
-	Page for notes and pictures	メモと画像のページ
+	New Page	新しいページ
 	Unlock Group	グループのロックを解除
 	Open Recent	最近使ったファイルを開く
 	Rename	名前を変更
 	Tab Colour	タブの色
 	No Colour	色なし
-	New Page	新しいページ
 	Delete Page…	ページを削除…
 	New page	新しいページ
 	Select (Esc)	選択 (Esc)
@@ -254,6 +253,7 @@
 	Classic	標準
 	Percentages	割合
 	Rule of Three	比例計算
+	Conversions	単位変換
 	Not possible	計算できません
 	Copy the Result	結果をコピー
 	Copied: {number}	コピーしました: {number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	{a} から {b} へ
 	Direct: more of one is more of the other	正比例: 一方が増えるともう一方も増える
 	Inverse: more of one is less of the other	反比例: 一方が増えるともう一方は減る
+	Length	長さ
+	Volume	体積
+	Weight and Mass	重さと質量
 	Move	移動
 	Resize	サイズ変更
 	Column Width	列の幅
@@ -420,6 +423,7 @@ kind	Group	グループ
 	Pasted links	貼り付けたリンク
 	Get the picture of the page	ページの画像を取得する
 	Show it	表示
+	Size of the calculator	電卓の大きさ
 	New versions	新しいバージョン
 	Look for one every day	毎日探す
 	Theme	テーマ

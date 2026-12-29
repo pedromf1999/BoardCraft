@@ -208,13 +208,12 @@
 	Then ask, for example	Demandez ensuite, par exemple
 	Page {count}	Page {count}
 	Sketch {count}	Croquis {count}
-	Page for notes and pictures	Page pour notes et images
+	New Page	Nouvelle page
 	Unlock Group	Déverrouiller le groupe
 	Open Recent	Ouvrir un fichier récent
 	Rename	Renommer
 	Tab Colour	Couleur de l’onglet
 	No Colour	Aucune couleur
-	New Page	Nouvelle page
 	Delete Page…	Supprimer la page…
 	New page	Nouvelle page
 	Select (Esc)	Sélectionner (Esc)
@@ -254,6 +253,7 @@
 	Classic	Classique
 	Percentages	Pourcentages
 	Rule of Three	Règle de trois
+	Conversions	Conversions
 	Not possible	Impossible
 	Copy the Result	Copier le résultat
 	Copied: {number}	Copié : {number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	De {a} à {b}
 	Direct: more of one is more of the other	Directe : plus de l'un, plus de l'autre
 	Inverse: more of one is less of the other	Inverse : plus de l'un, moins de l'autre
+	Length	Longueur
+	Volume	Volume
+	Weight and Mass	Poids et masse
 	Move	Déplacer
 	Resize	Redimensionner
 	Column Width	Largeur de colonne
@@ -420,6 +423,7 @@ kind	Group	Groupe
 	Pasted links	Liens collés
 	Get the picture of the page	Récupérer l’image de la page
 	Show it	Afficher
+	Size of the calculator	Taille de la calculatrice
 	New versions	Nouvelles versions
 	Look for one every day	Chercher chaque jour
 	Theme	Thème

@@ -87,6 +87,8 @@ pub struct Settings {
     /// The same for the calculator.
     pub calculator: bool,
     pub calculator_place: [f32; 2],
+    /// 1 is its usual size.
+    pub calculator_size: f64,
     /// The panel at the side, and the legend under the layers in it.
     pub side_width: f32,
     pub legend_height: f32,
@@ -215,6 +217,7 @@ impl Default for Settings {
             music_corner: [1.0, 1.0],
             calculator: false,
             calculator_place: [1.0, 1.0],
+            calculator_size: 1.0,
             side_width: 260.0,
             legend_height: 220.0,
             update_looks: None,
@@ -333,6 +336,7 @@ impl Settings {
         read!(music_corner, pair);
         read!(calculator, Value::as_bool);
         read!(calculator_place, pair);
+        read!(calculator_size, between(0.7, 2.0));
         read!(side_width, |value| between(180.0, 600.0)(value)
             .map(|size| size as f32));
         read!(legend_height, |value| between(90.0, 4000.0)(value)
@@ -431,6 +435,7 @@ impl Settings {
         map.insert("interface_size".to_owned(), self.interface_size.into());
         map.insert("update_looks".to_owned(), self.update_looks.into());
         map.insert("update_looked".to_owned(), self.update_looked.into());
+        map.insert("calculator_size".to_owned(), self.calculator_size.into());
         map.insert("side_width".to_owned(), self.side_width.into());
         map.insert("legend_height".to_owned(), self.legend_height.into());
         map
@@ -529,6 +534,7 @@ impl Settings {
                     link_previews,
                     music,
                     calculator,
+                    calculator_size,
                     update_looks
                 );
             }

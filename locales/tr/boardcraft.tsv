@@ -208,13 +208,12 @@
 	Then ask, for example	Sonra örneğin şunu sorun
 	Page {count}	Sayfa {count}
 	Sketch {count}	Eskiz {count}
-	Page for notes and pictures	Notlar ve resimler için sayfa
+	New Page	Yeni Sayfa
 	Unlock Group	Grubun Kilidini Aç
 	Open Recent	Son Kullanılanı Aç
 	Rename	Yeniden adlandır
 	Tab Colour	Sekme Rengi
 	No Colour	Renk Yok
-	New Page	Yeni Sayfa
 	Delete Page…	Sayfayı Sil…
 	New page	Yeni Sayfa
 	Select (Esc)	Seç (Esc)
@@ -254,6 +253,7 @@
 	Classic	Klasik
 	Percentages	Yüzdeler
 	Rule of Three	Üçlü kuralı
+	Conversions	Birim çevirme
 	Not possible	Mümkün değil
 	Copy the Result	Sonucu kopyala
 	Copied: {number}	Kopyalandı: {number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	Başlangıç {a} bitiş {b}
 	Direct: more of one is more of the other	Doğru: biri artarsa öteki de artar
 	Inverse: more of one is less of the other	Ters: biri artarsa öteki azalır
+	Length	Uzunluk
+	Volume	Hacim
+	Weight and Mass	Ağırlık ve kütle
 	Move	Taşı
 	Resize	Yeniden boyutlandır
 	Column Width	Sütun genişliği
@@ -420,6 +423,7 @@ kind	Group	Grup
 	Pasted links	Yapıştırılan bağlantılar
 	Get the picture of the page	Sayfanın resmini getir
 	Show it	Göster
+	Size of the calculator	Hesap makinesinin boyutu
 	New versions	Yeni sürümler
 	Look for one every day	Her gün ara
 	Theme	Tema

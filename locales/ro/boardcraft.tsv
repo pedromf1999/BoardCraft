@@ -208,13 +208,12 @@
 	Then ask, for example	Apoi întreabă, de exemplu
 	Page {count}	Pagina {count}
 	Sketch {count}	Schiță {count}
-	Page for notes and pictures	Pagină pentru note și imagini
+	New Page	Pagină nouă
 	Unlock Group	Deblochează grupul
 	Open Recent	Deschide recente
 	Rename	Redenumire
 	Tab Colour	Culoarea filei
 	No Colour	Fără culoare
-	New Page	Pagină nouă
 	Delete Page…	Șterge pagina…
 	New page	Pagină nouă
 	Select (Esc)	Selectează (Esc)
@@ -234,7 +233,7 @@
 	New Word Stamp…	Ștampilă nouă cu cuvinte…
 	Remove Saved Stamp	Elimină ștampila păstrată
 	Drag the corners.	Trage de colțuri.
-	Cancel	Anulare
+	Cancel	Anulează
 	Caption colour	Culoarea descrierii
 	Group colour	Culoarea grupului
 	Note colour	Culoarea notei
@@ -254,6 +253,7 @@
 	Classic	Clasic
 	Percentages	Procente
 	Rule of Three	Regula de trei
+	Conversions	Conversii
 	Not possible	Imposibil
 	Copy the Result	Copiază rezultatul
 	Copied: {number}	Copiat: {number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	De la {a} la {b}
 	Direct: more of one is more of the other	Directă: mai mult din una, mai mult din cealaltă
 	Inverse: more of one is less of the other	Inversă: mai mult din una, mai puțin din cealaltă
+	Length	Lungime
+	Volume	Volum
+	Weight and Mass	Greutate și masă
 	Move	Mută
 	Resize	Redimensionează
 	Column Width	Lățimea coloanei
@@ -420,6 +423,7 @@ kind	Group	Grup
 	Pasted links	Linkuri lipite
 	Get the picture of the page	Preia imaginea paginii
 	Show it	Arată
+	Size of the calculator	Dimensiunea calculatorului
 	New versions	Versiuni noi
 	Look for one every day	Caută în fiecare zi
 	Theme	Temă

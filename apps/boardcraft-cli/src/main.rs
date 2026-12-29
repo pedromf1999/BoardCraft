@@ -47,6 +47,7 @@ Without a board:
   percent A of B | A in B | A to B A percent of B, how many percent A is of B,
                                    and how many percent more B is than A
   rule-of-three A B C [inverse]    A is to B as C is to the answer
+  units NUMBER UNIT UNIT           from one unit to another: 3 in mm is 76.2
 
 For AI agents:
   mcp --automation-read-root FOLDER --automation-write-root FOLDER

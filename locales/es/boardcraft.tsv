@@ -208,13 +208,12 @@
 	Then ask, for example	Después pregunta, por ejemplo
 	Page {count}	Página {count}
 	Sketch {count}	Boceto {count}
-	Page for notes and pictures	Página para notas e imágenes
+	New Page	Nueva página
 	Unlock Group	Desbloquear grupo
 	Open Recent	Abrir reciente
 	Rename	Cambiar nombre
 	Tab Colour	Color de la pestaña
 	No Colour	Sin color
-	New Page	Nueva página
 	Delete Page…	Eliminar página…
 	New page	Nueva página
 	Select (Esc)	Seleccionar (Esc)
@@ -254,6 +253,7 @@
 	Classic	Clásica
 	Percentages	Porcentajes
 	Rule of Three	Regla de tres
+	Conversions	Conversiones
 	Not possible	Imposible
 	Copy the Result	Copiar el resultado
 	Copied: {number}	Copiado: {number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	De {a} a {b}
 	Direct: more of one is more of the other	Directa: más de uno es más del otro
 	Inverse: more of one is less of the other	Inversa: más de uno es menos del otro
+	Length	Longitud
+	Volume	Volumen
+	Weight and Mass	Peso y masa
 	Move	Mover
 	Resize	Cambiar tamaño
 	Column Width	Ancho de la columna
@@ -310,7 +313,7 @@
 	Open Spotify	Abrir Spotify
 	Hide Music Player	Ocultar el reproductor de música
 	Nothing is playing.	No suena nada.
-	Pause	Pausar
+	Pause	Pausa
 	Play	Reproducir
 	Next song	Canción siguiente
 	Previous song	Canción anterior
@@ -420,6 +423,7 @@ kind	Group	Grupo
 	Pasted links	Enlaces pegados
 	Get the picture of the page	Obtener la imagen de la página
 	Show it	Mostrar
+	Size of the calculator	Tamaño de la calculadora
 	New versions	Versiones nuevas
 	Look for one every day	Buscar cada día
 	Theme	Tema

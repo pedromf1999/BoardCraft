@@ -208,13 +208,12 @@
 	Then ask, for example	फिर पूछें, उदाहरण के लिए
 	Page {count}	पृष्ठ {count}
 	Sketch {count}	स्केच {count}
-	Page for notes and pictures	नोट और चित्रों का पृष्ठ
+	New Page	नया पृष्ठ
 	Unlock Group	समूह अनलॉक करें
 	Open Recent	हाल के खोलें
 	Rename	नाम बदलें
 	Tab Colour	टैब का रंग
 	No Colour	कोई रंग नहीं
-	New Page	नया पृष्ठ
 	Delete Page…	पृष्ठ हटाएँ…
 	New page	नया पृष्ठ
 	Select (Esc)	चुनें (Esc)
@@ -254,6 +253,7 @@
 	Classic	सामान्य
 	Percentages	प्रतिशत
 	Rule of Three	त्रैराशिक
+	Conversions	रूपांतरण
 	Not possible	संभव नहीं
 	Copy the Result	परिणाम कॉपी करें
 	Copied: {number}	कॉपी किया गया: {number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	{a} से {b} तक
 	Direct: more of one is more of the other	सीधा: एक बढ़े तो दूसरा भी बढ़े
 	Inverse: more of one is less of the other	उल्टा: एक बढ़े तो दूसरा घटे
+	Length	लंबाई
+	Volume	आयतन
+	Weight and Mass	भार और द्रव्यमान
 	Move	खिसकाएँ
 	Resize	आकार बदलें
 	Column Width	स्तंभ की चौड़ाई
@@ -310,7 +313,7 @@
 	Open Spotify	Spotify खोलें
 	Hide Music Player	संगीत प्लेयर छिपाएँ
 	Nothing is playing.	कुछ नहीं बज रहा।
-	Pause	पॉज़ करें
+	Pause	रोकें
 	Play	चलाएँ
 	Next song	अगला गाना
 	Previous song	पिछला गाना
@@ -420,6 +423,7 @@ kind	Group	समूह
 	Pasted links	चिपकाए गए लिंक
 	Get the picture of the page	पृष्ठ का चित्र लाएँ
 	Show it	दिखाएँ
+	Size of the calculator	कैलकुलेटर का आकार
 	New versions	नए संस्करण
 	Look for one every day	हर दिन खोजें
 	Theme	थीम

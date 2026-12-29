@@ -208,13 +208,12 @@
 	Then ask, for example	Spørg derefter for eksempel
 	Page {count}	Side {count}
 	Sketch {count}	Skitse {count}
-	Page for notes and pictures	Side til noter og billeder
+	New Page	Ny side
 	Unlock Group	Lås gruppe op
 	Open Recent	Åbn seneste
 	Rename	Omdøb
 	Tab Colour	Fanefarve
 	No Colour	Ingen farve
-	New Page	Ny side
 	Delete Page…	Slet side…
 	New page	Ny side
 	Select (Esc)	Markér (Esc)
@@ -234,7 +233,7 @@
 	New Word Stamp…	Nyt ordstempel…
 	Remove Saved Stamp	Fjern gemt stempel
 	Drag the corners.	Træk i hjørnerne.
-	Cancel	Annullér
+	Cancel	Annuller
 	Caption colour	Billedtekstens farve
 	Group colour	Gruppefarve
 	Note colour	Notefarve
@@ -254,6 +253,7 @@
 	Classic	Klassisk
 	Percentages	Procenter
 	Rule of Three	Reguladetri
+	Conversions	Omregning
 	Not possible	Ikke muligt
 	Copy the Result	Kopiér resultatet
 	Copied: {number}	Kopieret: {number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	Fra {a} til {b}
 	Direct: more of one is more of the other	Ligefrem: mere af det ene er mere af det andet
 	Inverse: more of one is less of the other	Omvendt: mere af det ene er mindre af det andet
+	Length	Længde
+	Volume	Rumfang
+	Weight and Mass	Vægt og masse
 	Move	Flyt
 	Resize	Ændr størrelse
 	Column Width	Kolonnebredde
@@ -420,6 +423,7 @@ kind	Group	Gruppe
 	Pasted links	Indsatte links
 	Get the picture of the page	Hent sidens billede
 	Show it	Vis
+	Size of the calculator	Lommeregnerens størrelse
 	New versions	Nye versioner
 	Look for one every day	Søg hver dag
 	Theme	Tema

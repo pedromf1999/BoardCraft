@@ -208,13 +208,12 @@
 	Then ask, for example	Pak se zeptejte třeba
 	Page {count}	Stránka {count}
 	Sketch {count}	Skica {count}
-	Page for notes and pictures	Stránka pro poznámky a obrázky
+	New Page	Nová stránka
 	Unlock Group	Odemknout skupinu
 	Open Recent	Otevřít nedávné
 	Rename	Přejmenovat
 	Tab Colour	Barva karty
 	No Colour	Bez barvy
-	New Page	Nová stránka
 	Delete Page…	Odstranit stránku…
 	New page	Nová stránka
 	Select (Esc)	Vybrat (Esc)
@@ -254,6 +253,7 @@
 	Classic	Klasická
 	Percentages	Procenta
 	Rule of Three	Trojčlenka
+	Conversions	Převody
 	Not possible	Nelze
 	Copy the Result	Kopírovat výsledek
 	Copied: {number}	Zkopírováno: {number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	Z {a} na {b}
 	Direct: more of one is more of the other	Přímá: víc jednoho, víc druhého
 	Inverse: more of one is less of the other	Nepřímá: víc jednoho, míň druhého
+	Length	Délka
+	Volume	Objem
+	Weight and Mass	Váha a hmotnost
 	Move	Přesunout
 	Resize	Změnit velikost
 	Column Width	Šířka sloupce
@@ -420,6 +423,7 @@ kind	Group	Skupina
 	Pasted links	Vložené odkazy
 	Get the picture of the page	Načíst obrázek stránky
 	Show it	Zobrazit
+	Size of the calculator	Velikost kalkulačky
 	New versions	Nové verze
 	Look for one every day	Hledat každý den
 	Theme	Motiv

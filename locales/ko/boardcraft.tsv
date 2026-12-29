@@ -208,13 +208,12 @@
 	Then ask, for example	그런 다음 예를 들어 이렇게 물어보세요
 	Page {count}	페이지 {count}
 	Sketch {count}	스케치 {count}
-	Page for notes and pictures	메모와 그림용 페이지
+	New Page	새 페이지
 	Unlock Group	그룹 잠금 해제
 	Open Recent	최근 항목 열기
 	Rename	이름 바꾸기
 	Tab Colour	탭 색
 	No Colour	색 없음
-	New Page	새 페이지
 	Delete Page…	페이지 삭제…
 	New page	새 페이지
 	Select (Esc)	선택 (Esc)
@@ -254,6 +253,7 @@
 	Classic	기본
 	Percentages	퍼센트
 	Rule of Three	비례식
+	Conversions	단위 변환
 	Not possible	계산할 수 없음
 	Copy the Result	결과 복사
 	Copied: {number}	복사됨: {number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	{a} 에서 {b} (으)로
 	Direct: more of one is more of the other	정비례: 하나가 늘면 다른 것도 늘어남
 	Inverse: more of one is less of the other	반비례: 하나가 늘면 다른 것은 줄어듦
+	Length	길이
+	Volume	부피
+	Weight and Mass	무게와 질량
 	Move	이동
 	Resize	크기 조정
 	Column Width	열 너비
@@ -420,6 +423,7 @@ kind	Group	그룹
 	Pasted links	붙여 넣은 링크
 	Get the picture of the page	페이지의 이미지 가져오기
 	Show it	표시
+	Size of the calculator	계산기 크기
 	New versions	새 버전
 	Look for one every day	매일 찾기
 	Theme	테마

@@ -207,6 +207,16 @@ impl App {
             ui.label(tl("Music Player"));
             ui.checkbox(&mut self.settings.music, tl("Show it"));
             ui.end_row();
+            ui.label(tl("Size of the calculator"));
+            let size = egui::Slider::new(&mut self.settings.calculator_size, 0.7..=2.0)
+                .step_by(0.05)
+                .custom_formatter(|size, _| format!("{:.0} %", size * 100.0))
+                .custom_parser(|text| {
+                    let percent = board_core::calc::read(text.trim_end_matches('%'))?;
+                    Some(percent / 100.0)
+                });
+            ui.add(size);
+            ui.end_row();
             ui.label(tl("New versions"));
             let mut looks = self.settings.update_looks == Some(true);
             if ui

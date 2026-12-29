@@ -28,6 +28,7 @@ pub mod svg;
 pub mod tell;
 pub mod text;
 pub mod typing;
+pub mod units;
 
 /// The product name, as the user sees it.
 pub const APP_NAME: &str = "BoardCraft";

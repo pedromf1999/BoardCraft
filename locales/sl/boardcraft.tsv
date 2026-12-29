@@ -208,13 +208,12 @@
 	Then ask, for example	Nato vprašajte, na primer
 	Page {count}	Stran {count}
 	Sketch {count}	Skica {count}
-	Page for notes and pictures	Stran za zapiske in slike
+	New Page	Nova stran
 	Unlock Group	Odkleni skupino
 	Open Recent	Odpri nedavno
 	Rename	Preimenuj
 	Tab Colour	Barva zavihka
 	No Colour	Brez barve
-	New Page	Nova stran
 	Delete Page…	Izbriši stran…
 	New page	Nova stran
 	Select (Esc)	Izberi (Esc)
@@ -254,6 +253,7 @@
 	Classic	Klasično
 	Percentages	Odstotki
 	Rule of Three	Sklepni račun
+	Conversions	Pretvorbe
 	Not possible	Ni mogoče
 	Copy the Result	Kopiraj rezultat
 	Copied: {number}	Kopirano: {number}
@@ -264,6 +264,9 @@
 	From {a} to {b}	Od {a} do {b}
 	Direct: more of one is more of the other	Premo: več enega je več drugega
 	Inverse: more of one is less of the other	Obratno: več enega je manj drugega
+	Length	Dolžina
+	Volume	Prostornina
+	Weight and Mass	Teža in masa
 	Move	Premakni
 	Resize	Spremeni velikost
 	Column Width	Širina stolpca
@@ -420,6 +423,7 @@ kind	Group	Skupina
 	Pasted links	Prilepljene povezave
 	Get the picture of the page	Pridobi sliko strani
 	Show it	Pokaži
+	Size of the calculator	Velikost kalkulatorja
 	New versions	Nove različice
 	Look for one every day	Išči vsak dan
 	Theme	Tema
