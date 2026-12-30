@@ -152,6 +152,11 @@ impl App {
         for end in self.ends_to_show(scene, sight, response) {
             paint_points_of(painter, scene, end, sight);
         }
+        if let Some(middle) = self.turns_around
+            && let Some(at) = painter.ctx().input(|input| input.pointer.latest_pos())
+        {
+            crate::widgets::turn_pointer(painter, at, middle);
+        }
         if let Some(at) = response.hover_pos()
             && let Tool::Stamp { kind, words } = &self.tool
         {

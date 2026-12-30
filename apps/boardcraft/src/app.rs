@@ -56,6 +56,8 @@ pub struct App {
     /// Where the menu of the right button was opened, on the board.
     pub menu_at: Option<Point>,
     pub snap_lines: Vec<[Point; 2]>,
+    /// The middle, on the screen, of what the mouse turns or would turn.
+    pub turns_around: Option<egui::Pos2>,
     pub choosing: Option<Rect>,
     pub drop_target: Option<Drop>,
     /// The last press, to count clicks: where, when and which it was.
@@ -157,6 +159,7 @@ impl App {
             sight: None,
             menu_at: None,
             snap_lines: Vec::new(),
+            turns_around: None,
             choosing: None,
             drop_target: None,
             last_press: None,

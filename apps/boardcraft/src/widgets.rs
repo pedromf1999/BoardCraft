@@ -297,6 +297,46 @@ fn with_opacity_of(color: Color, now: Option<Color>) -> Color {
     }
 }
 
+/// The pointer for turning something: part of a circle around its middle,
+/// with an arrow at both ends. White on dark, to be seen on every colour.
+pub fn turn_pointer(painter: &egui::Painter, at: egui::Pos2, middle: egui::Pos2) {
+    const RADIUS: f32 = 13.0;
+    const REACH: f32 = 0.95;
+    const HEAD: f32 = 6.0;
+    let out = (at - middle).normalized();
+    let out = if out == Vec2::ZERO {
+        vec2(1.0, 0.0)
+    } else {
+        out
+    };
+    let center = at - out * RADIUS;
+    let around = |angle: f32| {
+        let (sin, cos) = angle.sin_cos();
+        vec2(out.x * cos - out.y * sin, out.x * sin + out.y * cos)
+    };
+    let steps = (-8..=8).map(|step| step as f32 / 8.0 * REACH);
+    let arc: Vec<egui::Pos2> = steps.map(|a| center + around(a) * RADIUS).collect();
+    let heads = [-1.0, 1.0].map(|side: f32| {
+        let outwards = around(side * REACH);
+        let end = center + outwards * RADIUS;
+        // A little inwards, to follow the circle.
+        let ahead = around(side * (REACH + std::f32::consts::FRAC_PI_2 + 0.25));
+        let across = vec2(-ahead.y, ahead.x) * (HEAD * 0.75);
+        vec![end + ahead * HEAD, end + across, end - across]
+    });
+    let dark = Color32::from_black_alpha(210);
+    for (color, more) in [(dark, 3.0), (Color32::WHITE, 0.0)] {
+        painter.line(arc.clone(), Stroke::new(2.0 + more, color));
+        for head in &heads {
+            painter.add(egui::Shape::convex_polygon(
+                head.clone(),
+                color,
+                Stroke::new(more, color),
+            ));
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

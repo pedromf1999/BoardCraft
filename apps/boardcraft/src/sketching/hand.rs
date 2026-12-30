@@ -710,7 +710,14 @@ impl App {
             let icon = match how {
                 None => CursorIcon::Default,
                 Some(How::Move) => CursorIcon::Move,
-                Some(How::Turn) => CursorIcon::Alias,
+                Some(How::Turn) => {
+                    let session = self.doc.session();
+                    if let Some(frame) = session.and_then(|session| session.sketch.frame()) {
+                        let middle = sheet.screen(frame[0].towards(frame[2], 0.5));
+                        crate::widgets::turn_pointer(painter, at, middle);
+                    }
+                    CursorIcon::None
+                }
                 Some(How::Corner(_) | How::Side(_)) => CursorIcon::Crosshair,
             };
             ui.ctx().set_cursor_icon(icon);

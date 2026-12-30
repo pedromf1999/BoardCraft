@@ -339,6 +339,7 @@ impl App {
                 input.pointer.press_origin(),
             )
         });
+        self.turns_around = None;
         if self.touch.take_cancelled() {
             self.stop_dragging();
             return;
@@ -376,6 +377,10 @@ impl App {
             if released {
                 self.release(ctx, &mouse, &sight);
             }
+        }
+        if let Some(Drag::Turn { center, .. }) = &self.drag {
+            let middle = sight.screen(*center);
+            self.show_turning(ctx, middle);
         }
         if response.contains_pointer() && self.drag.is_none() {
             self.show_cursor(ctx, &mouse, &sight);
@@ -1409,6 +1414,14 @@ impl App {
         ctx.set_cursor_icon(icon);
     }
 
+    /// No system has a pointer for turning, so it is drawn over the board,
+    /// around the middle of what turns. It is there while turning too.
+    fn show_turning(&mut self, ctx: &egui::Context, middle: Pos2) -> CursorIcon {
+        self.turns_around = Some(middle);
+        ctx.set_cursor_icon(CursorIcon::None);
+        CursorIcon::None
+    }
+
     fn cursor_at(&mut self, ctx: &egui::Context, mouse: &Mouse, sight: &Sight) -> CursorIcon {
         match &self.tool {
             Tool::Draw(_) => return CursorIcon::Crosshair,
@@ -1431,6 +1444,10 @@ impl App {
             && let Some(frame) = self.frame(&scene)
             && let Some(grip) = frame.grip(mouse.at, sight, self.touch.reach())
         {
+            if matches!(grip, Grip::Turn) {
+                let middle = sight.screen(frame.to_board.apply(frame.body.center()));
+                return self.show_turning(ctx, middle);
+            }
             return grip.cursor(&frame, sight);
         }
         let pixel = sight.pixel();
@@ -1627,7 +1644,8 @@ impl Frame {
 impl Grip {
     fn cursor(self, frame: &Frame, sight: &Sight) -> CursorIcon {
         match self {
-            Self::Turn => CursorIcon::Alias,
+            // It has a pointer of its own.
+            Self::Turn => CursorIcon::None,
             Self::End(_) | Self::Pull(_) => CursorIcon::Crosshair,
             Self::Corner(handle) | Self::Side(handle) => {
                 let middle = sight.screen(frame.to_board.apply(frame.body.center()));
