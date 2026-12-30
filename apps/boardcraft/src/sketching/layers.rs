@@ -94,7 +94,9 @@ impl App {
             .default_size(self.settings.side_width)
             .size_range(210.0..=600.0)
             .show(ui, |ui| self.layer_panel(ui));
-        let width = side.response.rect.width();
+        let place = side.response.rect;
+        crate::tutorial::mark(ui.ctx(), crate::tutorial::Spot::SketchLayers, place);
+        let width = place.width();
         self.keep_side(|settings| &mut settings.side_width, width);
     }
 

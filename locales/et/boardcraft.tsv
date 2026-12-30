@@ -143,6 +143,8 @@
 	Paper Upright	Paber otse
 	Connect to AI…	Ühenda AI-ga…
 	Look for a New Version	Otsi uut versiooni
+	What Is New	Mis on uut
+	Tutorial	Juhend
 	Shortcuts	Kiirklahvid
 	About BoardCraft	Teave: BoardCraft
 	File	Fail
@@ -351,6 +353,7 @@
 	Previous song	Eelmine lugu
 	Place in the song	Koht loos
 	Write	Kirjuta
+	Open Its Page	Ava leht
 	Say what the colours of this board mean.	Kirjuta, mida selle tahvli värvid tähendavad.
 	Meaning	Tähendus
 	Add a Colour	Lisa värv
@@ -604,6 +607,44 @@ kind	Group	Rühm
 	Eraser of the pen	Pliiatsi kustutuskumm
 	Takes drawings away	Eemaldab joonistusi
 	Erase	Kustuta
+	Welcome to BoardCraft	Tere tulemast BoardCrafti
+	This is an example board to practise on. Change anything you like: nothing is saved.	See on näidistahvel harjutamiseks. Muuda, mida soovid: midagi ei salvestata.
+	Turn the wheel to zoom and hold the middle button to move. Press 1 to see everything.	Suumimiseks keera ratast, liikumiseks hoia all keskmist nuppu. Kõige nägemiseks vajuta 1.
+	Choose and move	Vali ja liiguta
+	Drag an element to move it and pull a corner to resize it. Drag from just outside a corner to turn it.	Liigutamiseks lohista elementi, suuruse muutmiseks nurka. Pööramiseks lohista nurgast veidi väljaspool.
+	Drop files on the board, paste them or use this button. A chosen picture can be cropped, turned grey and given a caption.	Lohista failid tahvlile, kleebi need või kasuta seda nuppu. Valitud pilti saab kärpida, halliks muuta ja allkirjastada.
+	Notes	Märkmed
+	Press T and click a text to write in it, or an empty place for a new note.	Vajuta T ja klõpsa tekstil, et sinna kirjutada, või tühjal kohal, et luua uus märge.
+	Click a circle to finish a task. Drag the dots in front of it to change the order.	Ülesande lõpetamiseks klõpsa ringil. Järjekorra muutmiseks lohista selle ees olevaid punkte.
+	Double-click a cell to write in it. The right mouse button adds rows and colours cells.	Lahtrisse kirjutamiseks topeltklõpsa sellel. Parem hiirenupp lisab ridu ja värvib lahtreid.
+	Lines and shapes	Jooned ja kujundid
+	Draw lines, arrows and shapes. An arrow that ends on an element stays attached when you move it.	Joonista jooni, nooli ja kujundeid. Elemendil lõppev nool jääb selle külge ka liigutamisel.
+	Groups	Rühmad
+	Hold Shift to choose several elements, then press Ctrl+G.	Mitme elemendi valimiseks hoia all Shift, seejärel vajuta Ctrl+G.
+	Choose a stamp and click an element to mark it. A stamp can also be a word.	Vali tempel ja klõpsa elemendil, et see märgistada. Tempel võib olla ka sõna.
+	Choose a note or a picture and press Ctrl+P to keep it in view.	Vali märge või pilt ja vajuta Ctrl+P, et see silma all hoida.
+	Find things	Leidmine
+	Search all words, and see the layers, what the colours mean and all PDFs.	Otsi kõigist sõnadest ning vaata kihte, värvide tähendust ja kõiki PDF-e.
+	Grid and fast reading	Ruudustik ja kiirlugemine
+	Show the grid, snap elements to it, and make the beginnings of words bold to read faster.	Näita ruudustikku, joonda elemendid sellega ja muuda sõnade algused paksuks, et kiiremini lugeda.
+	The + adds a page: one like this, or a sketch page.	Nupp + lisab lehe: samasuguse või visandilehe.
+	Paint with pencils, pens and brushes. They feel how hard you press a pen.	Maali pliiatsite, sulgede ja pintslitega. Need tajuvad, kui tugevalt pliiatsit surud.
+	Each layer has its own opacity and blending. The button above them copies the whole sketch.	Igal kihil on oma katvus ja segamine. Nende kohal olev nupp kopeerib kogu visandi.
+	Small helpers	Väikesed abilised
+	Music, a calculator that converts units, and a clock with timer and alarms.	Muusika, ühikuid teisendav kalkulaator ning kell taimeri ja äratustega.
+	It can answer questions about your boards, and change them if you let it.	See oskab vastata küsimustele sinu tahvlite kohta ja neid muuta, kui lubad.
+	Save and settings	Salvestamine ja sätted
+	Ctrl+S saves everything in one file. The settings have the theme, the language and the shortcuts.	Ctrl+S salvestab kõik ühte faili. Sätetes on kujundus, keel ja kiirklahvid.
+	That is all	See on kõik
+	You find the tutorial and all shortcuts in this menu.	Juhendi ja kõik kiirklahvid leiad sellest menüüst.
+	{step} of {count}	{step}/{count}
+	Well done	Tubli
+	Try it	Proovi
+	Keep This Board	Jäta see tahvel alles
+	Skip the Tutorial	Jäta juhend vahele
+	Skip	Jäta vahele
+	Next	Edasi
+	Back	Tagasi
 	What came is not the installer, so it was not kept.	Saabunu ei ole paigaldaja, seega seda ei salvestatud.
 	The installer could not be saved: {error}	Paigaldajat ei saanud salvestada: {error}
 	You have the newest version.	Sul on uusim versioon.
@@ -612,8 +653,6 @@ kind	Group	Rühm
 	Yes	Jah
 	BoardCraft {version} is out.	BoardCraft {version} on väljas.
 	The window closes, and opens again with the same board.	Aken sulgub ja avaneb uuesti sama tahvliga.
-	What Is New	Mis on uut
-	Open Its Page	Ava leht
 	Close the other BoardCraft windows first.	Sulge enne teised BoardCrafti aknad.
 	The update could not be started: {error}	Uuendust ei saanud käivitada: {error}
 	BoardCraft is now version {version}.	BoardCraft on nüüd versioon {version}.

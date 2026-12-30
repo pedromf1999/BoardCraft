@@ -102,6 +102,19 @@ Blackboard's `.blk` files, so nothing is lost going from one to the other.
 After converting you have two separate boards. What you change in one does not
 show up in the other.
 
+## Tutorial
+
+**Help → Tutorial**, or the button on an empty board, shows the tools one by one
+on an example board. A card points at each tool and says what it does. Where it
+says **Try it**, you can do it right there.
+
+- **Next** and **Back** go through the 20 steps, and **Skip** passes one. The
+  number at the top of the card lists them all, to go straight to one.
+- **Skip the Tutorial** ends it at any time and brings back the board you had
+  open.
+- What you change on the example is not saved. To go on with it, press **Keep
+  This Board** in the last step.
+
 ## Find the commands
 
 - **F1** shows the main shortcuts. You can change them in **File → Settings**.

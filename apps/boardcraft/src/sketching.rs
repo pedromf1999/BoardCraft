@@ -226,6 +226,9 @@ impl Document {
     }
 
     pub fn has_unsaved_changes(&self) -> bool {
+        if self.is_practice && self.path.is_none() {
+            return false;
+        }
         self.editor.has_unsaved_changes()
             || self
                 .sketches

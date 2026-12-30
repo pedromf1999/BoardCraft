@@ -44,6 +44,7 @@ mod spelling;
 mod tables;
 mod theme;
 mod touch;
+mod tutorial;
 mod updates;
 mod widgets;
 mod window_picture;

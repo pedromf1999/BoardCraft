@@ -10,6 +10,7 @@ use crate::canvas::color32;
 use crate::icons::{self, Icon};
 use crate::language::tl;
 use crate::theme;
+use crate::tutorial::{self, Spot};
 
 /// How large a button with an icon is.
 pub fn button_side(ui: &Ui) -> f32 {
@@ -76,6 +77,7 @@ pub fn icon_button(ui: &mut Ui, icon: Icon, is_on: bool, hint: &str) -> Response
 
 pub fn sized_icon_button(ui: &mut Ui, side: f32, icon: Icon, is_on: bool, hint: &str) -> Response {
     let (area, response) = ui.allocate_exact_size(Vec2::splat(side), Sense::click());
+    tutorial::mark(ui.ctx(), Spot::Button(icon), area);
     let is_enabled = ui.is_enabled();
     let fill = if is_on {
         theme::accent().gamma_multiply(0.45)
@@ -110,6 +112,7 @@ pub fn named_button(ui: &mut Ui, icon: Icon, name: &str, hint: &str) -> Response
         .layout_no_wrap(name.to_owned(), font, theme::ink());
     let size = vec2(side + words.size().x + 8.0, side);
     let (area, response) = ui.allocate_exact_size(size, Sense::click());
+    tutorial::mark(ui.ctx(), Spot::Button(icon), area);
     if response.hovered() {
         let fill = theme::tint(22);
         ui.painter().rect_filled(area, 6.0, fill);

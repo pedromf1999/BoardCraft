@@ -143,6 +143,8 @@
 	Paper Upright	用紙をまっすぐに
 	Connect to AI…	AI に接続…
 	Look for a New Version	新しいバージョンを探す
+	What Is New	新機能
+	Tutorial	チュートリアル
 	Shortcuts	ショートカット
 	About BoardCraft	BoardCraft について
 	File	ファイル
@@ -351,6 +353,7 @@
 	Previous song	前の曲
 	Place in the song	曲の中の位置
 	Write	書く
+	Open Its Page	ページを開く
 	Say what the colours of this board mean.	このボードの色の意味を書いてください。
 	Meaning	意味
 	Add a Colour	色を追加
@@ -604,6 +607,44 @@ kind	Group	グループ
 	Eraser of the pen	ペンの消しゴム
 	Takes drawings away	描画を消す
 	Erase	消す
+	Welcome to BoardCraft	BoardCraft へようこそ
+	This is an example board to practise on. Change anything you like: nothing is saved.	これは練習用のサンプルボードです。自由に変更してください。何も保存されません。
+	Turn the wheel to zoom and hold the middle button to move. Press 1 to see everything.	ホイールを回すとズーム、中ボタンを押したままで移動します。1 を押すと全体が見えます。
+	Choose and move	選択と移動
+	Drag an element to move it and pull a corner to resize it. Drag from just outside a corner to turn it.	要素をドラッグすると移動、角を引くとサイズ変更です。角のすぐ外側からドラッグすると回転します。
+	Drop files on the board, paste them or use this button. A chosen picture can be cropped, turned grey and given a caption.	ファイルをボードにドロップするか、貼り付けるか、このボタンを使います。選んだ画像は切り抜き、グレー化、説明文の追加ができます。
+	Notes	メモ
+	Press T and click a text to write in it, or an empty place for a new note.	T を押してテキストをクリックすると書き込めます。空いた場所をクリックすると新しいメモができます。
+	Click a circle to finish a task. Drag the dots in front of it to change the order.	丸をクリックするとタスクが完了します。その前の点をドラッグすると順番が変わります。
+	Double-click a cell to write in it. The right mouse button adds rows and colours cells.	セルをダブルクリックすると書き込めます。右ボタンで行を追加したり、セルに色を付けたりできます。
+	Lines and shapes	線と図形
+	Draw lines, arrows and shapes. An arrow that ends on an element stays attached when you move it.	線、矢印、図形を描きます。要素の上で終わる矢印は、要素を動かしてもつながったままです。
+	Groups	グループ
+	Hold Shift to choose several elements, then press Ctrl+G.	Shift を押しながら複数の要素を選び、Ctrl+G を押します。
+	Choose a stamp and click an element to mark it. A stamp can also be a word.	スタンプを選び、要素をクリックして印を付けます。言葉のスタンプも使えます。
+	Choose a note or a picture and press Ctrl+P to keep it in view.	メモか画像を選んで Ctrl+P を押すと、いつも見える場所に残ります。
+	Find things	探す
+	Search all words, and see the layers, what the colours mean and all PDFs.	すべての言葉を検索し、レイヤー、色の意味、すべての PDF を確認できます。
+	Grid and fast reading	グリッドと速読
+	Show the grid, snap elements to it, and make the beginnings of words bold to read faster.	グリッドを表示し、要素をそれに合わせ、単語の始まりを太字にして速く読めます。
+	The + adds a page: one like this, or a sketch page.	+ でページを追加します。このようなページか、スケッチページです。
+	Paint with pencils, pens and brushes. They feel how hard you press a pen.	鉛筆、ペン、ブラシで描きます。ペンを押す強さを感じ取ります。
+	Each layer has its own opacity and blending. The button above them copies the whole sketch.	各レイヤーには固有の不透明度と合成方法があります。上のボタンでスケッチ全体をコピーします。
+	Small helpers	小さな助っ人
+	Music, a calculator that converts units, and a clock with timer and alarms.	音楽、単位を換算する電卓、タイマーとアラーム付きの時計です。
+	It can answer questions about your boards, and change them if you let it.	ボードについての質問に答え、許可すれば変更もできます。
+	Save and settings	保存と設定
+	Ctrl+S saves everything in one file. The settings have the theme, the language and the shortcuts.	Ctrl+S ですべてを 1 つのファイルに保存します。設定にはテーマ、言語、ショートカットがあります。
+	That is all	以上です
+	You find the tutorial and all shortcuts in this menu.	チュートリアルとすべてのショートカットはこのメニューにあります。
+	{step} of {count}	{step} / {count}
+	Well done	できました
+	Try it	試してみましょう
+	Keep This Board	このボードを残す
+	Skip the Tutorial	チュートリアルをスキップ
+	Skip	スキップ
+	Next	次へ
+	Back	戻る
 	What came is not the installer, so it was not kept.	届いたものはインストーラーではないため、保存しませんでした。
 	The installer could not be saved: {error}	インストーラーを保存できませんでした: {error}
 	You have the newest version.	最新バージョンを使用しています。
@@ -612,8 +653,6 @@ kind	Group	グループ
 	Yes	はい
 	BoardCraft {version} is out.	BoardCraft {version} が公開されました。
 	The window closes, and opens again with the same board.	ウィンドウが閉じ、同じボードでもう一度開きます。
-	What Is New	新機能
-	Open Its Page	ページを開く
 	Close the other BoardCraft windows first.	先に BoardCraft のほかのウィンドウを閉じてください。
 	The update could not be started: {error}	アップデートを開始できませんでした: {error}
 	BoardCraft is now version {version}.	BoardCraft はバージョン {version} になりました。

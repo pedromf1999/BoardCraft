@@ -18,6 +18,7 @@ use crate::icons::{self, Icon};
 use crate::language::{fill, step_of, tl};
 use crate::questions::Question;
 use crate::theme;
+use crate::tutorial::{self, Spot};
 use crate::widgets::{Picked, button_side, color_button, divider, icon_button, named_button};
 
 /// Near the left or right of the window the toolbar stands upright.
@@ -147,10 +148,11 @@ impl App {
                     if !is_there {
                         continue;
                     }
-                    ui.menu_button(tl(name), |ui| {
+                    let button = ui.menu_button(tl(name), |ui| {
                         ui.set_min_width(230.0);
                         run = run.or(self.menu(ui, menu));
                     });
+                    tutorial::mark(ui.ctx(), Spot::Menu(menu), button.response.rect);
                 }
             });
         });
@@ -525,6 +527,9 @@ impl App {
                             }));
                         }
                         let plus = icon_button(ui, Icon::Plus, false, tl("New page"));
+                        let tabs = self.panels.tab_places.iter().map(|(_, tab)| *tab);
+                        let tabs = tabs.fold(plus.rect, Rect::union);
+                        tutorial::mark(ui.ctx(), Spot::Tabs, tabs);
                         Popup::menu(&plus).show(|ui| {
                             if let Some(new) = new_page_menu(ui) {
                                 change = Some(new);
@@ -640,6 +645,7 @@ impl App {
 
     fn tool_buttons(&mut self, ui: &mut Ui) {
         let ctx = ui.ctx().clone();
+        tutorial::forget_buttons(&ctx);
         self.grip(ui);
         let mut run = None;
         let is_free = self.tool == Tool::Select && self.panels.bars.strip.is_none();

@@ -143,6 +143,8 @@
 	Paper Upright	Kâğıdı düzelt
 	Connect to AI…	Yapay Zekâya Bağlan…
 	Look for a New Version	Yeni sürüm ara
+	What Is New	Yenilikler
+	Tutorial	Eğitim
 	Shortcuts	Kısayollar
 	About BoardCraft	BoardCraft Hakkında
 	File	Dosya
@@ -351,6 +353,7 @@
 	Previous song	Önceki şarkı
 	Place in the song	Şarkıdaki yer
 	Write	Yaz
+	Open Its Page	Sayfasını aç
 	Say what the colours of this board mean.	Bu panodaki renklerin ne anlama geldiğini yaz.
 	Meaning	Anlam
 	Add a Colour	Renk ekle
@@ -604,6 +607,44 @@ kind	Group	Grup
 	Eraser of the pen	Kalemin silgisi
 	Takes drawings away	Çizimleri kaldırır
 	Erase	Sil
+	Welcome to BoardCraft	BoardCraft’a hoş geldin
+	This is an example board to practise on. Change anything you like: nothing is saved.	Bu, alıştırma için örnek bir pano. İstediğini değiştir: hiçbir şey kaydedilmez.
+	Turn the wheel to zoom and hold the middle button to move. Press 1 to see everything.	Yakınlaşmak için tekerleği çevir, gezinmek için orta düğmeyi basılı tut. Her şeyi görmek için 1’e bas.
+	Choose and move	Seçme ve taşıma
+	Drag an element to move it and pull a corner to resize it. Drag from just outside a corner to turn it.	Taşımak için öğeyi, boyutlandırmak için köşeyi sürükle. Döndürmek için köşenin hemen dışından sürükle.
+	Drop files on the board, paste them or use this button. A chosen picture can be cropped, turned grey and given a caption.	Dosyaları panoya bırak, yapıştır veya bu düğmeyi kullan. Seçilen resim kırpılabilir, grileştirilebilir ve açıklama alabilir.
+	Notes	Notlar
+	Press T and click a text to write in it, or an empty place for a new note.	T’ye bas; yazmak için bir metne, yeni bir not için boş bir yere tıkla.
+	Click a circle to finish a task. Drag the dots in front of it to change the order.	Görevi bitirmek için daireye tıkla. Sırayı değiştirmek için önündeki noktaları sürükle.
+	Double-click a cell to write in it. The right mouse button adds rows and colours cells.	Yazmak için hücreye çift tıkla. Sağ fare düğmesi satır ekler ve hücreleri renklendirir.
+	Lines and shapes	Çizgiler ve şekiller
+	Draw lines, arrows and shapes. An arrow that ends on an element stays attached when you move it.	Çizgi, ok ve şekil çiz. Bir öğede biten ok, öğeyi taşıdığında da bağlı kalır.
+	Groups	Gruplar
+	Hold Shift to choose several elements, then press Ctrl+G.	Birkaç öğe seçmek için Shift’i basılı tut, sonra Ctrl+G’ye bas.
+	Choose a stamp and click an element to mark it. A stamp can also be a word.	Bir damga seç ve işaretlemek için bir öğeye tıkla. Damga bir sözcük de olabilir.
+	Choose a note or a picture and press Ctrl+P to keep it in view.	Bir not veya resim seç ve hep görünür kalması için Ctrl+P’ye bas.
+	Find things	Bir şeyler bulma
+	Search all words, and see the layers, what the colours mean and all PDFs.	Tüm sözcüklerde ara; katmanları, renklerin anlamını ve tüm PDF’leri gör.
+	Grid and fast reading	Izgara ve hızlı okuma
+	Show the grid, snap elements to it, and make the beginnings of words bold to read faster.	Izgarayı göster, öğeleri ona yapıştır ve daha hızlı okumak için sözcüklerin başını kalın yap.
+	The + adds a page: one like this, or a sketch page.	+ bir sayfa ekler: bunun gibi bir sayfa ya da eskiz sayfası.
+	Paint with pencils, pens and brushes. They feel how hard you press a pen.	Kurşun kalem, dolma kalem ve fırçayla boya. Kaleme ne kadar bastırdığını hissederler.
+	Each layer has its own opacity and blending. The button above them copies the whole sketch.	Her katmanın kendi opaklığı ve karışımı vardır. Üstlerindeki düğme tüm eskizi kopyalar.
+	Small helpers	Küçük yardımcılar
+	Music, a calculator that converts units, and a clock with timer and alarms.	Müzik, birimleri çeviren hesap makinesi ve zamanlayıcılı, alarmlı bir saat.
+	It can answer questions about your boards, and change them if you let it.	Panoların hakkındaki soruları yanıtlayabilir ve izin verirsen onları değiştirebilir.
+	Save and settings	Kaydetme ve ayarlar
+	Ctrl+S saves everything in one file. The settings have the theme, the language and the shortcuts.	Ctrl+S her şeyi tek dosyaya kaydeder. Ayarlarda tema, dil ve kısayollar bulunur.
+	That is all	Hepsi bu
+	You find the tutorial and all shortcuts in this menu.	Eğitimi ve tüm kısayolları bu menüde bulursun.
+	{step} of {count}	{step} / {count}
+	Well done	Aferin
+	Try it	Dene
+	Keep This Board	Bu panoyu tut
+	Skip the Tutorial	Eğitimi atla
+	Skip	Atla
+	Next	İleri
+	Back	Geri
 	What came is not the installer, so it was not kept.	Gelen dosya kurulum programı değil, bu yüzden saklanmadı.
 	The installer could not be saved: {error}	Kurulum programı kaydedilemedi: {error}
 	You have the newest version.	En yeni sürümü kullanıyorsunuz.
@@ -612,8 +653,6 @@ kind	Group	Grup
 	Yes	Evet
 	BoardCraft {version} is out.	BoardCraft {version} çıktı.
 	The window closes, and opens again with the same board.	Pencere kapanır ve aynı panoyla yeniden açılır.
-	What Is New	Yenilikler
-	Open Its Page	Sayfasını aç
 	Close the other BoardCraft windows first.	Önce diğer BoardCraft pencerelerini kapatın.
 	The update could not be started: {error}	Güncelleme başlatılamadı: {error}
 	BoardCraft is now version {version}.	BoardCraft artık {version} sürümünde.

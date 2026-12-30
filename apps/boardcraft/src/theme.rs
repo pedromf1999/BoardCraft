@@ -289,6 +289,11 @@ pub fn set_large(ctx: &egui::Context, is_large: bool) {
 }
 
 /// The box of bars and panels that float over the board.
+/// Over what is not spoken of now.
+pub fn veil(part: f32) -> Color32 {
+    Color32::from_black_alpha((part.clamp(0.0, 1.0) * 255.0) as u8)
+}
+
 pub fn floating() -> egui::Frame {
     egui::Frame::new()
         .fill(panel())

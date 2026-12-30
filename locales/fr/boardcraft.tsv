@@ -143,6 +143,8 @@
 	Paper Upright	Papier droit
 	Connect to AI…	Connecter à une IA…
 	Look for a New Version	Chercher une nouvelle version
+	What Is New	Nouveautés
+	Tutorial	Tutoriel
 	Shortcuts	Raccourcis
 	About BoardCraft	À propos de BoardCraft
 	File	Fichier
@@ -351,6 +353,7 @@
 	Previous song	Morceau précédent
 	Place in the song	Position dans le morceau
 	Write	Écrire
+	Open Its Page	Ouvrir sa page
 	Say what the colours of this board mean.	Indiquez ce que signifient les couleurs de ce tableau.
 	Meaning	Signification
 	Add a Colour	Ajouter une couleur
@@ -604,6 +607,44 @@ kind	Group	Groupe
 	Eraser of the pen	Gomme du stylet
 	Takes drawings away	Efface les dessins
 	Erase	Effacer
+	Welcome to BoardCraft	Bienvenue dans BoardCraft
+	This is an example board to practise on. Change anything you like: nothing is saved.	Voici un tableau d’exemple pour s’exercer. Changez ce que vous voulez : rien n’est enregistré.
+	Turn the wheel to zoom and hold the middle button to move. Press 1 to see everything.	Tournez la molette pour zoomer et maintenez le bouton central pour vous déplacer. Appuyez sur 1 pour tout voir.
+	Choose and move	Choisir et déplacer
+	Drag an element to move it and pull a corner to resize it. Drag from just outside a corner to turn it.	Faites glisser un élément pour le déplacer et un coin pour le redimensionner. Glissez juste à l’extérieur d’un coin pour le tourner.
+	Drop files on the board, paste them or use this button. A chosen picture can be cropped, turned grey and given a caption.	Déposez des fichiers sur le tableau, collez-les ou utilisez ce bouton. Une image choisie peut être recadrée, mise en gris et légendée.
+	Notes	Notes
+	Press T and click a text to write in it, or an empty place for a new note.	Appuyez sur T et cliquez sur un texte pour y écrire, ou sur un endroit vide pour une nouvelle note.
+	Click a circle to finish a task. Drag the dots in front of it to change the order.	Cliquez sur un cercle pour terminer une tâche. Faites glisser les points devant pour changer l’ordre.
+	Double-click a cell to write in it. The right mouse button adds rows and colours cells.	Double-cliquez sur une cellule pour y écrire. Le bouton droit ajoute des lignes et colore les cellules.
+	Lines and shapes	Lignes et formes
+	Draw lines, arrows and shapes. An arrow that ends on an element stays attached when you move it.	Dessinez des lignes, des flèches et des formes. Une flèche qui finit sur un élément y reste attachée quand vous le déplacez.
+	Groups	Groupes
+	Hold Shift to choose several elements, then press Ctrl+G.	Maintenez Shift pour choisir plusieurs éléments, puis appuyez sur Ctrl+G.
+	Choose a stamp and click an element to mark it. A stamp can also be a word.	Choisissez un tampon et cliquez sur un élément pour le marquer. Un tampon peut aussi être un mot.
+	Choose a note or a picture and press Ctrl+P to keep it in view.	Choisissez une note ou une image et appuyez sur Ctrl+P pour la garder sous les yeux.
+	Find things	Retrouver
+	Search all words, and see the layers, what the colours mean and all PDFs.	Cherchez dans tous les mots, et voyez les calques, le sens des couleurs et tous les PDF.
+	Grid and fast reading	Grille et lecture rapide
+	Show the grid, snap elements to it, and make the beginnings of words bold to read faster.	Affichez la grille, alignez-y les éléments et mettez le début des mots en gras pour lire plus vite.
+	The + adds a page: one like this, or a sketch page.	Le + ajoute une page : comme celle-ci, ou une page de croquis.
+	Paint with pencils, pens and brushes. They feel how hard you press a pen.	Peignez avec des crayons, des plumes et des pinceaux. Ils sentent la pression du stylet.
+	Each layer has its own opacity and blending. The button above them copies the whole sketch.	Chaque calque a son opacité et sa fusion. Le bouton au-dessus copie tout le croquis.
+	Small helpers	Petites aides
+	Music, a calculator that converts units, and a clock with timer and alarms.	De la musique, une calculatrice qui convertit les unités et une horloge avec minuteur et alarmes.
+	It can answer questions about your boards, and change them if you let it.	Elle peut répondre à des questions sur vos tableaux, et les modifier si vous l’autorisez.
+	Save and settings	Enregistrer et réglages
+	Ctrl+S saves everything in one file. The settings have the theme, the language and the shortcuts.	Ctrl+S enregistre tout dans un seul fichier. Les réglages contiennent le thème, la langue et les raccourcis.
+	That is all	C’est tout
+	You find the tutorial and all shortcuts in this menu.	Le tutoriel et tous les raccourcis sont dans ce menu.
+	{step} of {count}	{step} sur {count}
+	Well done	Bravo
+	Try it	Essayez
+	Keep This Board	Garder ce tableau
+	Skip the Tutorial	Passer le tutoriel
+	Skip	Passer
+	Next	Suivant
+	Back	Retour
 	What came is not the installer, so it was not kept.	Ce qui est arrivé n'est pas l'installateur et n'a donc pas été gardé.
 	The installer could not be saved: {error}	L'installateur n'a pas pu être enregistré : {error}
 	You have the newest version.	Vous avez la version la plus récente.
@@ -612,8 +653,6 @@ kind	Group	Groupe
 	Yes	Oui
 	BoardCraft {version} is out.	BoardCraft {version} est sorti.
 	The window closes, and opens again with the same board.	La fenêtre se ferme, puis se rouvre avec le même tableau.
-	What Is New	Nouveautés
-	Open Its Page	Ouvrir sa page
 	Close the other BoardCraft windows first.	Fermez d'abord les autres fenêtres de BoardCraft.
 	The update could not be started: {error}	La mise à jour n'a pas pu démarrer : {error}
 	BoardCraft is now version {version}.	BoardCraft est maintenant en version {version}.

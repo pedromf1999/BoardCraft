@@ -20,6 +20,8 @@ pub struct Document {
     /// Tells this board from those open before it in the same window.
     pub number: u64,
     pub editor: Editor,
+    /// The example of the tutorial: what is tried on it is not saved.
+    pub is_practice: bool,
     pub path: Option<PathBuf>,
     /// The file as it was when it was last read or written.
     pub state: Option<FileState>,
@@ -73,6 +75,7 @@ impl Document {
         static COUNT: AtomicU64 = AtomicU64::new(0);
         Self {
             number: COUNT.fetch_add(1, Ordering::Relaxed),
+            is_practice: false,
             editor: Editor::new(board),
             path: None,
             state: None,
@@ -175,6 +178,7 @@ impl Document {
     pub fn name(&self) -> String {
         match &self.path {
             Some(path) => file_name(path),
+            None if self.is_practice => tl("Tutorial").to_owned(),
             None => tl("New Board").to_owned(),
         }
     }

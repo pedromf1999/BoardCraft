@@ -696,6 +696,7 @@ impl App {
         let Some(panel) = self.pins.panel else {
             return;
         };
+        crate::tutorial::mark(painter.ctx(), crate::tutorial::Spot::Pins, panel);
         let radius = 10.0;
         painter.rect(
             panel,

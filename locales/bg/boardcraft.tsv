@@ -143,6 +143,8 @@
 	Paper Upright	Изправен лист
 	Connect to AI…	Свързване с ИИ…
 	Look for a New Version	Търсене на нова версия
+	What Is New	Какво е новото
+	Tutorial	Обучение
 	Shortcuts	Клавишни комбинации
 	About BoardCraft	Относно BoardCraft
 	File	Файл
@@ -351,6 +353,7 @@
 	Previous song	Предишна песен
 	Place in the song	Място в песента
 	Write	Писане
+	Open Its Page	Отваряне на страницата
 	Say what the colours of this board mean.	Кажете какво означават цветовете на тази дъска.
 	Meaning	Значение
 	Add a Colour	Добавяне на цвят
@@ -604,6 +607,44 @@ kind	Group	Група
 	Eraser of the pen	Гума на писалката
 	Takes drawings away	Премахва рисунки
 	Erase	Изтриване
+	Welcome to BoardCraft	Добре дошли в BoardCraft
+	This is an example board to practise on. Change anything you like: nothing is saved.	Това е примерна дъска за упражнение. Променяйте каквото искате: нищо не се записва.
+	Turn the wheel to zoom and hold the middle button to move. Press 1 to see everything.	Въртете колелцето за мащаб и задръжте средния бутон, за да се движите. Натиснете 1, за да видите всичко.
+	Choose and move	Избиране и местене
+	Drag an element to move it and pull a corner to resize it. Drag from just outside a corner to turn it.	Влачете елемент, за да го преместите, и дърпайте ъгъл, за да го оразмерите. Влачете точно извън ъгъла, за да го завъртите.
+	Drop files on the board, paste them or use this button. A chosen picture can be cropped, turned grey and given a caption.	Пуснете файлове върху дъската, поставете ги или използвайте този бутон. Избрано изображение може да се изреже, да стане сиво и да получи надпис.
+	Notes	Бележки
+	Press T and click a text to write in it, or an empty place for a new note.	Натиснете T и щракнете върху текст, за да пишете в него, или върху празно място за нова бележка.
+	Click a circle to finish a task. Drag the dots in front of it to change the order.	Щракнете върху кръгче, за да завършите задача. Влачете точките пред него, за да смените реда.
+	Double-click a cell to write in it. The right mouse button adds rows and colours cells.	Щракнете два пъти върху клетка, за да пишете в нея. Десният бутон добавя редове и оцветява клетки.
+	Lines and shapes	Линии и фигури
+	Draw lines, arrows and shapes. An arrow that ends on an element stays attached when you move it.	Чертайте линии, стрелки и фигури. Стрелка, която завършва върху елемент, остава закачена, когато го местите.
+	Groups	Групи
+	Hold Shift to choose several elements, then press Ctrl+G.	Задръжте Shift, за да изберете няколко елемента, после натиснете Ctrl+G.
+	Choose a stamp and click an element to mark it. A stamp can also be a word.	Изберете печат и щракнете върху елемент, за да го отбележите. Печатът може да бъде и дума.
+	Choose a note or a picture and press Ctrl+P to keep it in view.	Изберете бележка или изображение и натиснете Ctrl+P, за да остане пред очите ви.
+	Find things	Намиране
+	Search all words, and see the layers, what the colours mean and all PDFs.	Търсете във всички думи и вижте слоевете, значението на цветовете и всички PDF файлове.
+	Grid and fast reading	Мрежа и бързо четене
+	Show the grid, snap elements to it, and make the beginnings of words bold to read faster.	Покажете мрежата, прилепвайте елементи към нея и удебелете началото на думите, за да четете по-бързо.
+	The + adds a page: one like this, or a sketch page.	С + се добавя страница: като тази или за скица.
+	Paint with pencils, pens and brushes. They feel how hard you press a pen.	Рисувайте с моливи, писалки и четки. Те усещат колко силно натискате писалката.
+	Each layer has its own opacity and blending. The button above them copies the whole sketch.	Всеки слой има своя непрозрачност и смесване. Бутонът над тях копира цялата скица.
+	Small helpers	Малки помощници
+	Music, a calculator that converts units, and a clock with timer and alarms.	Музика, калкулатор, който преобразува единици, и часовник с таймер и аларми.
+	It can answer questions about your boards, and change them if you let it.	Може да отговаря на въпроси за дъските ви и да ги променя, ако му разрешите.
+	Save and settings	Записване и настройки
+	Ctrl+S saves everything in one file. The settings have the theme, the language and the shortcuts.	Ctrl+S записва всичко в един файл. В настройките са темата, езикът и клавишните комбинации.
+	That is all	Това е всичко
+	You find the tutorial and all shortcuts in this menu.	Обучението и всички клавишни комбинации са в това меню.
+	{step} of {count}	{step} от {count}
+	Well done	Браво
+	Try it	Опитайте
+	Keep This Board	Запазване на тази дъска
+	Skip the Tutorial	Пропускане на обучението
+	Skip	Пропускане
+	Next	Напред
+	Back	Назад
 	What came is not the installer, so it was not kept.	Полученото не е инсталаторът, затова не беше запазено.
 	The installer could not be saved: {error}	Инсталаторът не можа да се запази: {error}
 	You have the newest version.	Имате най-новата версия.
@@ -612,8 +653,6 @@ kind	Group	Група
 	Yes	Да
 	BoardCraft {version} is out.	Излезе BoardCraft {version}.
 	The window closes, and opens again with the same board.	Прозорецът се затваря и се отваря отново със същата дъска.
-	What Is New	Какво е новото
-	Open Its Page	Отваряне на страницата
 	Close the other BoardCraft windows first.	Първо затворете другите прозорци на BoardCraft.
 	The update could not be started: {error}	Обновяването не можа да започне: {error}
 	BoardCraft is now version {version}.	BoardCraft вече е версия {version}.

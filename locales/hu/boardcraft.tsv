@@ -143,6 +143,8 @@
 	Paper Upright	Papír egyenesen
 	Connect to AI…	Kapcsolódás AI-hoz…
 	Look for a New Version	Új verzió keresése
+	What Is New	Újdonságok
+	Tutorial	Bemutató
 	Shortcuts	Gyorsbillentyűk
 	About BoardCraft	A BoardCraft névjegye
 	File	Fájl
@@ -351,6 +353,7 @@
 	Previous song	Előző szám
 	Place in the song	Hely a számban
 	Write	Írás
+	Open Its Page	Oldal megnyitása
 	Say what the colours of this board mean.	Írd le, mit jelentenek a tábla színei.
 	Meaning	Jelentés
 	Add a Colour	Szín hozzáadása
@@ -604,6 +607,44 @@ kind	Group	Csoport
 	Eraser of the pen	A toll radírja
 	Takes drawings away	Eltávolítja a rajzokat
 	Erase	Radírozás
+	Welcome to BoardCraft	Üdvözöl a BoardCraft
+	This is an example board to practise on. Change anything you like: nothing is saved.	Ez egy mintatábla gyakorláshoz. Változtass meg bármit: semmi sem lesz mentve.
+	Turn the wheel to zoom and hold the middle button to move. Press 1 to see everything.	A görgővel nagyíthatsz, a középső gombot nyomva tartva mozoghatsz. Az 1 billentyűvel mindent látsz.
+	Choose and move	Kiválasztás és mozgatás
+	Drag an element to move it and pull a corner to resize it. Drag from just outside a corner to turn it.	Húzz egy elemet a mozgatásához, a sarkát pedig az átméretezéséhez. A sarkon kicsit kívülről húzva elforgathatod.
+	Drop files on the board, paste them or use this button. A chosen picture can be cropped, turned grey and given a caption.	Ejts fájlokat a táblára, illeszd be őket, vagy használd ezt a gombot. A kiválasztott kép körülvágható, szürkévé tehető és feliratozható.
+	Notes	Jegyzetek
+	Press T and click a text to write in it, or an empty place for a new note.	Nyomd meg a T-t, és kattints egy szövegre, hogy írj bele, vagy egy üres helyre új jegyzethez.
+	Click a circle to finish a task. Drag the dots in front of it to change the order.	Kattints egy körre a feladat befejezéséhez. Húzd az előtte lévő pontokat a sorrend módosításához.
+	Double-click a cell to write in it. The right mouse button adds rows and colours cells.	Kattints duplán egy cellára, hogy írj bele. A jobb egérgomb sorokat ad hozzá és cellákat színez.
+	Lines and shapes	Vonalak és alakzatok
+	Draw lines, arrows and shapes. An arrow that ends on an element stays attached when you move it.	Rajzolj vonalakat, nyilakat és alakzatokat. Az elemen végződő nyíl akkor is rajta marad, ha mozgatod az elemet.
+	Groups	Csoportok
+	Hold Shift to choose several elements, then press Ctrl+G.	A Shift nyomva tartásával válassz ki több elemet, majd nyomd meg a Ctrl+G-t.
+	Choose a stamp and click an element to mark it. A stamp can also be a word.	Válassz egy bélyegzőt, és kattints egy elemre a megjelöléséhez. A bélyegző szó is lehet.
+	Choose a note or a picture and press Ctrl+P to keep it in view.	Válassz egy jegyzetet vagy képet, és nyomd meg a Ctrl+P-t, hogy szem előtt maradjon.
+	Find things	Keresés
+	Search all words, and see the layers, what the colours mean and all PDFs.	Keress minden szóban, és nézd meg a rétegeket, a színek jelentését és az összes PDF-et.
+	Grid and fast reading	Rács és gyors olvasás
+	Show the grid, snap elements to it, and make the beginnings of words bold to read faster.	Mutasd a rácsot, igazítsd hozzá az elemeket, és tedd félkövérré a szavak elejét a gyorsabb olvasáshoz.
+	The + adds a page: one like this, or a sketch page.	A + új oldalt ad hozzá: ilyet vagy vázlatoldalt.
+	Paint with pencils, pens and brushes. They feel how hard you press a pen.	Fess ceruzával, tollal és ecsettel. Érzik, milyen erősen nyomod a tollat.
+	Each layer has its own opacity and blending. The button above them copies the whole sketch.	Minden rétegnek saját átlátszatlansága és keverése van. A felettük lévő gomb az egész vázlatot másolja.
+	Small helpers	Kis segítők
+	Music, a calculator that converts units, and a clock with timer and alarms.	Zene, mértékegységeket átváltó számológép, valamint óra időzítővel és ébresztőkkel.
+	It can answer questions about your boards, and change them if you let it.	Válaszolhat a tábláiddal kapcsolatos kérdésekre, és módosíthatja őket, ha engeded.
+	Save and settings	Mentés és beállítások
+	Ctrl+S saves everything in one file. The settings have the theme, the language and the shortcuts.	A Ctrl+S mindent egy fájlba ment. A beállításokban van a téma, a nyelv és a gyorsbillentyűk.
+	That is all	Ennyi az egész
+	You find the tutorial and all shortcuts in this menu.	A bemutatót és az összes gyorsbillentyűt ebben a menüben találod.
+	{step} of {count}	{step} / {count}
+	Well done	Szép munka
+	Try it	Próbáld ki
+	Keep This Board	Tábla megtartása
+	Skip the Tutorial	Bemutató kihagyása
+	Skip	Kihagyás
+	Next	Tovább
+	Back	Vissza
 	What came is not the installer, so it was not kept.	Nem a telepítő érkezett meg, ezért nem lett megtartva.
 	The installer could not be saved: {error}	A telepítőt nem sikerült menteni: {error}
 	You have the newest version.	A legújabb verziót használja.
@@ -612,8 +653,6 @@ kind	Group	Csoport
 	Yes	Igen
 	BoardCraft {version} is out.	Megjelent a BoardCraft {version}.
 	The window closes, and opens again with the same board.	Az ablak bezárul, majd újra megnyílik ugyanazzal a táblával.
-	What Is New	Újdonságok
-	Open Its Page	Oldal megnyitása
 	Close the other BoardCraft windows first.	Előbb zárja be a többi BoardCraft-ablakot.
 	The update could not be started: {error}	A frissítést nem sikerült elindítani: {error}
 	BoardCraft is now version {version}.	A BoardCraft mostantól {version} verziójú.

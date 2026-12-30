@@ -143,6 +143,8 @@
 	Paper Upright	Foaia dreaptă
 	Connect to AI…	Conectează la o IA…
 	Look for a New Version	Caută o versiune nouă
+	What Is New	Noutăți
+	Tutorial	Tutorial
 	Shortcuts	Scurtături
 	About BoardCraft	Despre BoardCraft
 	File	Fișier
@@ -351,6 +353,7 @@
 	Previous song	Melodia anterioară
 	Place in the song	Locul din melodie
 	Write	Scriere
+	Open Its Page	Deschide pagina
 	Say what the colours of this board mean.	Spune ce înseamnă culorile acestei table.
 	Meaning	Semnificație
 	Add a Colour	Adaugă o culoare
@@ -604,6 +607,44 @@ kind	Group	Grup
 	Eraser of the pen	Radiera stiloului
 	Takes drawings away	Șterge desenele
 	Erase	Radiere
+	Welcome to BoardCraft	Bun venit în BoardCraft
+	This is an example board to practise on. Change anything you like: nothing is saved.	Aceasta este o tablă de exemplu pentru exersat. Schimbă ce vrei: nu se salvează nimic.
+	Turn the wheel to zoom and hold the middle button to move. Press 1 to see everything.	Rotește rotița pentru zoom și ține apăsat butonul din mijloc pentru deplasare. Apasă 1 ca să vezi tot.
+	Choose and move	Alegere și mutare
+	Drag an element to move it and pull a corner to resize it. Drag from just outside a corner to turn it.	Trage un element ca să-l muți și un colț ca să-i schimbi mărimea. Trage chiar din afara unui colț ca să-l rotești.
+	Drop files on the board, paste them or use this button. A chosen picture can be cropped, turned grey and given a caption.	Lasă fișiere pe tablă, lipește-le sau folosește acest buton. O imagine aleasă poate fi decupată, făcută gri și descrisă.
+	Notes	Note
+	Press T and click a text to write in it, or an empty place for a new note.	Apasă T și clic pe un text ca să scrii în el, sau pe un loc gol pentru o notă nouă.
+	Click a circle to finish a task. Drag the dots in front of it to change the order.	Clic pe un cerc ca să închei o sarcină. Trage punctele din fața lui ca să schimbi ordinea.
+	Double-click a cell to write in it. The right mouse button adds rows and colours cells.	Dublu clic pe o celulă ca să scrii în ea. Butonul drept al mouse-ului adaugă rânduri și colorează celule.
+	Lines and shapes	Linii și forme
+	Draw lines, arrows and shapes. An arrow that ends on an element stays attached when you move it.	Desenează linii, săgeți și forme. O săgeată care se termină pe un element rămâne prinsă când îl muți.
+	Groups	Grupuri
+	Hold Shift to choose several elements, then press Ctrl+G.	Ține apăsat Shift ca să alegi mai multe elemente, apoi apasă Ctrl+G.
+	Choose a stamp and click an element to mark it. A stamp can also be a word.	Alege o ștampilă și clic pe un element ca să-l marchezi. O ștampilă poate fi și un cuvânt.
+	Choose a note or a picture and press Ctrl+P to keep it in view.	Alege o notă sau o imagine și apasă Ctrl+P ca să rămână la vedere.
+	Find things	Găsirea lucrurilor
+	Search all words, and see the layers, what the colours mean and all PDFs.	Caută în toate cuvintele și vezi straturile, ce înseamnă culorile și toate PDF-urile.
+	Grid and fast reading	Grilă și citire rapidă
+	Show the grid, snap elements to it, and make the beginnings of words bold to read faster.	Arată grila, aliniază elementele la ea și îngroașă începutul cuvintelor ca să citești mai repede.
+	The + adds a page: one like this, or a sketch page.	Semnul + adaugă o pagină: una ca aceasta sau una de schiță.
+	Paint with pencils, pens and brushes. They feel how hard you press a pen.	Pictează cu creioane, stilouri și pensule. Simt cât de tare apeși stiloul.
+	Each layer has its own opacity and blending. The button above them copies the whole sketch.	Fiecare strat are opacitatea și amestecul lui. Butonul de deasupra copiază toată schița.
+	Small helpers	Mici ajutoare
+	Music, a calculator that converts units, and a clock with timer and alarms.	Muzică, un calculator care convertește unități și un ceas cu cronometru și alarme.
+	It can answer questions about your boards, and change them if you let it.	Poate răspunde la întrebări despre tablele tale și le poate schimba dacă îi permiți.
+	Save and settings	Salvare și setări
+	Ctrl+S saves everything in one file. The settings have the theme, the language and the shortcuts.	Ctrl+S salvează totul într-un singur fișier. În setări sunt tema, limba și scurtăturile.
+	That is all	Asta e tot
+	You find the tutorial and all shortcuts in this menu.	Tutorialul și toate scurtăturile sunt în acest meniu.
+	{step} of {count}	{step} din {count}
+	Well done	Foarte bine
+	Try it	Încearcă
+	Keep This Board	Păstrează această tablă
+	Skip the Tutorial	Sari peste tutorial
+	Skip	Sari peste
+	Next	Înainte
+	Back	Înapoi
 	What came is not the installer, so it was not kept.	Ce a sosit nu este programul de instalare, așa că nu a fost păstrat.
 	The installer could not be saved: {error}	Programul de instalare nu a putut fi salvat: {error}
 	You have the newest version.	Aveți cea mai nouă versiune.
@@ -612,8 +653,6 @@ kind	Group	Grup
 	Yes	Da
 	BoardCraft {version} is out.	A apărut BoardCraft {version}.
 	The window closes, and opens again with the same board.	Fereastra se închide și se redeschide cu aceeași tablă.
-	What Is New	Noutăți
-	Open Its Page	Deschide pagina
 	Close the other BoardCraft windows first.	Închideți mai întâi celelalte ferestre BoardCraft.
 	The update could not be started: {error}	Actualizarea nu a putut fi pornită: {error}
 	BoardCraft is now version {version}.	BoardCraft este acum la versiunea {version}.

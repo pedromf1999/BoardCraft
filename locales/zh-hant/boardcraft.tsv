@@ -143,6 +143,8 @@
 	Paper Upright	紙張擺正
 	Connect to AI…	連接 AI…
 	Look for a New Version	尋找新版本
+	What Is New	新增內容
+	Tutorial	教學
 	Shortcuts	快速鍵
 	About BoardCraft	關於 BoardCraft
 	File	檔案
@@ -351,6 +353,7 @@
 	Previous song	上一首
 	Place in the song	歌曲中的位置
 	Write	書寫
+	Open Its Page	開啟頁面
 	Say what the colours of this board mean.	說明此畫板中各種顏色的意義。
 	Meaning	意義
 	Add a Colour	加入顏色
@@ -604,6 +607,44 @@ kind	Group	群組
 	Eraser of the pen	筆的橡皮擦
 	Takes drawings away	擦除繪圖
 	Erase	擦除
+	Welcome to BoardCraft	歡迎使用 BoardCraft
+	This is an example board to practise on. Change anything you like: nothing is saved.	這是用來練習的範例畫板。隨意更改：不會儲存任何內容。
+	Turn the wheel to zoom and hold the middle button to move. Press 1 to see everything.	滾動滾輪可縮放，按住中鍵可移動。按 1 可檢視全部。
+	Choose and move	選擇和移動
+	Drag an element to move it and pull a corner to resize it. Drag from just outside a corner to turn it.	拖曳元素可移動，拉動角可調整大小。從角的外側拖曳可旋轉。
+	Drop files on the board, paste them or use this button. A chosen picture can be cropped, turned grey and given a caption.	將檔案拖放到畫板、貼上或使用此按鈕。選取的圖片可以裁切、變灰並加上說明文字。
+	Notes	便條
+	Press T and click a text to write in it, or an empty place for a new note.	按 T 並點選文字即可書寫，點選空白處可新增便條。
+	Click a circle to finish a task. Drag the dots in front of it to change the order.	點選圓圈可完成工作。拖曳它前面的點可變更順序。
+	Double-click a cell to write in it. The right mouse button adds rows and colours cells.	按兩下儲存格即可書寫。滑鼠右鍵可新增列並為儲存格上色。
+	Lines and shapes	線條和形狀
+	Draw lines, arrows and shapes. An arrow that ends on an element stays attached when you move it.	繪製線條、箭頭和形狀。末端落在元素上的箭頭在移動元素時保持連接。
+	Groups	群組
+	Hold Shift to choose several elements, then press Ctrl+G.	按住 Shift 選取多個元素，然後按 Ctrl+G。
+	Choose a stamp and click an element to mark it. A stamp can also be a word.	選擇圖章並點選元素來標記它。圖章也可以是文字。
+	Choose a note or a picture and press Ctrl+P to keep it in view.	選擇便條或圖片並按 Ctrl+P，使其保持可見。
+	Find things	尋找內容
+	Search all words, and see the layers, what the colours mean and all PDFs.	搜尋所有文字，並檢視圖層、顏色的含義和所有 PDF。
+	Grid and fast reading	格線和快速閱讀
+	Show the grid, snap elements to it, and make the beginnings of words bold to read faster.	顯示格線，讓元素貼齊格線，並將單字開頭加粗以便更快閱讀。
+	The + adds a page: one like this, or a sketch page.	點選 + 可新增頁面：像這樣的頁面或草圖頁。
+	Paint with pencils, pens and brushes. They feel how hard you press a pen.	用鉛筆、鋼筆和畫筆繪畫。它們能感應您按壓觸控筆的力度。
+	Each layer has its own opacity and blending. The button above them copies the whole sketch.	每個圖層都有自己的不透明度和混合方式。上方的按鈕可複製整張草圖。
+	Small helpers	小幫手
+	Music, a calculator that converts units, and a clock with timer and alarms.	音樂、可換算單位的計算機，以及附計時器和鬧鐘的時鐘。
+	It can answer questions about your boards, and change them if you let it.	它可以回答有關畫板的問題，並在您允許時變更畫板。
+	Save and settings	儲存和設定
+	Ctrl+S saves everything in one file. The settings have the theme, the language and the shortcuts.	Ctrl+S 將所有內容儲存到一個檔案。設定中有主題、語言和快速鍵。
+	That is all	就是這些
+	You find the tutorial and all shortcuts in this menu.	教學和所有快速鍵都在此選單中。
+	{step} of {count}	第 {step} 步，共 {count} 步
+	Well done	做得好
+	Try it	試試看
+	Keep This Board	保留此畫板
+	Skip the Tutorial	略過教學
+	Skip	略過
+	Next	下一步
+	Back	返回
 	What came is not the installer, so it was not kept.	收到的檔案不是安裝程式，因此沒有保留。
 	The installer could not be saved: {error}	無法儲存安裝程式：{error}
 	You have the newest version.	您使用的已是最新版本。
@@ -612,8 +653,6 @@ kind	Group	群組
 	Yes	是
 	BoardCraft {version} is out.	BoardCraft {version} 已推出。
 	The window closes, and opens again with the same board.	視窗會關閉，然後以同一畫板重新開啟。
-	What Is New	新增內容
-	Open Its Page	開啟頁面
 	Close the other BoardCraft windows first.	請先關閉其他 BoardCraft 視窗。
 	The update could not be started: {error}	無法開始更新：{error}
 	BoardCraft is now version {version}.	BoardCraft 現在是版本 {version}。

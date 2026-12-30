@@ -29,6 +29,7 @@ pub enum After {
     ChooseFile,
     Open(PathBuf),
     Reload,
+    Tutorial,
     /// Install the new version that is here, and come back.
     Update,
     Quit,

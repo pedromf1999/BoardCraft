@@ -574,9 +574,18 @@ impl App {
                         );
                         ui.add_space(12.0);
                         ui.horizontal(|ui| {
-                            for command in [Command::Open, Command::InsertPictures, Command::Hints]
-                            {
-                                if ui.button(tl(entry(command).name)).clicked() {
+                            let is_first = self.settings.recent.is_empty();
+                            for command in [
+                                Command::Open,
+                                Command::InsertPictures,
+                                Command::Tutorial,
+                                Command::Hints,
+                            ] {
+                                let mut button = egui::Button::new(tl(entry(command).name));
+                                if is_first && command == Command::Tutorial {
+                                    button = button.fill(theme::accent().gamma_multiply(0.6));
+                                }
+                                if ui.add(button).clicked() {
                                     run = Some(command);
                                 }
                             }

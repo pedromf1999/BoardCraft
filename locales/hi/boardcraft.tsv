@@ -143,6 +143,8 @@
 	Paper Upright	काग़ज़ सीधा
 	Connect to AI…	AI से जोड़ें…
 	Look for a New Version	नया संस्करण खोजें
+	What Is New	नया क्या है
+	Tutorial	ट्यूटोरियल
 	Shortcuts	शॉर्टकट
 	About BoardCraft	BoardCraft के बारे में
 	File	फ़ाइल
@@ -351,6 +353,7 @@
 	Previous song	पिछला गाना
 	Place in the song	गाने में स्थान
 	Write	लिखें
+	Open Its Page	इसका पेज खोलें
 	Say what the colours of this board mean.	बताएँ कि इस बोर्ड के रंगों का क्या अर्थ है।
 	Meaning	अर्थ
 	Add a Colour	रंग जोड़ें
@@ -604,6 +607,44 @@ kind	Group	समूह
 	Eraser of the pen	पेन का रबड़
 	Takes drawings away	आरेखण हटाता है
 	Erase	मिटाएँ
+	Welcome to BoardCraft	BoardCraft में आपका स्वागत है
+	This is an example board to practise on. Change anything you like: nothing is saved.	यह अभ्यास के लिए एक नमूना बोर्ड है। जो चाहें बदलें: कुछ भी सहेजा नहीं जाता।
+	Turn the wheel to zoom and hold the middle button to move. Press 1 to see everything.	ज़ूम के लिए पहिया घुमाएँ और खिसकने के लिए बीच का बटन दबाए रखें। सब कुछ देखने के लिए 1 दबाएँ।
+	Choose and move	चुनना और खिसकाना
+	Drag an element to move it and pull a corner to resize it. Drag from just outside a corner to turn it.	खिसकाने के लिए तत्व को खींचें और आकार बदलने के लिए कोना खींचें। घुमाने के लिए कोने के ठीक बाहर से खींचें।
+	Drop files on the board, paste them or use this button. A chosen picture can be cropped, turned grey and given a caption.	फ़ाइलें बोर्ड पर छोड़ें, चिपकाएँ या यह बटन इस्तेमाल करें। चुने हुए चित्र को क्रॉप, धूसर और विवरण सहित किया जा सकता है।
+	Notes	नोट
+	Press T and click a text to write in it, or an empty place for a new note.	T दबाएँ और लिखने के लिए किसी पाठ पर क्लिक करें, या नए नोट के लिए खाली जगह पर।
+	Click a circle to finish a task. Drag the dots in front of it to change the order.	कार्य पूरा करने के लिए गोले पर क्लिक करें। क्रम बदलने के लिए उसके आगे के बिंदु खींचें।
+	Double-click a cell to write in it. The right mouse button adds rows and colours cells.	लिखने के लिए कक्ष पर दो बार क्लिक करें। दायाँ बटन पंक्तियाँ जोड़ता है और कक्षों में रंग भरता है।
+	Lines and shapes	रेखाएँ और आकृतियाँ
+	Draw lines, arrows and shapes. An arrow that ends on an element stays attached when you move it.	रेखाएँ, तीर और आकृतियाँ बनाएँ। किसी तत्व पर ख़त्म होने वाला तीर उसे खिसकाने पर भी जुड़ा रहता है।
+	Groups	समूह
+	Hold Shift to choose several elements, then press Ctrl+G.	कई तत्व चुनने के लिए Shift दबाए रखें, फिर Ctrl+G दबाएँ।
+	Choose a stamp and click an element to mark it. A stamp can also be a word.	मुहर चुनें और निशान लगाने के लिए तत्व पर क्लिक करें। मुहर कोई शब्द भी हो सकती है।
+	Choose a note or a picture and press Ctrl+P to keep it in view.	कोई नोट या चित्र चुनें और उसे सामने रखने के लिए Ctrl+P दबाएँ।
+	Find things	चीज़ें ढूँढना
+	Search all words, and see the layers, what the colours mean and all PDFs.	सभी शब्दों में खोजें, और परतें, रंगों के अर्थ और सभी PDF देखें।
+	Grid and fast reading	ग्रिड और तेज़ पढ़ना
+	Show the grid, snap elements to it, and make the beginnings of words bold to read faster.	ग्रिड दिखाएँ, तत्वों को उससे मिलाएँ, और तेज़ पढ़ने के लिए शब्दों की शुरुआत मोटी करें।
+	The + adds a page: one like this, or a sketch page.	+ से पृष्ठ जुड़ता है: ऐसा ही, या स्केच पृष्ठ।
+	Paint with pencils, pens and brushes. They feel how hard you press a pen.	पेंसिल, पेन और ब्रश से रंगें। वे महसूस करते हैं कि आप पेन कितना दबाते हैं।
+	Each layer has its own opacity and blending. The button above them copies the whole sketch.	हर परत की अपनी अपारदर्शिता और मिश्रण है। उनके ऊपर का बटन पूरा स्केच कॉपी करता है।
+	Small helpers	छोटे सहायक
+	Music, a calculator that converts units, and a clock with timer and alarms.	संगीत, इकाइयाँ बदलने वाला कैलकुलेटर, और टाइमर व अलार्म वाली घड़ी।
+	It can answer questions about your boards, and change them if you let it.	यह आपके बोर्डों के बारे में सवालों के जवाब दे सकता है, और अनुमति देने पर उन्हें बदल सकता है।
+	Save and settings	सहेजना और सेटिंग्स
+	Ctrl+S saves everything in one file. The settings have the theme, the language and the shortcuts.	Ctrl+S सब कुछ एक फ़ाइल में सहेजता है। सेटिंग्स में थीम, भाषा और शॉर्टकट हैं।
+	That is all	बस इतना ही
+	You find the tutorial and all shortcuts in this menu.	ट्यूटोरियल और सभी शॉर्टकट इसी मेनू में हैं।
+	{step} of {count}	{count} में से {step}
+	Well done	बहुत बढ़िया
+	Try it	आज़माएँ
+	Keep This Board	यह बोर्ड रखें
+	Skip the Tutorial	ट्यूटोरियल छोड़ें
+	Skip	छोड़ें
+	Next	आगे
+	Back	पीछे
 	What came is not the installer, so it was not kept.	जो आया वह इंस्टॉलर नहीं है, इसलिए उसे नहीं रखा गया।
 	The installer could not be saved: {error}	इंस्टॉलर सहेजा नहीं जा सका: {error}
 	You have the newest version.	आपके पास सबसे नया संस्करण है।
@@ -612,8 +653,6 @@ kind	Group	समूह
 	Yes	हाँ
 	BoardCraft {version} is out.	BoardCraft {version} आ गया है।
 	The window closes, and opens again with the same board.	विंडो बंद होकर उसी बोर्ड के साथ फिर खुलती है।
-	What Is New	नया क्या है
-	Open Its Page	इसका पेज खोलें
 	Close the other BoardCraft windows first.	पहले BoardCraft की दूसरी विंडो बंद करें।
 	The update could not be started: {error}	अपडेट शुरू नहीं हो सका: {error}
 	BoardCraft is now version {version}.	BoardCraft अब संस्करण {version} है।

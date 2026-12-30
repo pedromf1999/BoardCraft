@@ -86,7 +86,7 @@ impl App {
         ];
         let side = button_side(ui);
         let mut run = None;
-        egui::Panel::left("sketch tools")
+        let bar = egui::Panel::left("sketch tools")
             .resizable(false)
             .exact_size(side + 10.0)
             .frame(egui::Frame::new().fill(theme::panel()).inner_margin(5))
@@ -107,6 +107,7 @@ impl App {
                         }
                     });
             });
+        crate::tutorial::mark(ui.ctx(), crate::tutorial::Spot::Brushes, bar.response.rect);
         if let Some(command) = run {
             self.run(ui.ctx(), command);
         }

@@ -98,6 +98,7 @@ pub struct App {
     shown_title: String,
     pub assistant: crate::assistant::Assistant,
     pub updates: crate::updates::Updates,
+    pub tutorial: Option<crate::tutorial::Tutorial>,
     pub exporting: Option<crate::snapshot::Export>,
     pub recent: crate::recent::Recent,
 
@@ -192,6 +193,7 @@ impl App {
             shown_title: String::new(),
             assistant: crate::assistant::Assistant::default(),
             updates: crate::updates::Updates::new(is_alone),
+            tutorial: None,
             exporting: None,
             recent: crate::recent::Recent::default(),
             measurement: options.measure.then(|| Measurement::new(options.started)),
@@ -200,8 +202,8 @@ impl App {
                 .map(|file| WindowPicture::new(file, options.size)),
             play: options.play.map(|script| Play::new(script, options.size)),
         };
-        if let Some(version) = options.after_update {
-            app.tell_updated(&version);
+        if let Some(version) = &options.after_update {
+            app.tell_updated(version);
         }
         Ok(app)
     }
@@ -741,6 +743,8 @@ impl App {
 
             Command::Assistant => self.open_assistant(),
             Command::Updates => self.look_for_update(ctx, true),
+            Command::Tutorial if self.tutorial.is_some() => self.start_tutorial(ctx),
+            Command::Tutorial => self.leave_board(ctx, After::Tutorial),
             Command::Hints => self.panels.hints = !self.panels.hints,
             Command::About => self.panels.about = !self.panels.about,
             _ => {}
@@ -1123,6 +1127,7 @@ impl App {
         self.assistant_window(ctx);
         self.update_bar(ctx);
         self.over_bar(ctx);
+        self.tutorial_card(ctx);
     }
 }
 

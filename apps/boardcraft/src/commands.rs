@@ -211,6 +211,7 @@ commands! {
 
     Assistant, "help.assistant", "Connect to AI…", Help 0, [];
     Updates, "help.updates", "Look for a New Version", Help 1, [];
+    Tutorial, "help.tutorial", "Tutorial", Help 0, [];
     Hints, "help.hints", "Shortcuts", Help 0, [NONE + F1];
     About, "help.about", "About BoardCraft", Help 0, [];
 }

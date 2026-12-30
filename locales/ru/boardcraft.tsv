@@ -143,6 +143,8 @@
 	Paper Upright	Лист прямо
 	Connect to AI…	Подключить к ИИ…
 	Look for a New Version	Найти новую версию
+	What Is New	Что нового
+	Tutorial	Обучение
 	Shortcuts	Сочетания клавиш
 	About BoardCraft	О программе BoardCraft
 	File	Файл
@@ -351,6 +353,7 @@
 	Previous song	Предыдущая песня
 	Place in the song	Место в песне
 	Write	Писать
+	Open Its Page	Открыть страницу
 	Say what the colours of this board mean.	Укажите, что означают цвета этой доски.
 	Meaning	Значение
 	Add a Colour	Добавить цвет
@@ -604,6 +607,44 @@ kind	Group	Группа
 	Eraser of the pen	Ластик пера
 	Takes drawings away	Убирает рисунки
 	Erase	Стереть
+	Welcome to BoardCraft	Добро пожаловать в BoardCraft
+	This is an example board to practise on. Change anything you like: nothing is saved.	Это учебная доска. Меняйте что угодно: ничего не сохраняется.
+	Turn the wheel to zoom and hold the middle button to move. Press 1 to see everything.	Крутите колесо, чтобы менять масштаб, и удерживайте среднюю кнопку, чтобы двигаться. Нажмите 1, чтобы увидеть всё.
+	Choose and move	Выбор и перемещение
+	Drag an element to move it and pull a corner to resize it. Drag from just outside a corner to turn it.	Перетащите элемент, чтобы переместить его, или угол, чтобы изменить размер. Потяните чуть снаружи угла, чтобы повернуть.
+	Drop files on the board, paste them or use this button. A chosen picture can be cropped, turned grey and given a caption.	Перетащите файлы на доску, вставьте их или нажмите эту кнопку. Выбранное изображение можно обрезать, сделать серым и подписать.
+	Notes	Заметки
+	Press T and click a text to write in it, or an empty place for a new note.	Нажмите T и щёлкните текст, чтобы писать в нём, или пустое место, чтобы создать заметку.
+	Click a circle to finish a task. Drag the dots in front of it to change the order.	Щёлкните кружок, чтобы завершить задачу. Перетащите точки перед ним, чтобы изменить порядок.
+	Double-click a cell to write in it. The right mouse button adds rows and colours cells.	Дважды щёлкните ячейку, чтобы писать в ней. Правая кнопка мыши добавляет строки и окрашивает ячейки.
+	Lines and shapes	Линии и фигуры
+	Draw lines, arrows and shapes. An arrow that ends on an element stays attached when you move it.	Рисуйте линии, стрелки и фигуры. Стрелка, которая заканчивается на элементе, остаётся привязанной, когда вы его двигаете.
+	Groups	Группы
+	Hold Shift to choose several elements, then press Ctrl+G.	Удерживайте Shift, чтобы выбрать несколько элементов, затем нажмите Ctrl+G.
+	Choose a stamp and click an element to mark it. A stamp can also be a word.	Выберите штамп и щёлкните элемент, чтобы отметить его. Штампом может быть и слово.
+	Choose a note or a picture and press Ctrl+P to keep it in view.	Выберите заметку или изображение и нажмите Ctrl+P, чтобы они оставались на виду.
+	Find things	Поиск
+	Search all words, and see the layers, what the colours mean and all PDFs.	Ищите по всем словам, смотрите слои, значения цветов и все файлы PDF.
+	Grid and fast reading	Сетка и быстрое чтение
+	Show the grid, snap elements to it, and make the beginnings of words bold to read faster.	Покажите сетку, привязывайте к ней элементы и выделяйте начало слов жирным, чтобы читать быстрее.
+	The + adds a page: one like this, or a sketch page.	Кнопка + добавляет страницу: такую же или страницу для эскиза.
+	Paint with pencils, pens and brushes. They feel how hard you press a pen.	Рисуйте карандашами, перьями и кистями. Они чувствуют, как сильно вы нажимаете на перо.
+	Each layer has its own opacity and blending. The button above them copies the whole sketch.	У каждого слоя своя непрозрачность и смешивание. Кнопка над ними копирует весь эскиз.
+	Small helpers	Маленькие помощники
+	Music, a calculator that converts units, and a clock with timer and alarms.	Музыка, калькулятор с переводом единиц и часы с таймером и будильниками.
+	It can answer questions about your boards, and change them if you let it.	Он может отвечать на вопросы о ваших досках и менять их, если вы разрешите.
+	Save and settings	Сохранение и настройки
+	Ctrl+S saves everything in one file. The settings have the theme, the language and the shortcuts.	Ctrl+S сохраняет всё в один файл. В настройках есть тема, язык и сочетания клавиш.
+	That is all	Это всё
+	You find the tutorial and all shortcuts in this menu.	Обучение и все сочетания клавиш находятся в этом меню.
+	{step} of {count}	{step} из {count}
+	Well done	Отлично
+	Try it	Попробуйте
+	Keep This Board	Оставить эту доску
+	Skip the Tutorial	Пропустить обучение
+	Skip	Пропустить
+	Next	Далее
+	Back	Назад
 	What came is not the installer, so it was not kept.	Полученный файл не является установщиком, поэтому он не сохранён.
 	The installer could not be saved: {error}	Не удалось сохранить установщик: {error}
 	You have the newest version.	У вас самая новая версия.
@@ -612,8 +653,6 @@ kind	Group	Группа
 	Yes	Да
 	BoardCraft {version} is out.	Вышла версия BoardCraft {version}.
 	The window closes, and opens again with the same board.	Окно закроется и снова откроется с той же доской.
-	What Is New	Что нового
-	Open Its Page	Открыть страницу
 	Close the other BoardCraft windows first.	Сначала закройте другие окна BoardCraft.
 	The update could not be started: {error}	Не удалось начать обновление: {error}
 	BoardCraft is now version {version}.	Теперь у вас BoardCraft версии {version}.

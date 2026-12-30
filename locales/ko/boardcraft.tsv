@@ -143,6 +143,8 @@
 	Paper Upright	종이 바로 놓기
 	Connect to AI…	AI에 연결…
 	Look for a New Version	새 버전 찾기
+	What Is New	새로운 기능
+	Tutorial	튜토리얼
 	Shortcuts	단축키
 	About BoardCraft	BoardCraft 정보
 	File	파일
@@ -351,6 +353,7 @@
 	Previous song	이전 곡
 	Place in the song	곡에서의 위치
 	Write	쓰기
+	Open Its Page	페이지 열기
 	Say what the colours of this board mean.	이 보드의 색이 무엇을 뜻하는지 적으세요.
 	Meaning	뜻
 	Add a Colour	색 추가
@@ -604,6 +607,44 @@ kind	Group	그룹
 	Eraser of the pen	펜의 지우개
 	Takes drawings away	그림을 지움
 	Erase	지우기
+	Welcome to BoardCraft	BoardCraft에 오신 것을 환영합니다
+	This is an example board to practise on. Change anything you like: nothing is saved.	연습용 예제 보드입니다. 마음대로 바꿔 보세요. 아무것도 저장되지 않습니다.
+	Turn the wheel to zoom and hold the middle button to move. Press 1 to see everything.	휠을 돌려 확대하고 가운데 버튼을 누른 채 이동하세요. 1을 누르면 전체가 보입니다.
+	Choose and move	선택과 이동
+	Drag an element to move it and pull a corner to resize it. Drag from just outside a corner to turn it.	요소를 끌면 이동하고 모서리를 당기면 크기가 바뀝니다. 모서리 바로 바깥에서 끌면 회전합니다.
+	Drop files on the board, paste them or use this button. A chosen picture can be cropped, turned grey and given a caption.	파일을 보드에 놓거나 붙여 넣거나 이 버튼을 사용하세요. 선택한 이미지는 자르고, 회색으로 바꾸고, 설명을 달 수 있습니다.
+	Notes	메모
+	Press T and click a text to write in it, or an empty place for a new note.	T를 누르고 텍스트를 클릭하면 쓸 수 있고, 빈 곳을 클릭하면 새 메모가 생깁니다.
+	Click a circle to finish a task. Drag the dots in front of it to change the order.	동그라미를 클릭하면 할 일이 완료됩니다. 앞의 점을 끌면 순서가 바뀝니다.
+	Double-click a cell to write in it. The right mouse button adds rows and colours cells.	셀을 두 번 클릭하면 쓸 수 있습니다. 오른쪽 버튼으로 행을 추가하고 셀에 색을 넣습니다.
+	Lines and shapes	선과 도형
+	Draw lines, arrows and shapes. An arrow that ends on an element stays attached when you move it.	선, 화살표, 도형을 그리세요. 요소에서 끝나는 화살표는 요소를 옮겨도 붙어 있습니다.
+	Groups	그룹
+	Hold Shift to choose several elements, then press Ctrl+G.	Shift를 누른 채 여러 요소를 선택한 다음 Ctrl+G를 누르세요.
+	Choose a stamp and click an element to mark it. A stamp can also be a word.	도장을 고르고 요소를 클릭해 표시하세요. 단어도 도장이 될 수 있습니다.
+	Choose a note or a picture and press Ctrl+P to keep it in view.	메모나 이미지를 선택하고 Ctrl+P를 누르면 항상 보입니다.
+	Find things	찾기
+	Search all words, and see the layers, what the colours mean and all PDFs.	모든 단어를 검색하고 레이어, 색의 의미, 모든 PDF를 확인하세요.
+	Grid and fast reading	격자와 빠른 읽기
+	Show the grid, snap elements to it, and make the beginnings of words bold to read faster.	격자를 표시하고, 요소를 맞추고, 단어의 앞부분을 굵게 하여 더 빨리 읽으세요.
+	The + adds a page: one like this, or a sketch page.	+로 페이지를 추가합니다. 이런 페이지나 스케치 페이지입니다.
+	Paint with pencils, pens and brushes. They feel how hard you press a pen.	연필, 펜, 붓으로 그리세요. 펜을 누르는 세기를 느낍니다.
+	Each layer has its own opacity and blending. The button above them copies the whole sketch.	레이어마다 불투명도와 혼합 방식이 있습니다. 위의 버튼은 스케치 전체를 복사합니다.
+	Small helpers	작은 도우미
+	Music, a calculator that converts units, and a clock with timer and alarms.	음악, 단위를 변환하는 계산기, 타이머와 알람이 있는 시계입니다.
+	It can answer questions about your boards, and change them if you let it.	보드에 대한 질문에 답하고, 허용하면 보드를 바꿀 수도 있습니다.
+	Save and settings	저장과 설정
+	Ctrl+S saves everything in one file. The settings have the theme, the language and the shortcuts.	Ctrl+S는 모든 것을 한 파일에 저장합니다. 설정에는 테마, 언어, 단축키가 있습니다.
+	That is all	여기까지입니다
+	You find the tutorial and all shortcuts in this menu.	튜토리얼과 모든 단축키는 이 메뉴에 있습니다.
+	{step} of {count}	{step} / {count}
+	Well done	잘했어요
+	Try it	해 보세요
+	Keep This Board	이 보드 유지
+	Skip the Tutorial	튜토리얼 건너뛰기
+	Skip	건너뛰기
+	Next	다음
+	Back	뒤로
 	What came is not the installer, so it was not kept.	받은 파일이 설치 프로그램이 아니어서 보관하지 않았습니다.
 	The installer could not be saved: {error}	설치 프로그램을 저장할 수 없습니다: {error}
 	You have the newest version.	최신 버전을 사용하고 있습니다.
@@ -612,8 +653,6 @@ kind	Group	그룹
 	Yes	예
 	BoardCraft {version} is out.	BoardCraft {version}이(가) 나왔습니다.
 	The window closes, and opens again with the same board.	창이 닫혔다가 같은 보드로 다시 열립니다.
-	What Is New	새로운 기능
-	Open Its Page	페이지 열기
 	Close the other BoardCraft windows first.	먼저 다른 BoardCraft 창을 닫으세요.
 	The update could not be started: {error}	업데이트를 시작할 수 없습니다: {error}
 	BoardCraft is now version {version}.	이제 BoardCraft 버전은 {version}입니다.

@@ -143,6 +143,8 @@
 	Paper Upright	Papiret lige
 	Connect to AI…	Forbind til AI…
 	Look for a New Version	Søg efter en ny version
+	What Is New	Nyheder
+	Tutorial	Introduktion
 	Shortcuts	Genveje
 	About BoardCraft	Om BoardCraft
 	File	Fil
@@ -351,6 +353,7 @@
 	Previous song	Forrige sang
 	Place in the song	Sted i sangen
 	Write	Skriv
+	Open Its Page	Åbn siden
 	Say what the colours of this board mean.	Fortæl, hvad farverne på denne tavle betyder.
 	Meaning	Betydning
 	Add a Colour	Tilføj en farve
@@ -604,6 +607,44 @@ kind	Group	Gruppe
 	Eraser of the pen	Pennens viskelæder
 	Takes drawings away	Fjerner tegninger
 	Erase	Visk ud
+	Welcome to BoardCraft	Velkommen til BoardCraft
+	This is an example board to practise on. Change anything you like: nothing is saved.	Dette er en eksempeltavle at øve sig på. Lav om på hvad du vil: intet gemmes.
+	Turn the wheel to zoom and hold the middle button to move. Press 1 to see everything.	Drej hjulet for at zoome, og hold den midterste knap nede for at flytte dig. Tryk på 1 for at se alt.
+	Choose and move	Vælg og flyt
+	Drag an element to move it and pull a corner to resize it. Drag from just outside a corner to turn it.	Træk i et element for at flytte det og i et hjørne for at ændre størrelsen. Træk lige uden for et hjørne for at dreje det.
+	Drop files on the board, paste them or use this button. A chosen picture can be cropped, turned grey and given a caption.	Slip filer på tavlen, indsæt dem, eller brug denne knap. Et valgt billede kan beskæres, gøres gråt og få en billedtekst.
+	Notes	Noter
+	Press T and click a text to write in it, or an empty place for a new note.	Tryk på T, og klik på en tekst for at skrive i den, eller på et tomt sted for en ny note.
+	Click a circle to finish a task. Drag the dots in front of it to change the order.	Klik på en cirkel for at afslutte en opgave. Træk i prikkerne foran den for at ændre rækkefølgen.
+	Double-click a cell to write in it. The right mouse button adds rows and colours cells.	Dobbeltklik på en celle for at skrive i den. Højre museknap tilføjer rækker og farver celler.
+	Lines and shapes	Linjer og former
+	Draw lines, arrows and shapes. An arrow that ends on an element stays attached when you move it.	Tegn linjer, pile og former. En pil, der ender på et element, bliver siddende, når du flytter det.
+	Groups	Grupper
+	Hold Shift to choose several elements, then press Ctrl+G.	Hold Shift nede for at vælge flere elementer, og tryk så på Ctrl+G.
+	Choose a stamp and click an element to mark it. A stamp can also be a word.	Vælg et stempel, og klik på et element for at markere det. Et stempel kan også være et ord.
+	Choose a note or a picture and press Ctrl+P to keep it in view.	Vælg en note eller et billede, og tryk på Ctrl+P for at holde det i syne.
+	Find things	Find ting
+	Search all words, and see the layers, what the colours mean and all PDFs.	Søg i alle ord, og se lagene, hvad farverne betyder, og alle PDF’er.
+	Grid and fast reading	Gitter og hurtig læsning
+	Show the grid, snap elements to it, and make the beginnings of words bold to read faster.	Vis gitteret, fastgør elementer til det, og gør begyndelsen af ord fed for at læse hurtigere.
+	The + adds a page: one like this, or a sketch page.	Med + tilføjes en side: en som denne eller en skitseside.
+	Paint with pencils, pens and brushes. They feel how hard you press a pen.	Mal med blyanter, penne og pensler. De mærker, hvor hårdt du trykker med en pen.
+	Each layer has its own opacity and blending. The button above them copies the whole sketch.	Hvert lag har sin egen dækkeevne og blanding. Knappen over dem kopierer hele skitsen.
+	Small helpers	Små hjælpere
+	Music, a calculator that converts units, and a clock with timer and alarms.	Musik, en lommeregner, der omregner enheder, og et ur med timer og alarmer.
+	It can answer questions about your boards, and change them if you let it.	Den kan svare på spørgsmål om dine tavler og ændre dem, hvis du giver lov.
+	Save and settings	Gem og indstillinger
+	Ctrl+S saves everything in one file. The settings have the theme, the language and the shortcuts.	Ctrl+S gemmer alt i én fil. I indstillingerne er temaet, sproget og genvejene.
+	That is all	Det er det hele
+	You find the tutorial and all shortcuts in this menu.	Du finder introduktionen og alle genveje i denne menu.
+	{step} of {count}	{step} af {count}
+	Well done	Godt gået
+	Try it	Prøv det
+	Keep This Board	Behold denne tavle
+	Skip the Tutorial	Spring introduktionen over
+	Skip	Spring over
+	Next	Næste
+	Back	Tilbage
 	What came is not the installer, so it was not kept.	Det, der kom, er ikke installationsprogrammet, så det blev ikke gemt.
 	The installer could not be saved: {error}	Installationsprogrammet kunne ikke gemmes: {error}
 	You have the newest version.	Du har den nyeste version.
@@ -612,8 +653,6 @@ kind	Group	Gruppe
 	Yes	Ja
 	BoardCraft {version} is out.	BoardCraft {version} er udkommet.
 	The window closes, and opens again with the same board.	Vinduet lukkes og åbnes igen med den samme tavle.
-	What Is New	Nyheder
-	Open Its Page	Åbn siden
 	Close the other BoardCraft windows first.	Luk først de andre BoardCraft-vinduer.
 	The update could not be started: {error}	Opdateringen kunne ikke startes: {error}
 	BoardCraft is now version {version}.	BoardCraft er nu version {version}.

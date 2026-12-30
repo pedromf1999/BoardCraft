@@ -68,6 +68,11 @@ impl Opening {
         }
     }
 
+    /// Shows this page of it, from there.
+    pub fn keeping(self, keep: Option<(i64, Camera)>) -> Self {
+        Self { keep, ..self }
+    }
+
     pub fn name(&self) -> String {
         file_name(&self.path)
     }
@@ -228,7 +233,8 @@ impl App {
         }
     }
 
-    fn show_board(&mut self, ctx: &egui::Context, board: Board) {
+    pub fn show_board(&mut self, ctx: &egui::Context, board: Board) {
+        self.drop_tutorial();
         self.writing = None;
         self.naming = None;
         self.exporting = None;
@@ -280,6 +286,7 @@ impl App {
                     self.opening = Some(opening);
                 }
             }
+            After::Tutorial => self.start_tutorial(ctx),
             After::Update => self.install_update(ctx),
             After::Quit => self.close(ctx),
         }

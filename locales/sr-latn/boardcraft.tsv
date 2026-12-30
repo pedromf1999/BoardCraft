@@ -143,6 +143,8 @@
 	Paper Upright	Papir uspravno
 	Connect to AI…	Poveži sa AI…
 	Look for a New Version	Potraži novu verziju
+	What Is New	Šta je novo
+	Tutorial	Vodič
 	Shortcuts	Prečice
 	About BoardCraft	O programu BoardCraft
 	File	Fajl
@@ -351,6 +353,7 @@
 	Previous song	Prethodna pesma
 	Place in the song	Mesto u pesmi
 	Write	Piši
+	Open Its Page	Otvori stranicu
 	Say what the colours of this board mean.	Napišite šta znače boje ove table.
 	Meaning	Značenje
 	Add a Colour	Dodaj boju
@@ -604,6 +607,44 @@ kind	Group	Grupa
 	Eraser of the pen	Gumica olovke
 	Takes drawings away	Uklanja crteže
 	Erase	Izbriši
+	Welcome to BoardCraft	Dobro došli u BoardCraft
+	This is an example board to practise on. Change anything you like: nothing is saved.	Ovo je primer table za vežbu. Menjajte šta god želite: ništa se ne čuva.
+	Turn the wheel to zoom and hold the middle button to move. Press 1 to see everything.	Okrećite točkić za zumiranje i držite srednje dugme za pomeranje. Pritisnite 1 da vidite sve.
+	Choose and move	Izbor i pomeranje
+	Drag an element to move it and pull a corner to resize it. Drag from just outside a corner to turn it.	Prevucite element da ga pomerite, a ugao da mu promenite veličinu. Prevucite tik izvan ugla da ga okrenete.
+	Drop files on the board, paste them or use this button. A chosen picture can be cropped, turned grey and given a caption.	Spustite datoteke na tablu, nalepite ih ili koristite ovo dugme. Izabrana slika može da se opseče, posivi i dobije opis.
+	Notes	Beleške
+	Press T and click a text to write in it, or an empty place for a new note.	Pritisnite T i kliknite na tekst da pišete u njemu ili na prazno mesto za novu belešku.
+	Click a circle to finish a task. Drag the dots in front of it to change the order.	Kliknite na kružić da završite zadatak. Prevucite tačke ispred njega da promenite redosled.
+	Double-click a cell to write in it. The right mouse button adds rows and colours cells.	Dvaput kliknite na ćeliju da pišete u njoj. Desno dugme miša dodaje redove i boji ćelije.
+	Lines and shapes	Linije i oblici
+	Draw lines, arrows and shapes. An arrow that ends on an element stays attached when you move it.	Crtajte linije, strelice i oblike. Strelica koja se završava na elementu ostaje zakačena kada ga pomerite.
+	Groups	Grupe
+	Hold Shift to choose several elements, then press Ctrl+G.	Držite Shift da izaberete više elemenata, pa pritisnite Ctrl+G.
+	Choose a stamp and click an element to mark it. A stamp can also be a word.	Izaberite pečat i kliknite na element da ga označite. Pečat može biti i reč.
+	Choose a note or a picture and press Ctrl+P to keep it in view.	Izaberite belešku ili sliku i pritisnite Ctrl+P da ostane na vidiku.
+	Find things	Pronalaženje
+	Search all words, and see the layers, what the colours mean and all PDFs.	Pretražite sve reči i pogledajte slojeve, značenje boja i sve PDF datoteke.
+	Grid and fast reading	Mreža i brzo čitanje
+	Show the grid, snap elements to it, and make the beginnings of words bold to read faster.	Prikažite mrežu, priljubite elemente uz nju i podebljajte početke reči da brže čitate.
+	The + adds a page: one like this, or a sketch page.	Znak + dodaje stranicu: poput ove ili stranicu za skicu.
+	Paint with pencils, pens and brushes. They feel how hard you press a pen.	Slikajte olovkama, perima i četkicama. Osećaju koliko jako pritiskate olovku.
+	Each layer has its own opacity and blending. The button above them copies the whole sketch.	Svaki sloj ima svoju neprozirnost i mešanje. Dugme iznad njih kopira celu skicu.
+	Small helpers	Mali pomoćnici
+	Music, a calculator that converts units, and a clock with timer and alarms.	Muzika, kalkulator koji pretvara jedinice i sat sa tajmerom i alarmima.
+	It can answer questions about your boards, and change them if you let it.	Može da odgovara na pitanja o vašim tablama i da ih menja ako mu dozvolite.
+	Save and settings	Čuvanje i podešavanja
+	Ctrl+S saves everything in one file. The settings have the theme, the language and the shortcuts.	Ctrl+S čuva sve u jednoj datoteci. U podešavanjima su tema, jezik i prečice.
+	That is all	To je sve
+	You find the tutorial and all shortcuts in this menu.	Vodič i sve prečice nalaze se u ovom meniju.
+	{step} of {count}	{step} od {count}
+	Well done	Odlično
+	Try it	Isprobajte
+	Keep This Board	Zadrži ovu tablu
+	Skip the Tutorial	Preskoči vodič
+	Skip	Preskoči
+	Next	Dalje
+	Back	Nazad
 	What came is not the installer, so it was not kept.	Ono što je stiglo nije instalacioni program, pa nije sačuvano.
 	The installer could not be saved: {error}	Instalacioni program nije moguće sačuvati: {error}
 	You have the newest version.	Imate najnoviju verziju.
@@ -612,8 +653,6 @@ kind	Group	Grupa
 	Yes	Da
 	BoardCraft {version} is out.	Izašao je BoardCraft {version}.
 	The window closes, and opens again with the same board.	Prozor se zatvara i ponovo otvara sa istom tablom.
-	What Is New	Šta je novo
-	Open Its Page	Otvori stranicu
 	Close the other BoardCraft windows first.	Prvo zatvorite ostale prozore BoardCraft-a.
 	The update could not be started: {error}	Ažuriranje nije moguće pokrenuti: {error}
 	BoardCraft is now version {version}.	BoardCraft je sada verzija {version}.

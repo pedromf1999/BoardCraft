@@ -143,6 +143,8 @@
 	Paper Upright	Papier recht
 	Connect to AI…	Verbinden met AI…
 	Look for a New Version	Nieuwe versie zoeken
+	What Is New	Wat is er nieuw
+	Tutorial	Rondleiding
 	Shortcuts	Sneltoetsen
 	About BoardCraft	Over BoardCraft
 	File	Bestand
@@ -351,6 +353,7 @@
 	Previous song	Vorig nummer
 	Place in the song	Plek in het nummer
 	Write	Schrijven
+	Open Its Page	Pagina openen
 	Say what the colours of this board mean.	Zeg wat de kleuren van dit bord betekenen.
 	Meaning	Betekenis
 	Add a Colour	Kleur toevoegen
@@ -604,6 +607,44 @@ kind	Group	Groep
 	Eraser of the pen	Gum van de pen
 	Takes drawings away	Haalt tekeningen weg
 	Erase	Uitgummen
+	Welcome to BoardCraft	Welkom bij BoardCraft
+	This is an example board to practise on. Change anything you like: nothing is saved.	Dit is een voorbeeldbord om op te oefenen. Verander wat je wilt: er wordt niets opgeslagen.
+	Turn the wheel to zoom and hold the middle button to move. Press 1 to see everything.	Draai aan het wiel om te zoomen en houd de middelste knop ingedrukt om te bewegen. Druk op 1 om alles te zien.
+	Choose and move	Kiezen en verplaatsen
+	Drag an element to move it and pull a corner to resize it. Drag from just outside a corner to turn it.	Sleep een element om het te verplaatsen en een hoek om de grootte te wijzigen. Sleep net buiten een hoek om het te draaien.
+	Drop files on the board, paste them or use this button. A chosen picture can be cropped, turned grey and given a caption.	Zet bestanden op het bord, plak ze of gebruik deze knop. Een gekozen afbeelding kun je bijsnijden, grijs maken en een bijschrift geven.
+	Notes	Notities
+	Press T and click a text to write in it, or an empty place for a new note.	Druk op T en klik op een tekst om erin te schrijven, of op een lege plek voor een nieuwe notitie.
+	Click a circle to finish a task. Drag the dots in front of it to change the order.	Klik op een rondje om een taak af te ronden. Sleep de puntjes ervoor om de volgorde te wijzigen.
+	Double-click a cell to write in it. The right mouse button adds rows and colours cells.	Dubbelklik op een cel om erin te schrijven. De rechtermuisknop voegt rijen toe en kleurt cellen.
+	Lines and shapes	Lijnen en vormen
+	Draw lines, arrows and shapes. An arrow that ends on an element stays attached when you move it.	Teken lijnen, pijlen en vormen. Een pijl die op een element eindigt, blijft vastzitten als je het verplaatst.
+	Groups	Groepen
+	Hold Shift to choose several elements, then press Ctrl+G.	Houd Shift ingedrukt om meer elementen te kiezen en druk dan op Ctrl+G.
+	Choose a stamp and click an element to mark it. A stamp can also be a word.	Kies een stempel en klik op een element om het te markeren. Een stempel kan ook een woord zijn.
+	Choose a note or a picture and press Ctrl+P to keep it in view.	Kies een notitie of een afbeelding en druk op Ctrl+P om die in beeld te houden.
+	Find things	Dingen vinden
+	Search all words, and see the layers, what the colours mean and all PDFs.	Zoek in alle woorden en bekijk de lagen, wat de kleuren betekenen en alle pdf’s.
+	Grid and fast reading	Raster en snel lezen
+	Show the grid, snap elements to it, and make the beginnings of words bold to read faster.	Toon het raster, lijn elementen erop uit en maak het begin van woorden vet om sneller te lezen.
+	The + adds a page: one like this, or a sketch page.	Met + komt er een pagina bij: een zoals deze of een schetspagina.
+	Paint with pencils, pens and brushes. They feel how hard you press a pen.	Schilder met potloden, pennen en penselen. Ze voelen hoe hard je op een pen drukt.
+	Each layer has its own opacity and blending. The button above them copies the whole sketch.	Elke laag heeft een eigen dekking en menging. De knop erboven kopieert de hele schets.
+	Small helpers	Kleine hulpjes
+	Music, a calculator that converts units, and a clock with timer and alarms.	Muziek, een rekenmachine die eenheden omrekent en een klok met timer en wekkers.
+	It can answer questions about your boards, and change them if you let it.	Die kan vragen over je borden beantwoorden en ze wijzigen als je dat toestaat.
+	Save and settings	Opslaan en instellingen
+	Ctrl+S saves everything in one file. The settings have the theme, the language and the shortcuts.	Ctrl+S slaat alles op in één bestand. In de instellingen staan het thema, de taal en de sneltoetsen.
+	That is all	Dat is alles
+	You find the tutorial and all shortcuts in this menu.	De rondleiding en alle sneltoetsen vind je in dit menu.
+	{step} of {count}	{step} van {count}
+	Well done	Goed gedaan
+	Try it	Probeer het
+	Keep This Board	Dit bord houden
+	Skip the Tutorial	Rondleiding overslaan
+	Skip	Overslaan
+	Next	Volgende
+	Back	Terug
 	What came is not the installer, so it was not kept.	Wat aankwam is niet het installatieprogramma en is dus niet bewaard.
 	The installer could not be saved: {error}	Het installatieprogramma kon niet worden opgeslagen: {error}
 	You have the newest version.	Je hebt de nieuwste versie.
@@ -612,8 +653,6 @@ kind	Group	Groep
 	Yes	Ja
 	BoardCraft {version} is out.	BoardCraft {version} is uit.
 	The window closes, and opens again with the same board.	Het venster sluit en gaat weer open met hetzelfde bord.
-	What Is New	Wat is er nieuw
-	Open Its Page	Pagina openen
 	Close the other BoardCraft windows first.	Sluit eerst de andere vensters van BoardCraft.
 	The update could not be started: {error}	De update kon niet worden gestart: {error}
 	BoardCraft is now version {version}.	BoardCraft is nu versie {version}.

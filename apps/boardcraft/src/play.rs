@@ -44,6 +44,8 @@ pub struct Play {
 enum Step {
     Events(Vec<Event>, Modifiers),
     Run(String),
+    /// Goes to a step of the tutorial, the first being 1.
+    Tutorial(usize),
     Tool(String),
     Settings(String),
     Language(String),
@@ -203,6 +205,10 @@ impl Play {
                     self.steps
                         .push_back(Step::Events(vec![event], Modifiers::NONE));
                 }
+            }
+            "tutorial" => {
+                let step = rest.parse().unwrap_or(1);
+                self.steps.push_back(Step::Tutorial(step));
             }
             "run" => self.steps.push_back(Step::Run(rest.to_owned())),
             "tool" => self.steps.push_back(Step::Tool(rest.to_owned())),
@@ -398,6 +404,11 @@ impl Play {
                 self.held = modifiers;
                 input.events[0] = Event::ModifiersChanged(modifiers);
                 input.events.extend(events);
+            }
+            Some(Step::Tutorial(step)) => {
+                if let Some(tutorial) = &mut app.tutorial {
+                    tutorial.go(step.saturating_sub(1));
+                }
             }
             Some(Step::Run(id)) => match commands::by_id(&id) {
                 Some(command) => app.run(ctx, command),

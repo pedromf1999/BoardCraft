@@ -143,6 +143,8 @@
 	Paper Upright	Papír rovně
 	Connect to AI…	Připojit k AI…
 	Look for a New Version	Vyhledat novou verzi
+	What Is New	Co je nového
+	Tutorial	Průvodce
 	Shortcuts	Zkratky
 	About BoardCraft	O aplikaci BoardCraft
 	File	Soubor
@@ -351,6 +353,7 @@
 	Previous song	Předchozí skladba
 	Place in the song	Místo ve skladbě
 	Write	Psát
+	Open Its Page	Otevřít stránku
 	Say what the colours of this board mean.	Napište, co znamenají barvy této nástěnky.
 	Meaning	Význam
 	Add a Colour	Přidat barvu
@@ -604,6 +607,44 @@ kind	Group	Skupina
 	Eraser of the pen	Guma pera
 	Takes drawings away	Odstraňuje kresby
 	Erase	Vymazat
+	Welcome to BoardCraft	Vítejte v BoardCraftu
+	This is an example board to practise on. Change anything you like: nothing is saved.	Toto je ukázková nástěnka na zkoušení. Změňte, co chcete: nic se neukládá.
+	Turn the wheel to zoom and hold the middle button to move. Press 1 to see everything.	Kolečkem přibližujte a se stisknutým prostředním tlačítkem se posouvejte. Klávesou 1 uvidíte vše.
+	Choose and move	Výběr a přesun
+	Drag an element to move it and pull a corner to resize it. Drag from just outside a corner to turn it.	Tažením prvek přesunete, tažením za roh změníte jeho velikost. Tažením těsně vedle rohu ho otočíte.
+	Drop files on the board, paste them or use this button. A chosen picture can be cropped, turned grey and given a caption.	Přetáhněte soubory na nástěnku, vložte je nebo použijte toto tlačítko. Vybraný obrázek lze oříznout, zešednout a opatřit popiskem.
+	Notes	Poznámky
+	Press T and click a text to write in it, or an empty place for a new note.	Stiskněte T a klikněte na text, do kterého chcete psát, nebo na prázdné místo pro novou poznámku.
+	Click a circle to finish a task. Drag the dots in front of it to change the order.	Kliknutím na kroužek úkol dokončíte. Tažením za tečky před ním změníte pořadí.
+	Double-click a cell to write in it. The right mouse button adds rows and colours cells.	Poklepáním na buňku do ní můžete psát. Pravé tlačítko myši přidává řádky a barví buňky.
+	Lines and shapes	Čáry a tvary
+	Draw lines, arrows and shapes. An arrow that ends on an element stays attached when you move it.	Kreslete čáry, šipky a tvary. Šipka, která končí na prvku, zůstane připojená, i když ho přesunete.
+	Groups	Skupiny
+	Hold Shift to choose several elements, then press Ctrl+G.	Se stisknutou klávesou Shift vyberte více prvků a pak stiskněte Ctrl+G.
+	Choose a stamp and click an element to mark it. A stamp can also be a word.	Vyberte razítko a klikněte na prvek, který chcete označit. Razítkem může být i slovo.
+	Choose a note or a picture and press Ctrl+P to keep it in view.	Vyberte poznámku nebo obrázek a stiskněte Ctrl+P, aby zůstaly na očích.
+	Find things	Hledání
+	Search all words, and see the layers, what the colours mean and all PDFs.	Prohledejte všechna slova a podívejte se na vrstvy, význam barev a všechna PDF.
+	Grid and fast reading	Mřížka a rychlé čtení
+	Show the grid, snap elements to it, and make the beginnings of words bold to read faster.	Zobrazte mřížku, přichytávejte k ní prvky a zvýrazněte začátky slov tučně, aby se četlo rychleji.
+	The + adds a page: one like this, or a sketch page.	Znaménko + přidá stránku: stejnou jako tato, nebo stránku skici.
+	Paint with pencils, pens and brushes. They feel how hard you press a pen.	Malujte tužkami, pery a štětci. Vnímají, jak silně na pero tlačíte.
+	Each layer has its own opacity and blending. The button above them copies the whole sketch.	Každá vrstva má vlastní krytí a prolínání. Tlačítko nad nimi zkopíruje celou skicu.
+	Small helpers	Malí pomocníci
+	Music, a calculator that converts units, and a clock with timer and alarms.	Hudba, kalkulačka s převodem jednotek a hodiny s časovačem a budíky.
+	It can answer questions about your boards, and change them if you let it.	Může odpovídat na otázky o vašich nástěnkách a měnit je, když mu to dovolíte.
+	Save and settings	Ukládání a nastavení
+	Ctrl+S saves everything in one file. The settings have the theme, the language and the shortcuts.	Ctrl+S uloží vše do jednoho souboru. V nastavení najdete motiv, jazyk a zkratky.
+	That is all	To je vše
+	You find the tutorial and all shortcuts in this menu.	Průvodce a všechny zkratky najdete v této nabídce.
+	{step} of {count}	{step} z {count}
+	Well done	Výborně
+	Try it	Zkuste to
+	Keep This Board	Ponechat tuto nástěnku
+	Skip the Tutorial	Přeskočit průvodce
+	Skip	Přeskočit
+	Next	Další
+	Back	Zpět
 	What came is not the installer, so it was not kept.	To, co přišlo, není instalátor, a proto se to neuložilo.
 	The installer could not be saved: {error}	Instalátor se nepodařilo uložit: {error}
 	You have the newest version.	Máte nejnovější verzi.
@@ -612,8 +653,6 @@ kind	Group	Skupina
 	Yes	Ano
 	BoardCraft {version} is out.	Vyšel BoardCraft {version}.
 	The window closes, and opens again with the same board.	Okno se zavře a znovu otevře se stejnou nástěnkou.
-	What Is New	Co je nového
-	Open Its Page	Otevřít stránku
 	Close the other BoardCraft windows first.	Nejprve zavřete ostatní okna BoardCraftu.
 	The update could not be started: {error}	Aktualizaci se nepodařilo spustit: {error}
 	BoardCraft is now version {version}.	BoardCraft je nyní ve verzi {version}.

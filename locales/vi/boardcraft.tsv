@@ -143,6 +143,8 @@
 	Paper Upright	Giấy thẳng
 	Connect to AI…	Kết nối với AI…
 	Look for a New Version	Tìm phiên bản mới
+	What Is New	Có gì mới
+	Tutorial	Hướng dẫn
 	Shortcuts	Phím tắt
 	About BoardCraft	Giới thiệu BoardCraft
 	File	Tệp
@@ -351,6 +353,7 @@
 	Previous song	Bài trước
 	Place in the song	Vị trí trong bài
 	Write	Viết
+	Open Its Page	Mở trang
 	Say what the colours of this board mean.	Hãy ghi ý nghĩa các màu của bảng này.
 	Meaning	Ý nghĩa
 	Add a Colour	Thêm màu
@@ -604,6 +607,44 @@ kind	Group	Nhóm
 	Eraser of the pen	Đầu tẩy của bút
 	Takes drawings away	Xóa hình vẽ
 	Erase	Tẩy
+	Welcome to BoardCraft	Chào mừng bạn đến với BoardCraft
+	This is an example board to practise on. Change anything you like: nothing is saved.	Đây là bảng mẫu để thực hành. Bạn cứ thay đổi tùy ý: không có gì được lưu.
+	Turn the wheel to zoom and hold the middle button to move. Press 1 to see everything.	Xoay con lăn để thu phóng và giữ nút giữa để di chuyển. Nhấn 1 để xem tất cả.
+	Choose and move	Chọn và di chuyển
+	Drag an element to move it and pull a corner to resize it. Drag from just outside a corner to turn it.	Kéo phần tử để di chuyển và kéo góc để đổi kích thước. Kéo ngay bên ngoài góc để xoay.
+	Drop files on the board, paste them or use this button. A chosen picture can be cropped, turned grey and given a caption.	Thả tệp vào bảng, dán hoặc dùng nút này. Ảnh đã chọn có thể được cắt xén, chuyển sang màu xám và thêm chú thích.
+	Notes	Ghi chú
+	Press T and click a text to write in it, or an empty place for a new note.	Nhấn T rồi nhấp vào văn bản để viết, hoặc vào chỗ trống để tạo ghi chú mới.
+	Click a circle to finish a task. Drag the dots in front of it to change the order.	Nhấp vào vòng tròn để hoàn thành việc. Kéo các chấm phía trước để đổi thứ tự.
+	Double-click a cell to write in it. The right mouse button adds rows and colours cells.	Nhấp đúp vào ô để viết. Nút chuột phải thêm hàng và tô màu ô.
+	Lines and shapes	Đường và hình
+	Draw lines, arrows and shapes. An arrow that ends on an element stays attached when you move it.	Vẽ đường, mũi tên và hình. Mũi tên kết thúc trên một phần tử vẫn gắn vào đó khi bạn di chuyển nó.
+	Groups	Nhóm
+	Hold Shift to choose several elements, then press Ctrl+G.	Giữ Shift để chọn nhiều phần tử, rồi nhấn Ctrl+G.
+	Choose a stamp and click an element to mark it. A stamp can also be a word.	Chọn con dấu rồi nhấp vào phần tử để đánh dấu. Con dấu cũng có thể là một từ.
+	Choose a note or a picture and press Ctrl+P to keep it in view.	Chọn ghi chú hoặc ảnh rồi nhấn Ctrl+P để luôn nhìn thấy.
+	Find things	Tìm kiếm
+	Search all words, and see the layers, what the colours mean and all PDFs.	Tìm trong mọi từ, xem các lớp, ý nghĩa của màu và mọi tệp PDF.
+	Grid and fast reading	Lưới và đọc nhanh
+	Show the grid, snap elements to it, and make the beginnings of words bold to read faster.	Hiện lưới, cho phần tử bám vào lưới và in đậm phần đầu của từ để đọc nhanh hơn.
+	The + adds a page: one like this, or a sketch page.	Dấu + thêm trang: trang như thế này hoặc trang phác thảo.
+	Paint with pencils, pens and brushes. They feel how hard you press a pen.	Vẽ bằng bút chì, bút mực và cọ. Chúng cảm nhận được lực nhấn bút của bạn.
+	Each layer has its own opacity and blending. The button above them copies the whole sketch.	Mỗi lớp có độ đậm và cách hòa trộn riêng. Nút phía trên sao chép toàn bộ phác thảo.
+	Small helpers	Trợ thủ nhỏ
+	Music, a calculator that converts units, and a clock with timer and alarms.	Nhạc, máy tính biết đổi đơn vị và đồng hồ có hẹn giờ, báo thức.
+	It can answer questions about your boards, and change them if you let it.	Ứng dụng có thể trả lời câu hỏi về các bảng của bạn và thay đổi chúng nếu bạn cho phép.
+	Save and settings	Lưu và cài đặt
+	Ctrl+S saves everything in one file. The settings have the theme, the language and the shortcuts.	Ctrl+S lưu mọi thứ vào một tệp. Phần cài đặt có chủ đề, ngôn ngữ và phím tắt.
+	That is all	Thế là xong
+	You find the tutorial and all shortcuts in this menu.	Hướng dẫn và mọi phím tắt đều có trong menu này.
+	{step} of {count}	{step} / {count}
+	Well done	Tốt lắm
+	Try it	Thử xem
+	Keep This Board	Giữ bảng này
+	Skip the Tutorial	Bỏ qua hướng dẫn
+	Skip	Bỏ qua
+	Next	Tiếp
+	Back	Quay lại
 	What came is not the installer, so it was not kept.	Tệp nhận được không phải là bộ cài đặt nên không được giữ lại.
 	The installer could not be saved: {error}	Không thể lưu bộ cài đặt: {error}
 	You have the newest version.	Bạn đang có phiên bản mới nhất.
@@ -612,8 +653,6 @@ kind	Group	Nhóm
 	Yes	Có
 	BoardCraft {version} is out.	Đã có BoardCraft {version}.
 	The window closes, and opens again with the same board.	Cửa sổ đóng lại rồi mở ra với cùng bảng đó.
-	What Is New	Có gì mới
-	Open Its Page	Mở trang
 	Close the other BoardCraft windows first.	Hãy đóng các cửa sổ BoardCraft khác trước.
 	The update could not be started: {error}	Không thể bắt đầu cập nhật: {error}
 	BoardCraft is now version {version}.	BoardCraft hiện là phiên bản {version}.
