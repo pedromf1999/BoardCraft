@@ -23,6 +23,9 @@ const TASK_INDENT: f64 = 20.0;
 const NUMBER_GAP: f64 = 0.395;
 /// Each cell has its own, so two are side by side between cells.
 const BORDER: f64 = 1.0;
+/// The contrast that small letters need on a web page (WCAG 2, level AA).
+/// On any colour, black or white has it.
+const READABLE: f64 = 4.5;
 const PADDING: f64 = 4.0;
 /// The narrowest column of a table.
 pub const NARROWEST_COLUMN: f64 = 20.0;
@@ -508,10 +511,18 @@ impl Layouter<'_> {
         }
     }
 
-    /// The colour of letters that do not say theirs.
-    fn ink_of(&self, look: &Look) -> Color {
-        let behind = look.highlight().map(|color| color.over(self.behind));
-        behind.unwrap_or(self.behind).ink()
+    /// The colour of these letters. Those that do not say theirs are black or
+    /// white. So are black, white and grey ones on a highlight that hides
+    /// them: many boards have the colour that suited the note written down,
+    /// as if it was chosen, and a highlight is another colour behind them.
+    fn color_of(&self, look: &Look) -> Color {
+        let highlight = look.highlight().map(|color| color.over(self.behind));
+        let behind = highlight.unwrap_or(self.behind);
+        match look.color {
+            Some(color) if highlight.is_none() || !color.is_grey() => color,
+            Some(color) if color.contrast(behind) >= READABLE => color,
+            _ => behind.ink(),
+        }
     }
 
     fn push_row(
@@ -557,7 +568,7 @@ impl Layouter<'_> {
                         font: letter.font,
                         at: Point::new(x, baseline - ASCENT * letter.font.em),
                         width: letter.width,
-                        color: look.color.unwrap_or_else(|| self.ink_of(look)),
+                        color: self.color_of(look),
                         underline: look.underline || link.is_some(),
                         strike: look.strike,
                         link,

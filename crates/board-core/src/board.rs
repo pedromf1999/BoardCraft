@@ -434,6 +434,12 @@ impl Color {
         }
     }
 
+    /// Black, white, or something between them without a tint.
+    pub fn is_grey(self) -> bool {
+        let [r, g, b, _] = self.0;
+        r.max(g).max(b) - r.min(g).min(b) <= 16
+    }
+
     /// How well one colour is seen on the other, from 1 to 21, as web pages
     /// are judged (WCAG 2).
     pub fn contrast(self, other: Self) -> f64 {

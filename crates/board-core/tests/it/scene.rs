@@ -310,6 +310,39 @@ fn titles_and_captions_are_readable_on_any_colour() {
 }
 
 #[test]
+fn a_highlight_decides_the_colour_of_black_and_white_letters() {
+    let ink = |box_color: Value, style: &str| {
+        let html = format!(r#"<p><span style="{style}">words</span></p>"#);
+        let note = json!({"text": "words", "html": html, "box_color": box_color});
+        let scene = scene_of(vec![item(1, "text", 0.0, 0.0, note)]);
+        let Look::Note { body, .. } = &*scene.nodes[0].look else {
+            panic!("not a note");
+        };
+        body.rows[0].pieces[0].color
+    };
+    let dark = json!([0, 0, 0, 255]);
+    let light = json!([255, 255, 255, 255]);
+    let white = "color:#ffffff; background-color:";
+    let black = "color:#000000; background-color:";
+    // Written down as white, because the note is black.
+    assert_eq!(ink(dark.clone(), &format!("{white}#ffffff;")), Color::BLACK);
+    assert_eq!(ink(dark.clone(), &format!("{white}#ffe63c;")), Color::BLACK);
+    assert_eq!(
+        ink(light.clone(), &format!("{black}#000000;")),
+        Color::WHITE
+    );
+    // The same without a colour of their own.
+    assert_eq!(ink(dark.clone(), "background-color:#ffffff;"), Color::BLACK);
+    assert_eq!(ink(light, "background-color:#000000;"), Color::WHITE);
+    // What reads well stays as it was chosen, and so does a real colour.
+    assert_eq!(ink(dark.clone(), &format!("{white}#195ba6;")), Color::WHITE);
+    let red = "color:#c80000; background-color:#c81010;";
+    assert_eq!(ink(dark.clone(), red), Color([200, 0, 0, 255]));
+    // Without a highlight, nothing changes.
+    assert_eq!(ink(dark, "color:#202020;"), Color([32, 32, 32, 255]));
+}
+
+#[test]
 fn letters_of_a_clear_note_go_with_what_is_behind_it() {
     let white = r#"<p><span style="color:#ffffff;">words</span></p>"#;
     let clear = |id, parent: Value| {
