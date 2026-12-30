@@ -401,6 +401,7 @@ impl App {
         self.panels.hints = false;
         self.panels.settings = false;
         self.panels.about = false;
+        self.panels.news = false;
         self.assistant.is_open = false;
         self.tutorial = Some(Tutorial {
             step: 0,

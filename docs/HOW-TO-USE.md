@@ -34,6 +34,9 @@ open it.
 On a Mac, on Linux and in the portable version, the notice opens the page to
 download from.
 
+The first time a new version runs, a window says in a few lines what changed.
+**Help → What Is New** shows it again.
+
 ## Install on a Mac
 
 It needs macOS 11 or newer, and works on both Apple and Intel processors.

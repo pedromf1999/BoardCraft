@@ -109,6 +109,10 @@ pub struct Settings {
     pub update_looks: Option<bool>,
     /// When that was done last, in seconds since 1970.
     pub update_looked: u64,
+    /// The version that ran here last, or nothing before that was kept.
+    pub last_version: String,
+    /// Nothing was kept yet: BoardCraft is new here.
+    pub is_first: bool,
     pub show_hints: bool,
     pub hide_menu: bool,
     pub always_on_top: bool,
@@ -243,6 +247,8 @@ impl Default for Settings {
             pdfs_height: 300.0,
             update_looks: None,
             update_looked: 0,
+            last_version: String::new(),
+            is_first: false,
             show_hints: true,
             hide_menu: false,
             always_on_top: false,
@@ -263,12 +269,14 @@ impl Settings {
         let Some(file) = folder().map(|folder| folder.join("settings.json")) else {
             return Self::default();
         };
+        let is_first = !file.exists();
         let stored = std::fs::read(&file)
             .ok()
             .and_then(|bytes| serde_json::from_slice::<Map<String, Value>>(&bytes).ok())
             .unwrap_or_default();
         let mut settings = Self::from_map(stored);
         settings.file = Some(file);
+        settings.is_first = is_first;
         settings
     }
 
@@ -377,6 +385,7 @@ impl Settings {
             .map(|size| size as f32));
         read!(update_looks, |value| value.as_bool().map(Some));
         read!(update_looked, Value::as_u64);
+        read!(last_version, |value| Some(value.as_str()?.to_owned()));
         read!(show_hints, Value::as_bool);
         read!(hide_menu, Value::as_bool);
         read!(always_on_top, Value::as_bool);
@@ -477,6 +486,7 @@ impl Settings {
         map.insert("interface_size".to_owned(), self.interface_size.into());
         map.insert("update_looks".to_owned(), self.update_looks.into());
         map.insert("update_looked".to_owned(), self.update_looked.into());
+        map.insert("last_version".to_owned(), self.last_version.as_str().into());
         map.insert("calculator_size".to_owned(), self.calculator_size.into());
         map.insert("clock".to_owned(), self.clock.into());
         map.insert("clock_size".to_owned(), self.clock_size.into());
@@ -565,6 +575,7 @@ impl Settings {
             new.alarms = std::mem::take(&mut self.alarms);
             new.extra = std::mem::take(&mut self.extra);
             new.file = self.file.take();
+            new.last_version = std::mem::take(&mut self.last_version);
             *self = new;
             return;
         };
@@ -762,6 +773,7 @@ mod tests {
             fill_color: Some(Color([1, 2, 3, 200])),
             update_looks: Some(false),
             update_looked: 1_798_000_000,
+            last_version: "0.3.7".to_owned(),
             side_width: 300.5,
             legend_height: 140.0,
             puck_inverted: [false, true, false],

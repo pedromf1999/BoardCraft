@@ -353,6 +353,10 @@
 	Previous song	上一首
 	Place in the song	歌曲中的位置
 	Write	書寫
+	A tutorial on an example board, in the Help menu.	範例畫板上的教學，位於「說明」選單中。
+	Black and white letters change where a highlight would hide them.	在醒目提示會遮住文字的地方，黑色和白色文字會變色。
+	The pointer shows when a corner turns an element.	當角會旋轉元素時，指標會顯示出來。
+	After an update, this window tells what changed.	更新後，此視窗會說明有哪些變更。
 	Open Its Page	開啟頁面
 	Say what the colours of this board mean.	說明此畫板中各種顏色的意義。
 	Meaning	意義

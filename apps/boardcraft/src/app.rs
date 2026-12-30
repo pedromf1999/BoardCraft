@@ -205,6 +205,9 @@ impl App {
         if let Some(version) = &options.after_update {
             app.tell_updated(version);
         }
+        if !is_alone || options.after_update.is_some() {
+            app.look_at_news();
+        }
         Ok(app)
     }
 
@@ -404,6 +407,8 @@ impl App {
             self.panels.bars.strip = None;
         } else if self.library.is_looking() {
             self.library.close_view();
+        } else if self.panels.news {
+            self.panels.news = false;
         } else if self.panels.hints || self.panels.about || self.panels.settings {
             self.panels.hints = false;
             self.panels.about = false;
@@ -743,6 +748,10 @@ impl App {
 
             Command::Assistant => self.open_assistant(),
             Command::Updates => self.look_for_update(ctx, true),
+            Command::News => {
+                self.panels.news = !self.panels.news;
+                self.panels.news_since.clear();
+            }
             Command::Tutorial if self.tutorial.is_some() => self.start_tutorial(ctx),
             Command::Tutorial => self.leave_board(ctx, After::Tutorial),
             Command::Hints => self.panels.hints = !self.panels.hints,
@@ -1123,6 +1132,7 @@ impl App {
         self.pdf_window(ctx);
         self.settings_window(ctx);
         self.about_window(ctx);
+        self.news_window(ctx);
         self.text_size_window(ctx);
         self.assistant_window(ctx);
         self.update_bar(ctx);

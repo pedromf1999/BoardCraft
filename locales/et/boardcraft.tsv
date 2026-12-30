@@ -353,6 +353,10 @@
 	Previous song	Eelmine lugu
 	Place in the song	Koht loos
 	Write	Kirjuta
+	A tutorial on an example board, in the Help menu.	Juhend näidistahvlil, menüüs Abi.
+	Black and white letters change where a highlight would hide them.	Mustad ja valged tähed muutuvad seal, kus esiletõst need peidaks.
+	The pointer shows when a corner turns an element.	Kursor näitab, millal nurk elementi pöörab.
+	After an update, this window tells what changed.	Pärast uuendamist ütleb see aken, mis muutus.
 	Open Its Page	Ava leht
 	Say what the colours of this board mean.	Kirjuta, mida selle tahvli värvid tähendavad.
 	Meaning	Tähendus

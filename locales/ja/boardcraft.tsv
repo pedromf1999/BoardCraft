@@ -353,6 +353,10 @@
 	Previous song	前の曲
 	Place in the song	曲の中の位置
 	Write	書く
+	A tutorial on an example board, in the Help menu.	サンプルボードを使ったチュートリアル（ヘルプメニュー）。
+	Black and white letters change where a highlight would hide them.	蛍光ペンで見えなくなる所では、黒と白の文字の色が変わります。
+	The pointer shows when a corner turns an element.	角で要素が回転するとき、ポインターで分かります。
+	After an update, this window tells what changed.	アップデート後に、このウィンドウで変更点をお知らせします。
 	Open Its Page	ページを開く
 	Say what the colours of this board mean.	このボードの色の意味を書いてください。
 	Meaning	意味

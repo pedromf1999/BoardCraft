@@ -22,7 +22,7 @@ use crate::questions::After;
 use crate::theme;
 
 const LATEST: &str = "https://api.github.com/repos/pedromf1999/BoardCraft/releases/latest";
-const RELEASES: &str = "https://github.com/pedromf1999/BoardCraft/releases";
+pub const RELEASES: &str = "https://github.com/pedromf1999/BoardCraft/releases";
 /// The first word of the command line of the copy that installs.
 pub const INSTALL: &str = "--install-update";
 const DAY: u64 = 24 * 60 * 60;
@@ -36,10 +36,10 @@ const INSTALLER_WAIT: Duration = Duration::from_secs(20 * 60);
 const CLOSING_WAIT: Duration = Duration::from_secs(30);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-struct Version([u32; 3]);
+pub struct Version([u32; 3]);
 
 impl Version {
-    fn read(text: &str) -> Option<Self> {
+    pub fn read(text: &str) -> Option<Self> {
         let mut numbers = text.strip_prefix('v').unwrap_or(text).split('.');
         let mut next = || numbers.next()?.parse().ok();
         let version = Self([next()?, next()?, next()?]);

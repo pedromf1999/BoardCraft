@@ -26,6 +26,7 @@ mod links;
 mod measure;
 mod music;
 mod naming;
+mod news;
 mod panels;
 mod paste;
 mod pictures;

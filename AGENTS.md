@@ -158,6 +158,9 @@ These are learned from Blackboard; the reasons are in the design document.
   8. Then **wait**.
 - **Version number.** It goes up **only when publishing**, never per
   request or per commit, and every time then: after 0.3.7 comes 0.3.8.
+- **What Is New.** The program tells what changed after an update. Every
+  version needs its few lines in `apps/boardcraft/src/news.rs`; a test fails
+  without them.
 - **Publish only when told** ("publica"). Asking for a change is not that:
   until then nothing is pushed either. Notes for a release are in
   Portuguese: what changed in plain words, and how to install.

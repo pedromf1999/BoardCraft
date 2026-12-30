@@ -49,6 +49,9 @@ pub struct Panels {
     /// Whether the letters of every language are there, to choose one.
     pub has_every_letter: bool,
     pub about: bool,
+    /// What is new, since the version that ran here before.
+    pub news: bool,
+    pub news_since: String,
     /// The size in the window for one text size, while it is open.
     pub text_size: Option<f64>,
     pub layers: bool,
@@ -94,6 +97,8 @@ impl Default for Panels {
             settings_tab: crate::settings_window::Tab::default(),
             has_every_letter: false,
             about: false,
+            news: false,
+            news_since: String::new(),
             text_size: None,
             layers: false,
             legend: false,
@@ -543,6 +548,7 @@ impl App {
         let has_window = self.panels.hints
             || self.panels.settings
             || self.panels.about
+            || self.panels.news
             || self.assistant.is_open;
         if self.doc.is_sketch()
             || !is_first
