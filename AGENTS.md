@@ -157,7 +157,7 @@ These are learned from Blackboard; the reasons are in the design document.
   7. Report in Portuguese: what changed, what to look at, any numbers.
   8. Then **wait**.
 - **Version number.** It goes up **only when publishing**, never per
-  request or per commit, and every time then: after 0.3.7 comes 0.3.8.
+  request or per commit, and every time then: after 0.3.8 comes 0.3.9.
 - **What Is New.** The program tells what changed after an update. Every
   version needs its few lines in `apps/boardcraft/src/news.rs`; a test fails
   without them.

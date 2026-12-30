@@ -5,7 +5,7 @@
 There are two files for Windows on the
 [Releases](https://github.com/pedromf1999/BoardCraft/releases) page:
 
-- **The installer** (`boardcraft-0.3.7-windows-x64.msi`): installs for your
+- **The installer** (`boardcraft-0.3.8-windows-x64.msi`): installs for your
   user only, without asking for an administrator, and puts BoardCraft in the
   Start menu. A double click opens `.bcraft` files in BoardCraft. `.blk` files
   **still open in Blackboard**; BoardCraft is listed under "Open with".

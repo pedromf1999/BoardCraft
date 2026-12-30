@@ -516,7 +516,7 @@ dependencies = [
 
 [[package]]
 name = "board-bell"
-version = "0.3.7"
+version = "0.3.8"
 dependencies = [
  "windows",
  "windows-core",
@@ -524,7 +524,7 @@ dependencies = [
 
 [[package]]
 name = "board-core"
-version = "0.3.7"
+version = "0.3.8"
 dependencies = [
  "base64 0.22.1",
  "craft-proof",
@@ -536,7 +536,7 @@ dependencies = [
 
 [[package]]
 name = "board-music"
-version = "0.3.7"
+version = "0.3.8"
 dependencies = [
  "image",
  "windows",
@@ -545,14 +545,14 @@ dependencies = [
 
 [[package]]
 name = "board-pen"
-version = "0.3.7"
+version = "0.3.8"
 dependencies = [
  "windows",
 ]
 
 [[package]]
 name = "board-puck"
-version = "0.3.7"
+version = "0.3.8"
 dependencies = [
  "windows",
  "windows-core",
@@ -560,7 +560,7 @@ dependencies = [
 
 [[package]]
 name = "board-render"
-version = "0.3.7"
+version = "0.3.8"
 dependencies = [
  "board-core",
  "egui",
@@ -569,7 +569,7 @@ dependencies = [
 
 [[package]]
 name = "board-sketch"
-version = "0.3.7"
+version = "0.3.8"
 dependencies = [
  "board-core",
  "serde_json",
@@ -577,7 +577,7 @@ dependencies = [
 
 [[package]]
 name = "board-web"
-version = "0.3.7"
+version = "0.3.8"
 dependencies = [
  "board-core",
  "image",
@@ -587,7 +587,7 @@ dependencies = [
 
 [[package]]
 name = "boardcraft"
-version = "0.3.7"
+version = "0.3.8"
 dependencies = [
  "arboard",
  "aws-lc-rs",
@@ -611,7 +611,7 @@ dependencies = [
 
 [[package]]
 name = "boardcraft-cli"
-version = "0.3.7"
+version = "0.3.8"
 dependencies = [
  "base64 0.22.1",
  "board-core",
